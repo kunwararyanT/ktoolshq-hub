@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K Photo Studio — Free Browser PSD & Photo Editor (No Login) | K Tools HQ</title>
+  <meta name="description" content="Free, zero-upload browser photo and PSD editor. Edit layered PSD files, design YouTube thumbnails, apply filters, draw, and export PNG/JPG/WebP/PSD locally in your browser." />
+  <link rel="canonical" href="https://ktoolshq.com/photo-studio/" />
+  <meta property="og:title" content="K Photo Studio — Free Browser PSD & Photo Editor | K Tools HQ" />
+  <meta property="og:description" content="Edit multi-layer PSDs, images, and YouTube thumbnails 100% locally in your browser. Zero uploads, zero login, zero watermarks." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ktoolshq.com/photo-studio/" />
+  <meta name="theme-color" content="#09090b" />
+
+  <!-- Lean SEO Framework: WebApplication + FAQ Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "K Photo Studio — Browser PSD & Photo Editor",
+    "url": "https://ktoolshq.com/photo-studio/",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Any (Web Browser)",
+    "browserRequirements": "Requires HTML5 Canvas and JavaScript",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "Client-side PSD file import and layered PSD export",
+      "Multi-layer management with visibility, lock, opacity, and blend modes",
+      "YouTube Thumbnail and Reels canvas presets",
+      "Text tool with stroke outlines and drop shadows",
+      "GPU-accelerated image filters and color adjustments",
+      "PNG, JPEG, WebP, SVG, and PSD local export"
+    ],
+    "publisher": {
+      "@type": "Organization",
+      "name": "K Tools HQ",
+      "url": "https://ktoolshq.com"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #111118;
+      --surface-2: #181822;
+      --surface-3: #222230;
+      --border: #272736;
+      --border-hover: #3f3f56;
+      --text: #f4f4f8;
+      --text-muted: #a1a1b5;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --pink: #ec4899;
+      --green: #10b981;
+      --danger: #ef4444;
+      --radius: 10px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; color: inherit; }
+
+    /* Top Navigation (matches ktoolshq.com) */
+    .topbar {
+      height: 56px;
+      background: rgba(9, 9, 11, 0.94);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--pink));
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.9rem;
+      color: #fff;
+    }
+    .brand-accent {
+      background: linear-gradient(90deg, #818cf8, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill-client {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34d399;
+      white-space: nowrap;
+    }
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-3);
+      border-color: var(--border-hover);
+    }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #7c3aed);
+      border-color: transparent;
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.1);
+      border-color: transparent;
+    }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(239, 68, 68, 0.24);
+    }
+    .btn-icon {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+    }
+    .btn-icon.active {
+      background: rgba(99, 102, 241, 0.22);
+      border-color: var(--accent);
+      color: #c7d2fe;
+    }
+
+    /* Main Editor Shell */
+    .studio-shell {
+      display: grid;
+      grid-template-columns: 56px 1fr 296px;
+      height: calc(100vh - 56px);
+      min-height: 620px;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    /* Left Tool Dock */
+    .tool-dock {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 6px;
+      gap: 6px;
+      overflow-y: auto;
+    }
+    .dock-sep {
+      width: 28px;
+      height: 1px;
+      background: var(--border);
+      margin: 4px 0;
+    }
+
+    /* Center Viewport */
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      background: #060609;
+      position: relative;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .subbar {
+      min-height: 44px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .subbar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .select-sm, .input-sm {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+    .input-sm { width: 72px; }
+
+    .canvas-stage {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      overflow: auto;
+      padding: 24px;
+      background-image:
+        radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.06) 1px, transparent 0);
+      background-size: 20px 20px;
+      position: relative;
+    }
+    .canvas-frame {
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), 0 0 0 1px var(--border);
+      background-image:
+        linear-gradient(45deg, #1a1a24 25%, transparent 25%),
+        linear-gradient(-45deg, #1a1a24 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1a1a24 75%),
+        linear-gradient(-45deg, transparent 75%, #1a1a24 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+      background-color: #12121a;
+      transform-origin: center center;
+      transition: transform 0.1s ease-out;
+    }
+    .drop-overlay {
+      position: absolute;
+      inset: 12px;
+      border: 2px dashed var(--accent);
+      border-radius: 14px;
+      background: rgba(99, 102, 241, 0.14);
+      display: none;
+      place-items: center;
+      z-index: 40;
+      pointer-events: none;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #e0e7ff;
+    }
+    .drop-overlay.visible { display: grid; }
+
+    .statusbar {
+      height: 30px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Right Inspector */
+    .inspector {
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--border);
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 11px 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+      background: rgba(99, 102, 241, 0.08);
+    }
+    .tab-panel {
+      display: none;
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .tab-panel.active { display: flex; }
+
+    .section-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .section-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .control-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+    .control-col {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.8rem;
+    }
+    .control-header {
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-muted);
+      font-size: 0.76rem;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    input[type="color"] {
+      width: 34px;
+      height: 28px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: transparent;
+      cursor: pointer;
+      padding: 2px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Layer List */
+    .layer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .layer-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+    .layer-item.selected {
+      border-color: var(--accent);
+      background: rgba(99, 102, 241, 0.16);
+    }
+    .layer-name {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+    .layer-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .mini-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .mini-btn:hover {
+      background: var(--surface-3);
+      color: var(--text);
+    }
+
+    /* Export Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      place-items: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7);
+    }
+    .modal h2 { font-size: 1.05rem; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--surface-3);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 120;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Below-the-Fold Lean SEO & Pipeline Section (AdSense-safe context without bloat) */
+    .info-section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+    .info-header h1 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .info-header p {
+      color: var(--text-muted);
+      max-width: 760px;
+      font-size: 0.95rem;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .info-card h2 {
+      font-size: 0.98rem;
+      margin-bottom: 8px;
+    }
+    .info-card p, .info-card li {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+    .info-card ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .pipeline-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pipeline-link {
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #c7d2fe;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .pipeline-link:hover {
+      border-color: var(--accent);
+      background: var(--surface-2);
+    }
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 20px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+    }
+    .site-footer a:hover { color: var(--text); }
+
+    /* Responsive Mobile Layout */
+    @media (max-width: 960px) {
+      .studio-shell {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 56vh auto;
+        height: auto;
+        overflow: visible;
+      }
+      .tool-dock {
+        flex-direction: row;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        overflow-x: auto;
+        padding: 8px;
+      }
+      .dock-sep { width: 1px; height: 26px; margin: 0 4px; }
+      .inspector {
+        border-left: none;
+        border-top: 1px solid var(--border);
+        max-height: 460px;
+      }
+      .pill-client { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="nav-actions">
+      <a href="/" class="brand" aria-label="K Tools HQ Home">
+        <span class="brand-icon">K</span>
+        <span>K TOOLS<span class="brand-accent">HQ</span></span>
+      </a>
+      <span class="pill-client"><span class="pill-dot"></span>100% Client-Side</span>
+    </div>
+
+    <div class="nav-actions">
+      <input type="file" id="fileInput" accept=".psd,image/*" multiple hidden />
+      <button class="btn" id="btnOpenFile" aria-label="Open Image or PSD File">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        Open Image / PSD
+      </button>
+      <button class="btn" id="btnUndo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+      </button>
+      <button class="btn" id="btnRedo" title="Redo (Ctrl+Y)" aria-label="Redo" disabled>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></svg>
+      </button>
+      <button class="btn btn-primary" id="btnExportModal" aria-label="Export Artwork">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Export
+      </button>
+    </div>
+  </header>
+
+  <!-- Studio Workspace -->
+  <main class="studio-shell">
+    <!-- Left Tool Dock -->
+    <aside class="tool-dock" aria-label="Editor Tools">
+      <button class="btn btn-icon active" data-tool="select" title="Select / Move (V)" aria-label="Select and Move">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 3 7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg>
+      </button>
+      <button class="btn btn-icon" data-tool="brush" title="Freehand Brush (B)" aria-label="Brush Tool">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></svg>
+      </button>
+      <div class="dock-sep"></div>
+      <button class="btn btn-icon" id="btnAddText" title="Add Headline Text (T)" aria-label="Add Text">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+      </button>
+      <button class="btn btn-icon" id="btnAddRect" title="Add Rectangle" aria-label="Add Rectangle">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/></svg>
+      </button>
+      <button class="btn btn-icon" id="btnAddCircle" title="Add Circle" aria-label="Add Circle">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>
+      </button>
+      <button class="btn btn-icon" id="btnAddArrow" title="Add Thumbnail Arrow" aria-label="Add Arrow">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="19" x2="19" y2="5"/><polyline points="9 5 19 5 19 15"/></svg>
+      </button>
+      <div class="dock-sep"></div>
+      <button class="btn btn-icon" id="btnFlipX" title="Flip Horizontal" aria-label="Flip Selected Horizontally">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h3"/><path d="M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3"/><line x1="12" y1="20" x2="12" y2="4"/></svg>
+      </button>
+      <button class="btn btn-icon" id="btnDuplicate" title="Duplicate Selected (Ctrl+D)" aria-label="Duplicate Layer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      </button>
+      <button class="btn btn-icon btn-danger" id="btnDelete" title="Delete Selected (Del)" aria-label="Delete Selected Layer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+      </button>
+    </aside>
+
+    <!-- Center Canvas Area -->
+    <section class="workspace">
+      <div class="subbar">
+        <div class="subbar-group">
+          <label for="presetSize" style="font-size:0.76rem;color:var(--text-muted);">Canvas:</label>
+          <select id="presetSize" class="select-sm" aria-label="Canvas Size Preset">
+            <option value="1280x720" selected>YouTube Thumbnail (1280×720)</option>
+            <option value="1080x1920">Reels / Shorts (1080×1920)</option>
+            <option value="1080x1350">Instagram Portrait (1080×1350)</option>
+            <option value="1080x1080">Square Post / DP (1080×1080)</option>
+            <option value="1500x500">X / Twitter Banner (1500×500)</option>
+            <option value="1920x1080">Full HD (1920×1080)</option>
+          </select>
+          <input type="number" id="canvasW" class="input-sm" value="1280" min="64" max="4096" aria-label="Canvas Width" />
+          <span style="color:var(--text-muted);font-size:0.78rem;">×</span>
+          <input type="number" id="canvasH" class="input-sm" value="720" min="64" max="4096" aria-label="Canvas Height" />
+          <button class="btn" id="btnApplySize" style="padding:5px 9px;">Resize</button>
+          <label style="display:inline-flex;align-items:center;gap:5px;font-size:0.78rem;color:var(--text-muted);margin-left:4px;">
+            BG <input type="color" id="canvasBgColor" value="#09090b" aria-label="Canvas Background Color" />
+          </label>
+          <button class="btn" id="btnTransparentBg" style="padding:5px 8px;" title="Make Background Transparent">Transparent</button>
+        </div>
+
+        <div class="subbar-group">
+          <button class="btn" id="btnZoomOut" style="padding:4px 9px;" aria-label="Zoom Out">−</button>
+          <span id="zoomLabel" style="font-size:0.78rem;min-width:44px;text-align:center;">Fit</span>
+          <button class="btn" id="btnZoomIn" style="padding:4px 9px;" aria-label="Zoom In">+</button>
+          <button class="btn" id="btnZoomFit" style="padding:4px 9px;">Fit</button>
+          <button class="btn btn-danger" id="btnClearCanvas" style="padding:4px 9px;">Clear</button>
+        </div>
+      </div>
+
+      <div class="canvas-stage" id="canvasStage">
+        <div class="drop-overlay" id="dropOverlay">Drop PNG, JPG, WebP, SVG, or .PSD file anywhere</div>
+        <div class="canvas-frame" id="canvasFrame">
+          <canvas id="editorCanvas"></canvas>
+        </div>
+      </div>
+
+      <div class="statusbar">
+        <span id="statusText">Loading open-source canvas engine...</span>
+        <span id="dimStatus">1280 × 720 px</span>
+      </div>
+    </section>
+
+    <!-- Right Inspector Panel -->
+    <aside class="inspector" aria-label="Properties and Layers">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="props">Properties</button>
+        <button class="tab-btn" data-tab="filters">Adjust</button>
+        <button class="tab-btn" data-tab="layers">Layers (<span id="layerCount">0</span>)</button>
+      </div>
+
+      <!-- Properties Tab -->
+      <div class="tab-panel active" id="tab-props">
+        <div class="section-card" id="brushCard" style="display:none;">
+          <div class="section-title">Brush Settings</div>
+          <div class="control-row">
+            <span>Brush Color</span>
+            <input type="color" id="brushColor" value="#ef4444" aria-label="Brush Color" />
+          </div>
+          <div class="control-col">
+            <div class="control-header"><span>Brush Size</span><span id="brushSizeVal">12 px</span></div>
+            <input type="range" id="brushSize" min="1" max="100" value="12" />
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-title">Layer Appearance</div>
+          <div class="control-col">
+            <div class="control-header"><span>Opacity</span><span id="opacityVal">100%</span></div>
+            <input type="range" id="propOpacity" min="0" max="100" value="100" />
+          </div>
+          <div class="control-row">
+            <span>Blend Mode</span>
+            <select id="propBlend" class="select-sm" aria-label="Blend Mode">
+              <option value="source-over">Normal</option>
+              <option value="multiply">Multiply</option>
+              <option value="screen">Screen</option>
+              <option value="overlay">Overlay</option>
+              <option value="darken">Darken</option>
+              <option value="lighten">Lighten</option>
+              <option value="difference">Difference</option>
+            </select>
+          </div>
+          <div class="control-row">
+            <span>Fill Color</span>
+            <input type="color" id="propFill" value="#ffffff" aria-label="Fill Color" />
+          </div>
+          <div class="control-row">
+            <span>Outline / Stroke</span>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <input type="color" id="propStroke" value="#000000" aria-label="Stroke Color" />
+              <input type="number" id="propStrokeWidth" class="input-sm" style="width:58px;" value="0" min="0" max="40" aria-label="Stroke Width" />
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-title">Text Styling (Thumbnails)</div>
+          <div class="control-row">
+            <span>Font</span>
+            <select id="propFont" class="select-sm" aria-label="Font Family">
+              <option value="Impact, Arial Black, sans-serif">Impact / Bold</option>
+              <option value="Inter, system-ui, sans-serif">Modern Sans</option>
+              <option value="Georgia, serif">Editorial Serif</option>
+              <option value="'Courier New', monospace">Monospace</option>
+            </select>
+          </div>
+          <div class="control-col">
+            <div class="control-header"><span>Font Size</span><span id="fontSizeVal">72 px</span></div>
+            <input type="range" id="propFontSize" min="12" max="220" value="72" />
+          </div>
+          <div class="control-row">
+            <span>Drop Shadow</span>
+            <input type="checkbox" id="propShadow" style="width:18px;height:18px;accent-color:var(--accent);" />
+          </div>
+          <div class="control-col">
+            <div class="control-header"><span>Shadow Blur</span><span id="shadowBlurVal">18 px</span></div>
+            <input type="range" id="propShadowBlur" min="0" max="60" value="18" />
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-title">Quick Align</div>
+          <div class="grid-2">
+            <button class="btn" id="btnCenterH">Center H</button>
+            <button class="btn" id="btnCenterV">Center V</button>
+            <button class="btn" id="btnFitCanvas">Fit to Canvas</button>
+            <button class="btn" id="btnResetTransform">Reset Angle</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Adjust / Filters Tab -->
+      <div class="tab-panel" id="tab-filters">
+        <div class="section-card">
+          <div class="section-title">Image Adjustments (Select an Image Layer)</div>
+          <div class="control-col">
+            <div class="control-header"><span>Brightness</span><span id="fBrightVal">0</span></div>
+            <input type="range" id="fBrightness" min="-100" max="100" value="0" />
+          </div>
+          <div class="control-col">
+            <div class="control-header"><span>Contrast</span><span id="fContrastVal">0</span></div>
+            <input type="range" id="fContrast" min="-100" max="100" value="0" />
+          </div>
+          <div class="control-col">
+            <div class="control-header"><span>Saturation</span><span id="fSatVal">0</span></div>
+            <input type="range" id="fSaturation" min="-100" max="100" value="0" />
+          </div>
+          <div class="control-col">
+            <div class="control-header"><span>Gaussian Blur</span><span id="fBlurVal">0</span></div>
+            <input type="range" id="fBlur" min="0" max="100" value="0" />
+          </div>
+          <div class="control-col">
+            <div class="control-header"><span>Pixelate</span><span id="fPixVal">1</span></div>
+            <input type="range" id="fPixelate" min="1" max="32" value="1" />
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-title">One-Click Looks</div>
+          <div class="grid-2">
+            <button class="btn" data-look="thumbnail">Thumbnail Pop</button>
+            <button class="btn" data-look="bw">B&amp;W High</button>
+            <button class="btn" data-look="sepia">Vintage Sepia</button>
+            <button class="btn" data-look="invert">Invert Colors</button>
+            <button class="btn" data-look="blurbg">Soft BG Blur</button>
+            <button class="btn btn-danger" id="btnResetFilters">Reset Filters</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layers Tab -->
+      <div class="tab-panel" id="tab-layers">
+        <div class="grid-2">
+          <button class="btn" id="btnLayerUp">Bring Forward</button>
+          <button class="btn" id="btnLayerDown">Send Backward</button>
+        </div>
+        <div class="layer-list" id="layerList">
+          <div style="font-size:0.8rem;color:var(--text-muted);text-align:center;padding:24px 8px;">
+            Open an image or <strong>.PSD</strong> file, or add text &amp; shapes from the left toolbar.
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Export Modal -->
+  <div class="modal-backdrop" id="exportModal" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+    <div class="modal">
+      <h2 id="exportTitle">Export Project Locally</h2>
+      <div class="control-col">
+        <label for="exportFilename" style="font-size:0.78rem;color:var(--text-muted);">File Name</label>
+        <input type="text" id="exportFilename" class="select-sm" value="ktoolshq-design" />
+      </div>
+      <div class="control-col">
+        <label for="exportFormat" style="font-size:0.78rem;color:var(--text-muted);">Format</label>
+        <select id="exportFormat" class="select-sm">
+          <option value="png">PNG (Lossless + Transparency)</option>
+          <option value="jpeg">JPG (Smaller Size — Best for Thumbnails)</option>
+          <option value="webp">WebP (Modern Web Format)</option>
+          <option value="psd">PSD (Editable Layered Photoshop File)</option>
+          <option value="svg">SVG (Scalable Vector Markup)</option>
+        </select>
+      </div>
+      <div class="control-col" id="qualityRow" style="display:none;">
+        <div class="control-header"><span>Compression Quality</span><span id="exportQualVal">92%</span></div>
+        <input type="range" id="exportQuality" min="10" max="100" value="92" />
+      </div>
+      <div class="grid-2" style="margin-top:6px;">
+        <button class="btn" id="btnCloseExport">Cancel</button>
+        <button class="btn btn-primary" id="btnConfirmExport">Download File</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Lean SEO & Creator Workflow Footer -->
+  <section class="info-section">
+    <div class="info-header">
+      <h1>Free Client-Side PSD &amp; Thumbnail Photo Studio</h1>
+      <p>
+        Built for video editors, gamers, and creators who want fast layered editing without subscriptions, logins, or cloud uploads. Open multi-layer <strong>.PSD</strong>, PNG, JPG, or WebP files, adjust colors, add bold outlined thumbnail typography, and export back to <strong>.PSD</strong> or web formats directly inside your browser.
+      </p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <h2>Zero-Upload Privacy</h2>
+        <p>Powered by open-source HTML5 Canvas and client-side PSD parsing (Fabric.js &amp; ag-psd, MIT licensed). Every pixel stays inside your device RAM—your photos and raw PSD assets are never uploaded to any server.</p>
+      </div>
+      <div class="info-card">
+        <h2>Keyboard Shortcuts</h2>
+        <ul>
+          <li><strong>V</strong> — Select &amp; Transform tool</li>
+          <li><strong>B</strong> — Freehand Brush tool</li>
+          <li><strong>T</strong> — Add Bold Headline Text</li>
+          <li><strong>Ctrl + Z / Ctrl + Y</strong> — Undo &amp; Redo</li>
+          <li><strong>Ctrl + D</strong> — Duplicate active layer</li>
+          <li><strong>Delete / Backspace</strong> — Delete selected layer</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h2>Creator Thumbnail Workflow</h2>
+        <p>Cut out your reaction face with our AI Background Remover, drag the transparent PNG into K Photo Studio, add a YouTube Thumbnail preset (1280×720), apply Thumbnail Pop contrast, and export under 2 MB.</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-title" style="margin-bottom:10px;">Continue Your K Tools HQ Pipeline</div>
+      <div class="pipeline-bar">
+        <a class="pipeline-link" href="/ai-background-remover/">1. AI Background Remover →</a>
+        <a class="pipeline-link" href="/safe-zone/">2. Reels &amp; Shorts Safe Zone →</a>
+        <a class="pipeline-link" href="/image-size-reducer/">3. Image KB Reducer →</a>
+        <a class="pipeline-link" href="/ai-auto-captions/">4. AI Auto-Captions →</a>
+        <a class="pipeline-link" href="/guides/">Read Technical Guides →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <span>© 2026 K Tools HQ — Powered by open-source Fabric.js &amp; ag-psd (MIT License)</span>
+    <a href="/">All Utilities</a>
+    <a href="/guides/">Guides</a>
+    <a href="/about.html">About</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="/terms.html">Terms</a>
+  </footer>
+
+  <!-- Client-Side Open-Source Engine (ESM via jsDelivr — Zero Vercel Bandwidth Cost) -->
+  <script type="module">
+    import * as fabric from 'https://cdn.jsdelivr.net/npm/fabric@6.7.1/+esm';
+    import { readPsd, writePsd } from 'https://cdn.jsdelivr.net/npm/ag-psd@34.2.3/+esm';
+
+    const $ = (id) => document.getElementById(id);
+    const statusEl = $('statusText');
+    const toastEl = $('toast');
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+    }
+
+    // Initialize Fabric Canvas
+    const canvas = new fabric.Canvas('editorCanvas', {
+      width: 1280,
+      height: 720,
+      backgroundColor: '#09090b',
+      preserveObjectStacking: true,
+      selection: true
+    });
+
+    canvas.freeDrawingBrush = new fabric.PencilBrush(canvas);
+    canvas.freeDrawingBrush.color = '#ef4444';
+    canvas.freeDrawingBrush.width = 12;
+
+    let zoomScale = 1;
+    let isTransparentBg = false;
+    let layerSeq = 1;
+
+    // History Stack (Undo / Redo)
+    const history = [];
+    let historyIndex = -1;
+    let isRestoring = false;
+
+    function pushHistory() {
+      if (isRestoring) return;
+      const snapshot = JSON.stringify(canvas.toObject(['layerName', 'globalCompositeOperation']));
+      if (history[historyIndex] === snapshot) return;
+      history.splice(historyIndex + 1);
+      history.push(snapshot);
+      if (history.length > 35) history.shift();
+      historyIndex = history.length - 1;
+      updateHistoryButtons();
+      renderLayerList();
+    }
+
+    function updateHistoryButtons() {
+      $('btnUndo').disabled = historyIndex <= 0;
+      $('btnRedo').disabled = historyIndex >= history.length - 1;
+    }
+
+    async function restoreHistory(idx) {
+      if (idx < 0 || idx >= history.length) return;
+      isRestoring = true;
+      historyIndex = idx;
+      await canvas.loadFromJSON(JSON.parse(history[idx]));
+      canvas.renderAll();
+      isRestoring = false;
+      updateHistoryButtons();
+      renderLayerList();
+      syncInspector();
+    }
+
+    // Zoom & Viewport Fit
+    function applyZoom(scale) {
+      zoomScale = Math.max(0.1, Math.min(3, scale));
+      $('canvasFrame').style.transform = `scale(${zoomScale})`;
+      $('zoomLabel').textContent = `${Math.round(zoomScale * 100)}%`;
+    }
+
+    function fitToStage() {
+      const stage = $('canvasStage');
+      const pad = 48;
+      const availW = Math.max(200, stage.clientWidth - pad);
+      const availH = Math.max(200, stage.clientHeight - pad);
+      const scale = Math.min(availW / canvas.getWidth(), availH / canvas.getHeight(), 1);
+      applyZoom(scale);
+    }
+
+    window.addEventListener('resize', fitToStage);
+
+    // Resize Canvas
+    function resizeCanvas(w, h) {
+      w = Math.max(64, Math.min(4096, Number(w) || 1280));
+      h = Math.max(64, Math.min(4096, Number(h) || 720));
+      canvas.setDimensions({ width: w, height: h });
+      $('canvasW').value = w;
+      $('canvasH').value = h;
+      $('dimStatus').textContent = `${w} × ${h} px`;
+      fitToStage();
+      canvas.renderAll();
+      pushHistory();
+    }
+
+    $('presetSize').addEventListener('change', (e) => {
+      const [w, h] = e.target.value.split('x').map(Number);
+      resizeCanvas(w, h);
+    });
+    $('btnApplySize').addEventListener('click', () => {
+      resizeCanvas($('canvasW').value, $('canvasH').value);
+    });
+    $('canvasBgColor').addEventListener('input', (e) => {
+      isTransparentBg = false;
+      canvas.backgroundColor = e.target.value;
+      canvas.renderAll();
+    });
+    $('canvasBgColor').addEventListener('change', pushHistory);
+    $('btnTransparentBg').addEventListener('click', () => {
+      isTransparentBg = true;
+      canvas.backgroundColor = '';
+      canvas.renderAll();
+      pushHistory();
+      showToast('Background set to transparent');
+    });
+
+    $('btnZoomIn').addEventListener('click', () => applyZoom(zoomScale + 0.1));
+    $('btnZoomOut').addEventListener('click', () => applyZoom(zoomScale - 0.1));
+    $('btnZoomFit').addEventListener('click', fitToStage);
+    $('btnClearCanvas').addEventListener('click', () => {
+      if (!canvas.getObjects().length) return;
+      canvas.clear();
+      canvas.backgroundColor = isTransparentBg ? '' : $('canvasBgColor').value;
+      canvas.renderAll();
+      pushHistory();
+      showToast('Canvas cleared');
+    });
+
+    // Tools Switching
+    function setTool(tool) {
+      document.querySelectorAll('[data-tool]').forEach((b) =>
+        b.classList.toggle('active', b.dataset.tool === tool)
+      );
+      canvas.isDrawingMode = tool === 'brush';
+      $('brushCard').style.display = tool === 'brush' ? 'flex' : 'none';
+      statusEl.textContent = tool === 'brush'
+        ? 'Brush Mode — draw directly on canvas (press V to return to Select)'
+        : 'Select Mode — drag, resize, rotate layers, or drop PNG/JPG/PSD files';
+    }
+
+    document.querySelectorAll('[data-tool]').forEach((btn) =>
+      btn.addEventListener('click', () => setTool(btn.dataset.tool))
+    );
+
+    $('brushColor').addEventListener('input', (e) => {
+      canvas.freeDrawingBrush.color = e.target.value;
+    });
+    $('brushSize').addEventListener('input', (e) => {
+      canvas.freeDrawingBrush.width = Number(e.target.value);
+      $('brushSizeVal').textContent = `${e.target.value} px`;
+    });
+
+    // Helper: Add Object with Name
+    function addLayer(obj, name) {
+      obj.layerName = name || `Layer ${layerSeq++}`;
+      canvas.add(obj);
+      canvas.setActiveObject(obj);
+      canvas.renderAll();
+      setTool('select');
+      pushHistory();
+      syncInspector();
+    }
+
+    // Add Text (YouTube Thumbnail-Ready Styling)
+    $('btnAddText').addEventListener('click', () => {
+      const txt = new fabric.IText('DOUBLE CLICK TEXT', {
+        left: canvas.getWidth() / 2,
+        top: canvas.getHeight() / 2,
+        originX: 'center',
+        originY: 'center',
+        fontFamily: 'Impact, Arial Black, sans-serif',
+        fontSize: Math.round(canvas.getWidth() * 0.068),
+        fill: '#facc15',
+        stroke: '#000000',
+        strokeWidth: 8,
+        paintFirst: 'stroke',
+        shadow: new fabric.Shadow({ color: 'rgba(0,0,0,0.85)', blur: 18, offsetX: 0, offsetY: 6 })
+      });
+      addLayer(txt, `Text ${layerSeq++}`);
+    });
+
+    $('btnAddRect').addEventListener('click', () => {
+      const rect = new fabric.Rect({
+        left: canvas.getWidth() / 2,
+        top: canvas.getHeight() / 2,
+        originX: 'center',
+        originY: 'center',
+        width: 260,
+        height: 150,
+        rx: 14,
+        ry: 14,
+        fill: '#6366f1',
+        stroke: '#ffffff',
+        strokeWidth: 0
+      });
+      addLayer(rect, `Rectangle ${layerSeq++}`);
+    });
+
+    $('btnAddCircle').addEventListener('click', () => {
+      const circle = new fabric.Circle({
+        left: canvas.getWidth() / 2,
+        top: canvas.getHeight() / 2,
+        originX: 'center',
+        originY: 'center',
+        radius: 90,
+        fill: '#ec4899'
+      });
+      addLayer(circle, `Circle ${layerSeq++}`);
+    });
+
+    $('btnAddArrow').addEventListener('click', () => {
+      const arrowPath = new fabric.Path('M 0 35 L 140 35 L 140 0 L 210 55 L 140 110 L 140 75 L 0 75 Z', {
+        left: canvas.getWidth() / 2,
+        top: canvas.getHeight() / 2,
+        originX: 'center',
+        originY: 'center',
+        fill: '#ef4444',
+        stroke: '#ffffff',
+        strokeWidth: 5,
+        paintFirst: 'stroke',
+        shadow: new fabric.Shadow({ color: 'rgba(0,0,0,0.75)', blur: 14, offsetX: 0, offsetY: 5 })
+      });
+      addLayer(arrowPath, `Red Arrow ${layerSeq++}`);
+    });
+
+    // File Loading (Standard Images + Real .PSD via ag-psd)
+    async function handleFiles(fileList) {
+      for (const file of Array.from(fileList)) {
+        const lower = file.name.toLowerCase();
+        if (lower.endsWith('.psd')) {
+          await loadPsdFile(file);
+        } else if (file.type.startsWith('image/')) {
+          await loadImageFile(file);
+        } else {
+          showToast(`Unsupported file: ${file.name}`);
+        }
+      }
+    }
+
+    async function loadImageFile(file) {
+      const url = URL.createObjectURL(file);
+      try {
+        const img = await fabric.FabricImage.fromURL(url, { crossOrigin: 'anonymous' });
+        // Scale down only if larger than canvas
+        const maxW = canvas.getWidth() * 0.92;
+        const maxH = canvas.getHeight() * 0.92;
+        if (img.width > maxW || img.height > maxH) {
+          const scale = Math.min(maxW / img.width, maxH / img.height);
+          img.scale(scale);
+        }
+        img.set({
+          left: canvas.getWidth() / 2,
+          top: canvas.getHeight() / 2,
+          originX: 'center',
+          originY: 'center'
+        });
+        addLayer(img, file.name.replace(/\.[^/.]+$/, ''));
+        showToast(`Loaded ${file.name}`);
+      } catch (err) {
+        console.error(err);
+        showToast('Failed to decode image');
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    async function loadPsdFile(file) {
+      statusEl.textContent = `Parsing PSD layers locally: ${file.name}...`;
+      try {
+        const buf = await file.arrayBuffer();
+        const psd = readPsd(buf);
+        resizeCanvas(psd.width || 1280, psd.height || 720);
+        canvas.clear();
+        isTransparentBg = true;
+        canvas.backgroundColor = '';
+
+        let imported = 0;
+        const walkLayers = (layers) => {
+          if (!Array.isArray(layers)) return;
+          for (const layer of layers) {
+            if (layer.children && layer.children.length) {
+              walkLayers(layer.children);
+            } else if (layer.canvas) {
+              const fabImg = new fabric.FabricImage(layer.canvas, {
+                left: layer.left || 0,
+                top: layer.top || 0,
+                opacity: typeof layer.opacity === 'number' ? layer.opacity : 1,
+                visible: !layer.hidden
+              });
+              fabImg.layerName = layer.name || `PSD Layer ${layerSeq++}`;
+              canvas.add(fabImg);
+              imported++;
+            }
+          }
+        };
+
+        if (psd.children && psd.children.length) {
+          walkLayers(psd.children);
+        } else if (psd.canvas) {
+          const composite = new fabric.FabricImage(psd.canvas, { left: 0, top: 0 });
+          composite.layerName = file.name;
+          canvas.add(composite);
+          imported = 1;
+        }
+
+        canvas.renderAll();
+        fitToStage();
+        pushHistory();
+        statusEl.textContent = `Imported ${imported} PSD layer(s) locally`;
+        showToast(`Opened PSD (${imported} layers)`);
+      } catch (err) {
+        console.error(err);
+        statusEl.textContent = 'PSD parse error';
+        showToast('Could not parse this PSD (try saving with Maximize Compatibility enabled)');
+      }
+    }
+
+    $('btnOpenFile').addEventListener('click', () => $('fileInput').click());
+    $('fileInput').addEventListener('change', (e) => {
+      if (e.target.files?.length) handleFiles(e.target.files);
+      e.target.value = '';
+    });
+
+    // Drag & Drop onto Stage
+    const stageEl = $('canvasStage');
+    const dropOverlay = $('dropOverlay');
+    ['dragenter', 'dragover'].forEach((evt) => {
+      stageEl.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropOverlay.classList.add('visible');
+      });
+    });
+    ['dragleave', 'drop'].forEach((evt) => {
+      stageEl.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropOverlay.classList.remove('visible');
+      });
+    });
+    stageEl.addEventListener('drop', (e) => {
+      if (e.dataTransfer?.files?.length) handleFiles(e.dataTransfer.files);
+    });
+
+    // Clipboard Paste Images directly (Ctrl+V)
+    window.addEventListener('paste', (e) => {
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      const files = [];
+      for (const item of items) {
+        if (item.type.startsWith('image/')) {
+          const f = item.getAsFile();
+          if (f) files.push(f);
+        }
+      }
+      if (files.length) handleFiles(files);
+    });
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        $(`tab-${btn.dataset.tab}`).classList.add('active');
+      });
+    });
+
+    // Inspector Synchronization
+    function syncInspector() {
+      const obj = canvas.getActiveObject();
+      if (!obj) return;
+      const op = Math.round((obj.opacity ?? 1) * 100);
+      $('propOpacity').value = op;
+      $('opacityVal').textContent = `${op}%`;
+      $('propBlend').value = obj.globalCompositeOperation || 'source-over';
+      if (typeof obj.fill === 'string' && obj.fill.startsWith('#')) {
+        $('propFill').value = obj.fill.slice(0, 7);
+      }
+      if (typeof obj.stroke === 'string' && obj.stroke.startsWith('#')) {
+        $('propStroke').value = obj.stroke.slice(0, 7);
+      }
+      $('propStrokeWidth').value = obj.strokeWidth || 0;
+      if (obj.fontSize) {
+        $('propFontSize').value = Math.round(obj.fontSize);
+        $('fontSizeVal').textContent = `${Math.round(obj.fontSize)} px`;
+      }
+      $('propShadow').checked = Boolean(obj.shadow);
+      $('propShadowBlur').value = obj.shadow ? (obj.shadow.blur || 18) : 18;
+      $('shadowBlurVal').textContent = `${$('propShadowBlur').value} px`;
+    }
+
+    $('propOpacity').addEventListener('input', (e) => {
+      const obj = canvas.getActiveObject();
+      if (!obj) return;
+      obj.set('opacity', Number(e.target.value) / 100);
+      $('opacityVal').textContent = `${e.target.value}%`;
+      canvas.requestRenderAll();
+    });
+    $('propOpacity').addEventListener('change', pushHistory);
+
+    $('propBlend').addEventListener('change', (e) => {
+      const obj = canvas.getActiveObject();
+      if (!obj) return;
+      obj.set('globalCompositeOperation', e.target.value);
+      canvas.requestRenderAll();
+      pushHistory();
+    });
+
+    $('propFill').addEventListener('input', (e) => {
+      const obj = canvas.getActiveObject();
+      if (!obj) return;
+      obj.set('fill', e.target.value);
+      canvas.requestRenderAll();
+    });
+    $('propFill').addEventListener('change', pushHistory);
+
+    function updateStroke() {
+      const obj = canvas.getActiveObject();
+      if (!obj) return;
+      obj.set({
+        stroke: $('propStroke').value,
+        strokeWidth: Number($('propStrokeWidth').value) || 0,
+        paintFirst: 'stroke'
+      });
+      canvas.requestRenderAll();
+      pushHistory();
+    }
+    $('propStroke').addEventListener('change', updateStroke);
+    $('propStrokeWidth').addEventListener('change', updateStroke);
+
+    $('propFont').addEventListener('change', (e) => {
+      const obj = canvas.getActiveObject();
+      if (!obj || !('fontFamily' in obj)) return;
+      obj.set('fontFamily', e.target.value);
+      canvas.requestRenderAll();
+      pushHistory();
+    });
+    $('propFontSize').addEventListener('input', (e) => {
+      const obj = canvas.getActiveObject();
+      if (!obj || !('fontSize' in obj)) return;
+      obj.set('fontSize', Number(e.target.value));
+      $('fontSizeVal').textContent = `${e.target.value} px`;
+      canvas.requestRenderAll();
+    });
+    $('propFontSize').addEventListener('change', pushHistory);
+
+    function updateShadow() {
+      const obj = canvas.getActiveObject();
+      if (!obj) return;
+      const blur = Number($('propShadowBlur').value);
+      $('shadowBlurVal').textContent = `${blur} px`;
+      obj.set('shadow', $('propShadow').checked
+        ? new fabric.Shadow({ color: 'rgba(0,0,0,0.85)', blur, offsetX: 0, offsetY: 6 })
+        : null
+      );
+      canvas.requestRenderAll();
+    }
+    $('propShadow').addEventListener('change', () => { updateShadow(); pushHistory(); });
+    $('propShadowBlur').addEventListener('input', updateShadow);
+    $('propShadowBlur').addEventListener('change', pushHistory);
+
+    // Quick Transform / Align
+    $('btnFlipX').addEventListener('click', () => {
+      const obj = canvas.getActiveObject();
+      if (!obj) return;
+      obj.set('flipX', !obj.flipX);
+      canvas.requestRenderAll();
+      pushHistory();
+    });
+
+    $('btnDuplicate').addEventListener('click', async () => {
+      const obj = canvas.getActiveObject();
+      if (!obj) return;
+      const cloned = await obj.clone();
+      cloned.set({ left: (obj.left || 0) + 24, top: (obj.top || 0) + 24 });
+      addLayer(cloned, `${obj.layerName || 'Layer'} Copy`);
+    });
+
+    $('btnDelete').addEventListener('click', () => {
+      const active = canvas.getActiveObjects();
+      if (!active.length) return;
+      active.forEach((o) => canvas.remove(o));
+      canvas.discardActiveObject();
+      canvas.requestRenderAll();
+      pushHistory();
+    });
+
+    $('btnCenterH').addEventListener('click', () => {
+      const obj = canvas.getActiveObject();
+      if (!obj) return;
+      canvas.centerObjectH(obj);
+      obj.setCoords();
+      canvas.requestRenderAll();
+      pushHistory();
+    });
+
+    $('btnCenterV').addEventListener('click', () => {
+      const obj = canvas.getActiveObject();
+      if (!obj) return;
+      canvas.centerObjectV(obj);
+      obj.setCoords();
+      canvas.requestRenderAll();
+      pushHistory();
+    });
+
+    $('btnFitCanvas').addEventListener('click', () => {
+      const obj = canvas.getActiveObject();
+      if (!obj) return;
+      const scale = Math.min(canvas.getWidth() / obj.width, canvas.getHeight() / obj.height);
+      obj.set({ scaleX: scale, scaleY: scale, angle: 0 });
+      canvas.centerObject(obj);
+      obj.setCoords();
+      canvas.requestRenderAll();
+      pushHistory();
+    });
+
+    $('btnResetTransform').addEventListener('click', () => {
+      const obj = canvas.getActiveObject();
+      if (!obj) return;
+      obj.set({ angle: 0, skewX: 0, skewY: 0 });
+      obj.setCoords();
+      canvas.requestRenderAll();
+      pushHistory();
+    });
+
+    // Image Filters Pipeline
+    const filterState = {
+      brightness: 0, contrast: 0, saturation: 0, blur: 0, pixelate: 1,
+      bw: false, sepia: false, invert: false
+    };
+
+    function applyImageFilters() {
+      const obj = canvas.getActiveObject();
+      if (!obj || typeof obj.applyFilters !== 'function') {
+        showToast('Select an image layer first to apply adjustments');
+        return;
+      }
+      const F = fabric.filters;
+      const list = [];
+      if (filterState.brightness !== 0) list.push(new F.Brightness({ brightness: filterState.brightness / 100 }));
+      if (filterState.contrast !== 0) list.push(new F.Contrast({ contrast: filterState.contrast / 100 }));
+      if (filterState.saturation !== 0) list.push(new F.Saturation({ saturation: filterState.saturation / 100 }));
+      if (filterState.blur > 0) list.push(new F.Blur({ blur: filterState.blur / 100 }));
+      if (filterState.pixelate > 1) list.push(new F.Pixelate({ blocksize: filterState.pixelate }));
+      if (filterState.bw) list.push(new F.Grayscale());
+      if (filterState.sepia) list.push(new F.Sepia());
+      if (filterState.invert) list.push(new F.Invert());
+
+      obj.filters = list;
+      obj.applyFilters();
+      canvas.requestRenderAll();
+    }
+
+    function bindFilterSlider(inputId, valId, key) {
+      $(inputId).addEventListener('input', (e) => {
+        filterState[key] = Number(e.target.value);
+        $(valId).textContent = e.target.value;
+        applyImageFilters();
+      });
+      $(inputId).addEventListener('change', pushHistory);
+    }
+    bindFilterSlider('fBrightness', 'fBrightVal', 'brightness');
+    bindFilterSlider('fContrast', 'fContrastVal', 'contrast');
+    bindFilterSlider('fSaturation', 'fSatVal', 'saturation');
+    bindFilterSlider('fBlur', 'fBlurVal', 'blur');
+    bindFilterSlider('fPixelate', 'fPixVal', 'pixelate');
+
+    function resetFilterSliders() {
+      Object.assign(filterState, { brightness: 0, contrast: 0, saturation: 0, blur: 0, pixelate: 1, bw: false, sepia: false, invert: false });
+      $('fBrightness').value = 0; $('fBrightVal').textContent = '0';
+      $('fContrast').value = 0; $('fContrastVal').textContent = '0';
+      $('fSaturation').value = 0; $('fSatVal').textContent = '0';
+      $('fBlur').value = 0; $('fBlurVal').textContent = '0';
+      $('fPixelate').value = 1; $('fPixVal').textContent = '1';
+    }
+
+    $('btnResetFilters').addEventListener('click', () => {
+      resetFilterSliders();
+      applyImageFilters();
+      pushHistory();
+    });
+
+    document.querySelectorAll('[data-look]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        resetFilterSliders();
+        const look = btn.dataset.look;
+        if (look === 'thumbnail') {
+          filterState.contrast = 20; $('fContrast').value = 20; $('fContrastVal').textContent = '20';
+          filterState.saturation = 25; $('fSaturation').value = 25; $('fSatVal').textContent = '25';
+        } else if (look === 'bw') {
+          filterState.bw = true;
+          filterState.contrast = 25; $('fContrast').value = 25; $('fContrastVal').textContent = '25';
+        } else if (look === 'sepia') {
+          filterState.sepia = true;
+        } else if (look === 'invert') {
+          filterState.invert = true;
+        } else if (look === 'blurbg') {
+          filterState.blur = 28; $('fBlur').value = 28; $('fBlurVal').textContent = '28';
+          filterState.brightness = -15; $('fBrightness').value = -15; $('fBrightVal').textContent = '-15';
+        }
+        applyImageFilters();
+        pushHistory();
+      });
+    });
+
+    // Layer List Rendering & Ordering
+    function renderLayerList() {
+      const objs = canvas.getObjects();
+      $('layerCount').textContent = objs.length;
+      const listEl = $('layerList');
+      listEl.innerHTML = '';
+
+      if (!objs.length) {
+        listEl.innerHTML = `<div style="font-size:0.8rem;color:var(--text-muted);text-align:center;padding:24px 8px;">Open an image or <strong>.PSD</strong> file, or add text &amp; shapes from the left toolbar.</div>`;
+        return;
+      }
+
+      const active = canvas.getActiveObject();
+      [...objs].reverse().forEach((obj) => {
+        const row = document.createElement('div');
+        row.className = `layer-item${obj === active ? ' selected' : ''}`;
+
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'layer-name';
+        nameSpan.textContent = obj.layerName || obj.type;
+        row.appendChild(nameSpan);
+
+        const actions = document.createElement('div');
+        actions.className = 'layer-actions';
+
+        const visBtn = document.createElement('button');
+        visBtn.className = 'mini-btn';
+        visBtn.title = obj.visible ? 'Hide Layer' : 'Show Layer';
+        visBtn.textContent = obj.visible ? '👁' : '✕';
+        visBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          obj.set('visible', !obj.visible);
+          canvas.requestRenderAll();
+          pushHistory();
+        });
+
+        const lockBtn = document.createElement('button');
+        lockBtn.className = 'mini-btn';
+        const locked = Boolean(obj.lockMovementX);
+        lockBtn.title = locked ? 'Unlock Layer' : 'Lock Layer';
+        lockBtn.textContent = locked ? '🔒' : '🔓';
+        lockBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const next = !obj.lockMovementX;
+          obj.set({ lockMovementX: next, lockMovementY: next, lockScalingX: next, lockScalingY: next, lockRotation: next });
+          pushHistory();
+        });
+
+        actions.append(visBtn, lockBtn);
+        row.appendChild(actions);
+
+        row.addEventListener('click', () => {
+          canvas.setActiveObject(obj);
+          canvas.requestRenderAll();
+          renderLayerList();
+          syncInspector();
+        });
+        listEl.appendChild(row);
+      });
+    }
+
+    $('btnLayerUp').addEventListener('click', () => {
+      const obj = canvas.getActiveObject();
+      if (!obj) return;
+      if (typeof canvas.bringObjectForward === 'function') canvas.bringObjectForward(obj);
+      else canvas.bringForward(obj);
+      canvas.requestRenderAll();
+      pushHistory();
+    });
+
+    $('btnLayerDown').addEventListener('click', () => {
+      const obj = canvas.getActiveObject();
+      if (!obj) return;
+      if (typeof canvas.sendObjectBackwards === 'function') canvas.sendObjectBackwards(obj);
+      else canvas.sendBackwards(obj);
+      canvas.requestRenderAll();
+      pushHistory();
+    });
+
+    // Export Modal & Real Layered PSD Export
+    const exportModal = $('exportModal');
+    $('btnExportModal').addEventListener('click', () => exportModal.classList.add('open'));
+    $('btnCloseExport').addEventListener('click', () => exportModal.classList.remove('open'));
+    exportModal.addEventListener('click', (e) => {
+      if (e.target === exportModal) exportModal.classList.remove('open');
+    });
+
+    $('exportFormat').addEventListener('change', (e) => {
+      $('qualityRow').style.display = (e.target.value === 'jpeg' || e.target.value === 'webp') ? 'flex' : 'none';
+    });
+    $('exportQuality').addEventListener('input', (e) => {
+      $('exportQualVal').textContent = `${e.target.value}%`;
+    });
+
+    function triggerDownload(blobOrUrl, filename) {
+      const a = document.createElement('a');
+      const isBlob = blobOrUrl instanceof Blob;
+      a.href = isBlob ? URL.createObjectURL(blobOrUrl) : blobOrUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      if (isBlob) setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    }
+
+    async function exportAsPsd(baseName) {
+      canvas.discardActiveObject();
+      canvas.renderAll();
+
+      const w = canvas.getWidth();
+      const h = canvas.getHeight();
+      const compositeCanvas = canvas.toCanvasElement(1);
+      const children = [];
+
+      // Export background layer if solid
+      if (!isTransparentBg && canvas.backgroundColor) {
+        const bgEl = document.createElement('canvas');
+        bgEl.width = w;
+        bgEl.height = h;
+        const ctx = bgEl.getContext('2d');
+        ctx.fillStyle = canvas.backgroundColor;
+        ctx.fillRect(0, 0, w, h);
+        children.push({ name: 'Background', left: 0, top: 0, canvas: bgEl });
+      }
+
+      // Render each layer individually into its own canvas for true layered PSD
+      const objs = canvas.getObjects();
+      for (const obj of objs) {
+        const tempStatic = new fabric.StaticCanvas(null, { width: w, height: h });
+        const cloned = await obj.clone();
+        tempStatic.add(cloned);
+        tempStatic.renderAll();
+        children.push({
+          name: obj.layerName || obj.type || 'Layer',
+          left: 0,
+          top: 0,
+          opacity: obj.opacity ?? 1,
+          hidden: !obj.visible,
+          canvas: tempStatic.toCanvasElement(1)
+        });
+        tempStatic.dispose();
+      }
+
+      const psdBuffer = writePsd({ width: w, height: h, canvas: compositeCanvas, children });
+      triggerDownload(new Blob([psdBuffer], { type: 'application/octet-stream' }), `${baseName}.psd`);
+    }
+
+    $('btnConfirmExport').addEventListener('click', async () => {
+      const baseName = ($('exportFilename').value.trim() || 'ktoolshq-design').replace(/[^a-zA-Z0-9_-]/g, '-');
+      const format = $('exportFormat').value;
+      const quality = Number($('exportQuality').value) / 100;
+
+      canvas.discardActiveObject();
+      canvas.renderAll();
+
+      try {
+        if (format === 'psd') {
+          showToast('Building layered PSD locally...');
+          await exportAsPsd(baseName);
+        } else if (format === 'svg') {
+          const svgBlob = new Blob([canvas.toSVG()], { type: 'image/svg+xml;charset=utf-8' });
+          triggerDownload(svgBlob, `${baseName}.svg`);
+        } else {
+          const dataUrl = canvas.toDataURL({ format, quality, multiplier: 1 });
+          triggerDownload(dataUrl, `${baseName}.${format === 'jpeg' ? 'jpg' : format}`);
+        }
+        exportModal.classList.remove('open');
+        showToast(`Exported ${baseName}.${format === 'jpeg' ? 'jpg' : format}`);
+      } catch (err) {
+        console.error(err);
+        showToast('Export failed — check console for details');
+      }
+    });
+
+    // Canvas Event Hooks
+    canvas.on('object:modified', pushHistory);
+    canvas.on('path:created', (e) => {
+      if (e.path) e.path.layerName = `Brush Stroke ${layerSeq++}`;
+      pushHistory();
+    });
+    canvas.on('selection:created', () => { renderLayerList(); syncInspector(); });
+    canvas.on('selection:updated', () => { renderLayerList(); syncInspector(); });
+    canvas.on('selection:cleared', renderLayerList);
+
+    $('btnUndo').addEventListener('click', () => restoreHistory(historyIndex - 1));
+    $('btnRedo').addEventListener('click', () => restoreHistory(historyIndex + 1));
+
+    // Keyboard Shortcuts
+    window.addEventListener('keydown', (e) => {
+      const activeObj = canvas.getActiveObject();
+      const editingText = activeObj && activeObj.isEditing;
+      const inInput = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName);
+      if (editingText || inInput) return;
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+        e.preventDefault();
+        restoreHistory(historyIndex - 1);
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
+        e.preventDefault();
+        restoreHistory(historyIndex + 1);
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'd') {
+        e.preventDefault();
+        $('btnDuplicate').click();
+      } else if (e.key === 'Delete' || e.key === 'Backspace') {
+        e.preventDefault();
+        $('btnDelete').click();
+      } else if (e.key.toLowerCase() === 'v') {
+        setTool('select');
+      } else if (e.key.toLowerCase() === 'b') {
+        setTool('brush');
+      } else if (e.key.toLowerCase() === 't') {
+        $('btnAddText').click();
+      }
+    });
+
+    // Initial Boot
+    fitToStage();
+    pushHistory();
+    statusEl.textContent = 'Ready — 100% client-side (Fabric.js + ag-psd). Drop an image or .PSD file to begin.';
+  </script>
+</body>
+</html>
