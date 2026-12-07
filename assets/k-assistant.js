@@ -2,8 +2,8 @@
  * K-CORE — Minimalistic, Zero-Bloat Client-Side Assistant for K Tools HQ
  * 100% client-side, read-only, Shadow DOM isolated, idle-mounted (0 CLS, 0 render-blocking).
  * Tier 1: Instant local intent router & workflow guide (all devices, 0 external calls)
- * Tier 2: Chrome Built-in AI Prompt API (LanguageModel, Desktop Chrome 148+, user-gesture only)
- * Tier 3: Opt-in Open-Source WebLLM (@mlc-ai/web-llm, Apache-2.0, WebGPU, lazy-loaded via jsDelivr)
+ * Tier 2: Chrome Built-in AI Prompt API (LanguageModel, Desktop Chrome, user-gesture only)
+ * Tier 3: Optional Open-Source WebLLM (@mlc-ai/web-llm, Apache-2.0, WebGPU, lazy-loaded via jsDelivr)
  */
 (() => {
   'use strict';
@@ -11,13 +11,26 @@
   if (window.__K_CORE_MOUNTED__) return;
   window.__K_CORE_MOUNTED__ = true;
 
-  // Edit your public creator attribution here if you prefer a shorter name or handles only
+  // Set to false to hide the 0.5B WebLLM button and rely on deterministic Instant Brain (+ Chrome AI if present)
+  const ENABLE_WEBLLM_BUTTON = true;
+
+  // Public site attribution — leave handles as '' if you don't want handles displayed
   const SITE_META = {
     name: 'K Tools HQ',
-    creator: 'Kunwar aryan tomar',
+    creator: 'Kunwar Aryan Tomar',
+    handles: ''
   };
 
-  // Strict internal route allowlist (prevents redirect abuse or external link injection)
+  // Strict internal route allowlist + clean display labels
+  const ROUTE_LABELS = {
+    '/': 'All Tools',
+    '/guides': 'Guides',
+    '/about': 'About Us',
+    '/privacy': 'Privacy Policy',
+    '/terms': 'Terms of Service',
+    '/contact': 'Contact'
+  };
+
   const ALLOWED_ROUTES = new Set([
     '/',
     '/photo-studio',
@@ -216,7 +229,9 @@
 
   const CREATOR_INTENT = /\b(who\s+(created|made|built|owns|runs|developed|founded|designed|is\s+behind)|creator\s+of|founder\s+of|owner\s+of|developer\s+of)\b.*\b(site|website|web|platform|hub|k\s*tools\s*hq|ktoolshq|this|project|tools?)\b|\bwho\s+is\s+the\s+(creator|founder|owner|developer|maker)\b/i;
 
-  const IDENTITY_INTENT = /\b(what\s+are\s+you|who\s+are\s+you|who\s+is\s+k-?core|what\s+is\s+k-?core|who\s+(made|built|created)\s+(you|k-?core|this\s+ai|this\s+bot)|are\s+you\s+(a\s+|an\s+)?(human|bot|ai|real|the\s+creator|the\s+owner))\b/i;
+  const IDENTITY_INTENT = /\b(what\s+are\s+you|who\s+are\s+you|who\s+is\s+k-?core|what\s+is\s+k-?core|why\s+(did\s+)?(he|she|they|kunwar)\s+(create|make|build)\s+you|who\s+(made|built|created)\s+(you|k-?core|this\s+ai|this\s+bot)|are\s+you\s+(a\s+|an\s+)?(human|bot|ai|real|the\s+creator|the\s+owner))\b/i;
+
+  const ACCURACY_INTENT = /\b(accurate|accuracy|reliable|trust\s+you|make\s+mistakes|always\s+right|hallucinate|100%\s+accurate|perfect)\b/i;
 
   const CONTACT_INTENT = /\b(contact|reach out|email|support|report a bug|feedback)\b/i;
 
@@ -225,7 +240,7 @@
     'you', 'your', 'me', 'my', 'we', 'it', 'its', 'the', 'and', 'for', 'with',
     'can', 'do', 'does', 'this', 'that', 'from', 'about', 'have', 'has', 'be',
     'to', 'of', 'in', 'on', 'at', 'by', 'or', 'an', 'as', 'if', 'so', 'site',
-    'website', 'created', 'made', 'built', 'owner', 'creator'
+    'website', 'created', 'made', 'built', 'owner', 'creator', 'accurate'
   ]);
 
   function normalizePath(p) {
@@ -271,9 +286,16 @@
     return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   }
 
-  // Deterministic Site-Fact Guard (Runs BEFORE Qwen 0.5B / Chrome AI to prevent hallucinations)
+  function hasWholeWord(text, term) {
+    return new RegExp(`\\b${escapeRegex(term)}\\b`, 'i').test(text);
+  }
+
+  // Deterministic Site-Fact Guard (Runs BEFORE Local LLM / Chrome AI to prevent hallucinations)
   function getDeterministicReply(rawQuery) {
     const q = rawQuery.trim();
+    const handleText = SITE_META.handles && SITE_META.handles.trim()
+      ? ` (${SITE_META.handles.trim()})`
+      : '';
 
     if (BLOCKED_INTENTS.test(q)) {
       return {
@@ -284,15 +306,22 @@
 
     if (CREATOR_INTENT.test(q)) {
       return {
-        text: `${SITE_META.name} was created and is maintained by ${SITE_META.creator} (${SITE_META.handles}). I'm K-CORE, the built-in site guide here to help you navigate the tools.`,
+        text: `${SITE_META.name} was created and is maintained by ${SITE_META.creator}${handleText}. I'm K-CORE, the built-in site guide here to help you navigate the tools.`,
         links: ['/about', '/contact']
       };
     }
 
     if (IDENTITY_INTENT.test(q)) {
       return {
-        text: `I'm K-CORE, the built-in read-only AI guide on ${SITE_META.name} (a project created by ${SITE_META.creator}). I help visitors find tools, learn shortcuts, and follow creator or gamer workflows—all locally in your browser.`,
+        text: `I'm K-CORE, the built-in read-only assistant on ${SITE_META.name} (created by ${SITE_META.creator}). I was added to help visitors find the right browser tools, learn shortcuts, and follow creator or gamer workflows quickly.`,
         links: ['/about', '/guides']
+      };
+    }
+
+    if (ACCURACY_INTENT.test(q)) {
+      return {
+        text: `No AI assistant is 100% accurate—especially lightweight on-device models. My built-in tool links and shortcuts come directly from ${SITE_META.name}'s tool list, while optional Local LLM answers can still make mistakes, so always double-check important outputs directly inside each tool.`,
+        links: ['/guides', '/about']
       };
     }
 
@@ -306,27 +335,32 @@
     return null;
   }
 
-  // Tier 1: Fast Local Retriever & Intent Router
+  // Tier 1: Fast Local Retriever & Intent Router (Whole-word matching prevents "100%" -> "100kb")
   function retrieveMatches(rawQuery) {
     const q = rawQuery.toLowerCase().trim();
-    const tokens = q.split(/[^a-z0-9/]+/).filter((w) => w.length >= 2 && !STOP_WORDS.has(w));
+    const tokens = q
+      .split(/[^a-z0-9/]+/)
+      .filter((w) => w.length >= 2 && !STOP_WORDS.has(w) && !/^\d+$/.test(w));
     const currentTool = getCurrentTool();
 
     const scoredTools = TOOLS.map((tool) => {
       let score = 0;
       const hay = `${tool.name} ${tool.category} ${tool.summary} ${tool.keywords.join(' ')}`.toLowerCase();
+
       for (const kw of tool.keywords) {
-        if (kw.length <= 3) {
-          if (new RegExp(`\\b${escapeRegex(kw)}\\b`, 'i').test(q)) score += 4;
-        } else if (q.includes(kw)) {
-          score += kw.includes(' ') ? 6 : 4;
+        if (kw.includes(' ')) {
+          if (q.includes(kw)) score += 6;
+        } else if (hasWholeWord(q, kw)) {
+          score += 4;
         }
       }
+
       for (const tok of tokens) {
         if (tok.length < 3) continue;
-        if (tool.name.toLowerCase().includes(tok)) score += 3;
-        else if (hay.includes(tok)) score += 1;
+        if (hasWholeWord(tool.name, tok)) score += 3;
+        else if (hasWholeWord(hay, tok)) score += 1;
       }
+
       const asksAboutCurrentTool =
         currentTool &&
         tool.path === currentTool.path &&
@@ -337,7 +371,10 @@
       return { tool, score };
     }).sort((a, b) => b.score - a.score);
 
-    const matchedWorkflow = WORKFLOWS.find((wf) => wf.keywords.some((kw) => q.includes(kw)));
+    const matchedWorkflow = WORKFLOWS.find((wf) =>
+      wf.keywords.some((kw) => (kw.includes(' ') ? q.includes(kw) : hasWholeWord(q, kw)))
+    );
+
     return {
       topTools: scoredTools.filter((x) => x.score > 0).slice(0, 3).map((x) => x.tool),
       workflow: matchedWorkflow || null,
@@ -410,11 +447,11 @@
       .join('\n');
 
     return [
-      `Facts: ${SITE_META.name} (ktoolshq.com) was created by ${SITE_META.creator}.`,
+      `Site Overview: ${SITE_META.name} (ktoolshq.com) was created by ${SITE_META.creator}. It is a multi-tool hub of 15 free browser utilities for creators, gamers, and file/privacy tasks (including photo/PSD editing, AI captions, background removal, image compression, PDF unlocking, and FPS sensitivity conversion).`,
       `Your role: You are K-CORE, an automated read-only help assistant for visitors using ${SITE_META.name}.`,
       'Rules:',
       '1. Only answer questions about K Tools HQ tools, workflows, shortcuts, and general usage of those tools.',
-      '2. Keep replies under 85 words, clear, factual, and beginner-friendly.',
+      '2. Keep replies under 80 words, honest, clear, and beginner-friendly. Never claim 100% accuracy.',
       '3. Stick strictly to the provided facts and tool list. Do not invent features, external URLs, or HTML.',
       currentTool ? `Visitor is currently viewing: ${currentTool.name} (${currentTool.path}).` : 'Visitor is on the K Tools HQ homepage or a general page.',
       'Relevant K Tools HQ utilities:\n' + contextTools
@@ -630,7 +667,14 @@
         display: flex;
         flex-direction: column;
         gap: 10px;
+        scrollbar-width: thin;
+        scrollbar-color: #32324a transparent;
       }
+      .messages::-webkit-scrollbar { width: 6px; }
+      .messages::-webkit-scrollbar-track { background: transparent; }
+      .messages::-webkit-scrollbar-thumb { background: #32324a; border-radius: 999px; }
+      .messages::-webkit-scrollbar-thumb:hover { background: #4a4a6a; }
+
       .msg {
         max-width: 90%;
         padding: 9px 11px;
@@ -816,8 +860,12 @@
     upgradeBtn.type = 'button';
     upgradeBtn.className = 'upgrade-btn';
     upgradeBtn.textContent = 'Enable Local AI';
-    upgradeBtn.title = 'Optional: run open-source Qwen 0.5B locally via WebGPU (~270 MB cached once)';
-    if (!navigator.gpu && typeof window.LanguageModel === 'undefined') {
+    upgradeBtn.title = 'Optional: run open-source local AI via WebGPU (cached once in browser)';
+
+    const canOfferAI =
+      typeof window.LanguageModel !== 'undefined' ||
+      (ENABLE_WEBLLM_BUTTON && Boolean(navigator.gpu));
+    if (!canOfferAI) {
       upgradeBtn.style.display = 'none';
     }
     upgradeBar.append(upgradeLabel, upgradeBtn);
@@ -928,10 +976,11 @@
         row.className = 'link-row';
         for (const href of validLinks.slice(0, 3)) {
           const tool = TOOLS.find((t) => t.path === href);
+          const label = tool ? tool.name : (ROUTE_LABELS[href] || href.replace('/', ''));
           const a = document.createElement('a');
           a.className = 'tool-link';
           a.href = href;
-          a.textContent = tool ? `${tool.name} →` : (href === '/' ? 'All Tools →' : `${href.replace('/', '')} →`);
+          a.textContent = `${label} →`;
           row.appendChild(a);
         }
         bubble.appendChild(row);
@@ -993,9 +1042,15 @@
       const chromeOk = await tryInitChromeBuiltInAI(currentTool);
       if (chromeOk) {
         modePill.textContent = 'Chrome AI';
-        upgradeLabel.textContent = 'On-device Gemini Nano active';
+        upgradeLabel.textContent = 'On-device Chrome AI active';
         upgradeBtn.textContent = 'Active';
         appendMessage('bot', 'Upgraded to Chrome built-in on-device AI. Ask anything about K Tools HQ.');
+        return;
+      }
+
+      if (!ENABLE_WEBLLM_BUTTON) {
+        upgradeLabel.textContent = 'Instant Site Brain active';
+        upgradeBtn.style.display = 'none';
         return;
       }
 
@@ -1030,7 +1085,7 @@
       sendBtn.disabled = true;
       appendMessage('user', query);
 
-      // Handle blocked, creator, identity, and contact queries deterministically
+      // Handle blocked, creator, identity, accuracy, and contact queries deterministically
       const fixedReply = getDeterministicReply(query);
       if (fixedReply) {
         appendMessage('bot', fixedReply.text, fixedReply.links);
