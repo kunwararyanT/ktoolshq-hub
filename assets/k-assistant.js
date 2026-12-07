@@ -241,7 +241,7 @@
       ];
     }
     return [
-      { label: `How to use this tool`, query: `How do I use ${currentTool.name}?` },
+      { label: 'How to use this tool', query: `How do I use ${currentTool.name}?` },
       { label: 'Pro tips', query: `Give me tips for ${currentTool.name}` },
       { label: 'Is my data private?', query: 'Are my files uploaded to any server?' }
     ];
@@ -766,6 +766,24 @@
     input.maxLength = 300;
     input.placeholder = 'Ask about any tool or workflow...';
     input.setAttribute('aria-label', 'Ask K-CORE');
+
+    // Prevent typed keys (Space, C, V, B, Backspace, etc.) from triggering host page shortcuts
+    ['keydown', 'keyup', 'keypress'].forEach((evt) => {
+      input.addEventListener(evt, (e) => {
+        if (evt === 'keydown' && e.key === 'Escape') {
+          togglePanel(false);
+          e.stopPropagation();
+          return;
+        }
+        if (evt === 'keydown' && e.altKey && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          togglePanel(false);
+          e.stopPropagation();
+          return;
+        }
+        e.stopPropagation();
+      });
+    });
 
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     let micBtn = null;
