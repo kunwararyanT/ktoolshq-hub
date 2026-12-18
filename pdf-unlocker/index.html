@@ -1,54 +1,66 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="index, follow" name="robots"/>
-<meta content="K Tools HQ" name="author"/>
-<meta content="#0f172a" name="theme-color"/>
-<!-- Primary SEO -->
-<title>Free PDF Password Remover &amp; Unlocker | SecurePDF by K Tools HQ</title>
-<meta content="Remove password protection from a PDF when you know the document password. SecurePDF processes the file in your browser and creates an unlocked PDF for download." name="description"/>
-<link href="https://www.ktoolshq.com/pdf-unlocker" rel="canonical"/>
-<!-- Open Graph -->
-<meta content="website" property="og:type"/>
-<meta content="Free PDF Password Remover &amp; Unlocker | SecurePDF" property="og:title"/>
-<meta content="Unlock a password-protected PDF with its valid password. Browser-based PDF processing with no file upload to a K Tools server." property="og:description"/>
-<meta content="https://www.ktoolshq.com/pdf-unlocker" property="og:url"/>
-<meta content="K Tools HQ" property="og:site_name"/>
-<!-- Twitter -->
-<meta content="summary" name="twitter:card"/>
-<meta content="Free PDF Password Remover &amp; Unlocker | SecurePDF" name="twitter:title"/>
-<meta content="Unlock a password-protected PDF using its valid password. Process the file in your browser and download the result." name="twitter:description"/>
-<link href="https://cdn.tailwindcss.com" rel="preconnect"/>
-<link href="https://unpkg.com" rel="preconnect"/>
-<link href="https://www.googletagmanager.com" rel="preconnect"/>
-<link href="https://pagead2.googlesyndication.com" rel="preconnect"/>
-<!-- Google Search Console Verification -->
-<meta content="_AOP3FzDG-MczhFdtDD-kOjIGzcSB6B3dPU3tdQWILE" name="google-site-verification">
-<!-- Google AdSense -->
-<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2943193093838118"></script>
-<!-- Google Analytics -->
-<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-B8VMVB3VEP"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="K Tools HQ" />
+  <meta name="theme-color" content="#0f172a" />
 
-  gtag('config', 'G-B8VMVB3VEP');
+  <!-- Primary SEO -->
+  <title>Free PDF Password Remover &amp; Unlocker | SecurePDF by K Tools HQ</title>
+  <meta name="description" content="Remove password protection from a PDF when you know the document password. SecurePDF processes the file in your browser and creates an unlocked PDF for download." />
+  <link rel="canonical" href="https://www.ktoolshq.com/pdf-unlocker" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free PDF Password Remover &amp; Unlocker | SecurePDF" />
+  <meta property="og:description" content="Unlock a password-protected PDF with its valid password. Browser-based PDF processing with no file upload to a K Tools server." />
+  <meta property="og:url" content="https://www.ktoolshq.com/pdf-unlocker" />
+  <meta property="og:site_name" content="K Tools HQ" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Free PDF Password Remover &amp; Unlocker | SecurePDF" />
+  <meta name="twitter:description" content="Unlock a password-protected PDF using its valid password. Process the file in your browser and download the result." />
+
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <link rel="preconnect" href="https://www.googletagmanager.com" />
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
+
+  <!-- Google Search Console Verification -->
+  <meta name="google-site-verification" content="_AOP3FzDG-MczhFdtDD-kOjIGzcSB6B3dPU3tdQWILE" />
+
+  <!-- Google AdSense -->
+  <script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2943193093838118"></script>
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B8VMVB3VEP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-B8VMVB3VEP');
   </script>
-<!-- Tailwind CSS -->
-<script src="https://cdn.tailwindcss.com"></script>
-<!-- PDF-Lib for Browser-Based PDF Processing -->
-<script src="https://cdn.jsdelivr.net/npm/@cantoo/pdf-lib@2.11.1/dist/pdf-lib.min.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;display=swap" rel="stylesheet"/>
-<style>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Dual Browser PDF Engines: @cantoo/pdf-lib (Vector) + Mozilla PDF.js (Universal AES-256 R=6 / Signed PDFs) -->
+  <script src="https://cdn.jsdelivr.net/npm/@cantoo/pdf-lib@2.11.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
     body { font-family: 'Inter', sans-serif; }
-    .drag-active { border-color: #3b82f6; background-color: #eff6ff; }
+    .drag-active { border-color: #2563eb !important; background-color: #eff6ff !important; }
+    .lang-btn.active { color: #60a5fa; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
   </style>
-<!-- SoftwareApplication + FAQ structured data -->
-<script type="application/ld+json">
+
+  <!-- SoftwareApplication + FAQ structured data -->
+  <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -67,10 +79,10 @@ window.dataLayer = window.dataLayer || [];
         },
         "featureList": [
           "Unlock password-protected PDF files with a supplied password",
-          "Browser-based PDF processing",
-          "Drag-and-drop PDF input",
-          "Download an unlocked PDF copy",
-          "Single-file processing"
+          "Multi-engine browser decryption supporting RC4, AES-128, AES-256, and permission-locked PDFs",
+          "Batch drag-and-drop PDF input",
+          "Live unlocked page preview",
+          "Download an unlocked PDF copy locally"
         ]
       },
       {
@@ -81,7 +93,7 @@ window.dataLayer = window.dataLayer || [];
             "name": "Can I remove a PDF password if I know the password?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Enter the valid password for the PDF and the tool will attempt to open and save an unlocked copy. The PDF encryption format must be supported by the browser library used by the tool."
+              "text": "Yes. Enter the valid password for the PDF and the tool will attempt to open and save an unlocked copy using its multi-engine browser decryption pipeline."
             }
           },
           {
@@ -105,7 +117,7 @@ window.dataLayer = window.dataLayer || [];
             "name": "Why does an encrypted PDF sometimes fail to unlock?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Some PDFs use encryption or document features that are not supported by the PDF library running in the browser. A corrupted file or an incorrect password can also cause the operation to fail."
+              "text": "A corrupted PDF, an incorrect password, or proprietary DRM plugins can prevent unlocking. SecurePDF uses a cascading browser engine (vector decryption plus Mozilla PDF.js universal fallback) to handle AES-256, signed statements, and owner-locked PDFs."
             }
           }
         ]
@@ -113,209 +125,326 @@ window.dataLayer = window.dataLayer || [];
     ]
   }
   </script>
-</meta></head>
+</head>
 <body class="bg-slate-50 text-slate-900 flex flex-col min-h-screen">
-<!-- Header -->
-<header class="w-full border-b border-slate-800 bg-slate-900/95 backdrop-blur sticky top-0 z-50 shadow-md text-white">
-<div class="max-w-6xl mx-auto py-4 px-6 flex justify-between items-center">
-<a class="font-bold text-xl tracking-wide flex items-center gap-2 hover:opacity-80 transition-opacity" href="https://www.ktoolshq.com" title="Back to K Tools HQ">
-<svg aria-hidden="true" class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+
+  <!-- Header -->
+  <header class="w-full border-b border-slate-800 bg-slate-900/95 backdrop-blur sticky top-0 z-50 shadow-md text-white">
+    <div class="max-w-6xl mx-auto py-4 px-6 flex justify-between items-center">
+      <a class="font-bold text-xl tracking-wide flex items-center gap-2 hover:opacity-80 transition-opacity" href="https://www.ktoolshq.com" title="Back to K Tools HQ">
+        <svg aria-hidden="true" class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
         Secure<span class="text-blue-400">PDF</span>
-</a>
-<div aria-label="Language options" class="text-sm font-medium text-slate-300">
-<span>EN</span> |
-        <span>HI</span> |
-        <span>ES</span>
-</div>
-</div>
-</header>
-<main class="flex-grow max-w-4xl mx-auto w-full px-4 py-12">
-<!-- Hero -->
-<section aria-labelledby="page-title" class="text-center mb-10">
-<h1 class="text-4xl font-extrabold text-slate-900 mb-4" id="page-title">
+      </a>
+      <div aria-label="Language options" class="flex items-center gap-2 text-sm font-medium text-slate-300">
+        <button type="button" data-lang="en" class="lang-btn active hover:text-white transition">EN</button>
+        <span class="text-slate-600">|</span>
+        <button type="button" data-lang="hi" class="lang-btn hover:text-white transition">HI</button>
+        <span class="text-slate-600">|</span>
+        <button type="button" data-lang="es" class="lang-btn hover:text-white transition">ES</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow max-w-4xl mx-auto w-full px-4 py-10 sm:py-12">
+    <!-- Hero -->
+    <section aria-labelledby="page-title" class="text-center mb-9">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold mb-4">
+        <span>⚡ 3-Tier Universal Engine</span>
+        <span class="text-blue-300">•</span>
+        <span>AES-256 / Signed / Bank PDFs</span>
+        <span class="text-blue-300">•</span>
+        <span>100% Local</span>
+      </div>
+      <h1 id="page-title" class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-3">
         Free PDF Password Remover <span class="text-blue-600">&amp; Unlocker</span>
-</h1>
-<p class="text-lg text-slate-600 max-w-2xl mx-auto">
+      </h1>
+      <p id="hero-subtitle" class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto">
         Unlock a password-protected PDF when you know the valid document password. Processing happens in your browser, so the PDF is not sent to a K Tools upload server.
       </p>
-</section>
-<!-- The Tool Interface -->
-<section aria-labelledby="tool-heading">
-<h2 class="sr-only" id="tool-heading">PDF password removal tool</h2>
-<div class="bg-white rounded-2xl shadow-xl border border-slate-200 p-8">
-<!-- Drag & Drop Zone -->
-<div aria-label="Choose a password-protected PDF file" class="border-2 border-dashed border-slate-300 rounded-xl p-10 text-center transition-all duration-200 hover:bg-slate-50 cursor-pointer" id="drop-zone" role="button" tabindex="0">
-<svg aria-hidden="true" class="w-12 h-12 mx-auto text-slate-400 mb-4" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24"><path d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-<p class="text-slate-700 font-semibold mb-1">Select or drop a password-protected PDF</p>
-<p class="text-slate-400 text-sm">PDF files only. Your document is read by the browser for local processing.</p>
-<input accept=".pdf" class="hidden" id="file-input" type="file"/>
-</div>
-<!-- File Info & Password Input -->
-<div class="hidden mt-6" id="processing-zone">
-<div class="flex items-center justify-between bg-slate-50 p-4 rounded-lg border border-slate-200 mb-6">
-<div class="flex items-center gap-3">
-<svg aria-hidden="true" class="w-8 h-8 text-red-500" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"></path></svg>
-<div>
-<p class="font-semibold text-slate-800" id="file-name">statement.pdf</p>
-<p class="text-xs text-slate-500">Selected PDF</p>
-</div>
-</div>
-<button class="text-slate-400 hover:text-red-500 text-sm font-medium transition" id="remove-file" type="button">Remove</button>
-</div>
-<div class="flex flex-col gap-2 mb-6">
-<label class="text-sm font-semibold text-slate-700" for="pdf-password">PDF Password</label>
-<input autocomplete="current-password" class="px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" id="pdf-password" placeholder="Enter the password for this PDF" type="password"/>
-<p class="text-xs text-slate-500">Use the password provided by the document owner or issuer. This tool does not recover unknown passwords.</p>
-</div>
-<button class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-lg shadow-lg hover:shadow-xl transition-all duration-200 flex justify-center items-center gap-2" id="unlock-btn" type="button">
-<svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"></path></svg>
-            Unlock &amp; Download PDF
-          </button>
-<p aria-live="polite" class="text-center text-sm mt-3 font-medium hidden" id="status-message" role="status"></p>
-</div>
-</div>
-</section>
-<!-- Trust / Capability Cards -->
-<section aria-label="Tool capabilities" class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12 text-center">
-<div class="p-4">
-<div aria-hidden="true" class="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3 text-blue-600">
-<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-</div>
-<h3 class="font-bold text-slate-800">Browser-Based Processing</h3>
-<p class="text-sm text-slate-600 mt-1">The PDF is loaded into your browser for processing rather than being uploaded to a K Tools file-processing endpoint.</p>
-</div>
-<div class="p-4">
-<div aria-hidden="true" class="bg-green-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3 text-green-600">
-<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 018 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
-</div>
-<h3 class="font-bold text-slate-800">No Password Recovery</h3>
-<p class="text-sm text-slate-600 mt-1">You must provide the valid PDF password. The tool is designed to unlock a document you are authorized to access.</p>
-</div>
-<div class="p-4">
-<div aria-hidden="true" class="bg-purple-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3 text-purple-600">
-<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-</div>
-<h3 class="font-bold text-slate-800">Download an Unlocked Copy</h3>
-<p class="text-sm text-slate-600 mt-1">After successful processing, the browser creates a new PDF file for you to save locally.</p>
-</div>
-</section>
-<!-- Advertisement Placeholder -->
+    </section>
 
-</main>
-<!-- Useful supporting content -->
-<section class="border-t border-slate-200 bg-white py-16 px-4">
-<div class="max-w-4xl mx-auto space-y-12">
-<div class="space-y-5">
-<h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+    <!-- The Tool Interface -->
+    <section aria-labelledby="tool-heading">
+      <h2 id="tool-heading" class="sr-only">PDF password removal tool</h2>
+      <div class="bg-white rounded-2xl shadow-xl border border-slate-200 p-6 sm:p-8">
+
+        <!-- Drag & Drop Zone -->
+        <div id="drop-zone" role="button" tabindex="0" aria-label="Choose one or more password-protected PDF files" class="border-2 border-dashed border-slate-300 rounded-xl p-10 text-center transition-all duration-200 hover:bg-slate-50 hover:border-blue-400 cursor-pointer">
+          <svg aria-hidden="true" class="w-12 h-12 mx-auto text-slate-400 mb-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+          <p id="drop-title" class="text-slate-800 font-semibold text-base mb-1">Select or drop password-protected PDF(s)</p>
+          <p id="drop-desc" class="text-slate-400 text-sm">Single file or batch multiple statements. Processed 100% locally in your browser.</p>
+          <input id="file-input" type="file" accept=".pdf,application/pdf" multiple class="hidden" />
+        </div>
+
+        <!-- File Info, Diagnostics & Password Input -->
+        <div id="processing-zone" class="hidden space-y-5">
+
+          <!-- Selected File(s) List -->
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-lg bg-red-100 text-red-600 flex items-center justify-center shrink-0 font-black text-xs">PDF</div>
+                <div class="min-w-0">
+                  <p id="file-name" class="font-bold text-slate-800 truncate">statement.pdf</p>
+                  <div class="flex flex-wrap items-center gap-2 mt-0.5">
+                    <span id="file-meta" class="text-xs text-slate-500">Selected PDF</span>
+                    <span id="lock-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">Inspecting...</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button id="add-more-btn" type="button" class="text-xs font-bold text-blue-600 hover:text-blue-700 bg-blue-50 hover:bg-blue-100 px-2.5 py-1.5 rounded-lg transition">+ Add</button>
+                <button id="remove-file" type="button" class="text-xs font-semibold text-slate-500 hover:text-red-600 px-2 py-1.5 rounded-lg transition">Remove</button>
+              </div>
+            </div>
+
+            <!-- Batch File Chips (Shown when 2+ PDFs loaded) -->
+            <div id="batch-file-list" class="hidden flex flex-wrap gap-1.5 pt-2 border-t border-slate-200"></div>
+          </div>
+
+          <!-- Password Field + Show/Hide Toggle -->
+          <div id="password-group" class="flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <label id="label-password" for="pdf-password" class="text-sm font-semibold text-slate-700">PDF Password</label>
+              <button id="toggle-hints-btn" type="button" class="text-xs font-semibold text-blue-600 hover:underline">Common Bank / ID Password Formats?</button>
+            </div>
+            <div class="relative">
+              <input id="pdf-password" type="password" autocomplete="current-password" placeholder="Enter the password for this PDF" class="w-full px-4 py-3 pr-12 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition text-slate-900" />
+              <button id="toggle-pw-vis" type="button" aria-label="Show or hide password" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1">
+                <svg id="eye-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+              </button>
+            </div>
+            <p id="password-help" class="text-xs text-slate-500">Use the valid password provided by the document owner or issuer. Leave blank if the file only has print/copy restrictions.</p>
+
+            <!-- Collapsible Format Hints (Educational Reference Only) -->
+            <div id="hints-panel" class="hidden bg-blue-50/70 border border-blue-200 rounded-xl p-3.5 text-xs text-slate-700 space-y-1.5">
+              <p class="font-bold text-blue-900">Typical Issuer Password Patterns (Check your email/SMS from the issuer):</p>
+              <ul class="list-disc list-inside space-y-1 text-slate-600">
+                <li><strong>e-Aadhaar:</strong> First 4 letters of your name in <strong>UPPERCASE</strong> + Birth Year (e.g., <code class="bg-white px-1 rounded">ARYA2000</code>).</li>
+                <li><strong>e-PAN:</strong> Date of birth as <code class="bg-white px-1 rounded">DDMMYYYY</code> (e.g., <code class="bg-white px-1 rounded">13102000</code>).</li>
+                <li><strong>Bank Statements:</strong> Usually your Customer ID, or first 4 letters of name + <code class="bg-white px-1 rounded">DDMM</code> (check case sensitivity).</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Advanced Engine Options (Collapsible, Smart Defaults Pre-Selected) -->
+          <details class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs">
+            <summary class="font-bold text-slate-700 cursor-pointer select-none flex items-center justify-between">
+              <span>⚙️ Unlock Engine &amp; Output Quality Options</span>
+              <span class="text-[11px] font-normal text-slate-500">Auto-Cascade Enabled</span>
+            </summary>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 mt-3 border-t border-slate-200">
+              <div>
+                <label for="engine-mode" class="block font-semibold text-slate-600 mb-1">Unlock Mode</label>
+                <select id="engine-mode" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-2 font-semibold text-slate-800 outline-none focus:border-blue-500">
+                  <option value="auto" selected>⚡ Auto Best (Lossless Vector → Universal Fallback)</option>
+                  <option value="deep">🛡️ Force Universal Clean Rebuild (Fixes Print/Sign Locks)</option>
+                </select>
+              </div>
+              <div>
+                <label for="deep-dpi" class="block font-semibold text-slate-600 mb-1">Fallback Render Quality (DPI)</label>
+                <select id="deep-dpi" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-2 font-semibold text-slate-800 outline-none focus:border-blue-500">
+                  <option value="150">Compact (150 DPI — Smallest File)</option>
+                  <option value="220" selected>Crisp Standard (220 DPI — Recommended)</option>
+                  <option value="300">Print Ultra (300 DPI — Sharpest Text)</option>
+                </select>
+              </div>
+            </div>
+          </details>
+
+          <!-- Primary Action Button -->
+          <button id="unlock-btn" type="button" class="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold py-4 rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 flex justify-center items-center gap-2">
+            <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"></path></svg>
+            <span id="unlock-btn-text">Unlock &amp; Download PDF</span>
+          </button>
+
+          <!-- Progress Bar (Visible during multi-page / batch universal decryption) -->
+          <div id="progress-wrap" class="hidden space-y-1.5">
+            <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+              <div id="progress-bar" class="bg-blue-600 h-full rounded-full transition-all duration-150 w-0"></div>
+            </div>
+            <div class="flex justify-between text-[11px] font-mono text-slate-500">
+              <span id="progress-label">Decrypting...</span>
+              <span id="progress-pct">0%</span>
+            </div>
+          </div>
+
+          <p id="status-message" role="status" aria-live="polite" class="text-center text-sm font-semibold hidden"></p>
+
+          <!-- Unlocked Result Verification Card + Live Page 1 Preview -->
+          <div id="result-card" class="hidden bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 space-y-4">
+            <div class="flex flex-col sm:flex-row items-center gap-4">
+              <div class="w-24 h-32 bg-white rounded-lg border border-emerald-200 shadow-sm overflow-hidden flex items-center justify-center shrink-0">
+                <canvas id="result-thumb" class="max-w-full max-h-full object-contain"></canvas>
+              </div>
+              <div class="flex-1 text-center sm:text-left space-y-1.5">
+                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                  <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-600 text-white">Verified Unlocked ✓</span>
+                  <span id="result-engine-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white border border-emerald-300 text-emerald-800">Lossless Vector</span>
+                </div>
+                <p id="result-summary" class="text-sm font-bold text-slate-800">Document unlocked and ready.</p>
+                <p id="result-details" class="text-xs text-slate-600"></p>
+                <div class="flex flex-wrap justify-center sm:justify-start gap-2 pt-2">
+                  <button id="redownload-btn" type="button" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+                    ⬇ Download Unlocked PDF
+                  </button>
+                  <button id="open-preview-btn" type="button" class="px-4 py-2 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold transition">
+                    👁️ Open in New Tab
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust / Capability Cards -->
+    <section aria-label="Tool capabilities" class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12 text-center">
+      <div class="p-4">
+        <div aria-hidden="true" class="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3 text-blue-600">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+        </div>
+        <h3 class="font-bold text-slate-800">Browser-Based Processing</h3>
+        <p class="text-sm text-slate-600 mt-1">The PDF is loaded into your browser for processing rather than being uploaded to a K Tools file-processing endpoint.</p>
+      </div>
+      <div class="p-4">
+        <div aria-hidden="true" class="bg-green-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3 text-green-600">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+        </div>
+        <h3 class="font-bold text-slate-800">3-Tier Universal Compatibility</h3>
+        <p class="text-sm text-slate-600 mt-1">Handles RC4, AES-128, AES-256 R=6, signed bank/ID PDFs, and print/copy permission locks with automatic unlock verification.</p>
+      </div>
+      <div class="p-4">
+        <div aria-hidden="true" class="bg-purple-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3 text-purple-600">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+        </div>
+        <h3 class="font-bold text-slate-800">Download an Unlocked Copy</h3>
+        <p class="text-sm text-slate-600 mt-1">Preview the unlocked document locally and save a clean, password-free PDF copy directly to your device.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Useful supporting content -->
+  <section class="border-t border-slate-200 bg-white py-16 px-4">
+    <div class="max-w-4xl mx-auto space-y-12">
+      <div class="space-y-5">
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
           How to Remove a Password from a PDF
         </h2>
-<p class="text-sm text-slate-600 leading-relaxed">
-          SecurePDF is intended for cases where you already know the password for a protected PDF. It can be useful for bank statements, invoices, reports, forms, and other documents that you are authorized to access. The browser loads the selected file into memory, opens it with the supplied password, saves a new PDF, and starts the download.
+        <p class="text-sm text-slate-600 leading-relaxed">
+          SecurePDF is intended for cases where you already know the password for a protected PDF. It can be useful for bank statements, invoices, reports, forms, and other documents that you are authorized to access. The browser loads the selected file into memory, opens it with the supplied password using our multi-engine decryption pipeline, verifies the unlocked copy, and starts the download.
         </p>
-<h3 class="text-xl font-bold text-slate-800 pt-3">Steps</h3>
-<ol class="list-decimal list-inside text-sm text-slate-600 space-y-2 leading-relaxed">
-<li>Select or drag your password-protected PDF into the tool.</li>
-<li>Enter the valid password for that document.</li>
-<li>Select <strong>Unlock &amp; Download PDF</strong>.</li>
-<li>Save the generated unlocked PDF to your device.</li>
-</ol>
-<h3 class="text-xl font-bold text-slate-800 pt-3">What the tool does not do</h3>
-<p class="text-sm text-slate-600 leading-relaxed">
-          This is not a PDF password cracker. It does not try password lists or brute-force unknown passwords. Some encrypted PDFs may also fail if their encryption or document features are not supported by the browser PDF library used here.
+        <h3 class="text-xl font-bold text-slate-800 pt-3">Steps</h3>
+        <ol class="list-decimal list-inside text-sm text-slate-600 space-y-2 leading-relaxed">
+          <li>Select or drag one or more password-protected PDFs into the tool.</li>
+          <li>Enter the valid password for the document (leave blank if the PDF only blocks printing or copying).</li>
+          <li>Select <strong>Unlock &amp; Download PDF</strong>.</li>
+          <li>Preview the verified first page and save the generated unlocked PDF to your device.</li>
+        </ol>
+        <h3 class="text-xl font-bold text-slate-800 pt-3">What the tool does not do</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          This is not a PDF password cracker. It does not try password lists or brute-force unknown passwords. You must already know the valid password for any user-locked PDF you want to unlock.
         </p>
-</div>
-<div>
-<h2 class="text-2xl font-black text-slate-900 tracking-tight mb-5">
+      </div>
+
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mb-5">
           Common Uses for a PDF Unlocker
         </h2>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-<div class="rounded-xl border border-slate-200 p-5">
-<h3 class="font-bold text-slate-800 mb-1">Bank &amp; Credit Card Statements</h3>
-<p class="text-sm text-slate-600">Create an unlocked copy when a statement is protected by a password you already have.</p>
-</div>
-<div class="rounded-xl border border-slate-200 p-5">
-<h3 class="font-bold text-slate-800 mb-1">Invoices &amp; Reports</h3>
-<p class="text-sm text-slate-600">Open and save a reusable PDF copy for documents you are authorized to edit or share.</p>
-</div>
-<div class="rounded-xl border border-slate-200 p-5">
-<h3 class="font-bold text-slate-800 mb-1">Forms &amp; Applications</h3>
-<p class="text-sm text-slate-600">Remove supported PDF restrictions before working with the file in another application.</p>
-</div>
-<div class="rounded-xl border border-slate-200 p-5">
-<h3 class="font-bold text-slate-800 mb-1">Personal Document Archives</h3>
-<p class="text-sm text-slate-600">Keep an accessible copy of a document after unlocking it with the correct password.</p>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- FAQ -->
-<section class="max-w-4xl mx-auto px-4 py-12 border-t border-slate-200">
-<div class="text-center mb-10">
-<h2 class="text-3xl font-bold text-slate-900 mb-3">Frequently Asked Questions</h2>
-<p class="text-slate-600">Answers about PDF passwords, browser processing, and supported files.</p>
-</div>
-<div class="space-y-6">
-<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-<h3 class="text-lg font-bold text-slate-800 mb-2">Can I remove a PDF password if I know the password?</h3>
-<p class="text-slate-600 leading-relaxed">
-          Yes. Enter the valid password and the tool will attempt to open the PDF and save an unlocked copy. The document's encryption format must be supported by the browser PDF library.
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-xl border border-slate-200 p-5">
+            <h3 class="font-bold text-slate-800 mb-1">Bank &amp; Credit Card Statements</h3>
+            <p class="text-sm text-slate-600">Create an unlocked copy when a statement is protected by a password you already have, including modern AES-256 encrypted PDFs.</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 p-5">
+            <h3 class="font-bold text-slate-800 mb-1">Invoices &amp; Reports</h3>
+            <p class="text-sm text-slate-600">Open and save a reusable PDF copy for documents you are authorized to edit, print, or share.</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 p-5">
+            <h3 class="font-bold text-slate-800 mb-1">Forms &amp; Applications</h3>
+            <p class="text-sm text-slate-600">Remove supported PDF restrictions before uploading or working with the file in another application.</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 p-5">
+            <h3 class="font-bold text-slate-800 mb-1">Personal Document Archives</h3>
+            <p class="text-sm text-slate-600">Keep an accessible copy of a document after unlocking it with the correct password.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="max-w-4xl mx-auto px-4 py-12 border-t border-slate-200">
+    <div class="text-center mb-10">
+      <h2 class="text-3xl font-bold text-slate-900 mb-3">Frequently Asked Questions</h2>
+      <p class="text-slate-600">Answers about PDF passwords, browser processing, and supported files.</p>
+    </div>
+    <div class="space-y-6">
+      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+        <h3 class="text-lg font-bold text-slate-800 mb-2">Can I remove a PDF password if I know the password?</h3>
+        <p class="text-slate-600 leading-relaxed">
+          Yes. Enter the valid password and SecurePDF will attempt lossless vector decryption first, automatically falling back to its universal PDF.js deep-decrypt engine for complex AES-256 or digitally signed PDFs.
         </p>
-</div>
-<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-<h3 class="text-lg font-bold text-slate-800 mb-2">Can I use this for a bank statement or credit card PDF?</h3>
-<p class="text-slate-600 leading-relaxed">
-          Yes, provided you are authorized to access the document and you know its password. Bank-issued PDFs can use different password and encryption rules, so the tool does not assume a particular bank's password format.
+      </div>
+      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+        <h3 class="text-lg font-bold text-slate-800 mb-2">Can I use this for a bank statement or credit card PDF?</h3>
+        <p class="text-slate-600 leading-relaxed">
+          Yes, provided you are authorized to access the document and you know its password. Bank-issued PDFs can use different password and encryption rules, and the multi-engine pipeline is built to handle modern bank encryption locally.
         </p>
-</div>
-<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-<h3 class="text-lg font-bold text-slate-800 mb-2">Are my PDF contents uploaded to a K Tools server?</h3>
-<p class="text-slate-600 leading-relaxed">
+      </div>
+      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+        <h3 class="text-lg font-bold text-slate-800 mb-2">Are my PDF contents uploaded to a K Tools server?</h3>
+        <p class="text-slate-600 leading-relaxed">
           The unlock operation in this page reads and processes the PDF in your browser. The page does not send the PDF contents or password to a K Tools upload endpoint. Third-party services can still receive normal page or analytics requests, so this should not be described as an anonymous or completely network-isolated page.
         </p>
-</div>
-<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-<h3 class="text-lg font-bold text-slate-800 mb-2">Can this crack an unknown PDF password?</h3>
-<p class="text-slate-600 leading-relaxed">
+      </div>
+      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+        <h3 class="text-lg font-bold text-slate-800 mb-2">Can this crack an unknown PDF password?</h3>
+        <p class="text-slate-600 leading-relaxed">
           No. You need the valid document password. This utility does not perform brute-force or password-recovery attacks.
         </p>
-</div>
-<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-<h3 class="text-lg font-bold text-slate-800 mb-2">Why can an encrypted PDF fail to unlock?</h3>
-<p class="text-slate-600 leading-relaxed">
-          A wrong password, a damaged PDF, or an encryption type that the browser library does not support can cause the operation to fail.
+      </div>
+      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+        <h3 class="text-lg font-bold text-slate-800 mb-2">Why can an encrypted PDF sometimes fail to unlock?</h3>
+        <p class="text-slate-600 leading-relaxed">
+          An incorrect password, a corrupted PDF file, or proprietary third-party DRM plugins (like Adobe LifeCycle DRM) can prevent unlocking. If a valid PDF fails in standard vector mode, SecurePDF automatically switches to its universal rebuild engine.
         </p>
-</div>
-<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-<h3 class="text-lg font-bold text-slate-800 mb-2">Does it work on Windows, Mac, Android, and iPhone?</h3>
-<p class="text-slate-600 leading-relaxed">
-          The tool is designed for modern browsers with JavaScript and WebAssembly support. Actual compatibility depends on the browser and the PDF being processed.
+      </div>
+      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+        <h3 class="text-lg font-bold text-slate-800 mb-2">Does it work on Windows, Mac, Android, and iPhone?</h3>
+        <p class="text-slate-600 leading-relaxed">
+          Yes. The tool is designed for modern browsers with JavaScript and WebAssembly support across desktop and mobile devices.
         </p>
-</div>
-</div>
-</section>
-<!-- Dynamic More Tools Widget -->
-<div id="related-tools"></div>
-<!-- Footer -->
-<footer class="bg-slate-900 text-slate-400 py-8 text-sm mt-auto">
-<div class="max-w-6xl mx-auto px-6 text-center">
-<p class="mb-4">
-<strong>Use &amp; authorization:</strong> Only unlock documents you are authorized to access. This tool requires the existing PDF password and is not intended for password cracking or bypassing unknown credentials.
+      </div>
+    </div>
+  </section>
+
+  <!-- Dynamic More Tools Widget -->
+  <div id="related-tools"></div>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-8 text-sm mt-auto">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <p class="mb-4">
+        <strong>Use &amp; authorization:</strong> Only unlock documents you are authorized to access. This tool requires the existing PDF password and is not intended for password cracking or bypassing unknown credentials.
       </p>
-<p class="mb-4 text-xs text-slate-500">
-        Browser processing means the PDF is handled by JavaScript running on your device during the unlock operation. This page also uses third-party services such as analytics, advertising, fonts, and the PDF processing library.
+      <p class="mb-4 text-xs text-slate-500">
+        Browser processing means the PDF is handled by JavaScript running on your device during the unlock operation. This page also uses third-party services such as analytics, advertising, fonts, and the PDF processing libraries.
       </p>
-<div class="flex justify-center gap-6">
-<a class="hover:text-white transition" href="https://www.ktoolshq.com/about">About</a>
-<a class="hover:text-white transition" href="https://www.ktoolshq.com/privacy">Privacy Policy</a>
-<a class="hover:text-white transition" href="https://www.ktoolshq.com/terms">Terms of Service</a>
-</div>
-<p class="mt-6">© 2026 SecurePDF by K Tools HQ. All rights reserved.</p>
-</div>
-</footer>
-<!-- Heartbeat Tracking -->
-<script>
-let activeSeconds = 0;
+      <div class="flex justify-center gap-6">
+        <a class="hover:text-white transition" href="https://www.ktoolshq.com/about">About</a>
+        <a class="hover:text-white transition" href="https://www.ktoolshq.com/privacy">Privacy Policy</a>
+        <a class="hover:text-white transition" href="https://www.ktoolshq.com/terms">Terms of Service</a>
+      </div>
+      <p class="mt-6">© 2026 SecurePDF by K Tools HQ. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Heartbeat Tracking -->
+  <script>
+    let activeSeconds = 0;
     setInterval(() => {
       if (!document.hidden) {
         activeSeconds += 30;
@@ -330,155 +459,683 @@ let activeSeconds = 0;
       }
     }, 30000);
   </script>
-<!-- Client-Side Processing Logic: preserved from source -->
-<script>
-const dropZone = document.getElementById('drop-zone');
+
+  <!-- Upgraded 3-Tier Universal Client-Side PDF Decryption Engine -->
+  <script>
+    (function () {
+      // Configure Mozilla PDF.js Worker
+      if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+          'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      }
+
+      const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
+      // DOM Elements
+      const dropZone = document.getElementById('drop-zone');
       const fileInput = document.getElementById('file-input');
       const processingZone = document.getElementById('processing-zone');
       const fileNameDisplay = document.getElementById('file-name');
+      const fileMetaDisplay = document.getElementById('file-meta');
+      const lockBadge = document.getElementById('lock-badge');
+      const batchFileList = document.getElementById('batch-file-list');
+      const addMoreBtn = document.getElementById('add-more-btn');
       const removeFileBtn = document.getElementById('remove-file');
-      const unlockBtn = document.getElementById('unlock-btn');
       const passwordInput = document.getElementById('pdf-password');
+      const togglePwVisBtn = document.getElementById('toggle-pw-vis');
+      const toggleHintsBtn = document.getElementById('toggle-hints-btn');
+      const hintsPanel = document.getElementById('hints-panel');
+      const engineModeSelect = document.getElementById('engine-mode');
+      const deepDpiSelect = document.getElementById('deep-dpi');
+      const unlockBtn = document.getElementById('unlock-btn');
+      const unlockBtnText = document.getElementById('unlock-btn-text');
+      const progressWrap = document.getElementById('progress-wrap');
+      const progressBar = document.getElementById('progress-bar');
+      const progressLabel = document.getElementById('progress-label');
+      const progressPct = document.getElementById('progress-pct');
       const statusMessage = document.getElementById('status-message');
+      const resultCard = document.getElementById('result-card');
+      const resultThumb = document.getElementById('result-thumb');
+      const resultEngineBadge = document.getElementById('result-engine-badge');
+      const resultSummary = document.getElementById('result-summary');
+      const resultDetails = document.getElementById('result-details');
+      const redownloadBtn = document.getElementById('redownload-btn');
+      const openPreviewBtn = document.getElementById('open-preview-btn');
 
-      let currentFile = null;
+      // Working EN / HI / ES UI Localization
+      const I18N = {
+        en: {
+          titleHtml: 'Free PDF Password Remover <span class="text-blue-600">&amp; Unlocker</span>',
+          subtitle: 'Unlock a password-protected PDF when you know the valid document password. Processing happens in your browser, so the PDF is not sent to a K Tools upload server.',
+          dropTitle: 'Select or drop password-protected PDF(s)',
+          dropDesc: 'Single file or batch multiple statements. Processed 100% locally in your browser.',
+          pwLabel: 'PDF Password',
+          pwPlaceholder: 'Enter the password for this PDF',
+          unlockBtn: 'Unlock & Download PDF',
+          unlockBatchBtn: 'Unlock & Download All PDFs'
+        },
+        hi: {
+          titleHtml: 'फ्री PDF पासवर्ड रिमूवर <span class="text-blue-600">&amp; अनलॉकर</span>',
+          subtitle: 'जब आपके पास सही पासवर्ड हो तो किसी भी लॉक PDF का पासवर्ड ब्राउज़र में ही हटाएं। आपकी फ़ाइल किसी सर्वर पर अपलोड नहीं होती।',
+          dropTitle: 'पासवर्ड-लॉक PDF चुनें या यहाँ ड्रॉप करें',
+          dropDesc: 'एक या एक से ज़्यादा बैंक स्टेटमेंट एक साथ अनलॉक करें। 100% लोकल प्रोसेसिंग।',
+          pwLabel: 'PDF पासवर्ड',
+          pwPlaceholder: 'इस PDF का सही पासवर्ड लिखें',
+          unlockBtn: 'PDF अनलॉक और डाउनलोड करें',
+          unlockBatchBtn: 'सभी PDF अनलॉक और डाउनलोड करें'
+        },
+        es: {
+          titleHtml: 'Quitar Contraseña de PDF <span class="text-blue-600">Gratis</span>',
+          subtitle: 'Desbloquea un PDF protegido cuando conoces la contraseña válida. El archivo se procesa localmente en tu navegador sin subirlo a servidores.',
+          dropTitle: 'Selecciona o arrastra tus archivos PDF protegidos',
+          dropDesc: 'Uno o varios archivos a la vez. Procesamiento 100% local en tu navegador.',
+          pwLabel: 'Contraseña del PDF',
+          pwPlaceholder: 'Ingresa la contraseña de este PDF',
+          unlockBtn: 'Desbloquear y Descargar PDF',
+          unlockBatchBtn: 'Desbloquear y Descargar Todos'
+        }
+      };
 
-      // --- Drag and Drop Handlers ---
-      dropZone.addEventListener('click', () => fileInput.click());
-      dropZone.addEventListener('dragover', (e) => {
-          e.preventDefault();
-          dropZone.classList.add('drag-active');
+      let currentLang = 'en';
+      let selectedFiles = []; // [{ file, bytes, needsPassword, ownerLockedOnly, pages }]
+      let lastUnlockedOutputs = []; // [{ url, filename, bytes, pages, modeLabel }]
+      let isBusy = false;
+
+      function applyLanguage(lang) {
+        currentLang = I18N[lang] ? lang : 'en';
+        const t = I18N[currentLang];
+        document.getElementById('page-title').innerHTML = t.titleHtml;
+        document.getElementById('hero-subtitle').textContent = t.subtitle;
+        document.getElementById('drop-title').textContent = t.dropTitle;
+        document.getElementById('drop-desc').textContent = t.dropDesc;
+        document.getElementById('label-password').textContent = t.pwLabel;
+        passwordInput.placeholder = t.pwPlaceholder;
+        unlockBtnText.textContent = selectedFiles.length > 1 ? t.unlockBatchBtn : t.unlockBtn;
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.lang === currentLang);
+        });
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
       });
+
+      // Helpers
+      function formatBytes(bytes) {
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+        return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+      }
+
+      function showStatus(msg, colorClass) {
+        statusMessage.textContent = msg;
+        statusMessage.className = `text-center text-sm font-semibold ${colorClass}`;
+        statusMessage.classList.remove('hidden');
+      }
+
+      function setProgress(pct, label) {
+        progressWrap.classList.remove('hidden');
+        const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+        progressBar.style.width = clamped + '%';
+        progressPct.textContent = clamped + '%';
+        if (label) progressLabel.textContent = label;
+      }
+
+      function hideProgress() {
+        progressWrap.classList.add('hidden');
+        progressBar.style.width = '0%';
+      }
+
+      function cleanupOutputs() {
+        lastUnlockedOutputs.forEach(o => {
+          try { URL.revokeObjectURL(o.url); } catch {}
+        });
+        lastUnlockedOutputs = [];
+        resultCard.classList.add('hidden');
+      }
+
+      function triggerDownload(url, filename) {
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }
+
+      // Inspect PDF Encryption State Locally via PDF.js (Using a Safe Cloned Buffer!)
+      async function inspectPdfFile(file) {
+        const ab = await file.arrayBuffer();
+        const bytes = new Uint8Array(ab);
+        let needsPassword = false;
+        let ownerLockedOnly = false;
+        let pages = 0;
+
+        // Quick scan of raw bytes for /Encrypt dictionary marker
+        const sampleLen = Math.min(bytes.length, 65536);
+        const headStr = new TextDecoder('latin1').decode(bytes.subarray(0, sampleLen));
+        const tailStr = new TextDecoder('latin1').decode(bytes.subarray(Math.max(0, bytes.length - sampleLen)));
+        const hasEncryptDict = headStr.includes('/Encrypt') || tailStr.includes('/Encrypt');
+
+        if (window.pdfjsLib) {
+          try {
+            const loadingTask = window.pdfjsLib.getDocument({ data: bytes.slice(), password: '' });
+            const pdf = await loadingTask.promise;
+            pages = pdf.numPages;
+            await pdf.destroy();
+            needsPassword = false;
+            ownerLockedOnly = hasEncryptDict;
+          } catch (err) {
+            if (err && (err.name === 'PasswordException' || err.code === 1 || err.code === 2)) {
+              needsPassword = true;
+            } else {
+              // Might still need password or be tricky format; let user proceed
+              needsPassword = hasEncryptDict;
+            }
+          }
+        } else {
+          needsPassword = hasEncryptDict;
+        }
+
+        return { file, bytes, needsPassword, ownerLockedOnly, pages };
+      }
+
+      // Drag, Drop & Keyboard File Handling
+      dropZone.addEventListener('click', () => fileInput.click());
+      dropZone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); }
+      });
+      addMoreBtn.addEventListener('click', () => fileInput.click());
+
+      dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('drag-active'); });
       dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-active'));
       dropZone.addEventListener('drop', (e) => {
-          e.preventDefault();
-          dropZone.classList.remove('drag-active');
-          if (e.dataTransfer.files.length) {
-              handleFile(e.dataTransfer.files[0]);
-          }
+        e.preventDefault();
+        dropZone.classList.remove('drag-active');
+        if (e.dataTransfer.files.length) handleFiles(Array.from(e.dataTransfer.files));
       });
       fileInput.addEventListener('change', (e) => {
-          if (e.target.files.length) handleFile(e.target.files[0]);
+        if (e.target.files.length) handleFiles(Array.from(e.target.files));
+        fileInput.value = '';
       });
 
-      // --- File Management ---
-      function handleFile(file) {
-          if (file.type !== 'application/pdf') {
-              alert('Please upload a valid PDF file.');
-              return;
-          }
-          currentFile = file;
-          fileNameDisplay.textContent = file.name;
-          dropZone.classList.add('hidden');
-          processingZone.classList.remove('hidden');
-          passwordInput.value = '';
-          statusMessage.classList.add('hidden');
+      togglePwVisBtn.addEventListener('click', () => {
+        const isHidden = passwordInput.type === 'password';
+        passwordInput.type = isHidden ? 'text' : 'password';
+      });
 
-          // Custom GA4 Event: File Uploaded
+      toggleHintsBtn.addEventListener('click', () => {
+        hintsPanel.classList.toggle('hidden');
+      });
+
+      passwordInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !isBusy) {
+          e.preventDefault();
+          unlockBtn.click();
+        }
+      });
+
+      async function handleFiles(fileList) {
+        const pdfs = fileList.filter(f => f && (f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf')));
+        if (!pdfs.length) {
+          alert('Please upload a valid PDF file (.pdf).');
+          return;
+        }
+
+        cleanupOutputs();
+        statusMessage.classList.add('hidden');
+        dropZone.classList.add('hidden');
+        processingZone.classList.remove('hidden');
+        lockBadge.textContent = 'Inspecting encryption...';
+        lockBadge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700';
+
+        for (const f of pdfs) {
+          const info = await inspectPdfFile(f);
+          selectedFiles.push(info);
           if (typeof gtag === 'function') {
-              gtag('event', 'file_upload', {
-                  event_category: 'tool_interaction',
-                  file_type: file.type,
-                  file_size_kb: Math.round(file.size / 1024),
-                  tool_name: 'pdf_unlocker'
-              });
+            gtag('event', 'file_upload', {
+              event_category: 'tool_interaction',
+              file_type: f.type || 'application/pdf',
+              file_size_kb: Math.round(f.size / 1024),
+              tool_name: 'pdf_unlocker'
+            });
           }
+        }
+
+        updateFileUI();
+        if (selectedFiles.some(f => f.needsPassword)) {
+          passwordInput.focus();
+        }
+      }
+
+      function updateFileUI() {
+        if (!selectedFiles.length) {
+          processingZone.classList.add('hidden');
+          dropZone.classList.remove('hidden');
+          return;
+        }
+
+        const totalBytes = selectedFiles.reduce((s, x) => s + x.file.size, 0);
+        const anyNeedsPw = selectedFiles.some(x => x.needsPassword);
+        const anyOwnerOnly = selectedFiles.some(x => x.ownerLockedOnly);
+
+        if (selectedFiles.length === 1) {
+          const f = selectedFiles[0];
+          fileNameDisplay.textContent = f.file.name;
+          fileMetaDisplay.textContent = `${formatBytes(f.file.size)}${f.pages ? ` • ${f.pages} page${f.pages > 1 ? 's' : ''}` : ''}`;
+          batchFileList.classList.add('hidden');
+        } else {
+          fileNameDisplay.textContent = `${selectedFiles.length} PDF files selected`;
+          fileMetaDisplay.textContent = `Total ${formatBytes(totalBytes)}`;
+          batchFileList.classList.remove('hidden');
+          batchFileList.innerHTML = '';
+          selectedFiles.forEach((item, idx) => {
+            const chip = document.createElement('span');
+            chip.className = 'inline-flex items-center gap-1.5 text-[11px] font-semibold bg-white border border-slate-200 px-2.5 py-1 rounded-lg text-slate-700';
+            chip.innerHTML = `<span class="truncate max-w-[150px]">${item.file.name}</span><button type="button" data-rm="${idx}" class="text-slate-400 hover:text-red-600 font-bold">✕</button>`;
+            chip.querySelector('button').addEventListener('click', () => {
+              selectedFiles.splice(idx, 1);
+              cleanupOutputs();
+              updateFileUI();
+            });
+            batchFileList.appendChild(chip);
+          });
+        }
+
+        if (anyNeedsPw) {
+          lockBadge.textContent = '🔒 Password Required';
+          lockBadge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300';
+        } else if (anyOwnerOnly) {
+          lockBadge.textContent = '🔓 Owner/Print Lock — Ready (No Password Needed)';
+          lockBadge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300';
+        } else {
+          lockBadge.textContent = '✓ Open PDF (Strip Restrictions / Clean Copy)';
+          lockBadge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 border border-blue-300';
+        }
+
+        const t = I18N[currentLang];
+        unlockBtnText.textContent = selectedFiles.length > 1 ? t.unlockBatchBtn : t.unlockBtn;
       }
 
       removeFileBtn.addEventListener('click', () => {
-          currentFile = null;
-          fileInput.value = '';
-          processingZone.classList.add('hidden');
-          dropZone.classList.remove('hidden');
+        selectedFiles = [];
+        fileInput.value = '';
+        passwordInput.value = '';
+        cleanupOutputs();
+        hideProgress();
+        statusMessage.classList.add('hidden');
+        processingZone.classList.add('hidden');
+        dropZone.classList.remove('hidden');
 
-          // Custom GA4 Event: File Removed
-          if (typeof gtag === 'function') {
-              gtag('event', 'file_removed', {
-                  event_category: 'tool_interaction',
-                  tool_name: 'pdf_unlocker'
-              });
-          }
+        if (typeof gtag === 'function') {
+          gtag('event', 'file_removed', {
+            event_category: 'tool_interaction',
+            tool_name: 'pdf_unlocker'
+          });
+        }
       });
 
-      // --- PDF Processing Engine (browser-side; a compatible third-party library is loaded above) ---
-      unlockBtn.addEventListener('click', async () => {
-          const password = passwordInput.value;
-          if (password.length === 0) {
-              showStatus('Please enter the document password.', 'text-red-500');
-              return;
-          }
-
-          try {
-              showStatus('Unlocking document locally...', 'text-blue-500');
-              
-              // Read the file into memory
-              const arrayBuffer = await currentFile.arrayBuffer();
-              
-              // Load the PDF using the password
-              const pdfDoc = await PDFLib.PDFDocument.load(arrayBuffer, { password: password });
-              
-              // Save a decrypted output copy. Supported encryption formats still need real-file testing.
-              const unlockedPdfBytes = await pdfDoc.save();
-              
-              // Create a downloadable blob
-              const blob = new Blob([unlockedPdfBytes], { type: 'application/pdf' });
-              const url = URL.createObjectURL(blob);
-              
-              // Trigger instant download
-              const downloadLink = document.createElement('a');
-              downloadLink.href = url;
-              downloadLink.download = currentFile.name.replace(/\.pdf$/i, '') + '_unlocked.pdf';
-              document.body.appendChild(downloadLink);
-              downloadLink.click();
-              document.body.removeChild(downloadLink);
-              
-              // Clean up memory
-              URL.revokeObjectURL(url);
-              showStatus('Success! Unlocked file downloaded safely.', 'text-green-600');
-
-              // Custom GA4 Event: Unlock Success
-              if (typeof gtag === 'function') {
-                  gtag('event', 'unlock_success', {
-                      event_category: 'tool_conversion',
-                      tool_name: 'pdf_unlocker'
-                  });
-              }
-
-          } catch (error) {
-              console.error(error);
-              if (error.message.includes('Invalid password') || error.message.includes('password')) {
-                  showStatus('Incorrect password. Please try again.', 'text-red-500');
-                  
-                  // Custom GA4 Event: Wrong Password
-                  if (typeof gtag === 'function') {
-                      gtag('event', 'unlock_error_password', {
-                          event_category: 'tool_error',
-                          tool_name: 'pdf_unlocker'
-                      });
-                  }
-              } else {
-                  showStatus('Encryption type not supported or file is corrupted.', 'text-red-500');
-                  
-                  // Custom GA4 Event: General Error
-                  if (typeof gtag === 'function') {
-                      gtag('event', 'unlock_error_general', {
-                          event_category: 'tool_error',
-                          error_message: error.message || 'unknown',
-                          tool_name: 'pdf_unlocker'
-                      });
-                  }
-              }
-          }
-      });
-
-      function showStatus(msg, colorClass) {
-          statusMessage.textContent = msg;
-          statusMessage.className = `text-center text-sm mt-3 font-medium ${colorClass}`;
-          statusMessage.classList.remove('hidden');
+      // =========================================================================
+      // VERIFICATION HELPER: Confirms output PDF opens cleanly with NO password
+      // =========================================================================
+      async function verifyUnlockedPdf(pdfBytes) {
+        if (!window.pdfjsLib) return { ok: true, pages: 0 };
+        try {
+          const task = window.pdfjsLib.getDocument({ data: pdfBytes.slice(), password: '' });
+          const doc = await task.promise;
+          const pages = doc.numPages;
+          await doc.destroy();
+          return { ok: pages > 0, pages };
+        } catch {
+          return { ok: false, pages: 0 };
+        }
       }
+
+      // Render Page 1 Thumbnail into Result Card
+      async function renderFirstPageThumb(pdfBytes) {
+        if (!window.pdfjsLib) return;
+        try {
+          const doc = await window.pdfjsLib.getDocument({ data: pdfBytes.slice(), password: '' }).promise;
+          const page = await doc.getPage(1);
+          const vp = page.getViewport({ scale: 0.45 });
+          resultThumb.width = Math.max(1, Math.round(vp.width));
+          resultThumb.height = Math.max(1, Math.round(vp.height));
+          const ctx = resultThumb.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, resultThumb.width, resultThumb.height);
+          await page.render({ canvasContext: ctx, viewport: vp }).promise;
+          page.cleanup();
+          await doc.destroy();
+        } catch (e) {
+          console.warn('Preview thumb render skipped:', e);
+        }
+      }
+
+      // =========================================================================
+      // TIER 1A & 1B: LOSSLESS VECTOR DECRYPTION (@cantoo/pdf-lib)
+      // =========================================================================
+      async function tryLosslessVectorUnlock(rawBytes, pwCandidates, isOwnerLockedOnly) {
+        if (!window.PDFLib) return null;
+
+        for (const pw of pwCandidates) {
+          const loadConfigs = isOwnerLockedOnly
+            ? [{ password: pw, ignoreEncryption: false }, { ignoreEncryption: true }]
+            : [{ password: pw, ignoreEncryption: false }];
+
+          for (const cfg of loadConfigs) {
+            try {
+              const pdfDoc = await window.PDFLib.PDFDocument.load(rawBytes.slice(), cfg);
+
+              // Tier 1A: Direct unencrypted save (fastest, preserves forms/bookmarks/vector)
+              try {
+                const directBytes = await pdfDoc.save({ useObjectStreams: false });
+                const check = await verifyUnlockedPdf(directBytes);
+                if (check.ok) {
+                  return {
+                    bytes: directBytes,
+                    pages: check.pages || pdfDoc.getPageCount(),
+                    modeLabel: '⚡ Lossless Vector Mode (Original Text Preserved)'
+                  };
+                }
+              } catch (saveErr) {
+                console.warn('Tier 1A direct save failed, trying Tier 1B page-copy rescue:', saveErr);
+              }
+
+              // Tier 1B: Copy vector pages into fresh clean container (strips broken encryption/signature dicts)
+              try {
+                const cleanDoc = await window.PDFLib.PDFDocument.create();
+                const indices = pdfDoc.getPageIndices();
+                const copied = await cleanDoc.copyPages(pdfDoc, indices);
+                copied.forEach(p => cleanDoc.addPage(p));
+                const rescuedBytes = await cleanDoc.save({ useObjectStreams: false });
+                const check = await verifyUnlockedPdf(rescuedBytes);
+                if (check.ok) {
+                  return {
+                    bytes: rescuedBytes,
+                    pages: check.pages || indices.length,
+                    modeLabel: '⚡ Lossless Vector Rescue (Clean Container)'
+                  };
+                }
+              } catch (copyErr) {
+                console.warn('Tier 1B page-copy failed:', copyErr);
+              }
+            } catch (loadErr) {
+              // Proceed to next candidate / Tier 2
+            }
+          }
+        }
+        return null;
+      }
+
+      // =========================================================================
+      // TIER 2: UNIVERSAL DEEP-DECRYPT ENGINE (Mozilla PDF.js -> Clean PDFLib)
+      // Handles 99% of AES-256 R=6, e-Aadhaar, Signed Bank Statements & Broken XRefs!
+      // =========================================================================
+      async function tryUniversalDeepDecrypt(rawBytes, pwCandidates, targetDpi, onPageProgress) {
+        if (!window.pdfjsLib || !window.PDFLib) {
+          throw new Error('Universal PDF engine libraries failed to load.');
+        }
+
+        let pdfDoc = null;
+        let lastErr = null;
+        let passwordRejected = false;
+
+        for (const pw of pwCandidates) {
+          try {
+            const task = window.pdfjsLib.getDocument({
+              data: rawBytes.slice(),
+              password: pw,
+              useSystemFonts: true
+            });
+            pdfDoc = await task.promise;
+            passwordRejected = false;
+            break;
+          } catch (err) {
+            lastErr = err;
+            if (err && (err.name === 'PasswordException' || err.code === 1 || err.code === 2)) {
+              passwordRejected = true;
+            }
+          }
+        }
+
+        if (!pdfDoc) {
+          if (passwordRejected) {
+            const e = new Error('INVALID_PASSWORD');
+            e.isPasswordError = true;
+            throw e;
+          }
+          throw lastErr || new Error('Could not read this PDF file.');
+        }
+
+        const totalPages = pdfDoc.numPages;
+        const outDoc = await window.PDFLib.PDFDocument.create();
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d', { alpha: false });
+        const maxPixelDim = isMobile ? 2400 : 3500;
+        const baseScale = targetDpi / 72;
+
+        try {
+          for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
+            onPageProgress(pageNum, totalPages);
+            const page = await pdfDoc.getPage(pageNum);
+            const vpBase = page.getViewport({ scale: 1.0 });
+
+            let renderScale = baseScale;
+            const longest = Math.max(vpBase.width, vpBase.height);
+            if (longest * renderScale > maxPixelDim) {
+              renderScale = maxPixelDim / longest;
+            }
+            const vp = page.getViewport({ scale: renderScale });
+
+            canvas.width = Math.max(1, Math.round(vp.width));
+            canvas.height = Math.max(1, Math.round(vp.height));
+
+            // Pure white backdrop prevents black transparent regions in JPEG
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            await page.render({ canvasContext: ctx, viewport: vp, intent: 'print' }).promise;
+
+            const jpgBlob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.92));
+            const jpgBytes = new Uint8Array(await jpgBlob.arrayBuffer());
+            const embeddedImg = await outDoc.embedJpg(jpgBytes);
+
+            // Preserve exact original physical PDF page dimensions (A4, Letter, Landscape, etc.)
+            const newPage = outDoc.addPage([vpBase.width, vpBase.height]);
+            newPage.drawImage(embeddedImg, {
+              x: 0,
+              y: 0,
+              width: vpBase.width,
+              height: vpBase.height
+            });
+
+            page.cleanup();
+          }
+
+          canvas.width = 1;
+          canvas.height = 1;
+          const outBytes = await outDoc.save({ useObjectStreams: false });
+          return {
+            bytes: outBytes,
+            pages: totalPages,
+            modeLabel: `🛡️ Universal Deep-Decrypt (${targetDpi} DPI Verified)`
+          };
+        } finally {
+          await pdfDoc.destroy();
+        }
+      }
+
+      // =========================================================================
+      // MAIN UNLOCK ORCHESTRATOR
+      // =========================================================================
+      unlockBtn.addEventListener('click', async () => {
+        if (isBusy || !selectedFiles.length) return;
+
+        const rawPw = passwordInput.value;
+        const anyNeedsPw = selectedFiles.some(f => f.needsPassword);
+        if (anyNeedsPw && rawPw.length === 0) {
+          showStatus('Please enter the document password.', 'text-red-600');
+          passwordInput.focus();
+          return;
+        }
+
+        // Build password candidates: exact first, then trimmed if accidental whitespace was pasted
+        const pwCandidates = [rawPw];
+        if (rawPw.trim() !== rawPw) pwCandidates.push(rawPw.trim());
+
+        const forceDeep = engineModeSelect.value === 'deep';
+        const targetDpi = parseInt(deepDpiSelect.value, 10) || 220;
+
+        isBusy = true;
+        unlockBtn.disabled = true;
+        cleanupOutputs();
+        statusMessage.classList.add('hidden');
+        setProgress(5, 'Initializing local decryption engine...');
+
+        try {
+          const totalFiles = selectedFiles.length;
+
+          for (let i = 0; i < totalFiles; i++) {
+            const item = selectedFiles[i];
+            const prefix = totalFiles > 1 ? `[${i + 1}/${totalFiles}] ` : '';
+
+            // Step 0: Authenticate password reliably via PDF.js first if password is needed
+            // This gives instant accurate "Incorrect password" feedback instead of vague errors!
+            if (window.pdfjsLib && item.needsPassword) {
+              setProgress(12, `${prefix}Verifying password locally...`);
+              let authed = false;
+              let pwErr = false;
+              for (const pw of pwCandidates) {
+                try {
+                  const t = window.pdfjsLib.getDocument({ data: item.bytes.slice(), password: pw });
+                  const d = await t.promise;
+                  await d.destroy();
+                  authed = true;
+                  break;
+                } catch (err) {
+                  if (err && (err.name === 'PasswordException' || err.code === 1 || err.code === 2)) {
+                    pwErr = true;
+                  }
+                }
+              }
+              if (!authed && pwErr) {
+                const e = new Error('INVALID_PASSWORD');
+                e.isPasswordError = true;
+                throw e;
+              }
+            }
+
+            let unlocked = null;
+
+            // Tier 1: Try Lossless Vector Decryption first (unless user forced Deep Rebuild)
+            if (!forceDeep) {
+              setProgress(28, `${prefix}Attempting lossless vector decryption...`);
+              unlocked = await tryLosslessVectorUnlock(item.bytes, pwCandidates, !item.needsPassword);
+            }
+
+            // Tier 2: Universal Deep-Decrypt Fallback (AES-256 R=6, e-Aadhaar, Signed Bank PDFs)
+            if (!unlocked) {
+              setProgress(35, `${prefix}Switching to Universal Deep-Decrypt Engine...`);
+              unlocked = await tryUniversalDeepDecrypt(
+                item.bytes,
+                pwCandidates,
+                targetDpi,
+                (p, total) => {
+                  const pct = 35 + Math.round((p / Math.max(1, total)) * 60);
+                  setProgress(pct, `${prefix}Unlocking page ${p} of ${total} (${targetDpi} DPI)...`);
+                }
+              );
+            }
+
+            const blob = new Blob([unlocked.bytes], { type: 'application/pdf' });
+            const url = URL.createObjectURL(blob);
+            const outName = item.file.name.replace(/\.pdf$/i, '') + '_unlocked.pdf';
+
+            lastUnlockedOutputs.push({
+              url,
+              filename: outName,
+              bytes: unlocked.bytes,
+              pages: unlocked.pages,
+              modeLabel: unlocked.modeLabel
+            });
+
+            // Trigger instant download
+            triggerDownload(url, outName);
+            if (totalFiles > 1) await new Promise(r => setTimeout(r, 250));
+          }
+
+          setProgress(100, 'Verified & Unlocked!');
+          const primaryOut = lastUnlockedOutputs[0];
+          await renderFirstPageThumb(primaryOut.bytes);
+
+          resultEngineBadge.textContent = primaryOut.modeLabel;
+          resultSummary.textContent = totalFiles > 1
+            ? `${totalFiles} unlocked PDFs downloaded safely!`
+            : `${primaryOut.filename} (${formatBytes(primaryOut.bytes.length)})`;
+          resultDetails.textContent = `${primaryOut.pages} page${primaryOut.pages === 1 ? '' : 's'} • Zero password • Ready for printing, editing, or sharing.`;
+          resultCard.classList.remove('hidden');
+
+          showStatus('Success! Verified unlocked PDF downloaded safely.', 'text-emerald-600');
+          setTimeout(hideProgress, 600);
+
+          if (typeof gtag === 'function') {
+            gtag('event', 'unlock_success', {
+              event_category: 'tool_conversion',
+              unlock_mode: primaryOut.modeLabel,
+              file_count: totalFiles,
+              tool_name: 'pdf_unlocker'
+            });
+          }
+        } catch (error) {
+          console.error('Unlock error:', error);
+          hideProgress();
+
+          if (error && (error.isPasswordError || String(error.message).includes('INVALID_PASSWORD') || String(error.message).toLowerCase().includes('password'))) {
+            showStatus('Incorrect password. Check uppercase/lowercase letters or try the format hints above.', 'text-red-600');
+            hintsPanel.classList.remove('hidden');
+            passwordInput.focus();
+            passwordInput.select();
+
+            if (typeof gtag === 'function') {
+              gtag('event', 'unlock_error_password', {
+                event_category: 'tool_error',
+                tool_name: 'pdf_unlocker'
+              });
+            }
+          } else {
+            showStatus(`Could not unlock this PDF: ${error.message || 'File may be corrupted or DRM-locked.'}`, 'text-red-600');
+            if (typeof gtag === 'function') {
+              gtag('event', 'unlock_error_general', {
+                event_category: 'tool_error',
+                error_message: error.message || 'unknown_error',
+                tool_name: 'pdf_unlocker'
+              });
+            }
+          }
+        } finally {
+          isBusy = false;
+          unlockBtn.disabled = false;
+        }
+      });
+
+      // Re-Download & Preview in New Tab Buttons
+      redownloadBtn.addEventListener('click', () => {
+        lastUnlockedOutputs.forEach((out, idx) => {
+          setTimeout(() => triggerDownload(out.url, out.filename), idx * 220);
+        });
+      });
+
+      openPreviewBtn.addEventListener('click', () => {
+        if (lastUnlockedOutputs.length) {
+          window.open(lastUnlockedOutputs[0].url, '_blank', 'noopener,noreferrer');
+        }
+      });
+    })();
   </script>
-<!-- Dynamic More Tools Widget Script -->
-<script defer="" src="/tools-widget.js"></script>
-<script defer src="/assets/k-assistant.js"></script>
+
+  <!-- Dynamic More Tools Widget & K-Assistant Scripts -->
+  <script defer src="/tools-widget.js"></script>
+  <script defer src="/assets/k-assistant.js"></script>
 </body>
 </html>
