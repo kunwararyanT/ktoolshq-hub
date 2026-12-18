@@ -1,287 +1,575 @@
 <!DOCTYPE html>
-
 <html class="dark" lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<!-- SEO & Social Metadata -->
-<title>Free AI Background Remover | Transparent PNG Tool | EraseCraft</title>
-<meta content="Remove image backgrounds in your browser and download transparent PNGs. EraseCraft uses in-browser AI processing without sending your image to KTools servers." name="description"/>
-<meta content="index, follow" name="robots"/>
-<link href="https://www.ktoolshq.com/ai-background-remover" rel="canonical"/>
-<meta content="K Tools HQ" name="author"/>
-<meta content="#09090b" name="theme-color"/>
-<meta content="website" property="og:type"/>
-<meta content="https://www.ktoolshq.com/ai-background-remover" property="og:url"/>
-<meta content="Free AI Background Remover | EraseCraft" property="og:title"/>
-<meta content="Remove image backgrounds in your browser and download a transparent PNG." property="og:description"/>
-<meta content="K Tools HQ" property="og:site_name"/>
-<meta content="summary" name="twitter:card"/>
-<meta content="Free AI Background Remover | EraseCraft" name="twitter:title"/>
-<meta content="Remove image backgrounds in your browser and download a transparent PNG." name="twitter:description"/>
-<link href="https://esm.sh" rel="preconnect"/>
-<link href="https://staticimgly.com" rel="preconnect"/>
-<!-- Google tag (gtag.js) -->
-<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-B8VMVB3VEP"></script>
-<script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO & Social Metadata -->
+  <title>Free AI Background Remover | Transparent PNG &amp; Cutout Studio | EraseCraft</title>
+  <meta name="description" content="Remove image backgrounds locally in your browser with open-source WebGPU AI (RMBG-1.4 &amp; MODNet). Touch up edges, add YouTube sticker outlines, shadows, or custom backgrounds, batch process, and download PNG, WebP, or JPG with zero server uploads." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://www.ktoolshq.com/ai-background-remover" />
+  <meta name="author" content="K Tools HQ" />
+  <meta name="theme-color" content="#09090b" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.ktoolshq.com/ai-background-remover" />
+  <meta property="og:title" content="Free AI Background Remover &amp; Cutout Studio | EraseCraft" />
+  <meta property="og:description" content="Remove image backgrounds locally with WebGPU AI, refine edges with a touch-up brush, add thumbnail outlines or custom backgrounds, and download HD PNG/WebP/JPG." />
+  <meta property="og:site_name" content="K Tools HQ" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Free AI Background Remover &amp; Cutout Studio | EraseCraft" />
+  <meta name="twitter:description" content="100% browser-based AI background remover with RMBG-1.4, MODNet, touch-up brush, sticker outlines, and batch cutouts." />
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://huggingface.co" />
+  <link rel="preconnect" href="https://esm.sh" />
+  <link rel="preconnect" href="https://staticimgly.com" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B8VMVB3VEP"></script>
+  <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-B8VMVB3VEP');
   </script>
-<!-- Google AdSense Tag -->
-<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2943193093838118"></script>
-<!-- Tailwind CSS -->
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
+
+  <!-- Google AdSense Tag -->
+  <script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2943193093838118"></script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
-          colors: { 
+          colors: {
             brand: { primary: '#6366f1', secondary: '#8b5cf6', accent: '#4f46e5' }
           }
         }
       }
     }
   </script>
-<style>
+
+  <style>
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #09090b; }
+    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+
     body { background-color: #09090b; color: #f4f4f5; }
+
     .checkerboard-bg {
-        background-color: #18181b;
-        background-image: 
-            linear-gradient(45deg, #27272a 25%, transparent 25%), 
-            linear-gradient(135deg, #27272a 25%, transparent 25%),
-            linear-gradient(45deg, transparent 75%, #27272a 75%),
-            linear-gradient(135deg, transparent 75%, #27272a 75%);
-        background-size: 20px 20px;
-        background-position: 0 0, 10px 0, 10px -10px, 0px 10px;
+      background-color: #18181b;
+      background-image:
+        linear-gradient(45deg, #27272a 25%, transparent 25%),
+        linear-gradient(135deg, #27272a 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #27272a 75%),
+        linear-gradient(135deg, transparent 75%, #27272a 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 10px 0, 10px -10px, 0px 10px;
     }
-    .dragover { border-color: #6366f1 !important; background-color: rgba(99,102,241,0.1) !important; }
+
+    .dragover {
+      border-color: #6366f1 !important;
+      background-color: rgba(99, 102, 241, 0.12) !important;
+    }
+
+    #canvasStage {
+      touch-action: none;
+    }
+
+    #brushCursor {
+      position: fixed;
+      pointer-events: none;
+      border-radius: 9999px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.85);
+      transform: translate(-50%, -50%);
+      z-index: 80;
+      display: none;
+    }
   </style>
-<!-- Software application structured data -->
-<script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "EraseCraft Background Remover",
-    "url": "https://www.ktoolshq.com/ai-background-remover",
-    "description": "Browser-based AI background removal tool for creating transparent PNG images.",
-    "applicationCategory": "MultimediaApplication",
-    "applicationSubCategory": "Image Background Removal",
-    "operatingSystem": "Windows, macOS, Linux, Android, iOS",
-    "browserRequirements": "Requires a modern browser with JavaScript enabled.",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
+
+  <!-- SoftwareApplication + FAQ Structured Data -->
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "EraseCraft AI Background Remover",
+      "url": "https://www.ktoolshq.com/ai-background-remover",
+      "description": "Free browser-based AI background remover powered by open-source RMBG-1.4, MODNet, and ISNet models with WebGPU acceleration, touch-up brush, sticker outlines, custom backgrounds, and batch PNG/WebP/JPG export.",
+      "applicationCategory": "MultimediaApplication",
+      "applicationSubCategory": "Image Background Removal",
+      "operatingSystem": "Windows, macOS, Linux, Android, iOS",
+      "browserRequirements": "Requires a modern browser with JavaScript enabled.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Open-source BRIA RMBG-1.4, MODNet Portrait, and ISNet AI models",
+        "WebGPU GPU acceleration with automatic WASM CPU fallback",
+        "Interactive Erase and Restore touch-up brush with Undo",
+        "Before and After split comparison slider",
+        "YouTube thumbnail sticker outline and realistic drop shadow",
+        "Solid color, gradient, DSLR blur, and custom background replacement",
+        "Smart auto-crop to subject and batch multi-image processing",
+        "PNG, WebP, JPG download and Copy PNG to clipboard",
+        "100% browser-local processing with zero KTools server uploads"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "K Tools HQ",
+        "url": "https://www.ktoolshq.com/"
+      }
     },
-    "featureList": [
-      "AI image background removal",
-      "Transparent PNG export",
-      "JPG, PNG and WEBP input",
-      "Browser-based image processing",
-      "No KTools server upload required"
-    ],
-    "publisher": {
-      "@type": "Organization",
-      "name": "K Tools HQ",
-      "url": "https://www.ktoolshq.com/"
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@context": "https://schema.org",
+          "@type": "Question",
+          "name": "Does EraseCraft upload my image to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Your images are decoded, segmented, edited, and exported entirely inside your browser using WebGPU or WebAssembly. Only the open-source AI model weights are downloaded from public CDNs and cached locally."
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "Question",
+          "name": "Which AI model should I choose?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "RMBG-1.4 Pro delivers the sharpest cutouts for products, people, and complex edges. MODNet Portrait (~25 MB) is lightweight and fast for portraits and mobile devices. ISNet Classic is available as a reliable general-purpose engine."
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "Question",
+          "name": "Can I fix small mistakes around hair or product edges?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Switch to the Touch-Up & Edges tab to use the Erase or Restore brush directly on the image, undo strokes, soften edges with Feather, or remove background color halos using Edge Shrink."
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "Question",
+          "name": "Can I add a white background, thumbnail outline, or drop shadow?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Use the Background & FX tab to keep transparency, switch to pure white or studio gradients, blur the original background, upload a custom background, or add a YouTube-style sticker outline and soft shadow."
+          }
+        }
+      ]
     }
-  }
+  ]
   </script>
 </head>
 <body class="min-h-screen flex flex-col font-sans selection:bg-brand-primary selection:text-white">
-<!-- Header -->
-<header class="border-b border-zinc-800 bg-zinc-950/80 backdrop-blur sticky top-0 z-50">
-<div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-<a class="flex items-center gap-2 font-black text-xl tracking-tight no-underline hover:opacity-90 transition-opacity" href="https://www.ktoolshq.com" title="Back to K Tools HQ">
-        ✂️ Erase<span class="text-brand-primary drop-shadow-[0_0_8px_rgba(99,102,241,0.5)]">Craft</span>
-</a>
-<span class="text-xs font-bold px-3 py-1 rounded-full bg-brand-primary/10 text-brand-primary border border-brand-primary/30">
-        Browser-Based AI
-      </span>
-</div>
-</header>
-<!-- Workspace -->
-<main class="flex-1 max-w-6xl mx-auto w-full px-4 py-10 space-y-10">
-<!-- Hero Text -->
-<div class="text-center space-y-3">
-<h1 class="text-3xl md:text-5xl font-black tracking-tight text-white">
-        Local AI <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-secondary">Background Remover</span>
-</h1>
-<p class="text-zinc-400 max-w-2xl mx-auto text-sm md:text-base">
-        Remove backgrounds from JPG, PNG, and WEBP images in your browser. EraseCraft uses in-browser AI processing and lets you download the result as a transparent PNG.
-      </p>
-</div>
-<!-- The App Interface -->
-<div class="bg-zinc-900/50 border border-brand-primary/30 rounded-3xl p-6 md:p-8 shadow-[0_0_30px_rgba(99,102,241,0.05)]">
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-<!-- Controls Column -->
-<div class="lg:col-span-4 flex flex-col gap-6">
-<div class="bg-zinc-950 p-6 rounded-2xl border border-zinc-800 flex-1 flex flex-col">
-<h2 class="text-xs font-bold text-zinc-500 uppercase tracking-widest border-b border-zinc-800 pb-3 mb-5">Workspace</h2>
-<!-- Hidden File Input -->
-<input accept="image/png, image/jpeg, image/webp" class="hidden" id="fileInput" type="file"/>
-<!-- UI State 1: Upload (Dropzone) -->
-<div class="flex-1 flex flex-col items-center justify-center border-2 border-dashed border-zinc-700 hover:border-brand-primary rounded-xl p-8 text-center cursor-pointer transition-colors bg-zinc-900/50" id="ui-upload">
-<div class="text-4xl mb-3">☁️</div>
-<div class="text-sm font-bold text-white mb-1">Click or Drop Image</div>
-<div class="text-xs text-zinc-500">JPG, PNG, WEBP</div>
-</div>
-<!-- UI State 2: Processing -->
-<div class="hidden flex-1 flex flex-col justify-center space-y-4" id="ui-processing">
-<div class="flex justify-between text-xs font-bold">
-<span class="text-zinc-300" id="statusText">Initializing Engine...</span>
-<span class="text-brand-primary" id="progressText">0%</span>
-</div>
-<div class="w-full h-2 bg-zinc-800 rounded-full overflow-hidden">
-<div class="h-full bg-brand-primary w-0 transition-all duration-300" id="progressBar"></div>
-</div>
-<p class="text-[10px] text-zinc-500 text-center mt-2 leading-relaxed">
-                  First run requires downloading the AI model to your browser. Please do not close the tab.
-                </p>
-</div>
-<!-- UI State 3: Finished Actions -->
-<div class="hidden flex-1 flex flex-col justify-center space-y-3" id="ui-actions">
-<button class="w-full bg-brand-primary hover:bg-brand-accent text-white font-bold py-3.5 px-4 rounded-xl transition-all shadow-lg shadow-brand-primary/25" id="btnDownload">
-                    Download HD PNG
-                </button>
-<button class="w-full bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-700 font-bold py-3.5 px-4 rounded-xl transition-colors" id="btnReset">
-                    Process Another
-                </button>
-</div>
-</div>
-<!-- Vertical Ad Slot -->
 
-</div>
-<!-- Preview Column -->
-<div class="lg:col-span-8 bg-zinc-950 border border-zinc-800 rounded-2xl relative overflow-hidden flex items-center justify-center min-h-[400px] lg:min-h-[500px]">
-<!-- Checkerboard Background -->
-<div class="checkerboard-bg absolute inset-0 z-0"></div>
-<!-- Placeholder Text -->
-<div class="z-10 text-zinc-500 text-sm font-medium px-8 text-center" id="previewPlaceholder">
-                Your AI-processed image will appear here.
+  <!-- Floating Brush Cursor Ring -->
+  <div id="brushCursor"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[120] hidden bg-zinc-900 border border-emerald-500/40 text-emerald-300 text-xs font-bold px-4 py-3 rounded-xl shadow-2xl"></div>
+
+  <!-- Header -->
+  <header class="border-b border-zinc-800 bg-zinc-950/85 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+      <a class="flex items-center gap-2 font-black text-xl tracking-tight no-underline hover:opacity-90 transition-opacity" href="https://www.ktoolshq.com" title="Back to K Tools HQ">
+        ✂️ Erase<span class="text-brand-primary drop-shadow-[0_0_8px_rgba(99,102,241,0.5)]">Craft</span>
+      </a>
+      <div class="flex items-center gap-2">
+        <span id="hwBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700">
+          Checking GPU...
+        </span>
+        <span class="hidden sm:inline-block text-[11px] font-bold px-3 py-1 rounded-full bg-brand-primary/10 text-brand-primary border border-brand-primary/30">
+          100% Local • Unlimited
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-6xl mx-auto w-full px-4 py-8 space-y-8">
+    <!-- Hero Text -->
+    <div class="text-center space-y-3">
+      <h1 class="text-3xl md:text-5xl font-black tracking-tight text-white">
+        Local AI <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-secondary">Background Remover</span>
+      </h1>
+      <p class="text-zinc-400 max-w-2xl mx-auto text-sm md:text-base">
+        Cut out subjects with open-source WebGPU AI (RMBG-1.4 &amp; MODNet), refine edges with a touch-up brush, add thumbnail outlines or studio backgrounds, and export HD PNG, WebP, or JPG — zero uploads, zero watermarks.
+      </p>
+    </div>
+
+    <!-- Main Studio Container -->
+    <div class="bg-zinc-900/50 border border-brand-primary/30 rounded-3xl p-5 md:p-7 shadow-[0_0_30px_rgba(99,102,241,0.06)] space-y-5">
+
+      <!-- Top Preview & Engine Toolbar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-zinc-800/80">
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="engineSelect" class="text-[11px] font-bold text-zinc-400 uppercase tracking-wider">AI Engine:</label>
+          <select id="engineSelect" class="bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-1.5 text-xs font-bold text-white outline-none focus:border-brand-primary cursor-pointer">
+            <option value="rmbg14" selected>🚀 RMBG-1.4 Pro (Best All-Around • 1024px)</option>
+            <option value="modnet">⚡ MODNet Portrait (~25 MB • Fast &amp; Mobile)</option>
+            <option value="imgly">🛡️ ISNet Classic (IMG.LY Reliable Engine)</option>
+          </select>
+          <button id="btnReprocess" type="button" class="hidden px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-brand-primary text-zinc-200 hover:text-white text-xs font-bold transition">
+            ↻ Re-Run with Selected AI
+          </button>
+        </div>
+
+        <div id="previewToolbar" class="hidden flex flex-wrap items-center gap-2">
+          <button id="btnCompare" type="button" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-bold border border-zinc-700 transition">
+            🌗 Split Compare: OFF
+          </button>
+          <button id="btnAddMore" type="button" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-bold border border-zinc-700 transition">
+            + Add Images
+          </button>
+          <button id="btnReset" type="button" class="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-600 text-rose-300 hover:text-white text-xs font-bold border border-rose-500/30 transition">
+            ↺ Clear All
+          </button>
+        </div>
+      </div>
+
+      <!-- Batch Thumbnail Strip (Shown automatically when 2+ images are loaded) -->
+      <div id="batchStrip" class="hidden flex items-center gap-2.5 overflow-x-auto pb-2 border-b border-zinc-800/80">
+        <div id="batchList" class="flex items-center gap-2"></div>
+        <button id="btnDownloadAll" type="button" class="ml-auto shrink-0 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black transition">
+          ⬇ Download All (<span id="batchCountNum">0</span>)
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Controls Column (4 Cols) -->
+        <div class="lg:col-span-4 flex flex-col gap-4">
+          <div class="bg-zinc-950 p-5 rounded-2xl border border-zinc-800 flex flex-col min-h-[420px]">
+            <!-- Hidden Inputs -->
+            <input id="fileInput" type="file" accept="image/png, image/jpeg, image/webp, image/avif" multiple class="hidden" />
+            <input id="customBgInput" type="file" accept="image/png, image/jpeg, image/webp" class="hidden" />
+
+            <!-- STATE 1: Upload Dropzone -->
+            <div id="ui-upload" class="flex-1 flex flex-col items-center justify-center border-2 border-dashed border-zinc-700 hover:border-brand-primary rounded-2xl p-8 text-center cursor-pointer transition-colors bg-zinc-900/40">
+              <div class="text-4xl mb-3">☁️</div>
+              <div class="text-base font-black text-white mb-1">Drop Images or Click</div>
+              <div class="text-xs text-zinc-400 mb-3">JPG, PNG, WEBP • Single or Batch</div>
+              <span class="text-[11px] font-mono font-bold px-3 py-1 rounded-lg bg-zinc-800 text-zinc-300 border border-zinc-700">
+                Or press Ctrl+V to paste
+              </span>
             </div>
-<!-- Result Image -->
-<img alt="Transparent PNG preview after background removal" class="hidden z-10 max-w-[95%] max-h-[95%] object-contain drop-shadow-2xl transition-opacity duration-300" id="previewImage"/>
-</div>
-</div>
-</div>
-<!-- Supporting content: tool-focused SEO and AdSense value -->
-<section aria-label="Background remover information" class="max-w-5xl mx-auto pt-8 space-y-10">
-<div class="bg-zinc-900/40 border border-zinc-800 rounded-3xl p-6 md:p-8">
-<h2 class="text-2xl font-black text-white mb-4">Free AI Background Remover for Transparent PNGs</h2>
-<div class="space-y-4 text-sm leading-relaxed text-zinc-400">
-<p>
-            EraseCraft is an image background remover that helps you separate a subject from its background without opening a desktop graphics editor.
-            Upload a supported image, let the browser run the background-removal model, check the result in the preview, and download the cut-out as a PNG.
+
+            <!-- STATE 2: Processing -->
+            <div id="ui-processing" class="hidden flex-1 flex flex-col justify-center space-y-4 px-2">
+              <div class="w-12 h-12 rounded-2xl bg-brand-primary/15 border border-brand-primary/30 flex items-center justify-center mx-auto">
+                <svg class="animate-spin w-6 h-6 text-brand-primary" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+              </div>
+              <div class="flex justify-between text-xs font-bold gap-2">
+                <span id="statusText" class="text-zinc-200 truncate">Initializing AI Engine...</span>
+                <span id="progressText" class="text-brand-primary font-mono">0%</span>
+              </div>
+              <div class="w-full h-2.5 bg-zinc-800 rounded-full overflow-hidden">
+                <div id="progressBar" class="h-full bg-gradient-to-r from-brand-primary to-emerald-400 w-0 transition-all duration-200"></div>
+              </div>
+              <p id="processingSubtext" class="text-[11px] text-zinc-500 text-center leading-relaxed">
+                First run caches the open-source AI model in your browser. Future cutouts run locally in seconds.
+              </p>
+            </div>
+
+            <!-- STATE 3: Studio Editing & Export Tabs -->
+            <div id="ui-actions" class="hidden flex-1 flex flex-col space-y-4">
+              <!-- Compact Sub-Tabs -->
+              <div class="grid grid-cols-3 gap-1.5 bg-zinc-900 p-1 rounded-xl border border-zinc-800">
+                <button id="tabBtnBg" type="button" onclick="switchStudioTab('bg')" class="py-1.5 rounded-lg text-[11px] font-black bg-brand-primary text-white transition">🎨 BG &amp; FX</button>
+                <button id="tabBtnRefine" type="button" onclick="switchStudioTab('refine')" class="py-1.5 rounded-lg text-[11px] font-black text-zinc-400 hover:text-white transition">🖌️ Refine</button>
+                <button id="tabBtnExport" type="button" onclick="switchStudioTab('export')" class="py-1.5 rounded-lg text-[11px] font-black text-zinc-400 hover:text-white transition">💾 Export</button>
+              </div>
+
+              <!-- SUB-TAB 1: Background & Creator Effects -->
+              <div id="studioTabBg" class="space-y-4 text-xs">
+                <div>
+                  <label class="block text-[10px] font-bold text-zinc-400 uppercase tracking-wider mb-2">Background Mode</label>
+                  <div class="grid grid-cols-3 gap-1.5">
+                    <button type="button" data-bgmode="transparent" class="bg-mode-btn py-2 rounded-lg font-bold border border-brand-primary bg-brand-primary/20 text-white">Transparent</button>
+                    <button type="button" data-bgmode="solid" class="bg-mode-btn py-2 rounded-lg font-bold border border-zinc-800 bg-zinc-900 text-zinc-400 hover:text-white">Solid Color</button>
+                    <button type="button" data-bgmode="gradient" class="bg-mode-btn py-2 rounded-lg font-bold border border-zinc-800 bg-zinc-900 text-zinc-400 hover:text-white">Gradient</button>
+                    <button type="button" data-bgmode="blur" class="bg-mode-btn py-2 rounded-lg font-bold border border-zinc-800 bg-zinc-900 text-zinc-400 hover:text-white">DSLR Blur</button>
+                    <button type="button" data-bgmode="image" class="bg-mode-btn col-span-2 py-2 rounded-lg font-bold border border-zinc-800 bg-zinc-900 text-zinc-400 hover:text-white">🖼️ Custom BG Photo</button>
+                  </div>
+                </div>
+
+                <!-- Solid Color Swatches -->
+                <div id="bgSolidPanel" class="hidden space-y-2 bg-zinc-900/70 p-3 rounded-xl border border-zinc-800">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5">
+                      <button type="button" onclick="setSolidBg('#ffffff')" class="w-6 h-6 rounded-md bg-white border border-zinc-600" title="Catalog White"></button>
+                      <button type="button" onclick="setSolidBg('#09090b')" class="w-6 h-6 rounded-md bg-zinc-950 border border-zinc-600" title="Studio Black"></button>
+                      <button type="button" onclick="setSolidBg('#f4f4f5')" class="w-6 h-6 rounded-md bg-zinc-100 border border-zinc-600" title="Soft Light"></button>
+                      <button type="button" onclick="setSolidBg('#facc15')" class="w-6 h-6 rounded-md bg-yellow-400 border border-zinc-600" title="Thumbnail Yellow"></button>
+                      <button type="button" onclick="setSolidBg('#6366f1')" class="w-6 h-6 rounded-md bg-indigo-500 border border-zinc-600" title="Brand Indigo"></button>
+                    </div>
+                    <input id="bgSolidColor" type="color" value="#ffffff" class="w-8 h-7 bg-transparent cursor-pointer border-0" />
+                  </div>
+                </div>
+
+                <!-- Gradient Presets -->
+                <div id="bgGradPanel" class="hidden grid grid-cols-4 gap-1.5 bg-zinc-900/70 p-3 rounded-xl border border-zinc-800">
+                  <button type="button" onclick="setGradientBg('#4f46e5','#ec4899')" class="h-8 rounded-lg border border-zinc-700" style="background:linear-gradient(135deg,#4f46e5,#ec4899)" title="Cyber Indigo"></button>
+                  <button type="button" onclick="setGradientBg('#f59e0b','#ef4444')" class="h-8 rounded-lg border border-zinc-700" style="background:linear-gradient(135deg,#f59e0b,#ef4444)" title="Sunset Pop"></button>
+                  <button type="button" onclick="setGradientBg('#06b6d4','#10b981')" class="h-8 rounded-lg border border-zinc-700" style="background:linear-gradient(135deg,#06b6d4,#10b981)" title="Emerald Mint"></button>
+                  <button type="button" onclick="setGradientBg('#1e293b','#09090b')" class="h-8 rounded-lg border border-zinc-700" style="background:linear-gradient(135deg,#1e293b,#09090b)" title="Dark Studio"></button>
+                </div>
+
+                <!-- DSLR Blur Slider -->
+                <div id="bgBlurPanel" class="hidden bg-zinc-900/70 p-3 rounded-xl border border-zinc-800">
+                  <div class="flex justify-between text-[11px] font-bold text-zinc-400 mb-1">
+                    <span>Background Bokeh Blur</span><span id="bgBlurVal">18px</span>
+                  </div>
+                  <input id="bgBlurSlider" type="range" min="4" max="45" step="1" value="18" class="w-full accent-brand-primary" />
+                </div>
+
+                <!-- Creator FX: Sticker Outline & Drop Shadow -->
+                <div class="space-y-3 border-t border-zinc-800 pt-3">
+                  <div class="bg-zinc-900/60 p-3 rounded-xl border border-zinc-800 space-y-2">
+                    <div class="flex items-center justify-between">
+                      <label class="font-bold text-zinc-200 flex items-center gap-1.5">✨ Thumbnail Sticker Outline</label>
+                      <input id="outlineColor" type="color" value="#ffffff" class="w-6 h-6 bg-transparent cursor-pointer border-0" title="Outline Color" />
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <input id="outlineSlider" type="range" min="0" max="40" step="1" value="0" class="flex-1 accent-brand-primary" />
+                      <span id="outlineVal" class="font-mono text-[11px] text-zinc-400 w-9 text-right">0px</span>
+                    </div>
+                  </div>
+
+                  <div class="bg-zinc-900/60 p-3 rounded-xl border border-zinc-800 space-y-2">
+                    <div class="flex items-center justify-between">
+                      <label class="font-bold text-zinc-200">🌑 Studio Drop Shadow</label>
+                      <span id="shadowVal" class="font-mono text-[11px] text-zinc-400">0%</span>
+                    </div>
+                    <input id="shadowSlider" type="range" min="0" max="100" step="5" value="0" class="w-full accent-brand-primary" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- SUB-TAB 2: Touch-Up Brush & Edge Refinement -->
+              <div id="studioTabRefine" class="hidden space-y-4 text-xs">
+                <div class="bg-zinc-900/60 p-3.5 rounded-xl border border-zinc-800 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-white">Manual Touch-Up Brush</span>
+                    <div class="flex gap-1">
+                      <button id="btnUndo" type="button" class="px-2 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-[10px] font-bold text-zinc-300">↶ Undo</button>
+                      <button id="btnResetMask" type="button" class="px-2 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-[10px] font-bold text-zinc-300">Reset</button>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-3 gap-1.5">
+                    <button type="button" data-brush="off" class="brush-mode-btn py-2 rounded-lg font-bold border border-brand-primary bg-brand-primary/20 text-white">✋ Off</button>
+                    <button type="button" data-brush="erase" class="brush-mode-btn py-2 rounded-lg font-bold border border-zinc-800 bg-zinc-950 text-rose-300 hover:border-rose-500">🧽 Erase</button>
+                    <button type="button" data-brush="restore" class="brush-mode-btn py-2 rounded-lg font-bold border border-zinc-800 bg-zinc-950 text-emerald-300 hover:border-emerald-500">🖌️ Restore</button>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-[11px] text-zinc-400 mb-1">
+                      <span>Brush Size</span><span id="brushSizeVal">36px</span>
+                    </div>
+                    <input id="brushSizeSlider" type="range" min="6" max="140" step="2" value="36" class="w-full accent-brand-primary" />
+                  </div>
+                  <p class="text-[10px] text-zinc-500">Pick Erase or Restore, then paint directly on the preview image to clean stray specks or recover fine details.</p>
+                </div>
+
+                <!-- Edge Choke & Feather -->
+                <div class="bg-zinc-900/60 p-3.5 rounded-xl border border-zinc-800 space-y-3">
+                  <span class="font-bold text-white block">Edge Polish &amp; Defringe</span>
+                  <div>
+                    <div class="flex justify-between text-[11px] text-zinc-400 mb-1">
+                      <span>Edge Tightness (Defringe Halo)</span><span id="thresholdVal">0</span>
+                    </div>
+                    <input id="thresholdSlider" type="range" min="-60" max="80" step="2" value="0" class="w-full accent-brand-primary" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-[11px] text-zinc-400 mb-1">
+                      <span>Edge Smooth / Feather</span><span id="featherVal">0px</span>
+                    </div>
+                    <input id="featherSlider" type="range" min="0" max="6" step="0.5" value="0" class="w-full accent-brand-primary" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- SUB-TAB 3: Multi-Format Export -->
+              <div id="studioTabExport" class="hidden space-y-4 text-xs">
+                <div class="space-y-3 bg-zinc-900/60 p-3.5 rounded-xl border border-zinc-800">
+                  <div>
+                    <label for="exportFormat" class="block text-[10px] font-bold text-zinc-400 uppercase mb-1.5">Output Format</label>
+                    <select id="exportFormat" class="w-full bg-zinc-950 border border-zinc-700 rounded-xl p-2.5 text-xs font-bold text-white outline-none focus:border-brand-primary">
+                      <option value="image/png" selected>PNG — Lossless Transparent (Best for Thumbnails &amp; Design)</option>
+                      <option value="image/webp">WebP — Lightweight Transparent (Best for Web &amp; Speed)</option>
+                      <option value="image/jpeg">JPG — Compact Solid BG (Best for Product Catalogs)</option>
+                    </select>
+                  </div>
+
+                  <label class="flex items-center justify-between pt-1 cursor-pointer">
+                    <div>
+                      <span class="font-bold text-zinc-200 block">✂️ Auto-Crop to Subject</span>
+                      <span class="text-[10px] text-zinc-500">Trims empty transparent margins around the cutout</span>
+                    </div>
+                    <input id="autoCropCheck" type="checkbox" class="w-4 h-4 accent-brand-primary cursor-pointer" />
+                  </label>
+                </div>
+
+                <button id="btnDownload" type="button" class="w-full bg-gradient-to-r from-brand-primary to-brand-secondary hover:opacity-95 text-white font-black py-3.5 px-4 rounded-xl transition-all shadow-lg shadow-brand-primary/25">
+                  ⬇ Download Cutout
+                </button>
+                <button id="btnCopyPng" type="button" class="w-full bg-zinc-900 hover:bg-zinc-800 text-emerald-300 border border-emerald-500/30 font-bold py-3 px-4 rounded-xl transition">
+                  📋 Copy PNG to Clipboard
+                </button>
+              </div>
+
+              <!-- Always-Visible Quick Download Button on BG & Refine Tabs -->
+              <div id="quickDownloadBar" class="mt-auto pt-3 border-t border-zinc-800 flex gap-2">
+                <button id="btnQuickDownload" type="button" class="flex-1 bg-brand-primary hover:bg-brand-accent text-white font-bold py-2.5 px-3 rounded-xl text-xs transition shadow-lg shadow-brand-primary/20">
+                  ⬇ Download PNG
+                </button>
+                <button id="btnQuickCopy" type="button" class="px-3 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700 text-xs font-bold transition" title="Copy PNG to Clipboard">
+                  📋
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Interactive Canvas Preview Column (8 Cols) -->
+        <div id="canvasStage" class="lg:col-span-8 bg-zinc-950 border border-zinc-800 rounded-2xl relative overflow-hidden flex items-center justify-center min-h-[420px] lg:min-h-[540px] select-none">
+          <div class="checkerboard-bg absolute inset-0 z-0"></div>
+
+          <div id="previewPlaceholder" class="z-10 text-zinc-500 text-sm font-medium px-8 text-center space-y-2">
+            <div class="text-3xl opacity-60">✨</div>
+            <p>Your AI cutout will appear here.</p>
+            <p class="text-[11px] text-zinc-600">Supports drag &amp; drop, batch upload, and Ctrl+V paste.</p>
+          </div>
+
+          <canvas id="displayCanvas" class="hidden z-10 max-w-[96%] max-h-[510px] object-contain drop-shadow-2xl"></canvas>
+
+          <!-- Dimension & Active Engine Pill -->
+          <div id="canvasMetaPill" class="hidden absolute bottom-3 left-3 z-20 bg-zinc-950/85 border border-zinc-800 backdrop-blur px-3 py-1 rounded-lg text-[10px] font-mono text-zinc-300"></div>
+
+          <!-- Split Compare Hint Pill -->
+          <div id="compareHintPill" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-20 bg-zinc-950/85 border border-brand-primary/40 backdrop-blur px-3 py-1 rounded-full text-[11px] font-bold text-indigo-300 pointer-events-none">
+            ← Drag across image to compare Original vs. Cutout →
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Supporting SEO & Help Content -->
+    <section aria-label="Background remover information" class="max-w-5xl mx-auto pt-8 space-y-10">
+      <div class="bg-zinc-900/40 border border-zinc-800 rounded-3xl p-6 md:p-8">
+        <h2 class="text-2xl font-black text-white mb-4">Free Local AI Background Remover &amp; Cutout Studio</h2>
+        <div class="space-y-4 text-sm leading-relaxed text-zinc-400">
+          <p>
+            EraseCraft is a browser-based AI background remover built for creators, online sellers, and designers who want sharp transparent PNG cutouts without paying per credit or uploading private photos to third-party servers. Drop a single image, paste a screenshot with <strong class="text-zinc-200">Ctrl+V</strong>, or queue multiple product photos in batch mode.
           </p>
-<p>
-            The tool is useful for creator thumbnails, profile photos, product images, social media graphics, presentations, and other designs where
-            you need a subject on a transparent background. The working image editor stays at the top of the page so the utility is immediately available.
+          <p>
+            Powered by open-source <strong class="text-zinc-200">BRIA RMBG-1.4</strong>, <strong class="text-zinc-200">MODNet Portrait</strong>, and <strong class="text-zinc-200">ISNet</strong> running locally through WebGPU or WebAssembly, EraseCraft goes beyond basic cutouts: fine-tune edges with a manual Erase/Restore brush, defringe color halos, add YouTube thumbnail sticker outlines or studio shadows, blur the original background for a DSLR look, or drop in a clean white catalog background before exporting as PNG, WebP, or JPG.
           </p>
-<p>
-            Image processing is performed by the browser-side application code. The application does not send the selected image to a KTools upload endpoint;
-            the AI model and runtime files can still be downloaded from external CDNs when your browser needs them.
+          <p>
+            All image decoding, AI segmentation, brush edits, and exports happen inside your browser's memory. Your photos are never sent to a KTools HQ server—only the open-source model weights download once from public CDNs and stay cached locally for instant repeat use.
           </p>
-</div>
-</div>
-<div>
-<h2 class="text-xl font-black text-white mb-5">Common Uses for a Background Remover</h2>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-<div class="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-5">
-<h3 class="text-sm font-bold text-zinc-100 mb-2">YouTube thumbnails and creator graphics</h3>
-<p class="text-xs leading-relaxed text-zinc-400">Cut a person, object, or other subject out of a photo and place it over a different thumbnail background or design.</p>
-</div>
-<div class="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-5">
-<h3 class="text-sm font-bold text-zinc-100 mb-2">Product and catalog images</h3>
-<p class="text-xs leading-relaxed text-zinc-400">Create a transparent product cut-out that can be placed on store pages, promotional graphics, comparison images, or presentation slides.</p>
-</div>
-<div class="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-5">
-<h3 class="text-sm font-bold text-zinc-100 mb-2">Profile and social media images</h3>
-<p class="text-xs leading-relaxed text-zinc-400">Isolate a person from a portrait so the subject can be reused in profile graphics, reels covers, posters, and other social designs.</p>
-</div>
-<div class="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-5">
-<h3 class="text-sm font-bold text-zinc-100 mb-2">Quick design assets</h3>
-<p class="text-xs leading-relaxed text-zinc-400">Remove a background when you need a clean subject cut-out but do not want to open a full image-editing application.</p>
-</div>
-</div>
-</div>
-<section aria-labelledby="how-to-use">
-<h2 class="text-xl font-black text-white mb-5" id="how-to-use">How to Remove an Image Background</h2>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-<div class="bg-zinc-900/40 border border-zinc-800 rounded-2xl p-6 text-center space-y-3">
-<div class="w-10 h-10 mx-auto bg-brand-primary/20 text-brand-primary font-black rounded-full flex items-center justify-center">1</div>
-<h3 class="text-sm font-bold text-zinc-200">Choose an image</h3>
-<p class="text-xs leading-relaxed text-zinc-400">Upload a JPG, PNG, or WEBP image by clicking the upload area or dragging the file into the workspace.</p>
-</div>
-<div class="bg-zinc-900/40 border border-zinc-800 rounded-2xl p-6 text-center space-y-3">
-<div class="w-10 h-10 mx-auto bg-brand-primary/20 text-brand-primary font-black rounded-full flex items-center justify-center">2</div>
-<h3 class="text-sm font-bold text-zinc-200">Process it in the browser</h3>
-<p class="text-xs leading-relaxed text-zinc-400">The background-removal model runs in the browser. On first use, required AI model files may need to be downloaded.</p>
-</div>
-<div class="bg-zinc-900/40 border border-zinc-800 rounded-2xl p-6 text-center space-y-3">
-<div class="w-10 h-10 mx-auto bg-brand-primary/20 text-brand-primary font-black rounded-full flex items-center justify-center">3</div>
-<h3 class="text-sm font-bold text-zinc-200">Download the transparent PNG</h3>
-<p class="text-xs leading-relaxed text-zinc-400">Check the cut-out in the checkerboard preview and download the processed image as a PNG with transparency.</p>
-</div>
-</div>
-</section>
-<section aria-labelledby="requirements" class="border-t border-zinc-800/60 pt-8">
-<h2 class="text-xl font-black text-white mb-4" id="requirements">Supported Files and Browser Requirements</h2>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm">
-<div class="bg-zinc-900/40 border border-zinc-800 rounded-2xl p-5">
-<h3 class="text-sm font-bold text-zinc-100 mb-2">Supported image formats</h3>
-<p class="text-xs leading-relaxed text-zinc-400">The current uploader accepts JPG/JPEG, PNG, and WEBP files. The downloaded result is generated as a PNG so transparency can be preserved.</p>
-</div>
-<div class="bg-zinc-900/40 border border-zinc-800 rounded-2xl p-5">
-<h3 class="text-sm font-bold text-zinc-100 mb-2">Large images may need more memory</h3>
-<p class="text-xs leading-relaxed text-zinc-400">Because the model runs in browser memory, processing time depends on your device, browser, image size, and whether the AI model is already cached. Very large images can require more available memory.</p>
-</div>
-</div>
-</section>
-<section aria-labelledby="faq" class="border-t border-zinc-800/60 pt-8 pb-4">
-<h2 class="text-xl font-black text-white mb-5" id="faq">Frequently Asked Questions</h2>
-<div class="space-y-4">
-<div class="bg-zinc-900/60 p-5 rounded-2xl border border-zinc-800/80">
-<h3 class="text-sm font-bold text-zinc-100">Does EraseCraft upload my image to a KTools server?</h3>
-<p class="text-xs leading-relaxed text-zinc-400 mt-2">No KTools image-upload endpoint is used by the application. The selected file is passed to the browser-side background-removal process. The page can still download model and runtime assets from external CDNs when needed.</p>
-</div>
-<div class="bg-zinc-900/60 p-5 rounded-2xl border border-zinc-800/80">
-<h3 class="text-sm font-bold text-zinc-100">Is this background remover free to use?</h3>
-<p class="text-xs leading-relaxed text-zinc-400 mt-2">Yes. The current tool has no sign-in or payment step and provides the background-removal workflow directly in the browser.</p>
-</div>
-<div class="bg-zinc-900/60 p-5 rounded-2xl border border-zinc-800/80">
-<h3 class="text-sm font-bold text-zinc-100">What happens the first time I use it?</h3>
-<p class="text-xs leading-relaxed text-zinc-400 mt-2">Your browser may need to download the AI model files before processing begins. Later uses can be faster when those files are already cached.</p>
-</div>
-<div class="bg-zinc-900/60 p-5 rounded-2xl border border-zinc-800/80">
-<h3 class="text-sm font-bold text-zinc-100">Can I use the result for thumbnails or designs?</h3>
-<p class="text-xs leading-relaxed text-zinc-400 mt-2">The tool produces a PNG cut-out that can be placed into other graphics and editing workflows. You are responsible for having the rights to any image you upload and for how you use the resulting asset.</p>
-</div>
-<div class="bg-zinc-900/60 p-5 rounded-2xl border border-zinc-800/80">
-<h3 class="text-sm font-bold text-zinc-100">Why does the preview show a checkerboard pattern?</h3>
-<p class="text-xs leading-relaxed text-zinc-400 mt-2">The checkerboard is a visual indicator for transparency. It lets you see which parts of the image have been removed before downloading the PNG.</p>
-</div>
-</div>
-</section>
-</section>
-</main>
-<!-- Dynamic More Tools Widget -->
-<div id="related-tools"></div>
-<footer class="border-t border-zinc-800 py-8 bg-zinc-950 mt-auto">
-<div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
-<p>© 2026 EraseCraft by K Tools HQ. All rights reserved.</p>
-<div class="flex space-x-4">
-<a class="hover:text-zinc-300 transition" href="https://www.ktoolshq.com/about">About</a>
-<a class="hover:text-zinc-300 transition" href="https://www.ktoolshq.com/privacy">Privacy Policy</a>
-<a class="hover:text-zinc-300 transition" href="https://www.ktoolshq.com/terms">Terms of Service</a>
-</div>
-</div>
-</footer>
-<!-- Heartbeat Tracking Script (Keeps GA4 Session Active) -->
-<script>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-black text-white mb-5">Built for Creators &amp; Online Sellers</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-5">
+            <h3 class="text-sm font-bold text-zinc-100 mb-2">YouTube thumbnails &amp; sticker outlines</h3>
+            <p class="text-xs leading-relaxed text-zinc-400">Isolate subjects cleanly, add a crisp white or neon outline directly in one slider, and copy the PNG straight to your clipboard for K Photo Studio, Photoshop, or DaVinci Resolve.</p>
+          </div>
+          <div class="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-5">
+            <h3 class="text-sm font-bold text-zinc-100 mb-2">Batch e-commerce product catalogs</h3>
+            <p class="text-xs leading-relaxed text-zinc-400">Upload multiple product photos at once, apply a pure white background with a soft studio shadow and auto-crop, and export clean catalog-ready images with zero credit limits.</p>
+          </div>
+          <div class="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-5">
+            <h3 class="text-sm font-bold text-zinc-100 mb-2">Portrait bokeh &amp; profile photos</h3>
+            <p class="text-xs leading-relaxed text-zinc-400">Use MODNet Portrait or RMBG-1.4 to isolate portraits cleanly, then switch to DSLR Blur or studio gradients for LinkedIn, Instagram, and portfolio avatars.</p>
+          </div>
+          <div class="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-5">
+            <h3 class="text-sm font-bold text-zinc-100 mb-2">Manual Erase / Restore precision</h3>
+            <p class="text-xs leading-relaxed text-zinc-400">Never get stuck with a slightly imperfect AI edge—paint directly over any spot to erase leftover background or restore fine hair and accessories with instant Undo.</p>
+          </div>
+        </div>
+      </div>
+
+      <section aria-labelledby="how-to-use">
+        <h2 id="how-to-use" class="text-xl font-black text-white mb-5">How to Remove a Background Locally</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-zinc-900/40 border border-zinc-800 rounded-2xl p-6 text-center space-y-3">
+            <div class="w-10 h-10 mx-auto bg-brand-primary/20 text-brand-primary font-black rounded-full flex items-center justify-center">1</div>
+            <h3 class="text-sm font-bold text-zinc-200">Pick an AI engine &amp; add images</h3>
+            <p class="text-xs leading-relaxed text-zinc-400">Choose RMBG-1.4 Pro for maximum accuracy or MODNet for fast portraits, then drop, browse, or paste (Ctrl+V) one or more images.</p>
+          </div>
+          <div class="bg-zinc-900/40 border border-zinc-800 rounded-2xl p-6 text-center space-y-3">
+            <div class="w-10 h-10 mx-auto bg-brand-primary/20 text-brand-primary font-black rounded-full flex items-center justify-center">2</div>
+            <h3 class="text-sm font-bold text-zinc-200">Refine edges &amp; style</h3>
+            <p class="text-xs leading-relaxed text-zinc-400">Use Split Compare to inspect edges, touch up details with the Erase/Restore brush, or add sticker outlines, shadows, and studio backgrounds.</p>
+          </div>
+          <div class="bg-zinc-900/40 border border-zinc-800 rounded-2xl p-6 text-center space-y-3">
+            <div class="w-10 h-10 mx-auto bg-brand-primary/20 text-brand-primary font-black rounded-full flex items-center justify-center">3</div>
+            <h3 class="text-sm font-bold text-zinc-200">Download or Copy PNG</h3>
+            <p class="text-xs leading-relaxed text-zinc-400">Enable optional Auto-Crop and export as lossless PNG, lightweight WebP, or JPG—or copy the transparent cutout straight to your clipboard.</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="faq" class="border-t border-zinc-800/60 pt-8 pb-4">
+        <h2 id="faq" class="text-xl font-black text-white mb-5">Frequently Asked Questions</h2>
+        <div class="space-y-4">
+          <div class="bg-zinc-900/60 p-5 rounded-2xl border border-zinc-800/80">
+            <h3 class="text-sm font-bold text-zinc-100">Does EraseCraft upload my photos to a KTools server?</h3>
+            <p class="text-xs leading-relaxed text-zinc-400 mt-2">No. Your image never leaves your browser. Open-source AI model weights are fetched once from public CDNs and cached in your browser so all segmentation and editing run locally on your device.</p>
+          </div>
+          <div class="bg-zinc-900/60 p-5 rounded-2xl border border-zinc-800/80">
+            <h3 class="text-sm font-bold text-zinc-100">What is the difference between RMBG-1.4, MODNet, and ISNet?</h3>
+            <p class="text-xs leading-relaxed text-zinc-400 mt-2">RMBG-1.4 Pro is a modern 1024px segmentation model ideal for products, people, and complex edges. MODNet Portrait (~25 MB) is much smaller and faster for human portraits and mobile devices. ISNet Classic provides a dependable fallback engine.</p>
+          </div>
+          <div class="bg-zinc-900/60 p-5 rounded-2xl border border-zinc-800/80">
+            <h3 class="text-sm font-bold text-zinc-100">Why is it faster on my desktop than on an older phone?</h3>
+            <p class="text-xs leading-relaxed text-zinc-400 mt-2">Modern desktop browsers support WebGPU hardware acceleration, which runs neural inference on your graphics card. Older devices automatically fall back to WebAssembly (WASM) CPU mode—switching to MODNet Portrait keeps mobile processing quick.</p>
+          </div>
+          <div class="bg-zinc-900/60 p-5 rounded-2xl border border-zinc-800/80">
+            <h3 class="text-sm font-bold text-zinc-100">Is there any daily limit or watermark?</h3>
+            <p class="text-xs leading-relaxed text-zinc-400 mt-2">None. Because processing uses your own browser rather than paid cloud GPUs, EraseCraft is completely free and unlimited with full-resolution watermark-free downloads.</p>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Dynamic More Tools Widget -->
+  <div id="related-tools"></div>
+
+  <footer class="border-t border-zinc-800 py-8 bg-zinc-950 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+      <p>© 2026 EraseCraft by K Tools HQ. All rights reserved.</p>
+      <div class="flex space-x-4">
+        <a class="hover:text-zinc-300 transition" href="https://www.ktoolshq.com/about">About</a>
+        <a class="hover:text-zinc-300 transition" href="https://www.ktoolshq.com/privacy">Privacy Policy</a>
+        <a class="hover:text-zinc-300 transition" href="https://www.ktoolshq.com/terms">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Heartbeat Tracking Script (Keeps GA4 Session Active) -->
+  <script>
     let activeSeconds = 0;
     setInterval(() => {
       if (!document.hidden) {
@@ -297,163 +585,1054 @@
       }
     }, 30000);
   </script>
-<!-- Application Logic -->
-<script type="module">
-      import removeBackground from "https://esm.sh/@imgly/background-removal@1.4.3";
 
-      const fileInput = document.getElementById('fileInput');
-      const uiUpload = document.getElementById('ui-upload');
-      const uiProcessing = document.getElementById('ui-processing');
-      const uiActions = document.getElementById('ui-actions');
-      const statusText = document.getElementById('statusText');
-      const progressText = document.getElementById('progressText');
-      const progressBar = document.getElementById('progressBar');
-      const previewPlaceholder = document.getElementById('previewPlaceholder');
-      const previewImage = document.getElementById('previewImage');
-      const btnDownload = document.getElementById('btnDownload');
-      const btnReset = document.getElementById('btnReset');
+  <!-- Upgraded Local AI Engine & Cutout Studio Logic -->
+  <script type="module">
+    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
 
-      let currentFileUrl = null;
+    // Hardware Detection (WebGPU vs WASM)
+    let hasWebGPU = false;
+    const hwBadge = document.getElementById('hwBadge');
+    const engineSelect = document.getElementById('engineSelect');
 
-      uiUpload.addEventListener('click', () => fileInput.click());
+    async function detectHardware() {
+      try {
+        if ('gpu' in navigator) {
+          const adapter = await navigator.gpu.requestAdapter();
+          if (adapter) hasWebGPU = true;
+        }
+      } catch {
+        hasWebGPU = false;
+      }
+      if (hasWebGPU) {
+        hwBadge.textContent = '⚡ WebGPU Ready';
+        hwBadge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+      } else {
+        hwBadge.textContent = '⚙️ WASM CPU Mode';
+        hwBadge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700';
+      }
+      if (isMobile) {
+        engineSelect.value = 'modnet';
+      }
+    }
+    detectHardware();
 
-      uiUpload.addEventListener('dragover', (e) => { e.preventDefault(); uiUpload.classList.add('dragover'); });
-      uiUpload.addEventListener('dragleave', () => uiUpload.classList.remove('dragover'));
-      uiUpload.addEventListener('drop', (e) => {
-          e.preventDefault();
-          uiUpload.classList.remove('dragover');
-          if (e.dataTransfer.files.length) startProcessing(e.dataTransfer.files[0]);
-      });
+    // Lazy-loaded AI Modules & Model Cache
+    let tfModule = null;
+    let imglyFn = null;
+    const loadedModels = new Map();
 
-      fileInput.addEventListener('change', (e) => {
-          if (e.target.files.length) startProcessing(e.target.files[0]);
-      });
+    async function getTransformers() {
+      if (tfModule) return tfModule;
+      const mod = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.4.0/dist/transformers.min.js');
+      mod.env.allowLocalModels = false;
+      try {
+        window.caches.keys();
+        mod.env.useBrowserCache = true;
+      } catch {
+        mod.env.useBrowserCache = false;
+      }
+      if (mod.env.backends?.onnx?.wasm) {
+        mod.env.backends.onnx.wasm.numThreads = window.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 2) : 1;
+      }
+      tfModule = mod;
+      return tfModule;
+    }
 
-      btnReset.addEventListener('click', () => {
-          fileInput.value = '';
-          if (currentFileUrl) URL.revokeObjectURL(currentFileUrl);
-          
-          uiActions.classList.add('hidden');
-          uiProcessing.classList.add('hidden');
-          uiUpload.classList.remove('hidden');
-          
-          previewImage.classList.add('hidden');
-          previewImage.src = '';
-          previewPlaceholder.classList.remove('hidden');
-          
-          progressBar.style.width = '0%';
-          progressText.innerText = '0%';
+    async function getImgly() {
+      if (imglyFn) return imglyFn;
+      const mod = await import('https://esm.sh/@imgly/background-removal@1.4.3');
+      imglyFn = mod.default || mod.removeBackground;
+      return imglyFn;
+    }
 
-          // Custom GA4 Event: Reset
-          if (typeof gtag === 'function') {
-            gtag('event', 'tool_reset', {
-              event_category: 'tool_interaction',
-              tool_name: 'ai_background_remover'
-            });
+    // Toast Helper
+    let toastTimer = null;
+    function showToast(msg, isErr = false) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = `fixed bottom-5 right-5 z-[120] text-xs font-bold px-4 py-3 rounded-xl shadow-2xl border ${
+        isErr ? 'bg-rose-950 border-rose-500/50 text-rose-200' : 'bg-zinc-900 border-emerald-500/40 text-emerald-300'
+      }`;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    // DOM References
+    const fileInput = document.getElementById('fileInput');
+    const customBgInput = document.getElementById('customBgInput');
+    const uiUpload = document.getElementById('ui-upload');
+    const uiProcessing = document.getElementById('ui-processing');
+    const uiActions = document.getElementById('ui-actions');
+    const statusText = document.getElementById('statusText');
+    const progressText = document.getElementById('progressText');
+    const progressBar = document.getElementById('progressBar');
+    const processingSubtext = document.getElementById('processingSubtext');
+
+    const previewToolbar = document.getElementById('previewToolbar');
+    const btnReprocess = document.getElementById('btnReprocess');
+    const btnCompare = document.getElementById('btnCompare');
+    const btnAddMore = document.getElementById('btnAddMore');
+    const btnReset = document.getElementById('btnReset');
+    const batchStrip = document.getElementById('batchStrip');
+    const batchList = document.getElementById('batchList');
+    const batchCountNum = document.getElementById('batchCountNum');
+    const btnDownloadAll = document.getElementById('btnDownloadAll');
+
+    const canvasStage = document.getElementById('canvasStage');
+    const previewPlaceholder = document.getElementById('previewPlaceholder');
+    const displayCanvas = document.getElementById('displayCanvas');
+    const displayCtx = displayCanvas.getContext('2d');
+    const canvasMetaPill = document.getElementById('canvasMetaPill');
+    const compareHintPill = document.getElementById('compareHintPill');
+    const brushCursor = document.getElementById('brushCursor');
+
+    // Effect & Export Controls
+    const bgSolidPanel = document.getElementById('bgSolidPanel');
+    const bgGradPanel = document.getElementById('bgGradPanel');
+    const bgBlurPanel = document.getElementById('bgBlurPanel');
+    const bgSolidColor = document.getElementById('bgSolidColor');
+    const bgBlurSlider = document.getElementById('bgBlurSlider');
+    const outlineSlider = document.getElementById('outlineSlider');
+    const outlineColor = document.getElementById('outlineColor');
+    const shadowSlider = document.getElementById('shadowSlider');
+    const brushSizeSlider = document.getElementById('brushSizeSlider');
+    const thresholdSlider = document.getElementById('thresholdSlider');
+    const featherSlider = document.getElementById('featherSlider');
+    const exportFormat = document.getElementById('exportFormat');
+    const autoCropCheck = document.getElementById('autoCropCheck');
+    const quickDownloadBar = document.getElementById('quickDownloadBar');
+
+    // Global Studio State
+    let items = []; // [{ id, file, name, w, h, origCanvas, baseMask, editMask, undoStack, engineUsed, thumbUrl }]
+    let activeIdx = -1;
+    let isBusy = false;
+
+    const fx = {
+      bgMode: 'transparent',
+      solidColor: '#ffffff',
+      gradA: '#4f46e5',
+      gradB: '#ec4899',
+      bgBlur: 18,
+      customBgImg: null,
+      outlineSize: 0,
+      outlineColor: '#ffffff',
+      shadowStrength: 0,
+      threshold: 0,
+      feather: 0,
+      compareOn: false,
+      splitRatio: 0.5,
+      brushMode: 'off', // 'off' | 'erase' | 'restore'
+      brushSize: 36
+    };
+
+    // Reusable Offscreen Canvases (Prevents GC stutter during real-time editing)
+    const subjectCanvas = document.createElement('canvas');
+    const subjectCtx = subjectCanvas.getContext('2d');
+    const maskCanvas = document.createElement('canvas');
+    const maskCtx = maskCanvas.getContext('2d');
+    const outlineCanvas = document.createElement('canvas');
+    const outlineCtx = outlineCanvas.getContext('2d');
+
+    function setProgress(text, pct, sub) {
+      statusText.textContent = text;
+      const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+      progressText.textContent = `${clamped}%`;
+      progressBar.style.width = `${clamped}%`;
+      if (sub) processingSubtext.textContent = sub;
+    }
+
+    // =========================================================================
+    // MULTI-ENGINE LOCAL AI SEGMENTATION (RMBG-1.4 PRO -> MODNET -> IMGLY)
+    // =========================================================================
+    async function loadTransformersModel(engineKey) {
+      const device = hasWebGPU ? 'webgpu' : 'wasm';
+      const cacheKey = `${engineKey}::${device}`;
+      if (loadedModels.has(cacheKey)) return loadedModels.get(cacheKey);
+
+      const { AutoModel, AutoProcessor } = await getTransformers();
+      const progress_callback = (d) => {
+        if (d.status === 'progress' && d.progress !== undefined) {
+          setProgress(`Downloading ${engineKey === 'rmbg14' ? 'RMBG-1.4' : 'MODNet'} weights...`, 8 + d.progress * 0.62);
+        } else if (d.status === 'ready') {
+          setProgress('Model Ready. Extracting Subject...', 75);
+        }
+      };
+
+      const isRmbg = (engineKey === 'rmbg14');
+      const modelId = isRmbg ? 'briaai/RMBG-1.4' : 'Xenova/modnet';
+
+      const tryDevices = hasWebGPU ? ['webgpu', 'wasm'] : ['wasm'];
+      let lastErr = null;
+
+      for (const dev of tryDevices) {
+        try {
+          const modelOpts = isRmbg
+            ? { device: dev, config: { model_type: 'custom' }, progress_callback }
+            : { device: dev, dtype: 'fp32', progress_callback };
+          const procOpts = isRmbg
+            ? {
+                config: {
+                  do_normalize: true,
+                  do_pad: false,
+                  do_rescale: true,
+                  do_resize: true,
+                  image_mean: [0.5, 0.5, 0.5],
+                  feature_extractor_type: 'ImageFeatureExtractor',
+                  image_std: [1, 1, 1],
+                  resample: 2,
+                  rescale_factor: 0.00392156862745098,
+                  size: { width: 1024, height: 1024 }
+                }
+              }
+            : {};
+
+          const [model, processor] = await Promise.all([
+            AutoModel.from_pretrained(modelId, modelOpts),
+            AutoProcessor.from_pretrained(modelId, procOpts)
+          ]);
+          const bundle = { model, processor, deviceUsed: dev, label: isRmbg ? `RMBG-1.4 (${dev.toUpperCase()})` : `MODNet (${dev.toUpperCase()})` };
+          loadedModels.set(cacheKey, bundle);
+          return bundle;
+        } catch (err) {
+          console.warn(`${modelId} init failed on ${dev}:`, err);
+          lastErr = err;
+        }
+      }
+      throw lastErr || new Error(`Failed to initialize ${modelId}`);
+    }
+
+    async function runSegmentationForImage(file, origCanvas, engineKey) {
+      const w = origCanvas.width;
+      const h = origCanvas.height;
+
+      // Primary path: Transformers.js v3 (RMBG-1.4 or MODNet)
+      if (engineKey === 'rmbg14' || engineKey === 'modnet') {
+        try {
+          const { RawImage } = await getTransformers();
+          const { model, processor, label } = await loadTransformersModel(engineKey);
+          setProgress(`Segmenting with ${label}...`, 80);
+          await new Promise(r => setTimeout(r, 30));
+
+          const dataUrl = origCanvas.toDataURL('image/png');
+          const rawImg = await RawImage.fromURL(dataUrl);
+          const { pixel_values } = await processor(rawImg);
+          const outputs = await model({ input: pixel_values });
+          const outTensor = outputs.output || outputs.alphas || Object.values(outputs)[0];
+          const tensor3d = outTensor.dims.length === 4 ? outTensor[0] : outTensor;
+          const maskRaw = await RawImage.fromTensor(tensor3d.mul(255).to('uint8')).resize(w, h);
+
+          // Copy grayscale mask into Uint8ClampedArray (length w * h)
+          const mask = new Uint8ClampedArray(w * h);
+          const ch = maskRaw.channels || 1;
+          for (let i = 0; i < w * h; i++) {
+            mask[i] = maskRaw.data[i * ch];
           }
+          setProgress('Finishing Cutout...', 98);
+          return { mask, engineLabel: label };
+        } catch (err) {
+          console.warn(`${engineKey} failed, auto-falling back to ISNet Classic:`, err);
+          showToast('Primary engine unavailable — switched to ISNet Classic fallback.');
+        }
+      }
+
+      // Fallback / Direct ISNet Classic path (@imgly/background-removal)
+      const removeBackground = await getImgly();
+      const blob = await removeBackground(file, {
+        publicPath: 'https://staticimgly.com/@imgly/background-removal-data/1.4.3/dist/',
+        progress: (key, current, total) => {
+          if (total > 0) {
+            setProgress('Loading ISNet Engine...', 10 + (current / total) * 70);
+          } else {
+            setProgress('Extracting Subject (ISNet)...', 88);
+          }
+        }
       });
 
-      async function startProcessing(file) {
-          if (!file || !file.type.startsWith('image/')) {
-              alert('Please select a valid image file (JPG, PNG, WEBP).');
-              return;
-          }
+      const img = await blobToImage(blob);
+      const tmp = document.createElement('canvas');
+      tmp.width = w; tmp.height = h;
+      const tCtx = tmp.getContext('2d');
+      tCtx.drawImage(img, 0, 0, w, h);
+      const rgba = tCtx.getImageData(0, 0, w, h).data;
+      const mask = new Uint8ClampedArray(w * h);
+      for (let i = 0; i < w * h; i++) mask[i] = rgba[i * 4 + 3];
+      return { mask, engineLabel: 'ISNet Classic (WASM)' };
+    }
 
-          // Custom GA4 Event: Image Upload Started
+    function blobToImage(blob) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(blob);
+        const img = new Image();
+        img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+        img.onerror = (e) => { URL.revokeObjectURL(url); reject(e); };
+        img.src = url;
+      });
+    }
+
+    async function decodeImageToCanvas(file) {
+      const img = await blobToImage(file);
+      // Cap extreme dimensions slightly on mobile to avoid browser OOM crashes
+      const maxDim = isMobile ? 2048 : 3840;
+      let w = img.naturalWidth || img.width;
+      let h = img.naturalHeight || img.height;
+      if (Math.max(w, h) > maxDim) {
+        const sc = maxDim / Math.max(w, h);
+        w = Math.round(w * sc);
+        h = Math.round(h * sc);
+      }
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      return c;
+    }
+
+    // =========================================================================
+    // FILE INGESTION (CLICK, DRAG-DROP, BATCH, CTRL+V PASTE)
+    // =========================================================================
+    uiUpload.addEventListener('click', () => fileInput.click());
+    btnAddMore.addEventListener('click', () => fileInput.click());
+
+    uiUpload.addEventListener('dragover', (e) => { e.preventDefault(); uiUpload.classList.add('dragover'); });
+    uiUpload.addEventListener('dragleave', () => uiUpload.classList.remove('dragover'));
+    uiUpload.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uiUpload.classList.remove('dragover');
+      if (e.dataTransfer.files.length) processFiles(Array.from(e.dataTransfer.files));
+    });
+
+    canvasStage.addEventListener('dragover', (e) => { e.preventDefault(); canvasStage.classList.add('border-brand-primary'); });
+    canvasStage.addEventListener('dragleave', () => canvasStage.classList.remove('border-brand-primary'));
+    canvasStage.addEventListener('drop', (e) => {
+      e.preventDefault();
+      canvasStage.classList.remove('border-brand-primary');
+      if (e.dataTransfer.files.length) processFiles(Array.from(e.dataTransfer.files));
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files.length) processFiles(Array.from(e.target.files));
+      fileInput.value = '';
+    });
+
+    window.addEventListener('paste', (e) => {
+      if (isBusy) return;
+      const clipItems = e.clipboardData?.items;
+      if (!clipItems) return;
+      const pasted = [];
+      for (const it of clipItems) {
+        if (it.type && it.type.startsWith('image/')) {
+          const f = it.getAsFile();
+          if (f) pasted.push(f);
+        }
+      }
+      if (pasted.length) {
+        showToast('Image pasted from clipboard!');
+        processFiles(pasted);
+      }
+    });
+
+    async function processFiles(fileList) {
+      const valid = fileList.filter(f => f && f.type.startsWith('image/'));
+      if (!valid.length) return showToast('Please choose valid JPG, PNG, or WEBP image(s).', true);
+      if (isBusy) return;
+      isBusy = true;
+
+      uiUpload.classList.add('hidden');
+      uiActions.classList.add('hidden');
+      uiProcessing.classList.remove('hidden');
+      previewPlaceholder.classList.add('hidden');
+
+      const engineKey = engineSelect.value;
+
+      try {
+        for (let i = 0; i < valid.length; i++) {
+          const file = valid[i];
+          const prefix = valid.length > 1 ? `[${i + 1}/${valid.length}] ` : '';
+          setProgress(`${prefix}Decoding ${file.name}...`, 4);
+
           if (typeof gtag === 'function') {
             gtag('event', 'image_upload', {
               event_category: 'tool_interaction',
               file_type: file.type,
               file_size_kb: Math.round(file.size / 1024),
+              ai_engine: engineKey,
               tool_name: 'ai_background_remover'
             });
           }
 
-          uiUpload.classList.add('hidden');
-          uiProcessing.classList.remove('hidden');
-          previewPlaceholder.classList.add('hidden');
+          const origCanvas = await decodeImageToCanvas(file);
+          const { mask, engineLabel } = await runSegmentationForImage(file, origCanvas, engineKey);
 
-          const objectUrl = URL.createObjectURL(file);
-          previewImage.src = objectUrl;
-          previewImage.classList.remove('hidden');
-          previewImage.style.opacity = '0.3';
+          const entry = {
+            id: `img_${Date.now()}_${i}`,
+            file,
+            name: file.name || `pasted-${Date.now()}.png`,
+            w: origCanvas.width,
+            h: origCanvas.height,
+            origCanvas,
+            baseMask: mask,
+            editMask: new Uint8ClampedArray(mask),
+            undoStack: [],
+            engineUsed: engineLabel,
+            thumbUrl: origCanvas.toDataURL('image/jpeg', 0.65)
+          };
+          items.push(entry);
+          activeIdx = items.length - 1;
 
-          try {
-              const config = {
-                  publicPath: "https://staticimgly.com/@imgly/background-removal-data/1.4.3/dist/",
-                  progress: (key, current, total) => {
-                      if (total > 0) {
-                          const percent = Math.round((current / total) * 100);
-                          progressBar.style.width = `${percent}%`;
-                          progressText.innerText = `${percent}%`;
-                          statusText.innerText = `Downloading AI Model...`;
-                      } else {
-                          progressBar.style.width = '100%';
-                          progressText.innerText = '100%';
-                          statusText.innerText = `Extracting Subject...`;
-                      }
-                  }
-              };
-
-              const imageBlob = await removeBackground(file, config);
-              
-              currentFileUrl = URL.createObjectURL(imageBlob);
-              previewImage.src = currentFileUrl;
-              previewImage.style.opacity = '1';
-              
-              uiProcessing.classList.add('hidden');
-              uiActions.classList.remove('hidden');
-
-              // Custom GA4 Event: Background Removed Successfully
-              if (typeof gtag === 'function') {
-                gtag('event', 'bg_removed_success', {
-                  event_category: 'tool_conversion',
-                  file_type: file.type,
-                  tool_name: 'ai_background_remover'
-                });
-              }
-              
-              btnDownload.onclick = () => {
-                  const a = document.createElement('a');
-                  a.href = currentFileUrl;
-                  a.download = `EraseCraft-${file.name.replace(/\.[^/.]+$/, "")}.png`;
-                  document.body.appendChild(a);
-                  a.click();
-                  document.body.removeChild(a);
-
-                  // Custom GA4 Event: Image Downloaded
-                  if (typeof gtag === 'function') {
-                    gtag('event', 'image_download', {
-                      event_category: 'tool_conversion',
-                      tool_name: 'ai_background_remover'
-                    });
-                  }
-              };
-
-          } catch (error) {
-              console.error("Engine Error:", error);
-              statusText.innerText = "Error: Processing Failed.";
-              statusText.style.color = "#ef4444";
-              progressBar.style.backgroundColor = "#ef4444";
-
-              // Custom GA4 Event: Processing Error
-              if (typeof gtag === 'function') {
-                gtag('event', 'processing_error', {
-                  event_category: 'tool_error',
-                  error_message: error.message || 'unknown_error',
-                  tool_name: 'ai_background_remover'
-                });
-              }
-              
-              setTimeout(() => {
-                  alert("An error occurred during AI processing. Please check your network connection and try again.");
-                  btnReset.click(); 
-              }, 2000);
+          if (typeof gtag === 'function') {
+            gtag('event', 'bg_removed_success', {
+              event_category: 'tool_conversion',
+              file_type: file.type,
+              ai_engine: engineLabel,
+              tool_name: 'ai_background_remover'
+            });
           }
+        }
+
+        uiProcessing.classList.add('hidden');
+        uiActions.classList.remove('hidden');
+        previewToolbar.classList.remove('hidden');
+        btnReprocess.classList.remove('hidden');
+        displayCanvas.classList.remove('hidden');
+        canvasMetaPill.classList.remove('hidden');
+
+        renderBatchStrip();
+        renderComposite();
+        showToast(valid.length > 1 ? `Processed ${valid.length} images locally!` : 'Background removed locally!');
+      } catch (err) {
+        console.error('Processing error:', err);
+        showToast(`Error: ${err.message || 'Background removal failed.'}`, true);
+        if (typeof gtag === 'function') {
+          gtag('event', 'processing_error', {
+            event_category: 'tool_error',
+            error_message: err.message || 'unknown_error',
+            tool_name: 'ai_background_remover'
+          });
+        }
+        uiProcessing.classList.add('hidden');
+        if (items.length > 0) {
+          uiActions.classList.remove('hidden');
+        } else {
+          uiUpload.classList.remove('hidden');
+          previewPlaceholder.classList.remove('hidden');
+        }
+      } finally {
+        isBusy = false;
       }
+    }
+
+    // Re-run active image with a different AI model
+    btnReprocess.addEventListener('click', async () => {
+      if (isBusy || activeIdx < 0) return;
+      const item = items[activeIdx];
+      isBusy = true;
+      uiActions.classList.add('hidden');
+      uiProcessing.classList.remove('hidden');
+      try {
+        const { mask, engineLabel } = await runSegmentationForImage(item.file, item.origCanvas, engineSelect.value);
+        item.baseMask = mask;
+        item.editMask = new Uint8ClampedArray(mask);
+        item.undoStack = [];
+        item.engineUsed = engineLabel;
+        renderComposite();
+        showToast(`Re-processed with ${engineLabel}`);
+      } catch (err) {
+        showToast(`Re-run failed: ${err.message}`, true);
+      } finally {
+        uiProcessing.classList.add('hidden');
+        uiActions.classList.remove('hidden');
+        isBusy = false;
+      }
+    });
+
+    function renderBatchStrip() {
+      if (items.length <= 1) {
+        batchStrip.classList.add('hidden');
+        return;
+      }
+      batchStrip.classList.remove('hidden');
+      batchCountNum.textContent = items.length;
+      batchList.innerHTML = '';
+      items.forEach((it, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `relative shrink-0 w-12 h-12 rounded-xl overflow-hidden border-2 transition ${
+          idx === activeIdx ? 'border-brand-primary ring-2 ring-brand-primary/40' : 'border-zinc-700 opacity-70 hover:opacity-100'
+        }`;
+        btn.innerHTML = `<img src="${it.thumbUrl}" alt="${it.name}" class="w-full h-full object-cover" />`;
+        btn.addEventListener('click', () => {
+          activeIdx = idx;
+          renderBatchStrip();
+          renderComposite();
+        });
+        batchList.appendChild(btn);
+      });
+    }
+
+    // =========================================================================
+    // COMPOSITING PIPELINE (MASK + DEFRINGE + FEATHER + OUTLINE + SHADOW + BG)
+    // =========================================================================
+    let rafPending = false;
+    function scheduleComposite() {
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(() => {
+        rafPending = false;
+        renderComposite();
+      });
+    }
+
+    function buildSubjectCanvas(item) {
+      const { w, h, origCanvas, editMask } = item;
+      if (maskCanvas.width !== w || maskCanvas.height !== h) {
+        maskCanvas.width = w; maskCanvas.height = h;
+        subjectCanvas.width = w; subjectCanvas.height = h;
+      }
+
+      // Build alpha mask ImageData with live Edge Tightness (Defringe/Threshold) adjustment
+      const mImg = maskCtx.createImageData(w, h);
+      const md = mImg.data;
+      const shift = fx.threshold; // -60 to +80
+      const contrast = shift > 0 ? (1 + shift / 35) : (1 + shift / 120);
+
+      for (let i = 0; i < w * h; i++) {
+        let a = editMask[i];
+        if (shift !== 0) {
+          a = ((a - 128 - shift) * contrast) + 128;
+          if (a < 0) a = 0;
+          else if (a > 255) a = 255;
+        }
+        md[i * 4 + 3] = a;
+      }
+      maskCtx.putImageData(mImg, 0, 0);
+
+      // Composite Subject = Original RGB clipped by (optionally feathered) Alpha Mask
+      subjectCtx.clearRect(0, 0, w, h);
+      subjectCtx.save();
+      subjectCtx.filter = fx.feather > 0 ? `blur(${fx.feather}px)` : 'none';
+      subjectCtx.drawImage(maskCanvas, 0, 0);
+      subjectCtx.filter = 'none';
+      subjectCtx.globalCompositeOperation = 'source-in';
+      subjectCtx.drawImage(origCanvas, 0, 0);
+      subjectCtx.restore();
+
+      return subjectCanvas;
+    }
+
+    function drawFinalToContext(ctx, item, forExport = false) {
+      const { w, h, origCanvas } = item;
+      const subj = buildSubjectCanvas(item);
+      ctx.clearRect(0, 0, w, h);
+
+      // 1. Background Layer
+      const forceSolidForJpg = forExport && exportFormat.value === 'image/jpeg' && fx.bgMode === 'transparent';
+      if (fx.bgMode === 'solid' || forceSolidForJpg) {
+        ctx.fillStyle = forceSolidForJpg ? '#ffffff' : fx.solidColor;
+        ctx.fillRect(0, 0, w, h);
+      } else if (fx.bgMode === 'gradient') {
+        const g = ctx.createLinearGradient(0, 0, w, h);
+        g.addColorStop(0, fx.gradA);
+        g.addColorStop(1, fx.gradB);
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+      } else if (fx.bgMode === 'blur') {
+        ctx.save();
+        ctx.filter = `blur(${fx.bgBlur}px)`;
+        // Slight 1.05x overscan hides blurred canvas borders cleanly
+        const padX = w * 0.03, padY = h * 0.03;
+        ctx.drawImage(origCanvas, -padX, -padY, w + padX * 2, h + padY * 2);
+        ctx.restore();
+      } else if (fx.bgMode === 'image' && fx.customBgImg) {
+        // Cover-fit custom background image
+        const img = fx.customBgImg;
+        const sc = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+        const dw = img.naturalWidth * sc;
+        const dh = img.naturalHeight * sc;
+        ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+      }
+
+      // 2. Optional YouTube Thumbnail Sticker Outline (GPU-accelerated 20-tap radial ring)
+      const outlinePx = fx.outlineSize > 0 ? Math.round((fx.outlineSize / 1000) * Math.max(w, h)) : 0;
+      if (outlinePx > 0) {
+        if (outlineCanvas.width !== w || outlineCanvas.height !== h) {
+          outlineCanvas.width = w; outlineCanvas.height = h;
+        }
+        outlineCtx.clearRect(0, 0, w, h);
+        const taps = 20;
+        for (let t = 0; t < taps; t++) {
+          const ang = (t / taps) * Math.PI * 2;
+          outlineCtx.drawImage(subj, Math.cos(ang) * outlinePx, Math.sin(ang) * outlinePx);
+        }
+        outlineCtx.save();
+        outlineCtx.globalCompositeOperation = 'source-in';
+        outlineCtx.fillStyle = fx.outlineColor;
+        outlineCtx.fillRect(0, 0, w, h);
+        outlineCtx.restore();
+      }
+
+      // 3. Draw Outline & Subject with Optional Studio Drop Shadow
+      ctx.save();
+      if (fx.shadowStrength > 0) {
+        const s = fx.shadowStrength / 100;
+        ctx.shadowColor = `rgba(0, 0, 0, ${(0.58 * s).toFixed(2)})`;
+        ctx.shadowBlur = Math.round(Math.max(w, h) * 0.032 * s);
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = Math.round(Math.max(w, h) * 0.018 * s);
+      }
+      if (outlinePx > 0) {
+        ctx.drawImage(outlineCanvas, 0, 0);
+        ctx.shadowColor = 'transparent';
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetY = 0;
+      }
+      ctx.drawImage(subj, 0, 0);
+      ctx.restore();
+
+      // 4. Live Before/After Split Compare Overlay (Preview Only!)
+      if (!forExport && fx.compareOn) {
+        const splitX = Math.round(w * fx.splitRatio);
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, splitX, h);
+        ctx.clip();
+        ctx.drawImage(origCanvas, 0, 0);
+        ctx.restore();
+
+        ctx.save();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = Math.max(2, Math.round(w * 0.003));
+        ctx.beginPath();
+        ctx.moveTo(splitX, 0);
+        ctx.lineTo(splitX, h);
+        ctx.stroke();
+
+        const r = Math.max(14, Math.round(w * 0.022));
+        ctx.fillStyle = '#6366f1';
+        ctx.beginPath();
+        ctx.arc(splitX, h / 2, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    function renderComposite() {
+      if (activeIdx < 0 || !items[activeIdx]) return;
+      const item = items[activeIdx];
+      if (displayCanvas.width !== item.w || displayCanvas.height !== item.h) {
+        displayCanvas.width = item.w;
+        displayCanvas.height = item.h;
+      }
+      drawFinalToContext(displayCtx, item, false);
+      canvasMetaPill.textContent = `${item.w}×${item.h}px • ${item.engineUsed}`;
+    }
+
+    // =========================================================================
+    // INTERACTIVE TOUCH-UP BRUSH (ERASE / RESTORE) & SPLIT COMPARE POINTER LOGIC
+    // =========================================================================
+    let isPointerDown = false;
+    let lastPt = null;
+
+    function getCanvasPoint(e) {
+      const rect = displayCanvas.getBoundingClientRect();
+      return {
+        x: ((e.clientX - rect.left) / rect.width) * displayCanvas.width,
+        y: ((e.clientY - rect.top) / rect.height) * displayCanvas.height,
+        scaleX: displayCanvas.width / Math.max(1, rect.width)
+      };
+    }
+
+    function applyBrushStroke(item, x0, y0, x1, y1, radiusPx, val) {
+      const { w, h, editMask } = item;
+      const dist = Math.hypot(x1 - x0, y1 - y0);
+      const steps = Math.max(1, Math.ceil(dist / Math.max(2, radiusPx * 0.25)));
+      const rSq = radiusPx * radiusPx;
+      const softInner = radiusPx * 0.65;
+
+      for (let s = 0; s <= steps; s++) {
+        const cx = x0 + (x1 - x0) * (s / steps);
+        const cy = y0 + (y1 - y0) * (s / steps);
+        const minX = Math.max(0, Math.floor(cx - radiusPx));
+        const maxX = Math.min(w - 1, Math.ceil(cx + radiusPx));
+        const minY = Math.max(0, Math.floor(cy - radiusPx));
+        const maxY = Math.min(h - 1, Math.ceil(cy + radiusPx));
+
+        for (let py = minY; py <= maxY; py++) {
+          const dy = py - cy;
+          const row = py * w;
+          for (let px = minX; px <= maxX; px++) {
+            const dx = px - cx;
+            const dSq = dx * dx + dy * dy;
+            if (dSq <= rSq) {
+              const d = Math.sqrt(dSq);
+              const strength = d <= softInner ? 1 : (1 - (d - softInner) / Math.max(1, radiusPx - softInner));
+              const idx = row + px;
+              if (val === 0) {
+                editMask[idx] = Math.round(editMask[idx] * (1 - strength));
+              } else {
+                editMask[idx] = Math.round(editMask[idx] + (255 - editMask[idx]) * strength);
+              }
+            }
+          }
+        }
+      }
+    }
+
+    displayCanvas.addEventListener('pointerdown', (e) => {
+      if (activeIdx < 0) return;
+      isPointerDown = true;
+      displayCanvas.setPointerCapture(e.pointerId);
+
+      if (fx.compareOn && fx.brushMode === 'off') {
+        const rect = displayCanvas.getBoundingClientRect();
+        fx.splitRatio = Math.max(0.02, Math.min(0.98, (e.clientX - rect.left) / rect.width));
+        scheduleComposite();
+        return;
+      }
+
+      if (fx.brushMode !== 'off') {
+        const item = items[activeIdx];
+        // Save undo snapshot (capped at 12 steps to keep RAM lean)
+        item.undoStack.push(new Uint8ClampedArray(item.editMask));
+        if (item.undoStack.length > 12) item.undoStack.shift();
+
+        const pt = getCanvasPoint(e);
+        lastPt = pt;
+        const radius = (fx.brushSize / 2) * pt.scaleX;
+        applyBrushStroke(item, pt.x, pt.y, pt.x, pt.y, radius, fx.brushMode === 'erase' ? 0 : 255);
+        scheduleComposite();
+      }
+    });
+
+    displayCanvas.addEventListener('pointermove', (e) => {
+      if (fx.brushMode !== 'off' && activeIdx >= 0) {
+        brushCursor.style.display = 'block';
+        brushCursor.style.left = `${e.clientX}px`;
+        brushCursor.style.top = `${e.clientY}px`;
+        brushCursor.style.width = `${fx.brushSize}px`;
+        brushCursor.style.height = `${fx.brushSize}px`;
+        brushCursor.style.borderColor = fx.brushMode === 'erase' ? '#fb7185' : '#34d399';
+      } else {
+        brushCursor.style.display = 'none';
+      }
+
+      if (!isPointerDown || activeIdx < 0) return;
+
+      if (fx.compareOn && fx.brushMode === 'off') {
+        const rect = displayCanvas.getBoundingClientRect();
+        fx.splitRatio = Math.max(0.02, Math.min(0.98, (e.clientX - rect.left) / rect.width));
+        scheduleComposite();
+        return;
+      }
+
+      if (fx.brushMode !== 'off' && lastPt) {
+        const item = items[activeIdx];
+        const pt = getCanvasPoint(e);
+        const radius = (fx.brushSize / 2) * pt.scaleX;
+        applyBrushStroke(item, lastPt.x, lastPt.y, pt.x, pt.y, radius, fx.brushMode === 'erase' ? 0 : 255);
+        lastPt = pt;
+        scheduleComposite();
+      }
+    });
+
+    displayCanvas.addEventListener('pointerup', (e) => {
+      isPointerDown = false;
+      lastPt = null;
+      try { displayCanvas.releasePointerCapture(e.pointerId); } catch {}
+    });
+    displayCanvas.addEventListener('pointerleave', () => {
+      brushCursor.style.display = 'none';
+    });
+
+    // Undo & Reset Mask
+    function undoBrush() {
+      if (activeIdx < 0) return;
+      const item = items[activeIdx];
+      if (!item.undoStack.length) return showToast('Nothing to undo.');
+      item.editMask = item.undoStack.pop();
+      scheduleComposite();
+    }
+    document.getElementById('btnUndo').addEventListener('click', undoBrush);
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && activeIdx >= 0) {
+        e.preventDefault();
+        undoBrush();
+      }
+    });
+    document.getElementById('btnResetMask').addEventListener('click', () => {
+      if (activeIdx < 0) return;
+      const item = items[activeIdx];
+      item.undoStack.push(new Uint8ClampedArray(item.editMask));
+      item.editMask = new Uint8ClampedArray(item.baseMask);
+      fx.threshold = 0; fx.feather = 0;
+      thresholdSlider.value = 0; featherSlider.value = 0;
+      document.getElementById('thresholdVal').textContent = '0';
+      document.getElementById('featherVal').textContent = '0px';
+      scheduleComposite();
+      showToast('Mask reset to AI original.');
+    });
+
+    // =========================================================================
+    // UI TABS, EFFECT BINDINGS & EXPORT LOGIC
+    // =========================================================================
+    window.switchStudioTab = function(tab) {
+      document.getElementById('studioTabBg').classList.toggle('hidden', tab !== 'bg');
+      document.getElementById('studioTabRefine').classList.toggle('hidden', tab !== 'refine');
+      document.getElementById('studioTabExport').classList.toggle('hidden', tab !== 'export');
+      quickDownloadBar.classList.toggle('hidden', tab === 'export');
+
+      const onCls = 'py-1.5 rounded-lg text-[11px] font-black bg-brand-primary text-white transition';
+      const offCls = 'py-1.5 rounded-lg text-[11px] font-black text-zinc-400 hover:text-white transition';
+      document.getElementById('tabBtnBg').className = tab === 'bg' ? onCls : offCls;
+      document.getElementById('tabBtnRefine').className = tab === 'refine' ? onCls : offCls;
+      document.getElementById('tabBtnExport').className = tab === 'export' ? onCls : offCls;
+    };
+
+    function setBgMode(mode) {
+      fx.bgMode = mode;
+      document.querySelectorAll('.bg-mode-btn').forEach(btn => {
+        const on = btn.dataset.bgmode === mode;
+        btn.className = `bg-mode-btn ${btn.dataset.bgmode === 'image' ? 'col-span-2 ' : ''}py-2 rounded-lg font-bold border transition ${
+          on ? 'border-brand-primary bg-brand-primary/20 text-white' : 'border-zinc-800 bg-zinc-900 text-zinc-400 hover:text-white'
+        }`;
+      });
+      bgSolidPanel.classList.toggle('hidden', mode !== 'solid');
+      bgGradPanel.classList.toggle('hidden', mode !== 'gradient');
+      bgBlurPanel.classList.toggle('hidden', mode !== 'blur');
+      scheduleComposite();
+    }
+
+    document.querySelectorAll('.bg-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.bgmode === 'image') {
+          customBgInput.click();
+        } else {
+          setBgMode(btn.dataset.bgmode);
+        }
+      });
+    });
+
+    customBgInput.addEventListener('change', async (e) => {
+      if (!e.target.files.length) return;
+      try {
+        fx.customBgImg = await blobToImage(e.target.files[0]);
+        setBgMode('image');
+        showToast('Custom background applied!');
+      } catch {
+        showToast('Could not load background image.', true);
+      }
+      customBgInput.value = '';
+    });
+
+    window.setSolidBg = function(hex) {
+      fx.solidColor = hex;
+      bgSolidColor.value = hex;
+      scheduleComposite();
+    };
+    bgSolidColor.addEventListener('input', (e) => {
+      fx.solidColor = e.target.value;
+      scheduleComposite();
+    });
+
+    window.setGradientBg = function(a, b) {
+      fx.gradA = a; fx.gradB = b;
+      scheduleComposite();
+    };
+
+    bgBlurSlider.addEventListener('input', (e) => {
+      fx.bgBlur = parseInt(e.target.value, 10);
+      document.getElementById('bgBlurVal').textContent = `${fx.bgBlur}px`;
+      scheduleComposite();
+    });
+
+    outlineSlider.addEventListener('input', (e) => {
+      fx.outlineSize = parseInt(e.target.value, 10);
+      document.getElementById('outlineVal').textContent = `${fx.outlineSize}px`;
+      scheduleComposite();
+    });
+    outlineColor.addEventListener('input', (e) => {
+      fx.outlineColor = e.target.value;
+      scheduleComposite();
+    });
+    shadowSlider.addEventListener('input', (e) => {
+      fx.shadowStrength = parseInt(e.target.value, 10);
+      document.getElementById('shadowVal').textContent = `${fx.shadowStrength}%`;
+      scheduleComposite();
+    });
+    thresholdSlider.addEventListener('input', (e) => {
+      fx.threshold = parseInt(e.target.value, 10);
+      document.getElementById('thresholdVal').textContent = `${fx.threshold}`;
+      scheduleComposite();
+    });
+    featherSlider.addEventListener('input', (e) => {
+      fx.feather = parseFloat(e.target.value);
+      document.getElementById('featherVal').textContent = `${fx.feather}px`;
+      scheduleComposite();
+    });
+    brushSizeSlider.addEventListener('input', (e) => {
+      fx.brushSize = parseInt(e.target.value, 10);
+      document.getElementById('brushSizeVal').textContent = `${fx.brushSize}px`;
+    });
+
+    // Brush Mode Buttons
+    document.querySelectorAll('.brush-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        fx.brushMode = btn.dataset.brush;
+        if (fx.brushMode !== 'off' && fx.compareOn) {
+          fx.compareOn = false;
+          syncCompareUI();
+        }
+        document.querySelectorAll('.brush-mode-btn').forEach(b => {
+          const on = b.dataset.brush === fx.brushMode;
+          b.className = `brush-mode-btn py-2 rounded-lg font-bold border transition ${
+            on ? 'border-brand-primary bg-brand-primary/20 text-white' : 'border-zinc-800 bg-zinc-950 text-zinc-400 hover:text-white'
+          }`;
+        });
+        displayCanvas.style.cursor = fx.brushMode === 'off' ? (fx.compareOn ? 'ew-resize' : 'default') : 'none';
+      });
+    });
+
+    function syncCompareUI() {
+      btnCompare.textContent = fx.compareOn ? '🌗 Split Compare: ON' : '🌗 Split Compare: OFF';
+      btnCompare.classList.toggle('border-brand-primary', fx.compareOn);
+      btnCompare.classList.toggle('text-indigo-300', fx.compareOn);
+      compareHintPill.classList.toggle('hidden', !fx.compareOn);
+      displayCanvas.style.cursor = fx.compareOn ? 'ew-resize' : (fx.brushMode !== 'off' ? 'none' : 'default');
+      scheduleComposite();
+    }
+
+    btnCompare.addEventListener('click', () => {
+      fx.compareOn = !fx.compareOn;
+      if (fx.compareOn && fx.brushMode !== 'off') {
+        fx.brushMode = 'off';
+        document.querySelector('.brush-mode-btn[data-brush="off"]').click();
+      }
+      syncCompareUI();
+    });
+
+    // Reset Everything
+    btnReset.addEventListener('click', () => {
+      items = [];
+      activeIdx = -1;
+      fx.compareOn = false;
+      fx.brushMode = 'off';
+      syncCompareUI();
+      uiActions.classList.add('hidden');
+      uiProcessing.classList.add('hidden');
+      previewToolbar.classList.add('hidden');
+      btnReprocess.classList.add('hidden');
+      batchStrip.classList.add('hidden');
+      displayCanvas.classList.add('hidden');
+      canvasMetaPill.classList.add('hidden');
+      uiUpload.classList.remove('hidden');
+      previewPlaceholder.classList.remove('hidden');
+      if (typeof gtag === 'function') {
+        gtag('event', 'tool_reset', { event_category: 'tool_interaction', tool_name: 'ai_background_remover' });
+      }
+    });
+
+    // Build Final Export Canvas (with optional Auto-Crop to Subject)
+    function renderExportCanvas(item) {
+      const full = document.createElement('canvas');
+      full.width = item.w;
+      full.height = item.h;
+      const fCtx = full.getContext('2d');
+      drawFinalToContext(fCtx, item, true);
+
+      if (!autoCropCheck.checked) return full;
+
+      // Compute tight subject bounding box from alpha mask (+ outline margin)
+      const { w, h, editMask } = item;
+      let minX = w, minY = h, maxX = 0, maxY = 0;
+      for (let y = 0; y < h; y++) {
+        const row = y * w;
+        for (let x = 0; x < w; x++) {
+          if (editMask[row + x] > 18) {
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+      if (maxX <= minX || maxY <= minY) return full;
+
+      const pad = Math.round(Math.max(w, h) * 0.035) + Math.round((fx.outlineSize / 1000) * Math.max(w, h));
+      const cx = Math.max(0, minX - pad);
+      const cy = Math.max(0, minY - pad);
+      const cw = Math.min(w - cx, (maxX - minX + 1) + pad * 2);
+      const ch = Math.min(h - cy, (maxY - minY + 1) + pad * 2);
+
+      const cropped = document.createElement('canvas');
+      cropped.width = cw; cropped.height = ch;
+      cropped.getContext('2d').drawImage(full, cx, cy, cw, ch, 0, 0, cw, ch);
+      return cropped;
+    }
+
+    function downloadItem(item, mimeOverride) {
+      const mime = mimeOverride || exportFormat.value;
+      const ext = mime === 'image/webp' ? 'webp' : mime === 'image/jpeg' ? 'jpg' : 'png';
+      const outCanvas = renderExportCanvas(item);
+      outCanvas.toBlob((blob) => {
+        if (!blob) return showToast('Export failed.', true);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `EraseCraft-${item.name.replace(/\.[^/.]+$/, '')}.${ext}`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+
+        if (typeof gtag === 'function') {
+          gtag('event', 'image_download', {
+            event_category: 'tool_conversion',
+            format: ext,
+            tool_name: 'ai_background_remover'
+          });
+        }
+      }, mime, 0.94);
+    }
+
+    async function copyActivePng() {
+      if (activeIdx < 0) return;
+      const outCanvas = renderExportCanvas(items[activeIdx]);
+      outCanvas.toBlob(async (blob) => {
+        if (!blob) return;
+        try {
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+          showToast('Transparent PNG copied to clipboard!');
+          if (typeof gtag === 'function') {
+            gtag('event', 'image_copied', { event_category: 'tool_conversion', tool_name: 'ai_background_remover' });
+          }
+        } catch {
+          showToast('Clipboard image copy blocked by browser — use Download instead.', true);
+        }
+      }, 'image/png');
+    }
+
+    document.getElementById('btnDownload').addEventListener('click', () => {
+      if (activeIdx >= 0) downloadItem(items[activeIdx]);
+    });
+    document.getElementById('btnQuickDownload').addEventListener('click', () => {
+      if (activeIdx >= 0) downloadItem(items[activeIdx], 'image/png');
+    });
+    document.getElementById('btnCopyPng').addEventListener('click', copyActivePng);
+    document.getElementById('btnQuickCopy').addEventListener('click', copyActivePng);
+
+    btnDownloadAll.addEventListener('click', async () => {
+      if (!items.length) return;
+      showToast(`Exporting ${items.length} images...`);
+      for (let i = 0; i < items.length; i++) {
+        downloadItem(items[i]);
+        await new Promise(r => setTimeout(r, 260));
+      }
+    });
   </script>
-<!-- Dynamic More Tools Widget Script -->
-<script defer="" src="/tools-widget.js"></script>
-<script defer src="/assets/k-assistant.js"></script>
+
+  <!-- Dynamic More Tools Widget & K-Assistant Scripts -->
+  <script defer src="/tools-widget.js"></script>
+  <script defer src="/assets/k-assistant.js"></script>
 </body>
 </html>
