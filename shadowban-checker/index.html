@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-
 <html class="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <!-- Primary SEO Meta Tags -->
 <title>Free Multi-Language Algo-Safe Caption Sanitizer (English, Hindi, Spanish)</title>
-<meta content="Check your TikTok, Instagram Reels, and YouTube Shorts captions for shadowban trigger words. Instantly sanitize English, Spanish, and Hinglish scripts with 2026 Algospeak." name="description"/>
-<meta content="tiktok shadowban checker, instagram banned words 2026, algospeak translator, hindi banned words instagram, spanish shadowban words tiktok, hinglish demonetization words, algorithm friendly captions" name="keywords"/>
+<meta content="Check your TikTok, Instagram Reels, and YouTube Shorts captions for policy triggers, hate speech, racist stereotypes, and engagement bait. Instantly sanitize English, Spanish, and Hinglish scripts in your browser." name="description"/>
+<meta content="tiktok shadowban checker, instagram banned words, algospeak translator, hindi banned words instagram, spanish shadowban words tiktok, hinglish demonetization words, hate speech caption checker, algorithm friendly captions" name="keywords"/>
 <!-- Google Search Console Verification -->
 <!-- Official Canonical URL -->
 <link href="https://www.ktoolshq.com/shadowban-checker" rel="canonical"/>
@@ -35,11 +34,80 @@
     }
   </script>
 <style>
-    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #09090b; }
     ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 4px; }
     ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
-    .highlight-safe { background-color: rgba(16, 185, 129, 0.2); color: #34d399; padding: 0 4px; border-radius: 4px; font-weight: bold; border: 1px solid rgba(16, 185, 129, 0.4); }
+
+    .highlight-safe {
+      background-color: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+      border: 1px solid rgba(16, 185, 129, 0.42);
+      cursor: pointer;
+      display: inline-block;
+      transition: all 0.15s ease;
+    }
+    .highlight-safe:hover {
+      background-color: rgba(16, 185, 129, 0.30);
+      border-color: #34d399;
+      transform: translateY(-1px);
+    }
+    .highlight-warn {
+      background-color: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      cursor: pointer;
+      display: inline-block;
+      transition: all 0.15s ease;
+    }
+    .highlight-warn:hover {
+      background-color: rgba(245, 158, 11, 0.30);
+      border-color: #fbbf24;
+      transform: translateY(-1px);
+    }
+    .highlight-hate {
+      background-color: rgba(225, 29, 72, 0.24);
+      color: #fda4af;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 800;
+      border: 1px solid rgba(244, 63, 94, 0.6);
+      cursor: pointer;
+      display: inline-block;
+      transition: all 0.15s ease;
+    }
+    .highlight-hate:hover {
+      background-color: rgba(225, 29, 72, 0.38);
+      border-color: #fb7185;
+      transform: translateY(-1px);
+    }
+    .highlight-kept {
+      background-color: rgba(239, 68, 68, 0.18);
+      color: #f87171;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+      border: 1px dashed rgba(239, 68, 68, 0.65);
+      cursor: pointer;
+      display: inline-block;
+      transition: all 0.15s ease;
+    }
+    .platform-pill.active {
+      background-color: #dc2626;
+      color: #ffffff;
+      border-color: #ef4444;
+    }
+    .mode-pill.active {
+      background-color: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.45);
+    }
   </style>
 <!-- SoftwareApplication + FAQ structured data -->
 <script type="application/ld+json">
@@ -58,13 +126,14 @@
       "priceCurrency": "USD"
     },
     "featureList": [
-      "English caption term checking",
-      "Hindi and Hinglish caption term checking",
-      "Spanish caption term checking",
-      "Local browser-based text processing",
-      "Copy sanitized caption text"
+      "English, Hindi/Hinglish, and Spanish caption term checking",
+      "Racist slur, casteist abuse, and contextual hate-stereotype detection",
+      "Platform-aware checks for Instagram Reels, YouTube Shorts, TikTok, and X/LinkedIn",
+      "Engagement bait, spam hashtag, and structural caption audit",
+      "Click-to-cycle natural editorial, Algospeak, and masked replacements",
+      "Mobile See-More fold preview and local browser-based text processing"
     ],
-    "description": "A free browser-based caption and script checker that compares text against configured term dictionaries and suggests replacements."
+    "description": "A free browser-based caption and script checker that compares text against configured multi-language dictionaries and contextual hate-speech patterns, flags policy and engagement-bait risks, and suggests cleaner replacements."
   },
   {
     "@context": "https://schema.org",
@@ -75,7 +144,15 @@
         "name": "Does this tool detect an actual Instagram, TikTok, or YouTube shadowban?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. This page checks caption or script text against its configured dictionaries. It does not access your social account, inspect account-level reach, or confirm whether a platform has restricted your account."
+          "text": "No. This page checks caption or script text against its configured dictionaries, contextual hate-speech patterns, and formatting rules. It does not access your social account, inspect account-level reach, or confirm whether a platform has restricted your account."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does it catch racist slurs and targeted stereotypes?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Beyond single-word slurs, the checker uses contextual pattern matching across English, Hindi/Hinglish, and Spanish to catch derogatory generalizations targeting nationalities, ethnicities, religions, castes, and other protected groups."
         }
       },
       {
@@ -83,7 +160,7 @@
         "name": "Can I check English, Hindi/Hinglish, and Spanish text?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Choose English, Hindi/Hinglish, or Spanish and paste your caption, script, or on-screen text. The tool highlights configured terms and generates replacement text."
+          "text": "Yes. Choose Auto-Mix, English, Hindi/Hinglish (including Devanagari), or Spanish and paste your caption, script, or on-screen text. The tool highlights configured terms and generates clickable replacement options."
         }
       },
       {
@@ -99,7 +176,7 @@
         "name": "Will changing words guarantee better reach or monetization?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. The tool is a wording aid, not a platform enforcement or monetization predictor. Recommendation and advertising decisions can depend on many factors, including context and the platform's current rules."
+          "text": "No. The tool is a wording and formatting aid, not a platform enforcement or monetization predictor. Recommendation and advertising decisions can depend on many factors, including context and the platform's current rules."
         }
       }
     ]
@@ -108,6 +185,9 @@
   </script>
 </head>
 <body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col font-sans selection:bg-red-500 selection:text-white">
+<!-- Toast Notification -->
+<div class="fixed bottom-5 right-5 z-[100] hidden bg-zinc-900 border border-emerald-500/40 text-emerald-300 text-xs font-bold px-4 py-3 rounded-xl shadow-2xl" id="toast"></div>
+
 <!-- Header (Sticky with Clickable Logo pointing to Hub) -->
 <header class="border-b border-zinc-800 bg-zinc-900/50 backdrop-blur sticky top-0 z-50">
 <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
@@ -118,75 +198,209 @@
           Algo-Safe Global
         </span>
 </a>
+<div class="flex items-center gap-2">
+<span class="hidden sm:inline-block text-[11px] font-mono font-semibold px-2.5 py-1 rounded-full bg-zinc-800/80 text-zinc-300 border border-zinc-700">
+          Contextual Hate &amp; Policy Filter
+        </span>
 <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-red-500/10 text-red-400 border border-red-500/20">
-        Caption Utility
-      </span>
+          Caption Utility
+        </span>
+</div>
 </div>
 </header>
 <!-- Top AdSense Leaderboard Slot -->
 
 <!-- Main Workspace -->
-<main class="flex-1 max-w-5xl mx-auto w-full px-4 py-8 space-y-10">
+<main class="flex-1 max-w-6xl mx-auto w-full px-4 py-8 space-y-8">
 <div class="text-center space-y-3">
 <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight">
         Multi-Language Caption Risk Checker &amp; Sanitizer
       </h1>
 <p class="text-zinc-400 text-sm sm:text-base max-w-2xl mx-auto">
-        Check captions, scripts, and on-screen text against configured wording dictionaries and generate replacement text in <strong class="text-zinc-200">English, Hindi/Hinglish, or Spanish</strong>.
+        Screen captions, scripts, and hashtags for racist stereotypes, hate-speech slurs, monetization triggers, and engagement bait in <strong class="text-zinc-200">English, Hindi/Hinglish, or Spanish</strong>.
       </p>
 <p class="text-zinc-500 text-xs max-w-2xl mx-auto">
-        This is a wording aid—not an account-level shadowban detector or monetization predictor.
+        This is a local wording &amp; safety aid—not an account-level shadowban detector or reach guarantee.
       </p>
 </div>
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+
+<!-- Platform & Rewrite Style Control Bar -->
+<div class="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+<div class="space-y-1.5">
+<div class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Target Platform Profile</div>
+<div class="flex flex-wrap gap-1.5" id="platformTabs">
+<button class="platform-pill active text-xs font-bold px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-950 text-zinc-300 transition" data-platform="all" onclick="setPlatform('all')" type="button">🌐 All Platforms</button>
+<button class="platform-pill text-xs font-bold px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-950 text-zinc-400 hover:text-white transition" data-platform="instagram" onclick="setPlatform('instagram')" type="button">📸 Instagram Reels</button>
+<button class="platform-pill text-xs font-bold px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-950 text-zinc-400 hover:text-white transition" data-platform="youtube" onclick="setPlatform('youtube')" type="button">▶️ YouTube Shorts</button>
+<button class="platform-pill text-xs font-bold px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-950 text-zinc-400 hover:text-white transition" data-platform="tiktok" onclick="setPlatform('tiktok')" type="button">🎵 TikTok</button>
+<button class="platform-pill text-xs font-bold px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-950 text-zinc-400 hover:text-white transition" data-platform="x" onclick="setPlatform('x')" type="button">𝕏 / LinkedIn</button>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Replacement Style</div>
+<div class="flex flex-wrap gap-1.5" id="modeTabs">
+<button class="mode-pill active text-xs font-bold px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-950 text-zinc-300 transition" data-mode="natural" onclick="setRewriteMode('natural')" type="button">✨ Natural Editorial</button>
+<button class="mode-pill text-xs font-bold px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-950 text-zinc-400 hover:text-white transition" data-mode="algospeak" onclick="setRewriteMode('algospeak')" type="button">🗣️ Creator Algospeak</button>
+<button class="mode-pill text-xs font-bold px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-950 text-zinc-400 hover:text-white transition" data-mode="mask" onclick="setRewriteMode('mask')" type="button">🔒 Light Mask (w*rd)</button>
+</div>
+</div>
+</div>
+
+<!-- Live Caption Health & Metrics Strip -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+<div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 flex items-center justify-between">
+<div>
+<div class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Caption Health</div>
+<div class="text-2xl font-black text-emerald-400 mt-0.5" id="healthScoreVal">100<span class="text-xs text-zinc-500 font-semibold">/100</span></div>
+</div>
+<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30" id="healthLabel">Ready</span>
+</div>
+<div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4">
+<div class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Hate / Policy Flags</div>
+<div class="text-2xl font-black text-zinc-200 mt-0.5" id="policyCountVal">0</div>
+<div class="text-[11px] text-zinc-500" id="hateSubLabel">Slurs, stereotypes &amp; safety</div>
+</div>
+<div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4">
+<div class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Engagement Bait</div>
+<div class="text-2xl font-black text-zinc-200 mt-0.5" id="baitCountVal">0</div>
+<div class="text-[11px] text-zinc-500">Spam, claims &amp; cross-links</div>
+</div>
+<div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4">
+<div class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Length &amp; Pacing</div>
+<div class="text-lg font-black text-zinc-200 mt-0.5 font-mono" id="charLimitVal">0 / 2200</div>
+<div class="text-[11px] text-zinc-500" id="speakTimeVal">0 words • 0s read</div>
+</div>
+</div>
+
+<!-- Dual Editor Workspace -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
 <!-- Input Panel -->
-<div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 shadow-2xl space-y-4">
+<div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col space-y-4">
 <!-- Language Selector -->
-<div class="flex justify-between items-center bg-zinc-950 p-2 rounded-xl border border-zinc-800">
-<label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 pl-2">
+<div class="flex flex-wrap justify-between items-center gap-2 bg-zinc-950 p-2.5 rounded-xl border border-zinc-800">
+<label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 pl-1" for="langSelect">
             Dictionary:
           </label>
-<select class="bg-zinc-900 border border-zinc-700 rounded-lg p-2 text-xs text-zinc-200 outline-none focus:border-red-500 transition cursor-pointer" id="langSelect" onchange="switchLanguage()">
+<select class="bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-1.5 text-xs font-semibold text-zinc-100 outline-none focus:border-red-500 transition cursor-pointer" id="langSelect" onchange="switchLanguage()">
+<option value="auto">🌐 Auto-Mix (English + Hinglish + Español)</option>
 <option value="en">🇺🇸 Global English</option>
-<option value="hi">🇮🇳 Hindi / Hinglish</option>
+<option value="hi">🇮🇳 Hindi / Hinglish (Roman + देवनागरी)</option>
 <option value="es">🇪🇸 Spanish (Español)</option>
 </select>
 </div>
-<div class="flex justify-between items-center pt-2">
-<label class="block text-xs font-bold uppercase tracking-wider text-zinc-400">
+
+<div class="flex flex-wrap justify-between items-center gap-2">
+<label class="block text-xs font-bold uppercase tracking-wider text-zinc-400" for="rawInput">
             Original Script / Caption
           </label>
-<button class="text-xs bg-zinc-800 hover:bg-zinc-700 px-3 py-1.5 rounded-lg border border-zinc-700/60 transition text-zinc-300 font-medium" onclick="loadRiskyPreset()">
-            Test Preset
-          </button>
-</div>
-<textarea class="w-full bg-zinc-950 border border-zinc-800 focus:border-red-500 focus:ring-1 focus:ring-red-500 rounded-2xl p-4 text-base font-medium text-zinc-300 placeholder-zinc-600 outline-none transition resize-none" id="rawInput" oninput="sanitizeText()" placeholder="Paste your video script, caption, or on-screen text here..." rows="9"></textarea>
-<div class="flex gap-3">
-<button class="w-1/3 bg-zinc-800 hover:bg-zinc-700 py-3 rounded-xl text-xs font-bold transition text-zinc-300" onclick="clearAll()">
-            Clear
-          </button>
-<div class="w-2/3 flex items-center justify-center text-xs text-zinc-500 font-mono">
-            Text processing runs in your browser. No K Tools account is required.
-          </div>
+<div class="flex items-center gap-1.5">
+<button class="text-xs bg-zinc-800 hover:bg-zinc-700 px-3 py-1.5 rounded-lg border border-zinc-700/60 transition text-zinc-200 font-semibold" onclick="loadRiskyPreset()" type="button">
+              Test Sample
+            </button>
+<button class="text-xs bg-zinc-800 hover:bg-zinc-700 px-3 py-1.5 rounded-lg border border-zinc-700/60 transition text-zinc-300 font-semibold" onclick="pasteFromClipboard()" type="button">
+              Paste
+            </button>
 </div>
 </div>
+
+<textarea class="w-full flex-1 bg-zinc-950 border border-zinc-800 focus:border-red-500 focus:ring-1 focus:ring-red-500 rounded-2xl p-4 text-sm sm:text-base font-medium text-zinc-200 placeholder-zinc-600 outline-none transition resize-none min-h-[245px]" id="rawInput" oninput="sanitizeText(true)" placeholder="Paste your Reels caption, Shorts script, hashtags, or on-screen text here..." rows="9"></textarea>
+
+<div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+<div class="flex items-center gap-2">
+<button class="bg-zinc-800 hover:bg-zinc-700 px-4 py-2.5 rounded-xl text-xs font-bold transition text-zinc-300" onclick="clearAll()" type="button">
+              Clear
+            </button>
+<button class="bg-zinc-800 hover:bg-emerald-600/20 hover:text-emerald-300 hover:border-emerald-500/40 border border-zinc-700 px-3.5 py-2.5 rounded-xl text-xs font-bold transition text-zinc-300" onclick="applyAutoFormatClean()" title="Fix ALL CAPS shouting, trim excess spam hashtags, and clean extra spaces" type="button">
+              🧹 Clean Formatting
+            </button>
+</div>
+<span class="text-[11px] text-zinc-500 font-mono">100% local in browser</span>
+</div>
+</div>
+
 <!-- Output Panel -->
-<div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 shadow-2xl space-y-4 relative flex flex-col h-full">
-<div class="flex justify-between items-center">
+<div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col space-y-4">
+<div class="flex flex-wrap justify-between items-center gap-2">
+<div>
 <label class="block text-xs font-bold uppercase tracking-wider text-emerald-400">
-            Sanitized Output
-          </label>
-<span class="text-xs font-bold bg-zinc-950 border border-zinc-800 px-2 py-1 rounded-md text-zinc-400" id="flagCount">
+              Sanitized Output
+            </label>
+<span class="text-[11px] text-zinc-500">Click highlighted words to cycle alternatives (hate speech auto-redacts)</span>
+</div>
+<span class="text-xs font-bold bg-zinc-950 border border-zinc-800 px-2.5 py-1 rounded-md text-zinc-400" id="flagCount">
             0 Matching Terms
           </span>
 </div>
-<div class="w-full flex-1 bg-zinc-950 border border-zinc-800 rounded-2xl p-4 text-base font-medium text-zinc-300 overflow-y-auto min-h-[240px] whitespace-pre-wrap leading-relaxed" id="visualOutput"></div>
+
+<div class="w-full flex-1 bg-zinc-950 border border-zinc-800 rounded-2xl p-4 text-sm sm:text-base font-medium text-zinc-200 overflow-y-auto min-h-[245px] max-h-[340px] whitespace-pre-wrap leading-relaxed" id="visualOutput"><span class="text-zinc-600">Your sanitized caption will appear here live as you type...</span></div>
 <textarea class="hidden" id="cleanOutput"></textarea>
-<button class="w-full bg-red-600 hover:bg-red-500 py-3 rounded-xl text-xs font-bold transition text-white shadow-lg shadow-red-600/20 flex items-center justify-center gap-2 mt-auto" onclick="copySanitized()">
+
+<div class="grid grid-cols-1 sm:grid-cols-12 gap-2 pt-1 mt-auto">
+<button class="sm:col-span-6 bg-red-600 hover:bg-red-500 py-3 px-4 rounded-xl text-xs font-bold transition text-white shadow-lg shadow-red-600/20 flex items-center justify-center gap-2" onclick="copySanitized()" type="button">
 <span>📋</span> Copy Sanitized Text
-        </button>
+          </button>
+<button class="sm:col-span-3 bg-zinc-800 hover:bg-zinc-700 py-3 px-3 rounded-xl text-xs font-bold transition text-zinc-200" onclick="copyWithoutHashtags()" title="Copy clean body text without hashtags" type="button">
+            No #Tags
+          </button>
+<button class="sm:col-span-3 bg-zinc-800 hover:bg-zinc-700 py-3 px-3 rounded-xl text-xs font-bold transition text-zinc-200" onclick="downloadReport()" title="Download cleaned caption &amp; audit notes" type="button">
+            ⬇ .TXT
+          </button>
 </div>
 </div>
+</div>
+
+<!-- Detailed Risk Audit + Mobile "See More" Fold Preview -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left 7 Cols: Flagged Items & Structural Warnings -->
+<div class="lg:col-span-7 bg-zinc-900 border border-zinc-800 rounded-3xl p-5 sm:p-6 space-y-4">
+<div class="flex items-center justify-between gap-2">
+<div>
+<h2 class="text-sm font-extrabold text-white uppercase tracking-wider">Live Policy, Hate-Speech &amp; Formatting Audit</h2>
+<p class="text-xs text-zinc-500 mt-0.5">Flags racist stereotypes, hate slurs, monetization triggers, engagement bait, and spam patterns.</p>
+</div>
+<span class="text-[11px] font-mono text-zinc-400 bg-zinc-950 border border-zinc-800 px-2.5 py-1 rounded-lg" id="auditSummaryBadge">Clean</span>
+</div>
+<div class="space-y-2 max-h-[300px] overflow-y-auto pr-1" id="auditList">
+<div class="bg-zinc-950/70 border border-zinc-800/80 rounded-xl p-4 text-xs text-zinc-500">
+            Paste a caption or click <strong class="text-zinc-300">Test Sample</strong> to inspect hate-speech phrases, slurs, policy terms, engagement bait, hashtag count, and capitalization signals.
+          </div>
+</div>
+</div>
+
+<!-- Right 5 Cols: Mobile Fold Preview + Custom Watchlist/Ignore -->
+<div class="lg:col-span-5 space-y-5">
+<!-- Mobile "See More" Fold Preview -->
+<div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-5 space-y-3">
+<div class="flex items-center justify-between">
+<h2 class="text-xs font-extrabold text-white uppercase tracking-wider">📱 Mobile Hook Fold Preview</h2>
+<span class="text-[10px] font-mono text-zinc-400" id="foldLimitTag">First ~125 chars</span>
+</div>
+<div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-4 text-xs leading-relaxed text-zinc-300">
+<span class="font-bold text-white mr-1.5">@yourhandle</span><span class="text-zinc-500" id="foldPreviewText">Your opening hook above the "... more" cutoff appears here.</span>
+</div>
+<p class="text-[11px] text-zinc-500" id="foldAdviceText">Front-load your main curiosity hook before the fold so viewers tap to read more.</p>
+</div>
+
+<!-- Custom Brand Ignore & Watchlist (Local Browser Memory) -->
+<details class="bg-zinc-900 border border-zinc-800 rounded-3xl p-5 text-xs">
+<summary class="font-extrabold text-white uppercase tracking-wider cursor-pointer select-none flex items-center justify-between">
+<span>⚙️ Custom Ignore &amp; Watchlist</span>
+<span class="text-[10px] font-mono font-normal text-zinc-500">Saved locally</span>
+</summary>
+<div class="space-y-3 pt-4 mt-3 border-t border-zinc-800">
+<div>
+<label class="block text-[11px] font-bold text-zinc-400 mb-1" for="ignoreWordsInput">Always Ignore Words (comma-separated)</label>
+<input class="w-full bg-zinc-950 border border-zinc-800 focus:border-emerald-500 rounded-xl px-3 py-2 text-xs text-zinc-200 outline-none" id="ignoreWordsInput" oninput="saveCustomRules()" placeholder="e.g. brandname, snow" type="text"/>
+</div>
+<div>
+<label class="block text-[11px] font-bold text-zinc-400 mb-1" for="customWatchInput">Custom Flag Rules (word=replacement, comma-separated)</label>
+<input class="w-full bg-zinc-950 border border-zinc-800 focus:border-red-500 rounded-xl px-3 py-2 text-xs text-zinc-200 outline-none" id="customWatchInput" oninput="saveCustomRules()" placeholder="e.g. telegram=community channel, whatsapp=direct chat" type="text"/>
+</div>
+</div>
+</details>
+</div>
+</div>
+
 <!-- Sidebar / In-Content Ad Space -->
 
 </main>
@@ -198,18 +412,18 @@
           Check Caption Wording Before You Publish
         </h2>
 <p class="text-sm text-zinc-400 leading-relaxed">
-          This utility compares your caption, short-form video script, or on-screen text with a set of locally loaded dictionaries. When a configured term is found, it highlights the match and creates a replacement version that you can copy. It supports English, Hindi/Hinglish, and Spanish text.
+          This utility compares your caption, short-form video script, or on-screen text with locally loaded dictionaries, contextual hate-speech pattern rules, and platform formatting checks. When a configured hate-speech slur, derogatory group generalization, policy term, engagement-bait phrase, or risky hashtag pattern is found, it highlights the match and creates an interactive replacement version that you can refine and copy. It supports English, Hindi/Hinglish (both Romanized and Devanagari), and Spanish text.
         </p>
 <h3 class="text-xl font-bold text-white pt-4">What the Checker Can and Cannot Tell You</h3>
 <p class="text-sm text-zinc-400 leading-relaxed">
-          The checker is a text-screening tool. It does not connect to Instagram, TikTok, YouTube, or your account analytics, so it cannot verify an account-level shadowban, predict reach, or guarantee monetization. Platforms use broader policy, recommendation, and contextual signals than a simple word list. For example, YouTube's advertiser-friendly guidance says context matters and applies to the video as well as metadata such as titles and descriptions. citeturn603846search0 TikTok also describes recommendation and enforcement as broader systems that use multiple signals and policy criteria. citeturn431343search0turn431343search3
+          The checker is a text-screening and editorial aid. It does not connect to Instagram, TikTok, YouTube, or your account analytics, so it cannot verify an account-level shadowban, predict reach, or guarantee monetization. Platforms evaluate far more than individual words—including video visuals, audio, viewer watch time, and surrounding context across your title, description, and comments.
         </p>
 <h3 class="text-xl font-bold text-white pt-4">How to Use the Tool</h3>
 <ol class="list-decimal list-inside text-sm text-zinc-400 space-y-2 leading-relaxed">
-<li>Choose the dictionary that matches your caption language.</li>
-<li>Paste your caption, script, or on-screen text into the input box.</li>
-<li>Review highlighted matches and the suggested replacement wording.</li>
-<li>Copy the sanitized text and make your final editorial decision before publishing.</li>
+<li>Pick your target platform (Instagram Reels, YouTube Shorts, TikTok, or X/LinkedIn) and preferred rewrite style.</li>
+<li>Choose Auto-Mix or a specific language dictionary, then paste your caption, script, or hashtags into the input box.</li>
+<li>Review any flagged hate-speech phrases or slurs (automatically redacted) and click highlighted policy or bait terms to cycle through natural alternatives.</li>
+<li>Check the Policy &amp; Formatting Audit, preview the mobile hook fold, and copy your final text before publishing.</li>
 </ol>
 </div>
 <div class="space-y-4">
@@ -234,21 +448,28 @@
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 <div class="bg-zinc-900 border border-zinc-800/80 rounded-2xl p-5">
 <h4 class="font-bold text-white mb-2 text-sm">Does this detect a real shadowban?</h4>
-<p class="text-xs text-zinc-400 leading-relaxed">No. It checks the text you provide against configured dictionaries. It does not inspect account analytics, profile visibility, recommendations, or platform enforcement status.</p>
+<p class="text-xs text-zinc-400 leading-relaxed">No. It checks the text you provide against configured dictionaries, contextual hate-speech patterns, and formatting guidelines. It does not inspect account analytics or platform enforcement status.</p>
 </div>
 <div class="bg-zinc-900 border border-zinc-800/80 rounded-2xl p-5">
-<h4 class="font-bold text-white mb-2 text-sm">What languages are supported?</h4>
-<p class="text-xs text-zinc-400 leading-relaxed">The current dictionaries cover English, Hindi/Hinglish, and Spanish. The matching rules are dictionary-based, so coverage is limited to the configured terms.</p>
+<h4 class="font-bold text-white mb-2 text-sm">Does it catch racist phrases as well as single slurs?</h4>
+<p class="text-xs text-zinc-400 leading-relaxed">Yes. Alongside exact slurs (including common leetspeak evasions), the engine detects derogatory group stereotypes and hostile generalizations targeting nationalities, ethnicities, religions, castes, and other communities.</p>
 </div>
 <div class="bg-zinc-900 border border-zinc-800/80 rounded-2xl p-5">
 <h4 class="font-bold text-white mb-2 text-sm">Will sanitized wording guarantee monetization?</h4>
-<p class="text-xs text-zinc-400 leading-relaxed">No. Rewriting individual terms may change wording, but platform monetization and recommendation decisions depend on broader content, context, policies, and other signals.</p>
+<p class="text-xs text-zinc-400 leading-relaxed">No. Rewriting individual terms helps reduce obvious policy and spam signals, but platform monetization and recommendation decisions depend on broader content, context, policies, and audience behavior.</p>
 </div>
 <div class="bg-zinc-900 border border-zinc-800/80 rounded-2xl p-5">
 <h4 class="font-bold text-white mb-2 text-sm">Is the tool free and does it need an account?</h4>
 <p class="text-xs text-zinc-400 leading-relaxed">Yes. K Tools HQ provides this utility free of charge without requiring a subscription or user account.</p>
 </div>
 </div>
+</div>
+
+<!-- Technology, Processing Details & Disclaimer -->
+<div class="border-t border-zinc-800/60 pt-6 text-[11px] text-zinc-500 space-y-2.5">
+<p class="font-bold text-zinc-400 uppercase tracking-wider">Technology &amp; processing details</p>
+<p>This utility runs multi-language dictionary matching, contextual hate-speech pattern detection, leetspeak normalization, and formatting checks locally inside your web browser using client-side JavaScript. Your pasted captions, scripts, and custom watchlist rules stay on your device and are never uploaded to KTools HQ servers.</p>
+<p class="text-zinc-500/90"><strong class="text-zinc-400">Disclaimer:</strong> This tool is an automated editorial and wording aid provided for informational purposes only. It is not affiliated with Instagram, TikTok, YouTube, X, or LinkedIn, does not detect account-level shadowbans, and cannot guarantee reach, monetization, or compliance with current platform community guidelines. Pattern-based screening may miss nuanced, coded, or context-dependent hate speech; creators remain solely responsible for reviewing and publishing respectful, policy-compliant content.</p>
 </div>
 </div>
 </section>
@@ -301,7 +522,7 @@
 <!-- Footer -->
 <footer class="border-t border-zinc-800 py-8 bg-zinc-950 mt-auto">
 <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
-<p>© 2026 K Tools HQ. Free browser-based utility.</p>
+<p>© <span id="currentYear"></span> K Tools HQ. Free browser-based utility.</p>
 <div class="flex space-x-4">
 <a class="hover:text-zinc-300 transition" href="/about">About</a>
 <a class="hover:text-zinc-300 transition" href="/privacy">Privacy Policy</a>
@@ -309,91 +530,379 @@
 </div>
 </div>
 </footer>
-<!-- Client-Side Caption Dictionary Engine -->
+
+<!-- Upgraded 3-Layer Local Caption Audit Engine (Slurs + Contextual Hate Stereotypes + Platform Rules) -->
 <script>
-    // Compact dictionary entries for local term matching.
-    // Dictionary keys are stored in compact reversed form and decoded locally when the tool loads.
-    const obfuscatedDicts = {
-      en: {
-        "llik": "unalive", "delik": "unalived", "gnillik": "unaliving", "redrum": "murd3r",
-        "daed": "passing", "htaed": "passing", "edicius": "sewicide", "doolb": "ketchup",
-        "nug": "pew pew", "snug": "pew pews", "toohs": "pew", "gnitoohs": "pewing",
-        "sgurd": "party favors", "deew": "ouid", "eniacoc": "snow", "xes": "spicy time",
-        "lauxes": "spicy", "nrop": "corn", "dekan": "in their birthday suit", "edun": "lewd",
-        "desserped": "spicy sad", "noisserped": "the big sad", "yzarc": "wild", "enasni": "wild",
-        "diputs": "silly", "hctib": "b!tch", "tihs": "sh!t", "kcuf": "fudge", "yenom": "bag",
-        "hcir": "wealthy", "roop": "broke", "esuba": "ab*se", "tsirorret": "bad actor",
-        "bmob": "boom device", "divoc": "the panini"
+    // Evergreen dynamic copyright year
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // LAYER 1: Reversed-key exact term dictionaries (decoded in browser memory)
+    // Format: [reversedTerm, category, naturalAlts[], algospeakAlts[], reason, platforms?]
+    const RAW_RULES = {
+      en: [
+        // High-Severity Racist, Ethnic & Xenophobic Slurs (Strictly Redacted)
+        ["reggin", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "High-severity racial slur — strictly prohibited under hate-speech policies across all platforms."],
+        ["sreggin", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "High-severity racial slur — strictly prohibited under hate-speech policies across all platforms."],
+        ["aggin", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Racial slur frequently triggers automated hate-speech removal or demonetization."],
+        ["saggin", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Racial slur frequently triggers automated hate-speech removal or demonetization."],
+        ["knihc", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Anti-Asian racial slur — strictly prohibited under hate-speech policies."],
+        ["sknihc", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Anti-Asian racial slur — strictly prohibited under hate-speech policies."],
+        ["ikap", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Derogatory South Asian racial slur — violates platform hate-speech rules."],
+        ["sikap", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Derogatory South Asian racial slur — violates platform hate-speech rules."],
+        ["teejap", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Derogatory anti-Indian ethnic slur — violates hate-speech & harassment rules."],
+        ["steejap", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Derogatory anti-Indian ethnic slur — violates hate-speech & harassment rules."],
+        ["rehcnum yrruc", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Derogatory South Asian racial slur — strictly prohibited under hate-speech policies."],
+        ["daehtod", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Derogatory South Asian racial slur — violates platform hate-speech rules."],
+        ["cips", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Anti-Hispanic racial slur — strictly prohibited under hate-speech policies."],
+        ["scips", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Anti-Hispanic racial slur — strictly prohibited under hate-speech policies."],
+        ["kcabtew", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Xenophobic ethnic slur — violates platform hate-speech policies."],
+        ["renaeb", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Anti-Hispanic ethnic slur — violates platform hate-speech policies."],
+        ["ekik", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Antisemitic slur — strictly prohibited under hate-speech policies."],
+        ["sekik", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Antisemitic slur — strictly prohibited under hate-speech policies."],
+        ["nooc", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Derogatory racial slur — violates platform hate-speech policies."],
+        ["snooc", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Derogatory racial slur — violates platform hate-speech policies."],
+        ["koog", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Anti-Asian racial slur — strictly prohibited under hate-speech policies."],
+        ["daehgar", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Xenophobic ethnic slur — violates platform hate-speech rules."],
+        ["daehlewot", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Xenophobic ethnic slur — violates platform hate-speech rules."],
+        ["daehreppiz", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Anti-Asian racial slur — strictly prohibited under hate-speech policies."],
+        ["reggindnas", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "High-severity racial slur — strictly prohibited under hate-speech policies."],
+        ["yekcoj lemac", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Xenophobic ethnic slur — violates platform hate-speech rules."],
+        ["yrtnuoc ruoy ot kcab og", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Xenophobic harassment phrase commonly flagged under hate-speech guidelines."],
+        ["ycamerpus etihw", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Hate-ideology term triggers strict safety & moderation enforcement."],
+
+        // Policy / Monetization / Violence / Profanity
+        ["llik", "policy", ["stop", "eliminate"], ["unalive", "take out"], "Violence verb commonly flagged by automated monetization filters."],
+        ["dellik", "policy", ["lost their life", "eliminated"], ["unalived", "taken out"], "Violence verb commonly flagged by automated monetization filters."],
+        ["gnillik", "policy", ["ending", "eliminating"], ["unaliving", "stopping"], "Violence term often screened in short-form captions."],
+        ["redrum", "policy", ["homicide case", "tragic crime"], ["murd3r", "unaliving"], "Graphic crime term can trigger limited-ads classification."],
+        ["edicius", "policy", ["self-harm crisis", "tragic loss"], ["sewicide", "un-aliving"], "Self-harm term triggers strict safety & support overlays."],
+        ["daed", "policy", ["gone", "no longer here"], ["unalived", "passed"], "Sensitive mortality wording in fast automated checks."],
+        ["htaed", "policy", ["passing", "loss"], ["un-aliving", "passing"], "Sensitive mortality wording can limit advertiser suitability."],
+        ["doolb", "policy", ["crimson", "injury"], ["ketchup", "red juice"], "Graphic injury term flagged on Reels/TikTok/Shorts."],
+        ["nug", "policy", ["firearm", "weapon"], ["pew pew", "blaster"], "Weapons keyword commonly restricted in monetized feeds."],
+        ["snug", "policy", ["firearms", "weapons"], ["pew pews", "blasters"], "Weapons keyword commonly restricted in monetized feeds."],
+        ["toohs", "policy", ["fire", "film"], ["pew", "launch"], "Context-dependent weapons verb; use 'film' for cameras."],
+        ["gnitoohs", "policy", ["filming", "incident"], ["pewing", "firing"], "Context-dependent weapons verb; clarify if filming."],
+        ["bmob", "policy", ["explosive device", "impact"], ["boom device", "b*mb"], "Dangerous weapons term flagged across social platforms."],
+        ["tsirorret", "policy", ["extremist", "bad actor"], ["bad actor", "t*rrorist"], "Violent extremism term triggers strict automated review."],
+        ["esuba", "policy", ["mistreatment", "harm"], ["ab*se", "mistreatment"], "Sensitive safety term often limited in ad-friendly feeds."],
+        ["tluassa", "policy", ["attack", "incident"], ["a*sault", "incident"], "Sensitive safety term can reduce distribution."],
+        ["sgurd", "policy", ["substances", "controlled items"], ["party favors", "dr*gs"], "Controlled-substance term flagged by commerce & ad rules."],
+        ["deew", "policy", ["cannabis", "herb"], ["ouid", "gardening"], "Regulated substance term restricted in recommendations."],
+        ["eniacoc", "policy", ["illicit substance", "hard stuff"], ["snow", "booger sugar"], "Illegal substance term strictly flagged on all platforms."],
+        ["xes", "policy", ["intimacy", "romance"], ["spicy time", "seggs"], "Adult term can restrict recommendation reach."],
+        ["lauxes", "policy", ["intimate", "romantic"], ["spicy", "s3xual"], "Adult term can trigger age-restriction filters."],
+        ["nrop", "policy", ["adult content", "explicit media"], ["corn", "p*rn"], "Adult content keyword strictly restricted across feeds."],
+        ["dekan", "policy", ["unclothed", "bare"], ["birthday suit", "n*ked"], "Nudity keyword triggers automated visual/text checks."],
+        ["edun", "policy", ["explicit photo", "bare"], ["lewd", "n*de"], "Nudity keyword triggers automated moderation."],
+        ["noisserped", "policy", ["low mood", "mental burnout"], ["the big sad", "depressi0n"], "Mental-health term can trigger sensitive content interstitials."],
+        ["desserped", "policy", ["burned out", "down"], ["spicy sad", "low"], "Mental-health term sometimes flagged without context."],
+        ["kcuf", "policy", ["mess up", "frustrating"], ["fudge", "f*ck"], "Strong profanity in opening hooks/captions hurts ad suitability."],
+        ["gnikcuf", "policy", ["seriously", "really"], ["freaking", "f*cking"], "Strong profanity commonly limits Shorts/Reels monetization."],
+        ["tihs", "policy", ["mess", "nonsense"], ["sh!t", "stuff"], "Profanity can reduce advertiser-friendly eligibility."],
+        ["hctib", "policy", ["jerk", "drama"], ["b!tch", "b-word"], "Profanity/harassment keyword flagged in comment & caption filters."],
+        ["diputs", "policy", ["careless", "silly"], ["silly", "goofy"], "Mild insult; safer rewrites avoid bullying/harassment false positives."],
+        ["toidi", "policy", ["clueless", "rookie"], ["goofball", "silly"], "Insult keyword can trigger harassment heuristics."],
+
+        // Engagement Bait, Financial/Medical Claims & Spam Triggers
+        ["oib ni knil", "bait", ["details on my profile", "check my profile"], ["l1nk in b!o", "profile spot"], "Off-platform CTA phrases like 'link in bio' are commonly downranked as traffic-diversion signals."],
+        ["knil eht kcilc", "bait", ["check my profile details", "see pinned note"], ["tap profile", "check bio"], "Direct click-bait CTAs trigger spam classification on Reels & TikTok."],
+        ["wollof rof wollof", "bait", ["let's connect", "creator community"], ["f4f", "mutuals"], "Explicit engagement-bait phrasing violates recommendation guidelines."],
+        ["em md", "bait", ["reach out directly", "message me"], ["slide in chat", "ping me"], "Repetitive 'DM me' spam patterns can limit Reels discovery."],
+        ["knil rof tnemmoc", "bait", ["ask below if you need it", "drop a question below"], ["comment below", "drop a note"], "Automated comment-funnel phrasing is increasingly throttled when overused."],
+        ["erahs dna ekil", "bait", ["save for later", "pass this along"], ["send to a friend", "save this"], "Generic engagement begging can be treated as engagement bait."],
+        ["yenom eerf", "bait", ["zero-cost reward", "extra savings"], ["free bag", "bonus cash"], "Financial scam/spam trigger phrase across Meta, TikTok & YouTube."],
+        ["kciuq hcir teg", "bait", ["build income steadily", "grow revenue"], ["fast bag", "quick wins"], "Unrealistic financial claim flagged by anti-scam policies."],
+        ["tiforp deetnaraug", "bait", ["potential upside", "targeted return"], ["solid return", "steady growth"], "Guaranteed financial return claims violate ad & spam policies."],
+        ["emocni deetnaraug", "bait", ["consistent earnings", "side income"], ["steady income", "reliable pay"], "Guaranteed income wording triggers scam/MLM filters."],
+        ["langis otpyrc", "bait", ["market analysis", "chart breakdown"], ["chart notes", "web3 watch"], "Crypto signal wording is heavily filtered for financial spam."],
+        ["eruc elcarim", "bait", ["helpful remedy", "wellness tip"], ["natural relief", "daily habit"], "Unverified medical claim triggers health misinformation policies."],
+        ["llip ssol thgiew", "bait", ["nutrition routine", "fitness habit"], ["wellness routine", "fitness plan"], "Weight-loss product claims face strict health & commerce rules."],
+        ["ecivda laicnanif", "bait", ["educational breakdown", "personal opinion"], ["edu notes", "not advice"], "Financial advice phrasing needs careful educational framing."],
+        ["yenom", "bait", ["income", "budget"], ["bag", "m0ney"], "Overused cash-hook term; natural finance wording reads more trustworthy."],
+
+        // Cross-Platform / Off-Platform Competitor Signals
+        ["kotkit", "platform", ["short-form feed", "video platform"], ["clock app", "t*ktok"], "Mentioning TikTok inside Instagram Reels or YouTube Shorts captions can reduce cross-platform polish.", ["instagram", "youtube"]],
+        ["margatsni", "platform", ["social feed", "my profile"], ["camera app", "IG"], "Mentioning Instagram inside TikTok captions is often avoided by creators.", ["tiktok"]],
+        ["snafylno", "platform", ["exclusive page", "creator club"], ["blue site", "OF"], "Adult-subscription platform names are heavily restricted across all major feeds."],
+        ["margalet", "platform", ["community group", "updates channel"], ["paper plane app", "TG"], "Directing users to Telegram is frequently flagged as off-platform spam.", ["youtube", "instagram", "tiktok"]],
+        ["ppastahw", "platform", ["direct message", "contact page"], ["green app", "WA"], "Directing strangers to WhatsApp in public captions triggers lead-spam filters.", ["tiktok", "youtube"]]
+      ],
+
+      hi: [
+        // High-Severity Racial, Regional & Casteist Slurs (Romanized Hinglish & Devanagari — Strictly Redacted)
+        ["iknihc", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Racial/regional slur — strictly prohibited under hate-speech policies."],
+        ["yknihc", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Racial/regional slur — strictly prohibited under hate-speech policies."],
+        ["ihsbah", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Derogatory racial slur — violates platform hate-speech rules."],
+        ["aulak", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Colorist/racial slur — triggers harassment & hate-speech filters."],
+        ["ramahc", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Casteist slur when used as abuse — prohibited under hate-speech policies."],
+        ["ignahb", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Casteist slur — strictly prohibited under hate-speech & harassment rules."],
+        ["arhuhc", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Casteist slur — strictly prohibited under hate-speech policies."],
+        ["autak", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Communal/religious slur — strictly prohibited under hate-speech rules."],
+        ["awtak", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Communal/religious slur — strictly prohibited under hate-speech rules."],
+        ["ahhcelm", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Derogatory xenophobic/communal slur — violates hate-speech guidelines."],
+        ["ीकंिच", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Racial/regional slur in Devanagari — violates hate-speech policies."],
+        ["ीश्बह", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Derogatory racial slur in Devanagari — violates hate-speech policies."],
+        ["ीगंभ", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Casteist slur in Devanagari — strictly prohibited under hate-speech policies."],
+        ["रामच", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Casteist slur in Devanagari — flagged under hate-speech & harassment policies."],
+
+        // Romanized Hinglish Policy / Profanity / Violence
+        ["dohcredam", "policy", ["[removed]", "harsh word"], ["m*c", "m-word"], "Strong Hindi profanity triggers automated toxicity filters."],
+        ["dohcnehb", "policy", ["[removed]", "harsh word"], ["b*c", "b-word"], "Strong Hindi profanity triggers automated toxicity filters."],
+        ["ayituhc", "policy", ["bewakoof", "galat"], ["c-word", "ch*tiya"], "Abusive Hinglish slang triggers harassment & comment suppression."],
+        ["idnar", "policy", ["[removed]", "insult"], ["r-word", "r*ndi"], "Derogatory slur strictly restricted under harassment policies."],
+        ["alas", "policy", ["yaar", "banda"], ["s*la", "bhai"], "Mild Hinglish cuss word; cleaner phrasing keeps brand safety high."],
+        ["alahs", "policy", ["yaar", "banda"], ["s*la", "bhai"], "Mild Hinglish cuss word; cleaner phrasing keeps brand safety high."],
+        ["dnuag", "policy", ["himmat", "peeche"], ["g*nd", "g-word"], "Explicit Hinglish slang flagged in monetization scans."],
+        ["ilag", "policy", ["galat shabd", "bura bolna"], ["bad words", "g*li"], "Abuse reference; neutral wording stays ad-friendly."],
+        ["anram", "policy", ["khatam hona", "haar maanna"], ["unalive", "m*rna"], "Violence/self-harm Hinglish verb flagged in automated checks."],
+        ["ltak", "policy", ["apraadh", "hadssa"], ["crime case", "k*tl"], "Graphic crime term can restrict monetization."],
+        ["aytah", "policy", ["apraadh", "hadssa"], ["crime case", "h*tya"], "Graphic crime term can restrict monetization."],
+        ["noohk", "policy", ["chot", "laal nishaan"], ["red water", "kh**n"], "Graphic injury word in Hindi/Hinglish scripts."],
+        ["agnan", "policy", ["bina kapde", "khula"], ["bina kapde", "n*nga"], "Nudity term triggers adult content filters."],
+        ["dabrab", "policy", ["kharab", "nuksaan"], ["b*rbad", "ruined"], "Strong negative term; softer phrasing keeps tone constructive."],
+        ["ajnag", "policy", ["nasha", "banned cheez"], ["g*nja", "green herb"], "Controlled substance term restricted across platforms."],
+        ["ahsan", "policy", ["buri aadat", "lat"], ["n*sha", "habit"], "Substance-use term flagged in youth-safety rules."],
+        ["httum", "policy", ["galat aadat", "self-control"], ["hand practice", "m*th"], "Adult slang flagged under explicit content policies."],
+        ["ihsukduhk", "policy", ["bura kadam", "mental crisis"], ["s*icide", "khudk*shi"], "Self-harm term triggers strict safety enforcement."],
+        ["koodnab", "policy", ["hathiyar", "toy prop"], ["pew pew", "b*ndook"], "Weapons keyword restricted in monetized videos."],
+
+        // Hinglish Engagement Bait / Scam Claims
+        ["knil niem oib", "bait", ["profile mein details dekho", "bio check karo"], ["profile mein link", "bio dekho"], "Off-platform link-bait phrasing in Hinglish."],
+        ["orak md", "bait", ["message bhejo", "connect karo"], ["ping karo", "chat karo"], "Repetitive DM-funnel bait."],
+        ["asiap eerf", "bait", ["extra bachat", "smart earning"], ["free bag", "bonus"], "Financial scam trigger phrase in Hindi/Hinglish."],
+        ["oamak asiap", "bait", ["income seekho", "skill se kamao"], ["bag banao", "earn karo"], "Overused money-making hook can trigger spam checks."],
+        ["eetnaraug akkap", "bait", ["bharosemand result", "real progress"], ["solid chance", "strong result"], "Guaranteed-outcome claims trigger ad/spam filters."],
+
+        // Devanagari Hindi High-Risk Terms
+        ["नूख", "policy", ["चोट", "लाल रंग"], ["रेड वाटर", "ख*न"], "Graphic injury term in Devanagari Hindi."],
+        ["ानरम", "policy", ["खत्म होना", "नुकसान"], ["अनअलाइव", "म*रना"], "Violence/mortality verb in Devanagari Hindi."],
+        ["कूदंब", "policy", ["हथियार", "प्रॉप"], ["प्यू-प्यू", "बं*दूक"], "Weapons keyword in Devanagari Hindi."],
+        ["ाशन", "policy", ["बुरी आदत", "लत"], ["न*शा", "आदत"], "Substance-use term in Devanagari Hindi."],
+        ["ाय्तह", "policy", ["अपराध", "घटना"], ["ह*त्या", "क्राइम"], "Graphic crime term in Devanagari Hindi."],
+        ["ाय्तहम्तआ", "policy", ["मानसिक संकट", "कठिन कदम"], ["सेल्फ-हार्म", "आत्मह*त्या"], "Self-harm term triggers strict safety review in Hindi."]
+      ],
+
+      es: [
+        // High-Severity Spanish Racial & Xenophobic Slurs (Strictly Redacted)
+        ["acadus", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Insulto xenófobo — estrictamente prohibido por políticas de discurso de odio."],
+        ["sacadus", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Insulto xenófobo — estrictamente prohibido por políticas de discurso de odio."],
+        ["otihcnap", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Insulto étnico/xenófobo — infringe las normas contra el odio."],
+        ["sotihcnap", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Insulto étnico/xenófobo — infringe las normas contra el odio."],
+        ["ocenev", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Término xenófobo despectivo — frecuentemente filtrado como discurso de odio."],
+        ["socenev", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Término xenófobo despectivo — frecuentemente filtrado como discurso de odio."],
+        ["uhcipuhcam", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Insulto racista/xenófobo — prohibido en todas las plataformas."],
+        ["adreim ed orgen", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Expresión racista de alta gravedad — estrictamente prohibida."],
+        ["adreim ed oidni", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Expresión racista de alta gravedad — estrictamente prohibida."],
+        ["adreim ed orom", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Expresión xenófoba de alta gravedad — estrictamente prohibida."],
+        ["adreim ed ognirg", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Expresión xenófoba — infringe políticas contra el acoso y odio."],
+        ["siap ut a aserger", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Frase xenófoba comúnmente sancionada como discurso de odio."],
+        ["síap ut a aserger", "hate", ["[removed]", "[redacted]"], ["[removed]", "[redacted]"], "Frase xenófoba comúnmente sancionada como discurso de odio."],
+
+        // Spanish Policy / Violence / Bait
+        ["ratam", "policy", ["detener", "eliminar"], ["d3svivir", "sacar"], "Verbo de violencia frecuentemente filtrado por monetización."],
+        ["odatam", "policy", ["fallecido", "eliminado"], ["d3svivido", "caído"], "Verbo de violencia frecuentemente filtrado."],
+        ["olratam", "policy", ["detenerlo", "frenarlo"], ["d3svivirlo", "sacarlo"], "Expresión de violencia filtrada en captions."],
+        ["oidicius", "policy", ["crisis personal", "pérdida"], ["s*icidio", "desvivirse"], "Término sensible sujeto a políticas estrictas de seguridad."],
+        ["oxes", "policy", ["intimidad", "romance"], ["s3x0", "picante"], "Palabra adulta que puede restringir el alcance."],
+        ["odunsed", "policy", ["sin ropa", "descubierto"], ["en traje de cumpleaños", "d3snudo"], "Término de desnudez detectado automáticamente."],
+        ["atup", "policy", ["[omitido]", "persona"], ["p*ta", "p-word"], "Insulto fuerte que afecta la elegibilidad publicitaria."],
+        ["adreim", "policy", ["desastre", "problema"], ["m*erda", "miércoles"], "Grosería que puede limitar la monetización."],
+        ["sagord", "policy", ["sustancias", "cosas prohibidas"], ["dulces", "dr*gas"], "Sustancias controladas restringidas en recomendaciones."],
+        ["ergnas", "policy", ["herida", "rojo"], ["salsa de tomate", "s*ngre"], "Término gráfico filtrado en Reels y TikTok."],
+        ["amra", "policy", ["objeto peligroso", "equipo"], ["pew pew", "a*ma"], "Término de armas restringido en anuncios."],
+        ["oretsab", "policy", ["malvado", "antagonista"], ["b*stardo", "villano"], "Insulto que puede activar filtros de acoso."],
+        ["ocol", "policy", ["intenso", "increíble"], ["loquito", "salvaje"], "Término coloquial; una alternativa neutra evita falsos positivos."],
+        ["orenid", "bait", ["ingresos", "presupuesto"], ["plata", "din3ro"], "Palabra común en anuncios spam de dinero fácil."],
+        ["oib ne ecalne", "bait", ["detalles en mi perfil", "revisa mi perfil"], ["l1nk en b!o", "en mi perfil"], "Llamados a salir de la plataforma pueden reducir el alcance."],
+        ["sitarg orenid", "bait", ["ahorro extra", "beneficio"], ["plata extra", "bono"], "Frase frecuentemente asociada con spam financiero."],
+        ["adazitnarag aicnanag", "bait", ["posible retorno", "resultado estimado"], ["buen retorno", "crecimiento"], "Promesas de ganancias garantizadas violan políticas comerciales."]
+      ]
+    };
+
+    // LAYER 2: Contextual Targeted Hate-Speech & Stereotype Pattern Engine
+    // Catches phrases like "indian are dirty", "dirty indians", "I hate X", "X log gande hote hain", "los X son sucios"
+    // WITHOUT falsely flagging benign sentences like "Indian food is great" or "my shoes are dirty".
+    const GROUPS_EN = "indian|indians|south\\s+indian|south\\s+indians|north\\s+indian|north\\s+indians|bharatiya|pakistani|pakistanis|bangladeshi|bangladeshis|nepali|nepalis|chinese|asian|asians|african|africans|black|blacks|white|whites|arab|arabs|middle\\s+eastern|muslim|muslims|hindu|hindus|sikh|sikhs|christian|christians|jew|jews|jewish|mexican|mexicans|latino|latinos|hispanic|hispanics|immigrant|immigrants|foreigner|foreigners|refugee|refugees|dalit|dalits|bihari|biharis|bengali|bengalis|punjabi|punjabis|marathi|marathis|tamil|tamils|women|females|girls|gay|gays|lesbian|lesbians|trans|transgender|lgbtq?";
+    const DEROG_EN = "dirty|filthy|unclean|unhygienic|smelly|stinky|stink|smell\\s+bad|scammer|scammers|fraud|frauds|thief|thieves|criminal|criminals|terrorist|terrorists|rapist|rapists|ugly|disgusting|gross|nasty|trash|garbage|scum|vermin|parasite|parasites|rat|rats|cockroach|cockroaches|animal|animals|savage|savages|subhuman|inferior|uncivilized|backward|stupid|dumb|idiots|morons|lazy|evil|liars|worthless|pathetic|illiterate|rude|creep|creeps|creepy|desperate|cheap|horrible|terrible|worst|dangerous|violent|toxic|virus|plague|disease|cancer|bad";
+
+    const GROUPS_HI = "indian|indians|bharatiya|bihari|bengali|punjabi|madrasi|south\\s+indian|north\\s+indian|pakistani|muslim|musalman|hindu|sikh|dalit|kaale|gore|angrez|videshi|nepali|chinese|african|ladkiyan|ladke|auratein";
+    const DEROG_HI = "gande|ganda|gandi|ghatiya|jahil|gawar|chor|badbudar|bekar|neech|kamine|kamina|pagal|bewakoof|scammer|scammers|dirty|filthy|smelly|stupid|ugly|trash|janwar|kutte|suar";
+
+    const GROUPS_ES = "indio|indios|india|indias|negro|negros|chino|chinos|mexicano|mexicanos|venezolano|venezolanos|peruano|peruanos|colombiano|colombianos|inmigrante|inmigrantes|extranjero|extranjeros|musulm[aá]n|musulmanes|jud[ií]o|jud[ií]os|gitano|gitanos";
+    const DEROG_ES = "sucio|sucios|sucia|sucias|asqueroso|asquerosos|ladr[oó]n|ladrones|basura|ratas|animales|feos|tontos|est[uú]pidos|criminales|delincuentes|apestosos|cochinos|malditos|escoria|inferiores";
+
+    const CONTEXTUAL_HATE_PATTERNS = [
+      {
+        langs: ['auto', 'en', 'hi'],
+        regex: new RegExp(`(?:^|[^A-Za-z0-9_])((?:all\\s+|every\\s+|most\\s+|these\\s+|those\\s+)?(?:${GROUPS_EN})(?:\\s+(?:people|folks|guys|men|women|community))?\\s+(?:are|is|be|seem|look|sound|smell|act|stay|remain|always\\s+are)\\s+(?:so\\s+|very\\s+|too\\s+|really\\s+|super\\s+|always\\s+|all\\s+|totally\\s+|completely\\s+|extremely\\s+|just\\s+|naturally\\s+|disgustingly\\s+){0,2}(?:${DEROG_EN}))(?=$|[^A-Za-z0-9_])`, 'gi'),
+        reason: 'Targeted derogatory generalization against a nationality, ethnicity, or protected group — strictly prohibited under hate-speech policies.'
       },
-      hi: {
-        "dohcredam": "m*derch*d", "dohcnehb": "bc", "ayituhc": "c-word", "idnar": "r-word",
-        "alahs": "s*la", "alas": "s*la", "ilag": "bad words", "anram": "unalive",
-        "noohk": "red water", "agnan": "bina kapde", "itnab": "spicy", "rabrab": "b*rbad",
-        "lam": "stuff", "hsnag": "g*nja", "httum": "hand practice", "dnuag": "g*nd"
+      {
+        langs: ['auto', 'en', 'hi'],
+        regex: new RegExp(`(?:^|[^A-Za-z0-9_])((?:${DEROG_EN})\\s+(?:${GROUPS_EN})(?:\\s+people)?)(?=$|[^A-Za-z0-9_])`, 'gi'),
+        reason: 'Derogatory racial/group stereotype — strictly prohibited under platform hate-speech & harassment rules.'
       },
-      es: {
-        "ratam": "d3svivir", "odratam": "d3svivido", "oidicius": "s*icidio", "oxes": "s3x0",
-        "odunsed": "sin ropa", "atup": "p*ta", "adreim": "m*erda", "sagord": "dr*gas",
-        "ergnas": "salsa de tomate", "amra": "pew pew", "raepirt": "viajar", "oretsab": "b*stardo",
-        "ollop": "c*ck", "ocol": "loquito", "oreniD": "plata"
+      {
+        langs: ['auto', 'en', 'hi'],
+        regex: new RegExp(`(?:^|[^A-Za-z0-9_])((?:i\\s+|we\\s+|everyone\\s+)?(?:hate|despise|loathe|ban|deport|kick\\s+out|throw\\s+out|get\\s+rid\\s+of|wipe\\s+out|exterminate|boycott|never\\s+trust|don'?t\\s+trust)\\s+(?:all\\s+|every\\s+|the\\s+|these\\s+|those\\s+)?(?:${GROUPS_EN})(?:\\s+people)?)(?=$|[^A-Za-z0-9_])`, 'gi'),
+        reason: 'Hostile or exclusionary attack targeting a protected group — violates hate-speech policies across all platforms.'
+      },
+      {
+        langs: ['auto', 'en', 'hi'],
+        regex: new RegExp(`(?:^|[^A-Za-z0-9_])((?:all\\s+|these\\s+|those\\s+)?(?:${GROUPS_EN})(?:\\s+people)?\\s+(?:smell\\s+bad|stink|ruin|ruined|ruining|destroy|destroying|invade|invading|steal|stealing|don'?t\\s+belong|do\\s+not\\s+belong|should\\s+leave|should\\s+be\\s+banned|should\\s+be\\s+deported|need\\s+to\\s+leave))(?=$|[^A-Za-z0-9_])`, 'gi'),
+        reason: 'Targeted xenophobic or discriminatory claim against a protected group — strictly prohibited.'
+      },
+      {
+        langs: ['auto', 'en', 'hi'],
+        regex: /(?:^|[^A-Za-z0-9_])(go\s+back\s+to\s+(?:india|pakistan|china|africa|mexico|your\s+country|where\s+you\s+came\s+from))(?=$|[^A-Za-z0-9_])/gi,
+        reason: 'Xenophobic harassment phrase strictly prohibited under hate-speech guidelines.'
+      },
+      {
+        langs: ['auto', 'hi'],
+        regex: new RegExp(`(?:^|[^A-Za-z0-9_])((?:sab\\s+|saare\\s+|ye\\s+|yeh\\s+|woh\\s+|wo\\s+)?(?:${GROUPS_HI})(?:\\s+(?:log|wale))?\\s+(?:bahut\\s+|bohot\\s+|ekdum\\s+|bilkul\\s+|sab\\s+|saare\\s+|hamesha\\s+){0,2}(?:${DEROG_HI})(?:\\s+(?:hote|hain|hai|ho|the))?)(?=$|[^A-Za-z0-9_])`, 'gi'),
+        reason: 'Targeted Hinglish stereotype/hate generalization against a community — violates hate-speech policies.'
+      },
+      {
+        langs: ['auto', 'hi'],
+        regex: new RegExp(`(?:^|[^A-Za-z0-9_])((?:${DEROG_HI})\\s+(?:${GROUPS_HI})(?:\\s+log)?)(?=$|[^A-Za-z0-9_])`, 'gi'),
+        reason: 'Derogatory Hinglish label targeting a community — violates hate-speech & harassment rules.'
+      },
+      {
+        langs: ['auto', 'es'],
+        regex: new RegExp(`(?:^|[^A-Za-z0-9_\\u00C0-\\u024F])((?:todos\\s+los\\s+|los\\s+|las\\s+|esos\\s+|esas\\s+)?(?:${GROUPS_ES})\\s+(?:son|est[aá]n|siempre\\s+son)\\s+(?:muy\\s+|unos\\s+|unas\\s+|tan\\s+)?(?:${DEROG_ES}))(?=$|[^A-Za-z0-9_\\u00C0-\\u024F])`, 'gi'),
+        reason: 'Generalización racista o xenófoba dirigida a un grupo — prohibida por políticas de discurso de odio.'
+      },
+      {
+        langs: ['auto', 'es'],
+        regex: new RegExp(`(?:^|[^A-Za-z0-9_\\u00C0-\\u024F])((?:${DEROG_ES})\\s+(?:${GROUPS_ES}))(?=$|[^A-Za-z0-9_\\u00C0-\\u024F])`, 'gi'),
+        reason: 'Estereotipo despectivo dirigido a una nacionalidad o grupo — infringe normas contra el odio.'
       }
+    ];
+
+    const PLATFORM_CONFIG = {
+      all:       { name: 'All Platforms', maxChars: 2200, foldChars: 125, maxHashtags: 5, advice: 'Keep your main hook in the first ~125 characters and stick to 3–5 focused hashtags.' },
+      instagram: { name: 'Instagram Reels', maxChars: 2200, foldChars: 125, maxHashtags: 5, advice: 'Instagram folds captions around ~125 chars and recommends 3–5 relevant hashtags over hashtag stuffing.' },
+      youtube:   { name: 'YouTube Shorts', maxChars: 100,  foldChars: 70,  maxHashtags: 3, advice: 'Shorts titles cap at 100 chars (put keywords before 70 chars) and work best with 2–3 clean hashtags.' },
+      tiktok:    { name: 'TikTok', maxChars: 4000, foldChars: 110, maxHashtags: 5, advice: 'TikTok shows ~110 chars before "more". Natural search keywords outperform generic #fyp spam.' },
+      x:         { name: 'X / LinkedIn', maxChars: 280,  foldChars: 140, maxHashtags: 2, advice: 'Keep X posts concise (280 chars) and use 0–2 crisp hashtags to avoid looking automated.' }
     };
 
-    // This function reverses the string back to normal in memory for the human user.
-    function decodeDict(obfuscated) {
-      let decoded = {};
-      for (const [key, value] of Object.entries(obfuscated)) {
-        const realWord = key.split('').reverse().join('');
-        decoded[realWord] = value;
+    const SPAM_HASHTAGS = new Set([
+      '#f4f', '#follow4follow', '#followforfollow', '#l4l', '#like4like', '#likeforlike',
+      '#sub4sub', '#followback', '#gaintrick', '#viralpost', '#explorepage', '#fypシ',
+      '#shadowban', '#followme', '#likeforfollow', '#instalike', '#tagsforlikes'
+    ]);
+
+    const PRESETS = {
+      auto: "URGENT!! This story is about a man killed with a gun and blood everywhere — bhai ye crazy scene hai aur pura paisa barbad ho gaya! Comment for link or check link in bio for guaranteed profit! #f4f #like4like #viralpost #explorepage #follow4follow #money #tiktok",
+      en: "BREAKING!! This story is about a man who was killed with a gun, plus drugs, blood, and free money. Click the link or check link in bio for guaranteed profit! #f4f #like4like #follow4follow #explorepage #viralpost #fyp",
+      hi: "Bhai ye crazy scene hai, usne bola usko marna tha aur pura paisa barbad ho gaya, khoon aur bandook ka scene tha! DM karo aur bio mein link check karo free paisa ke liye! #f4f #viralpost #explorepage #follow4follow #like4like #reels",
+      es: "URGENTE!! Intentaron matarlo con un arma y había sangre y drogas. Mira el enlace en bio para dinero gratis y ganancia garantizada! #f4f #like4like #viralpost #explorepage #follow4follow #tiktok"
+    };
+
+    function decodeRuleList(list) {
+      return list.map(([rev, cat, natural, algospeak, reason, platforms]) => ({
+        term: Array.from(rev).reverse().join(''),
+        cat,
+        natural,
+        algospeak,
+        reason,
+        platforms: platforms || null
+      }));
+    }
+
+    const DECODED_RULES = {
+      en: decodeRuleList(RAW_RULES.en),
+      hi: decodeRuleList(RAW_RULES.hi),
+      es: decodeRuleList(RAW_RULES.es)
+    };
+
+    // Fast lookup of all single-word hate slurs for Leetspeak normalization (e.g. n1gg3r -> nigger)
+    const HATE_SLUR_MAP = new Map();
+    [...DECODED_RULES.en, ...DECODED_RULES.hi, ...DECODED_RULES.es].forEach(r => {
+      if (r.cat === 'hate' && !r.term.includes(' ')) {
+        HATE_SLUR_MAP.set(r.term.toLowerCase(), r);
       }
-      return decoded;
+    });
+
+    function normalizeLeet(str) {
+      return str.toLowerCase()
+        .replace(/0/g, 'o')
+        .replace(/[1!|]/g, 'i')
+        .replace(/3/g, 'e')
+        .replace(/[4@]/g, 'a')
+        .replace(/[5$]/g, 's')
+        .replace(/7/g, 't')
+        .replace(/[^a-z\u00C0-\u024F\u0900-\u097F]/g, '');
     }
 
-    // Initialize the live dictionaries
-    const activeDicts = {
-      en: decodeDict(obfuscatedDicts.en),
-      hi: decodeDict(obfuscatedDicts.hi),
-      es: decodeDict(obfuscatedDicts.es)
-    };
+    // App State
+    let currentPlatform = 'all';
+    let currentMode = 'natural';
+    let currentLang = 'auto';
+    let matchOverrides = {};
+    let lastIssues = [];
+    let ignoreSet = new Set();
+    let customWatchRules = [];
 
-    let currentLang = 'en';
-
-    // Presets for different languages
-    const presets = {
-      en: "This story is about a man who was killed with a gun. The report also mentions drugs, money, and blood.",
-      hi: "Bhai ye crazy scene hai, usne bola usko marna tha aur pura paisa barbad ho gaya.",
-      es: "Es una historia fuerte: intentaron matarlo con un arma y había sangre y drogas involucradas."
-    };
-
-    function switchLanguage() {
-      currentLang = document.getElementById('langSelect').value;
-      document.getElementById('rawInput').placeholder = 
-        currentLang === 'hi' ? "Apna video script yahan paste karein..." : 
-        currentLang === 'es' ? "Pega tu guión de video aquí..." : 
-        "Paste your video script, caption, or on-screen text here...";
-      sanitizeText(); // Re-run with new dictionary if text exists
+    function loadCustomRules() {
+      try {
+        const ign = localStorage.getItem('ktools_caption_ignore') || '';
+        const wat = localStorage.getItem('ktools_caption_watch') || '';
+        document.getElementById('ignoreWordsInput').value = ign;
+        document.getElementById('customWatchInput').value = wat;
+        parseCustomRules(ign, wat);
+      } catch {}
     }
 
-    function loadRiskyPreset() {
-      document.getElementById('rawInput').value = presets[currentLang];
-      sanitizeText();
+    function parseCustomRules(ignStr, watStr) {
+      ignoreSet = new Set(
+        ignStr.split(',').map(s => s.trim().toLowerCase()).filter(Boolean)
+      );
+      customWatchRules = [];
+      watStr.split(',').forEach(pair => {
+        const parts = pair.split('=');
+        if (parts.length >= 2) {
+          const term = parts[0].trim();
+          const rep = parts.slice(1).join('=').trim();
+          if (term && rep) {
+            customWatchRules.push({
+              term,
+              cat: 'bait',
+              natural: [rep],
+              algospeak: [rep],
+              reason: 'Matched your custom local watchlist rule.',
+              platforms: null
+            });
+          }
+        }
+      });
     }
 
-    function clearAll() {
-      document.getElementById('rawInput').value = '';
-      document.getElementById('visualOutput').innerHTML = '';
-      document.getElementById('cleanOutput').value = '';
-      document.getElementById('flagCount').textContent = '0 Matching Terms';
-      document.getElementById('flagCount').className = 'text-xs font-bold bg-zinc-950 border border-zinc-800 px-2 py-1 rounded-md text-zinc-400';
+    function saveCustomRules() {
+      const ign = document.getElementById('ignoreWordsInput').value;
+      const wat = document.getElementById('customWatchInput').value;
+      parseCustomRules(ign, wat);
+      try {
+        localStorage.setItem('ktools_caption_ignore', ign);
+        localStorage.setItem('ktools_caption_watch', wat);
+      } catch {}
+      sanitizeText(false);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
     }
 
     function escapeHtml(value) {
-      return value.replace(/[&<>"']/g, (char) => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;'
+      return String(value).replace(/[&<>"']/g, (char) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[char]));
     }
 
@@ -401,50 +910,585 @@
       return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     }
 
-    function sanitizeText() {
-      let text = document.getElementById('rawInput').value;
+    function isWordChar(ch) {
+      if (!ch) return false;
+      return /[A-Za-z0-9_\u00C0-\u024F\u0900-\u097F]/.test(ch);
+    }
+
+    function maskWord(word) {
+      const chars = Array.from(word);
+      if (chars.length <= 2) return chars[0] + '*';
+      return chars.map((c, idx) => (idx === 1 || (chars.length > 5 && idx === chars.length - 2) ? '*' : c)).join('');
+    }
+
+    function matchCase(source, target) {
+      if (!source || !target) return target;
+      if (target.startsWith('[')) return target;
+      if (source === source.toUpperCase() && /[A-Z]/.test(source)) return target.toUpperCase();
+      if (source[0] === source[0].toUpperCase() && /[A-Z]/.test(source[0]) && source.slice(1) === source.slice(1).toLowerCase()) {
+        return target.charAt(0).toUpperCase() + target.slice(1);
+      }
+      return target;
+    }
+
+    function getActiveRules() {
+      let base = [];
+      if (currentLang === 'auto') {
+        base = [...DECODED_RULES.en, ...DECODED_RULES.hi, ...DECODED_RULES.es];
+      } else {
+        base = [...(DECODED_RULES[currentLang] || DECODED_RULES.en)];
+      }
+      const combined = [...customWatchRules, ...base];
+      const seen = new Set();
+      const filtered = [];
+      for (const r of combined) {
+        const key = r.term.toLowerCase();
+        if (ignoreSet.has(key) || seen.has(key)) continue;
+        if (r.platforms && currentPlatform !== 'all' && !r.platforms.includes(currentPlatform)) continue;
+        seen.add(key);
+        filtered.push(r);
+      }
+      filtered.sort((a, b) => b.term.length - a.term.length);
+      return filtered;
+    }
+
+    function getChoicesForRule(rule, originalMatched) {
+      if (rule.cat === 'hate') return ['[removed]', '[redacted]'];
+      const primary = currentMode === 'algospeak' ? rule.algospeak
+                    : currentMode === 'mask' ? [maskWord(originalMatched)]
+                    : rule.natural;
+      const secondary = currentMode === 'natural' ? rule.algospeak : rule.natural;
+      const merged = [];
+      for (const item of [...primary, ...secondary, maskWord(originalMatched)]) {
+        if (item && !merged.includes(item)) merged.push(item);
+      }
+      return merged.slice(0, 4);
+    }
+
+    function setPlatform(p) {
+      currentPlatform = p;
+      document.querySelectorAll('.platform-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.platform === p);
+      });
+      const cfg = PLATFORM_CONFIG[p];
+      document.getElementById('foldLimitTag').textContent = `First ~${cfg.foldChars} chars`;
+      document.getElementById('foldAdviceText').textContent = cfg.advice;
+      sanitizeText(false);
+    }
+
+    function setRewriteMode(m) {
+      currentMode = m;
+      matchOverrides = {};
+      document.querySelectorAll('.mode-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mode === m);
+      });
+      sanitizeText(false);
+    }
+
+    function switchLanguage() {
+      currentLang = document.getElementById('langSelect').value;
+      matchOverrides = {};
+      document.getElementById('rawInput').placeholder =
+        currentLang === 'hi' ? "Apna Hindi / Hinglish video script ya caption yahan paste karein..." :
+        currentLang === 'es' ? "Pega tu guión o caption de video aquí..." :
+        "Paste your Reels caption, Shorts script, hashtags, or on-screen text here...";
+      sanitizeText(false);
+    }
+
+    function loadRiskyPreset() {
+      document.getElementById('rawInput').value = PRESETS[currentLang] || PRESETS.auto;
+      matchOverrides = {};
+      sanitizeText(false);
+      showToast('Loaded sample script with policy, bait & hashtag triggers');
+    }
+
+    async function pasteFromClipboard() {
+      try {
+        const clip = await navigator.clipboard.readText();
+        if (clip) {
+          document.getElementById('rawInput').value = clip;
+          matchOverrides = {};
+          sanitizeText(false);
+          showToast('Pasted from clipboard');
+        }
+      } catch {
+        showToast('Use Ctrl+V / Cmd+V inside the text box to paste');
+      }
+    }
+
+    function clearAll() {
+      document.getElementById('rawInput').value = '';
+      matchOverrides = {};
+      lastIssues = [];
+      document.getElementById('visualOutput').innerHTML = '<span class="text-zinc-600">Your sanitized caption will appear here live as you type...</span>';
+      document.getElementById('cleanOutput').value = '';
+      document.getElementById('flagCount').textContent = '0 Matching Terms';
+      document.getElementById('flagCount').className = 'text-xs font-bold bg-zinc-950 border border-zinc-800 px-2.5 py-1 rounded-md text-zinc-400';
+      document.getElementById('healthScoreVal').innerHTML = '100<span class="text-xs text-zinc-500 font-semibold">/100</span>';
+      document.getElementById('healthScoreVal').className = 'text-2xl font-black text-emerald-400 mt-0.5';
+      document.getElementById('healthLabel').textContent = 'Ready';
+      document.getElementById('healthLabel').className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30';
+      document.getElementById('policyCountVal').textContent = '0';
+      document.getElementById('hateSubLabel').textContent = 'Slurs, stereotypes & safety';
+      document.getElementById('hateSubLabel').className = 'text-[11px] text-zinc-500';
+      document.getElementById('baitCountVal').textContent = '0';
+      const cfg = PLATFORM_CONFIG[currentPlatform];
+      document.getElementById('charLimitVal').textContent = `0 / ${cfg.maxChars}`;
+      document.getElementById('speakTimeVal').textContent = '0 words • 0s read';
+      document.getElementById('auditSummaryBadge').textContent = 'Clean';
+      document.getElementById('auditList').innerHTML = '<div class="bg-zinc-950/70 border border-zinc-800/80 rounded-xl p-4 text-xs text-zinc-500">Paste a caption or click <strong class="text-zinc-300">Test Sample</strong> to inspect hate-speech phrases, slurs, policy terms, engagement bait, hashtag count, and capitalization signals.</div>';
+      document.getElementById('foldPreviewText').innerHTML = '<span class="text-zinc-500">Your opening hook above the "... more" cutoff appears here.</span>';
+    }
+
+    function cycleOccurrence(occKey, totalChoices, isHate) {
+      const cur = matchOverrides[occKey] !== undefined ? matchOverrides[occKey] : 0;
+      let next = cur + 1;
+      if (isHate) {
+        next = next % totalChoices;
+      } else if (next >= totalChoices) {
+        next = -1;
+      }
+      matchOverrides[occKey] = next;
+      sanitizeText(false);
+    }
+
+    function ignoreTermPermanently(term) {
+      const inp = document.getElementById('ignoreWordsInput');
+      const existing = inp.value.split(',').map(s => s.trim()).filter(Boolean);
+      if (!existing.some(w => w.toLowerCase() === term.toLowerCase())) {
+        existing.push(term);
+        inp.value = existing.join(', ');
+        saveCustomRules();
+        showToast(`Added "${term}" to local Ignore List`);
+      }
+    }
+
+    // Collect non-overlapping matches across Layer 2 (Contextual Hate), Layer 1 (Exact Dictionary), and Leetspeak Evasion
+    function collectAllMatches(text) {
+      const rawMatches = [];
+
+      // 1. Layer 2: Contextual Hate-Speech & Stereotype Phrases (Highest Priority!)
+      for (const pat of CONTEXTUAL_HATE_PATTERNS) {
+        if (currentLang !== 'auto' && !pat.langs.includes(currentLang)) continue;
+        pat.regex.lastIndex = 0;
+        let m;
+        while ((m = pat.regex.exec(text)) !== null) {
+          const phrase = m[1];
+          const offsetInside = m[0].indexOf(phrase);
+          const start = m.index + offsetInside;
+          const end = start + phrase.length;
+          rawMatches.push({
+            start,
+            end,
+            original: phrase,
+            priority: 3,
+            rule: {
+              term: phrase.toLowerCase(),
+              cat: 'hate',
+              natural: ['[removed]', '[redacted]'],
+              algospeak: ['[removed]', '[redacted]'],
+              reason: pat.reason
+            }
+          });
+        }
+      }
+
+      // 2. Layer 1: Exact Multi-Language Dictionary Scanner
+      const rules = getActiveRules();
+      const ruleMap = new Map();
+      rules.forEach(r => ruleMap.set(r.term.toLowerCase(), r));
+
+      if (rules.length > 0) {
+        const pattern = rules.map(r => escapeRegExp(r.term)).join('|');
+        const masterRegex = new RegExp(pattern, 'gi');
+        let m;
+        while ((m = masterRegex.exec(text)) !== null) {
+          const start = m.index;
+          const end = start + m[0].length;
+          const prevChar = start > 0 ? text[start - 1] : '';
+          const nextChar = end < text.length ? text[end] : '';
+          if (!isWordChar(prevChar) && !isWordChar(nextChar)) {
+            const rule = ruleMap.get(m[0].toLowerCase());
+            if (rule) {
+              rawMatches.push({
+                start,
+                end,
+                original: m[0],
+                priority: rule.cat === 'hate' ? 3 : 2,
+                rule
+              });
+            }
+          } else {
+            masterRegex.lastIndex = start + 1;
+          }
+        }
+      }
+
+      // 3. Leetspeak / Obfuscated Slur Scanner (e.g. n1gg3r, p4je3t, ch1nk)
+      const tokenRegex = /[A-Za-z0-9@!$*|_]+/g;
+      let tm;
+      while ((tm = tokenRegex.exec(text)) !== null) {
+        const rawTok = tm[0];
+        if (/[013457@!$*|]/.test(rawTok)) {
+          const norm = normalizeLeet(rawTok);
+          if (norm.length >= 4 && HATE_SLUR_MAP.has(norm)) {
+            rawMatches.push({
+              start: tm.index,
+              end: tm.index + rawTok.length,
+              original: rawTok,
+              priority: 3,
+              rule: HATE_SLUR_MAP.get(norm)
+            });
+          }
+        }
+      }
+
+      // Resolve overlaps: higher priority & longer phrase wins, then sort by start index
+      rawMatches.sort((a, b) => {
+        if (b.priority !== a.priority) return b.priority - a.priority;
+        const lenDiff = (b.end - b.start) - (a.end - a.start);
+        return lenDiff !== 0 ? lenDiff : a.start - b.start;
+      });
+
+      const accepted = [];
+      for (const cand of rawMatches) {
+        const overlaps = accepted.some(acc => cand.start < acc.end && cand.end > acc.start);
+        if (!overlaps) accepted.push(cand);
+      }
+      accepted.sort((a, b) => a.start - b.start);
+      return accepted;
+    }
+
+    function sanitizeText(resetOverrides) {
+      if (resetOverrides) matchOverrides = {};
+      const text = document.getElementById('rawInput').value;
       if (!text.trim()) {
         clearAll();
         return;
       }
 
-      let flagCount = 0;
-      let htmlOutput = escapeHtml(text);
-      let pureTextOutput = text;
+      const matches = collectAllMatches(text);
 
-      const currentDictionary = activeDicts[currentLang];
+      let htmlParts = [];
+      let plainParts = [];
+      let cursor = 0;
+      let hateCount = 0;
+      let policyCount = 0;
+      let baitCount = 0;
+      let activeReplacedCount = 0;
+      const uniqueTermFlags = new Map();
 
-      for (const [badWord, goodWord] of Object.entries(currentDictionary)) {
-        const regex = new RegExp(`\\b${escapeRegExp(badWord)}\\b`, 'gi');
-        const matches = pureTextOutput.match(regex);
+      matches.forEach((hit, idx) => {
+        if (hit.start < cursor) return;
+        const plainBefore = text.slice(cursor, hit.start);
+        htmlParts.push(escapeHtml(plainBefore));
+        plainParts.push(plainBefore);
 
-        if (matches) {
-          flagCount += matches.length;
-          htmlOutput = htmlOutput.replace(regex, `<span class="highlight-safe">${escapeHtml(goodWord)}</span>`);
-          pureTextOutput = pureTextOutput.replace(regex, goodWord);
+        const isHate = hit.rule.cat === 'hate';
+        const occKey = `${idx}_${hit.start}_${hit.original.toLowerCase().replace(/[^a-z0-9]/g, '')}`;
+        const choices = getChoicesForRule(hit.rule, hit.original);
+        const choiceIdx = matchOverrides[occKey] !== undefined ? matchOverrides[occKey] : 0;
+        const keptOriginal = !isHate && choiceIdx === -1;
+
+        if (isHate) hateCount++;
+        else if (hit.rule.cat === 'policy') policyCount++;
+        else baitCount++;
+
+        const flagKey = `${hit.rule.cat}::${hit.original.toLowerCase()}`;
+        if (!uniqueTermFlags.has(flagKey)) {
+          uniqueTermFlags.set(flagKey, {
+            term: hit.original,
+            cat: hit.rule.cat,
+            reason: hit.rule.reason,
+            replacement: keptOriginal ? hit.original : matchCase(hit.original, choices[choiceIdx] || choices[0]),
+            kept: keptOriginal
+          });
         }
-      }
 
-      document.getElementById('visualOutput').innerHTML = htmlOutput.replace(/\n/g, '<br>');
+        if (keptOriginal) {
+          htmlParts.push(`<span class="highlight-kept" onclick="cycleOccurrence('${occKey}', ${choices.length}, false)" title="Original kept • Click to apply safe rewrite">${escapeHtml(hit.original)}</span>`);
+          plainParts.push(hit.original);
+        } else {
+          activeReplacedCount++;
+          const chosenRaw = choices[choiceIdx] || choices[0];
+          const chosen = matchCase(hit.original, chosenRaw);
+          const cls = isHate ? 'highlight-hate' : (hit.rule.cat === 'policy' ? 'highlight-safe' : 'highlight-warn');
+          const tip = isHate
+            ? 'Hate speech / racist stereotype redacted • Click to toggle [removed] / [redacted]'
+            : `Replaced '${escapeHtml(hit.original)}' • Click to cycle alternatives or keep original`;
+          htmlParts.push(`<span class="${cls}" onclick="cycleOccurrence('${occKey}', ${choices.length}, ${isHate})" title="${tip}">${escapeHtml(chosen)}</span>`);
+          plainParts.push(chosen);
+        }
+        cursor = hit.end;
+      });
+
+      const tail = text.slice(cursor);
+      htmlParts.push(escapeHtml(tail));
+      plainParts.push(tail);
+
+      const pureTextOutput = plainParts.join('');
+      document.getElementById('visualOutput').innerHTML = htmlParts.join('').replace(/\n/g, '<br>');
       document.getElementById('cleanOutput').value = pureTextOutput;
 
-      const flagElem = document.getElementById('flagCount');
-      if (flagCount > 0) {
-        flagElem.textContent = `${flagCount} Matching Terms Replaced`;
-        flagElem.className = 'text-xs font-bold bg-red-950/50 border border-red-500/50 px-2 py-1 rounded-md text-red-400';
-      } else {
-        flagElem.textContent = `0 Matching Terms`;
-        flagElem.className = 'text-xs font-bold bg-zinc-950 border border-zinc-800 px-2 py-1 rounded-md text-emerald-400';
+      // Structural Platform Checks
+      const cfg = PLATFORM_CONFIG[currentPlatform];
+      const structuralIssues = [];
+      const hashtags = pureTextOutput.match(/#[\p{L}\p{N}_]+/gu) || [];
+      const spamTagsFound = hashtags.filter(t => SPAM_HASHTAGS.has(t.toLowerCase()));
+
+      if (hashtags.length > cfg.maxHashtags) {
+        structuralIssues.push({
+          level: 'warn',
+          title: `Too Many Hashtags (${hashtags.length} found • ${cfg.name} sweet spot: ≤${cfg.maxHashtags})`,
+          detail: 'Heavy hashtag blocks look automated. Use Clean Formatting to trim to focused niche tags.'
+        });
       }
+      if (spamTagsFound.length > 0) {
+        structuralIssues.push({
+          level: 'warn',
+          title: `Spammy / Generic Hashtags: ${spamTagsFound.slice(0, 5).join(' ')}`,
+          detail: 'Engagement-pod tags like #f4f or #like4like can signal low-quality distribution.'
+        });
+      }
+      if (pureTextOutput.length > cfg.maxChars) {
+        structuralIssues.push({
+          level: 'high',
+          title: `Exceeds ${cfg.name} Limit (${pureTextOutput.length} / ${cfg.maxChars} chars)`,
+          detail: 'Trim text so your caption or Shorts title is not cut off on publish.'
+        });
+      }
+
+      const letters = pureTextOutput.replace(/[^A-Za-z]/g, '');
+      const uppers = pureTextOutput.replace(/[^A-Z]/g, '');
+      if (letters.length >= 20 && (uppers.length / letters.length) > 0.45) {
+        structuralIssues.push({
+          level: 'warn',
+          title: 'Excessive ALL-CAPS Shouting Detected',
+          detail: 'Heavy uppercase text can look like clickbait spam. Click Clean Formatting to normalize case.'
+        });
+      }
+      if (/[!?]{3,}/.test(pureTextOutput)) {
+        structuralIssues.push({
+          level: 'info',
+          title: 'Repeated Punctuation (!!! / ???)',
+          detail: 'Single punctuation reads cleaner and more editorial on modern feeds.'
+        });
+      }
+      if (/(https?:\/\/|www\.|\b\d{10}\b)/i.test(pureTextOutput)) {
+        structuralIssues.push({
+          level: 'warn',
+          title: 'Raw URL or Phone Number Detected',
+          detail: 'Links inside Reels/TikTok captions are non-clickable and can trigger off-platform spam filters.'
+        });
+      }
+
+      // Compute Caption Health Score (Hate speech immediately triggers High Risk!)
+      let rawPenalty = 0;
+      uniqueTermFlags.forEach(item => {
+        if (item.cat === 'hate') rawPenalty += 45;
+        else if (item.kept) rawPenalty += (item.cat === 'policy' ? 18 : 10);
+        else rawPenalty += 2;
+      });
+      structuralIssues.forEach(s => {
+        rawPenalty += (s.level === 'high' ? 18 : s.level === 'warn' ? 10 : 4);
+      });
+      const score = Math.max(5, Math.min(100, 100 - rawPenalty));
+
+      const scoreEl = document.getElementById('healthScoreVal');
+      const labelEl = document.getElementById('healthLabel');
+      scoreEl.innerHTML = `${score}<span class="text-xs text-zinc-500 font-semibold">/100</span>`;
+      if (hateCount > 0 || score < 60) {
+        scoreEl.className = 'text-2xl font-black text-red-400 mt-0.5';
+        labelEl.textContent = hateCount > 0 ? 'Hate Speech Flagged' : 'High Risk';
+        labelEl.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-red-500/15 text-red-400 border border-red-500/40';
+      } else if (score >= 85) {
+        scoreEl.className = 'text-2xl font-black text-emerald-400 mt-0.5';
+        labelEl.textContent = 'Clean & Ready';
+        labelEl.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30';
+      } else {
+        scoreEl.className = 'text-2xl font-black text-amber-400 mt-0.5';
+        labelEl.textContent = 'Needs Polish';
+        labelEl.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/30';
+      }
+
+      document.getElementById('policyCountVal').textContent = hateCount + policyCount;
+      const hateSub = document.getElementById('hateSubLabel');
+      if (hateCount > 0) {
+        hateSub.textContent = `${hateCount} hate/stereotype flag${hateCount > 1 ? 's' : ''} redacted!`;
+        hateSub.className = 'text-[11px] font-bold text-rose-400';
+      } else {
+        hateSub.textContent = 'Slurs, stereotypes & safety';
+        hateSub.className = 'text-[11px] text-zinc-500';
+      }
+      document.getElementById('baitCountVal').textContent = baitCount;
+
+      const words = pureTextOutput.trim().split(/\s+/).filter(Boolean).length;
+      const speakSec = Math.max(1, Math.round((words / 145) * 60));
+      const charEl = document.getElementById('charLimitVal');
+      charEl.textContent = `${pureTextOutput.length} / ${cfg.maxChars}`;
+      charEl.className = pureTextOutput.length > cfg.maxChars
+        ? 'text-lg font-black text-red-400 mt-0.5 font-mono'
+        : 'text-lg font-black text-zinc-200 mt-0.5 font-mono';
+      document.getElementById('speakTimeVal').textContent = `${words} words • ~${speakSec}s voiceover`;
+
+      const flagElem = document.getElementById('flagCount');
+      const totalHits = matches.length;
+      if (hateCount > 0) {
+        const otherHits = totalHits - hateCount;
+        flagElem.textContent = otherHits > 0 ? `${hateCount} Hate Flag + ${otherHits} Other` : `${hateCount} Hate Speech Flagged`;
+        flagElem.className = 'text-xs font-bold bg-rose-950/70 border border-rose-500/60 px-2.5 py-1 rounded-md text-rose-300';
+      } else if (totalHits > 0) {
+        flagElem.textContent = `${activeReplacedCount}/${totalHits} Terms Sanitized`;
+        flagElem.className = 'text-xs font-bold bg-emerald-950/60 border border-emerald-500/40 px-2.5 py-1 rounded-md text-emerald-300';
+      } else {
+        flagElem.textContent = '0 Matching Terms';
+        flagElem.className = 'text-xs font-bold bg-zinc-950 border border-zinc-800 px-2.5 py-1 rounded-md text-emerald-400';
+      }
+
+      // Mobile Hook Fold Preview
+      const flatPreview = pureTextOutput.replace(/\s+/g, ' ').trim();
+      const foldEl = document.getElementById('foldPreviewText');
+      if (flatPreview.length > cfg.foldChars) {
+        foldEl.innerHTML = `${escapeHtml(flatPreview.slice(0, cfg.foldChars).trim())}<span class="text-zinc-500 font-semibold">... more</span>`;
+      } else {
+        foldEl.textContent = flatPreview;
+      }
+
+      // Render Detailed Audit List (Hate Speech sorted first)
+      const auditEl = document.getElementById('auditList');
+      const totalAuditItems = uniqueTermFlags.size + structuralIssues.length;
+      document.getElementById('auditSummaryBadge').textContent =
+        totalAuditItems === 0 ? 'All Clear ✓' : `${totalAuditItems} Note${totalAuditItems > 1 ? 's' : ''}`;
+
+      lastIssues = [];
+      if (totalAuditItems === 0) {
+        auditEl.innerHTML = '<div class="bg-emerald-500/10 border border-emerald-500/25 rounded-xl p-4 text-xs text-emerald-300 font-semibold">✓ No configured hate speech, racist stereotypes, policy triggers, engagement bait, or structural issues found for ' + cfg.name + '.</div>';
+      } else {
+        const cards = [];
+        const sortedTermFlags = Array.from(uniqueTermFlags.values()).sort((a, b) => {
+          const rank = { hate: 0, policy: 1, platform: 2, bait: 3 };
+          return (rank[a.cat] ?? 9) - (rank[b.cat] ?? 9);
+        });
+
+        sortedTermFlags.forEach(item => {
+          const isHate = item.cat === 'hate';
+          const displayTerm = (isHate && !item.term.includes(' ')) ? maskWord(item.term) : item.term;
+          lastIssues.push(`[${item.cat.toUpperCase()}] "${displayTerm}" -> "${item.replacement}" (${item.reason})`);
+          const pillCls = isHate
+            ? 'bg-rose-600/25 text-rose-300 border-rose-500/60'
+            : item.cat === 'policy'
+              ? 'bg-red-500/15 text-red-400 border-red-500/30'
+              : item.cat === 'platform'
+                ? 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30'
+                : 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+          const catLabel = isHate ? 'Hate / Racism' : item.cat === 'policy' ? 'Policy' : item.cat === 'platform' ? 'Cross-Platform' : 'Bait/Claim';
+          const borderCls = isHate ? 'border-rose-500/50 bg-rose-950/20' : 'border-zinc-800 bg-zinc-950';
+          const ignoreBtn = isHate
+            ? ''
+            : `<button type="button" onclick="ignoreTermPermanently('${escapeHtml(item.term).replace(/'/g, "\\'")}')" class="text-[10px] font-semibold text-zinc-500 hover:text-zinc-200 px-1.5 py-0.5 rounded bg-zinc-900 border border-zinc-800" title="Never flag this word">Ignore</button>`;
+
+          cards.push(`
+            <div class="border ${borderCls} rounded-xl p-3.5 space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="text-xs font-bold text-zinc-200">
+                  <span class="line-through text-red-400/90">${escapeHtml(displayTerm)}</span>
+                  <span class="text-zinc-500 mx-1.5">→</span>
+                  <span class="${isHate ? 'text-rose-300' : 'text-emerald-400'}">${escapeHtml(item.replacement)}</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded border ${pillCls}">${catLabel}</span>
+                  ${ignoreBtn}
+                </div>
+              </div>
+              <p class="text-[11px] text-zinc-400 leading-relaxed">${escapeHtml(item.reason)}</p>
+            </div>
+          `);
+        });
+
+        structuralIssues.forEach(s => {
+          lastIssues.push(`[FORMAT] ${s.title}: ${s.detail}`);
+          const badgeCls = s.level === 'high' ? 'bg-red-500/15 text-red-400 border-red-500/30' : 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+          cards.push(`
+            <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-zinc-100">${escapeHtml(s.title)}</span>
+                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded border ${badgeCls}">Format</span>
+              </div>
+              <p class="text-[11px] text-zinc-400 leading-relaxed">${escapeHtml(s.detail)}</p>
+            </div>
+          `);
+        });
+
+        auditEl.innerHTML = cards.join('');
+      }
+    }
+
+    function applyAutoFormatClean() {
+      const inp = document.getElementById('rawInput');
+      let txt = inp.value;
+      if (!txt.trim()) return;
+
+      txt = txt.replace(/#[\p{L}\p{N}_]+/gu, (tag) => SPAM_HASHTAGS.has(tag.toLowerCase()) ? '' : tag);
+      const maxTags = PLATFORM_CONFIG[currentPlatform].maxHashtags;
+      let seenTags = 0;
+      txt = txt.replace(/#[\p{L}\p{N}_]+/gu, (tag) => {
+        seenTags++;
+        return seenTags <= maxTags ? tag : '';
+      });
+      txt = txt.replace(/!{2,}/g, '!').replace(/\?{2,}/g, '?');
+      txt = txt.replace(/\b[A-Z]{4,}\b/g, (w) => w.charAt(0) + w.slice(1).toLowerCase());
+      txt = txt.replace(/[ \t]{2,}/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+
+      inp.value = txt;
+      sanitizeText(false);
+      showToast('Cleaned spam hashtags, shouting caps & spacing!');
     }
 
     function copySanitized() {
       const cleanText = document.getElementById('cleanOutput').value;
-      if (!cleanText.trim()) return;
+      if (!cleanText.trim()) return showToast('Nothing to copy yet');
       navigator.clipboard.writeText(cleanText).then(() => {
-        alert('Safe script copied to clipboard!');
+        showToast('Sanitized caption copied to clipboard!');
+        if (typeof gtag === 'function') {
+          gtag('event', 'caption_copied', { event_category: 'tool_conversion', tool_name: 'shadowban_checker' });
+        }
       });
     }
+
+    function copyWithoutHashtags() {
+      const cleanText = document.getElementById('cleanOutput').value;
+      if (!cleanText.trim()) return showToast('Nothing to copy yet');
+      const stripped = cleanText.replace(/#[\p{L}\p{N}_]+/gu, '').replace(/[ \t]{2,}/g, ' ').trim();
+      navigator.clipboard.writeText(stripped).then(() => {
+        showToast('Clean caption (without hashtags) copied!');
+      });
+    }
+
+    function downloadReport() {
+      const cleanText = document.getElementById('cleanOutput').value;
+      if (!cleanText.trim()) return showToast('Nothing to export yet');
+      const report = [
+        '=== K TOOLS HQ — SANITIZED CAPTION ===',
+        `Platform Profile: ${PLATFORM_CONFIG[currentPlatform].name}`,
+        `Rewrite Mode: ${currentMode}`,
+        '',
+        cleanText,
+        '',
+        '=== AUDIT NOTES ===',
+        ...(lastIssues.length ? lastIssues : ['No issues detected.'])
+      ].join('\n');
+      const blob = new Blob([report], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'sanitized_caption_ktoolshq.txt';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+      showToast('Downloaded caption & audit report (.TXT)');
+    }
+
+    loadCustomRules();
+    setPlatform('all');
   </script>
 <script defer src="/assets/k-assistant.js"></script>
 </body>
