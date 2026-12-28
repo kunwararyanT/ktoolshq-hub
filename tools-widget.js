@@ -53,6 +53,12 @@ document.addEventListener('DOMContentLoaded', () => {
       icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>`
     },
     {
+      title: "YouTube Thumbnail A/B Preview",
+      path: "/thumbnail-preview",
+      desc: "Test A/B/C thumbnails inside realistic feeds, run safe-zone checks, and export poll PNGs.",
+      icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3" stroke-width="2"></rect><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m10 9 5 3-5 3V9Z"></path></svg>`
+    },
+    {
       title: "K Photo Studio & PSD Editor",
       path: "/photo-studio",
       desc: "Edit layered .PSD files, photos, thumbnails, and exports directly in your browser.",
@@ -137,7 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
 
         <a href="/" class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-indigo-400 bg-indigo-500/10 hover:bg-indigo-500 hover:text-white border border-indigo-500/20 rounded-lg transition-all duration-200">
-          Explore All 15 Tools
+          Explore All 16 Tools
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
         </a>
       </div>
