@@ -1,103 +1,115 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
+  <meta name="theme-color" content="#09090b">
   <title>About Us — K Tools HQ</title>
-  <meta name="description" content="About K Tools HQ, your centralized hub for creator, gaming, and privacy web utilities.">
+  <meta name="description" content="About K Tools HQ — an independent hub of free, lightweight, browser-based tools for creators, gamers, and power users, built by Kunwar Aryan Tomar.">
+  <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://www.ktoolshq.com/about">
-
-  
-
-  <!-- Tailwind CSS & Lucide Icons CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.ktoolshq.com/about">
+  <meta property="og:title" content="About Us — K Tools HQ">
+  <meta property="og:description" content="Free, lightweight browser-based tools for creators, gamers, and power users without accounts or clutter.">
+  <meta property="og:image" content="https://www.ktoolshq.com/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <style>
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    :root{color-scheme:dark;--bg:#09090b;--panel:#18181b;--line:#27272a;--text:#f4f4f5;--muted:#a1a1aa;--accent:#a5b4fc}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    .wrap{width:min(920px,calc(100% - 32px));margin:auto}
+    header,footer{background:#111113}
+    header{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40;backdrop-filter:blur(12px)}
+    header .wrap,footer .wrap{display:flex;gap:14px 20px;align-items:center;justify-content:space-between;padding:16px 0;flex-wrap:wrap}
+    .brand{display:inline-flex;align-items:center;gap:10px;font-weight:900;color:var(--text);letter-spacing:-.02em;font-size:1.1rem}
+    .brand:hover{text-decoration:none}
+    .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#4f46e5,#8b5cf6);display:grid;place-items:center;font-weight:900;color:#fff;font-size:1rem}
+    .brand span{color:#818cf8}
+    nav{display:flex;gap:14px 18px;flex-wrap:wrap;font-size:.875rem;font-weight:500}
+    nav a{color:var(--muted)}
+    nav a[aria-current="page"],nav a:hover{color:#fff;text-decoration:none}
+    main{padding:44px 0 64px;flex:1;width:100%}
+    h1{font-size:clamp(2rem,5vw,3rem);line-height:1.12;letter-spacing:-.03em;margin:0}
+    h2{font-size:1.35rem;line-height:1.3;margin:32px 0 12px;color:#fff;display:flex;align-items:center;gap:10px}
+    p{color:var(--muted);margin:0 0 16px}
+    strong{color:#f4f4f5}
+    .bar{width:76px;height:4px;border-radius:99px;background:#6366f1;margin:18px 0 24px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:24px 0}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+    .card h3{margin:0 0 8px;font-size:1rem;color:#fff}
+    .card p{margin:0;font-size:.9rem}
+    .back{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem;margin-top:24px;padding-top:20px;border-top:1px solid var(--line);width:100%}
+    footer{border-top:1px solid var(--line);color:#71717a;font-size:.85rem}
+    @media(max-width:600px){main{padding:28px 0 48px}header .wrap,footer .wrap{padding:12px 0}}
   </style>
 </head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">K</span>K TOOLS<span>HQ</span></a>
+    <nav aria-label="Main navigation">
+      <a href="/#tools">All Tools</a>
+      <a href="/guides">Guides</a>
+      <a href="/about" aria-current="page">About</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="/disclaimer">Disclaimer</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </div>
+</header>
 
-<body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col font-sans selection:bg-indigo-500 selection:text-white">
+<main class="wrap">
+  <h1>About K Tools HQ</h1>
+  <div class="bar"></div>
+  <p style="font-size:1.1rem;color:#e4e4e7">Welcome to <strong>K Tools HQ</strong>, an independent hub of lightweight, browser-based utilities built to simplify everyday workflows for creators, gamers, and power users.</p>
+  <p>Maintained by <strong>Kunwar Aryan Tomar</strong>, K Tools HQ brings practical tools—including a layered PSD photo editor, AI captions, background removal, image compression, PDF password unlocking, EXIF stripping, FPS sensitivity conversion, mouse polling checks, and PC game deals—into one fast, account-free hub.</p>
 
-  <!-- Navigation Header (Pulled directly from your Hub) -->
-  <header class="border-b border-zinc-800 bg-zinc-900/80 backdrop-blur sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
-      <a href="/" class="flex items-center gap-3 group">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center font-black text-white shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform">
-          K
-        </div>
-        <span class="font-black text-xl tracking-tight text-white group-hover:text-indigo-400 transition-colors">
-          K TOOLS<span class="text-indigo-500">HQ</span>
-        </span>
-      </a>
-
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-400">
-        <a href="/#tools" class="hover:text-white transition-colors">All Utilities</a>
-        <a href="/about" class="text-white transition-colors">About Studio</a>
-        <a href="/privacy" class="hover:text-white transition-colors">Privacy</a>
-        <a href="/terms" class="hover:text-white transition-colors">Terms</a>
-      </nav>
-
-      <div class="text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-        Browser-Based Utilities
-      </div>
+  <h2>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+    Our Principles
+  </h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Browser-First Processing</h3>
+      <p>Many utilities run directly in your browser using Canvas, Web APIs, or on-device models so selected files stay on your machine rather than a K Tools upload server.</p>
     </div>
-  </header>
-
-  <!-- Page Content -->
-  <main class="max-w-3xl mx-auto px-6 py-16 flex-1 w-full">
-    <h1 class="text-4xl sm:text-5xl font-black text-white tracking-tight mb-6">About K Tools HQ</h1>
-    <div class="w-20 h-1 bg-indigo-500 mb-8 rounded-full"></div>
-    
-    <p class="text-lg text-zinc-300 mb-6 leading-relaxed">
-        Welcome to <strong class="text-white">K Tools HQ</strong>, your centralized platform for high-performance, lightweight micro-utilities designed to streamline your daily digital workflows. 
-    </p>
-    <p class="text-zinc-400 mb-8 leading-relaxed">
-        We built this platform to eliminate clutter. Instead of jumping across dozens of scattered, ad-heavy standalone sites, K Tools HQ brings all your essential creator tools, developer utilities, and quick-access applications under one clean, lightning-fast roof.
-    </p>
-    
-    <h2 class="text-2xl font-bold text-white mt-12 mb-4 flex items-center gap-2">
-      <i data-lucide="zap" class="w-6 h-6 text-indigo-400"></i> Our Mission
-    </h2>
-    <p class="text-zinc-400 mb-8 leading-relaxed">
-        To provide frictionless, browser-based utilities that respect user privacy, load instantly, and require zero bloat. Every tool on this platform is engineered for maximum performance.
-    </p>
-
-    <div class="mt-12 pt-8 border-t border-zinc-800">
-        <a href="/" class="inline-flex items-center gap-2 text-sm font-bold text-indigo-400 hover:text-indigo-300 transition-colors">
-          <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Utilities
-        </a>
+    <div class="card">
+      <h3>Zero Account Friction</h3>
+      <p>Open a tool, run your task, and export—no mandatory sign-ups, subscriptions, or hidden export watermarks.</p>
     </div>
-  </main>
-
-  <!-- Footer Section (Pulled directly from your Hub) -->
-  <footer class="border-t border-zinc-800 bg-zinc-950 py-12 mt-auto">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-      <div class="space-y-1 text-center md:text-left">
-        <div class="flex items-center justify-center md:justify-start gap-2">
-          <span class="font-extrabold text-white text-base">K TOOLS HQ</span>
-          <span class="text-xs text-zinc-500">v2.0</span>
-        </div>
-        <p class="text-xs text-zinc-500">© 2026 K Tools HQ. An independent project maintained by K Tools HQ.</p>
-      </div>
-
-      <div class="flex flex-wrap justify-center gap-6 text-xs text-zinc-400 font-medium">
-        <a href="/about" class="hover:text-white transition-colors">About Us</a>
-        <a href="/privacy" class="hover:text-white transition-colors">Privacy Policy</a>
-        <a href="/terms" class="hover:text-white transition-colors">Terms of Service</a>
-        <a href="/contact" class="hover:text-white transition-colors">Contact / Request Tool</a>
-      </div>
+    <div class="card">
+      <h3>Honest Limitations</h3>
+      <p>We document tool assumptions, third-party APIs, and accuracy limits openly in each utility page, our <a href="/privacy">Privacy Policy</a>, and our <a href="/disclaimer">Disclaimer</a>.</p>
     </div>
-  </footer>
+  </div>
 
-  <script>
-    // Initialize Lucide Icons for the page
-    if (window.lucide) lucide.createIcons();
-  </script>
+  <p>Have feedback, a bug report, or a utility request? Reach out via our <a href="/contact">Contact page</a>.</p>
+  <a class="back" href="/">← Back to All Utilities</a>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 K Tools HQ. Independent project maintained by K Tools HQ.</span>
+    <nav aria-label="Footer navigation">
+      <a href="/guides">Guides</a>
+      <a href="/about" aria-current="page">About</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="/disclaimer">Disclaimer</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </div>
+</footer>
 <script defer src="/assets/k-assistant.js"></script>
 </body>
 </html>

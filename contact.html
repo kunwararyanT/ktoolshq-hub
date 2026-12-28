@@ -1,39 +1,108 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090b">
   <title>Contact Us — K Tools HQ</title>
+  <meta name="description" content="Contact K Tools HQ for feature requests, bug reports, privacy inquiries, or copyright and takedown notices.">
+  <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://www.ktoolshq.com/contact">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.ktoolshq.com/contact">
+  <meta property="og:title" content="Contact Us — K Tools HQ">
+  <meta property="og:description" content="Reach K Tools HQ for tool requests, bug reports, privacy questions, or DMCA notices.">
+  <meta property="og:image" content="https://www.ktoolshq.com/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root{color-scheme:dark;--bg:#09090b;--panel:#18181b;--line:#27272a;--text:#f4f4f5;--muted:#a1a1aa;--accent:#a5b4fc}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    .wrap{width:min(920px,calc(100% - 32px));margin:auto}
+    header,footer{background:#111113}
+    header{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40;backdrop-filter:blur(12px)}
+    header .wrap,footer .wrap{display:flex;gap:14px 20px;align-items:center;justify-content:space-between;padding:16px 0;flex-wrap:wrap}
+    .brand{display:inline-flex;align-items:center;gap:10px;font-weight:900;color:var(--text);letter-spacing:-.02em;font-size:1.1rem}
+    .brand:hover{text-decoration:none}
+    .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#4f46e5,#8b5cf6);display:grid;place-items:center;font-weight:900;color:#fff;font-size:1rem}
+    .brand span{color:#818cf8}
+    nav{display:flex;gap:14px 18px;flex-wrap:wrap;font-size:.875rem;font-weight:500}
+    nav a{color:var(--muted)}
+    nav a[aria-current="page"],nav a:hover{color:#fff;text-decoration:none}
+    main{padding:44px 0 64px;flex:1;width:100%}
+    .card{max-width:680px;margin:auto;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:32px}
+    h1{font-size:clamp(1.75rem,4vw,2.4rem);line-height:1.15;letter-spacing:-.03em;margin:0 0 12px}
+    p,li{color:var(--muted);font-size:.95rem}
+    .email-box{margin:22px 0;padding:18px 20px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
+    .label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#71717a;margin-bottom:6px}
+    .email{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1rem;font-weight:700;word-break:break-all}
+    ul{padding-left:20px;margin:10px 0 0}
+    li{margin-bottom:6px}
+    .meta{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:.85rem;color:#71717a}
+    footer{border-top:1px solid var(--line);color:#71717a;font-size:.85rem}
+    @media(max-width:600px){main{padding:28px 0 48px}.card{padding:24px}}
+  </style>
 </head>
-<body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col font-sans">
-  <header class="border-b border-zinc-800 bg-zinc-900/80 p-4">
-    <div class="max-w-4xl mx-auto flex justify-between items-center">
-      <a href="/" class="font-black text-xl text-white">K TOOLS<span class="text-indigo-500">HQ</span></a>
-      <a href="/" class="text-xs text-zinc-400 hover:text-white">← Back to Hub</a>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">K</span>K TOOLS<span>HQ</span></a>
+    <nav aria-label="Main navigation">
+      <a href="/#tools">All Tools</a>
+      <a href="/guides">Guides</a>
+      <a href="/about">About</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="/disclaimer">Disclaimer</a>
+      <a href="/contact" aria-current="page">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="card">
+    <h1>Contact &amp; Support</h1>
+    <p>Have a feature request, bug report, privacy question, or copyright notice? Email us directly—no account or form tracking required.</p>
+
+    <div class="email-box">
+      <span class="label">Direct Email</span>
+      <a class="email" href="mailto:iammrkunwar@gmail.com">iammrkunwar@gmail.com</a>
     </div>
-  </header>
 
-  <main class="max-w-2xl mx-auto px-4 py-12 flex-1 w-full">
-    <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-8 space-y-6">
-      <h1 class="text-3xl font-black text-white">Contact & Support</h1>
-      <p class="text-sm text-zinc-400">Have a feature request, bug report, or tool suggestion? Get in touch with our team.</p>
+    <p style="color:#e4e4e7;font-weight:600;margin-bottom:6px">Helpful details to include:</p>
+    <ul>
+      <li><strong>Bug reports:</strong> Tool URL, browser/device version, and steps to reproduce. (Please do not send sensitive personal files.)</li>
+      <li><strong>Privacy / Grievance (GDPR, CCPA, DPDP):</strong> Subject line "Privacy Request" and details of your inquiry.</li>
+      <li><strong>Copyright / Trademark / DMCA notices:</strong> Affected URL, description of the protected work, and ownership contact info.</li>
+    </ul>
 
-      <div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800/80 space-y-2">
-        <span class="text-xs text-zinc-500 uppercase font-bold tracking-wider">Direct Email</span>
-        <p class="text-indigo-400 font-mono font-bold text-sm">iammrkunwar@gmail.com</p>
-      </div>
-
-      <div class="text-xs text-zinc-500 pt-4 border-t border-zinc-800">
-        <p>Response time is typically within 24–48 business hours.</p>
-      </div>
+    <div class="meta">
+      <p style="margin:0;color:#71717a">Typical response time: 24–48 business hours. Also review our <a href="/privacy">Privacy Policy</a>, <a href="/terms">Terms of Service</a>, and <a href="/disclaimer">Disclaimer</a>.</p>
     </div>
-  </main>
+  </div>
+</main>
 
-  <footer class="border-t border-zinc-800 py-6 text-center text-xs text-zinc-500">
-    <p>© 2026 K Tools HQ. All rights reserved.</p>
-  </footer>
+<footer>
+  <div class="wrap">
+    <span>© 2026 K Tools HQ. Independent project maintained by K Tools HQ.</span>
+    <nav aria-label="Footer navigation">
+      <a href="/guides">Guides</a>
+      <a href="/about">About</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="/disclaimer">Disclaimer</a>
+      <a href="/contact" aria-current="page">Contact</a>
+    </nav>
+  </div>
+</footer>
 <script defer src="/assets/k-assistant.js"></script>
 </body>
 </html>

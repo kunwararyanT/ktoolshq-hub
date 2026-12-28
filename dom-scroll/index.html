@@ -42,19 +42,6 @@
   <!-- Google AdSense Verification Tag -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2943193093838118" crossorigin="anonymous"></script>
 
-  <!-- OPEN GRAPH / FACEBOOK / DISCORD -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://www.ktoolshq.com/dom-scroll">
-  <meta property="og:title" content="Domscrool | Infinite Doom Shopping Simulator">
-  <meta property="og:description" content="Experience the satirical thrill of 3 AM impulse buying. Doom-scroll viral products and simulate checkout with zero real money spent.">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1200&q=80">
-
-  <!-- TWITTER CARDS -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Domscrool | Infinite Doom Shopping Simulator">
-  <meta name="twitter:description" content="Experience the satirical thrill of 3 AM impulse buying. Doom-scroll viral products and simulate checkout with zero real money spent.">
-  <meta name="twitter:image" content="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1200&q=80">
-
   <!-- Software application structured data -->
   <script type="application/ld+json">
   {
@@ -89,9 +76,9 @@
   }
   </script>
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <link rel="stylesheet" href="/assets/tailwind.min.css?v=1">
+  <script defer src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
   <style>
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -101,6 +88,11 @@
     }
     .animate-slide-up { animation: slideUp 0.3s ease-out forwards; }
   </style>
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 <body class="bg-black text-white font-sans antialiased h-screen overflow-hidden flex flex-col">
 
@@ -266,6 +258,7 @@
         <a href="/about" class="hover:text-zinc-300 transition">About</a>
         <a href="/privacy" class="hover:text-zinc-300 transition">Privacy Policy</a>
         <a href="/terms" class="hover:text-zinc-300 transition">Terms of Service</a>
+<a class="hover:text-zinc-300 transition" href="/disclaimer">Disclaimer</a>
       </div>
     </div>
   </footer>
@@ -356,6 +349,7 @@
         lucide.createIcons();
       }
     }
+    document.addEventListener('DOMContentLoaded', renderIcons);
 
     function loadMoreProducts(count = 5) {
       for (let i = 0; i < count; i++) {
