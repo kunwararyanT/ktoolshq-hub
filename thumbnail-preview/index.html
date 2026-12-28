@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090b">
+  <title>YouTube Thumbnail A/B Feed Preview &amp; Tester — K Tools HQ</title>
+  <meta name="description" content="Preview up to 3 YouTube thumbnails and titles inside realistic Home, Mobile, Sidebar, and Search feeds. Run squint, grayscale, and timestamp safe-zone checks, blind vote with friends, and export viral A/B poll cards—100% locally in your browser.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.ktoolshq.com/thumbnail-preview">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.ktoolshq.com/thumbnail-preview">
+  <meta property="og:title" content="YouTube Thumbnail A/B Feed Preview &amp; Tester — K Tools HQ">
+  <meta property="og:description" content="Test A/B/C YouTube thumbnails in dark &amp; light feeds on desktop and mobile, run contrast &amp; safe-zone audits, blind vote, and download shareable poll cards.">
+  <meta property="og:site_name" content="K Tools HQ">
+  <meta property="og:image" content="https://www.ktoolshq.com/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="YouTube Thumbnail A/B Feed Preview &amp; Tester — K Tools HQ">
+  <meta name="twitter:description" content="Compare YouTube thumbnails inside realistic feeds and export viral A/B poll PNGs—100% browser-based, zero uploads.">
+  <meta name="twitter:image" content="https://www.ktoolshq.com/assets/og-card.png">
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B8VMVB3VEP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-B8VMVB3VEP');
+  </script>
+
+  <!-- Google AdSense -->
+  <script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2943193093838118"></script>
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "YouTube Thumbnail A/B Feed Preview & Tester",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web Browser",
+        "url": "https://www.ktoolshq.com/thumbnail-preview",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free client-side tool to preview YouTube A/B/C thumbnails inside realistic Home, Mobile, Sidebar, and Search feeds, run readability checks, run blind votes, and export shareable PNG poll cards."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.ktoolshq.com/" },
+          { "@type": "ListItem", "position": 2, "name": "YouTube Thumbnail A/B Preview", "item": "https://www.ktoolshq.com/thumbnail-preview" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #09090b;
+      --surface: #121216;
+      --panel: #18181b;
+      --panel-2: #222228;
+      --border: #27272a;
+      --border-hi: #3f3f46;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --muted-2: #71717a;
+      --accent: #6366f1;
+      --accent-hi: #818cf8;
+      --accent-2: #8b5cf6;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --yt-bg: #0f0f0f;
+      --yt-surface: #212121;
+      --yt-text: #f1f1f1;
+      --yt-muted: #aaaaaa;
+      --yt-border: rgba(255,255,255,0.08);
+      --yt-chip: #272727;
+    }
+    .yt-light {
+      --yt-bg: #ffffff;
+      --yt-surface: #f2f2f2;
+      --yt-text: #0f0f0f;
+      --yt-muted: #606060;
+      --yt-border: rgba(0,0,0,0.08);
+      --yt-chip: #f2f2f2;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+      overflow-x: clip;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; border: 0; background: none; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent-hi);
+      outline-offset: 2px;
+    }
+    .wrap { width: min(1360px, calc(100% - 24px)); margin-inline: auto; }
+    @media (min-width: 640px) { .wrap { width: min(1360px, calc(100% - 40px)); } }
+
+    /* Site Header */
+    .top-nav {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(18, 18, 22, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.05rem; letter-spacing: -0.02em; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, #4f46e5, #8b5cf6);
+      display: grid; place-items: center; font-weight: 900; color: #fff; font-size: 1rem;
+    }
+    .brand span { color: var(--accent-hi); }
+    .nav-links { display: none; align-items: center; gap: 20px; font-size: 0.875rem; font-weight: 600; color: var(--muted); }
+    .nav-links a:hover { color: #fff; }
+    @media (min-width: 768px) { .nav-links { display: flex; } }
+    .local-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 11px; border-radius: 999px;
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      background: rgba(16, 185, 129, 0.1);
+      color: var(--emerald); font-size: 0.72rem; font-weight: 700; white-space: nowrap;
+    }
+    .local-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); }
+
+    /* Hero */
+    .hero { padding: 24px 0 18px; }
+    .hero-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--accent-hi); margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0; font-size: clamp(1.45rem, 3.2vw, 2.25rem); font-weight: 900;
+      letter-spacing: -0.03em; line-height: 1.12;
+    }
+    .hero-sub { margin: 8px 0 0; color: var(--muted); font-size: 0.92rem; max-width: 680px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 9px 14px; border-radius: 10px; font-size: 0.82rem; font-weight: 700;
+      transition: background 150ms ease, border-color 150ms ease, transform 120ms ease;
+      white-space: nowrap; min-height: 38px;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff; box-shadow: 0 8px 22px rgba(99,102,241,0.28);
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-secondary {
+      background: var(--panel); border: 1px solid var(--border-hi); color: var(--text);
+    }
+    .btn-secondary:hover { background: var(--panel-2); border-color: #52525b; }
+    .btn-ghost {
+      background: transparent; border: 1px solid var(--border); color: var(--muted);
+    }
+    .btn-ghost:hover { color: #fff; border-color: var(--border-hi); background: var(--panel); }
+    .btn-sm { padding: 6px 10px; font-size: 0.76rem; min-height: 32px; border-radius: 8px; }
+    .btn-danger { color: var(--rose); border: 1px solid rgba(251,113,133,0.25); background: rgba(251,113,133,0.06); }
+    .btn-danger:hover { background: rgba(251,113,133,0.14); }
+
+    /* Main Workspace Layout */
+    .workspace { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: start; }
+    @media (min-width: 1024px) {
+      .workspace { grid-template-columns: 360px minmax(0, 1fr); }
+    }
+    .panel {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 16px;
+      min-width: 0;
+    }
+    @media (min-width: 640px) { .panel { padding: 18px; } }
+    .panel-title {
+      margin: 0 0 12px; font-size: 0.85rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.06em; color: #e4e4e7; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+
+    /* Variant Tabs */
+    .variant-tabs { display: flex; gap: 6px; margin-bottom: 14px; }
+    .vtab {
+      flex: 1; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-size: 0.8rem; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px;
+    }
+    .vtab.active {
+      background: rgba(99,102,241,0.16); border-color: var(--accent); color: #fff;
+    }
+    .vdot { width: 8px; height: 8px; border-radius: 50%; }
+    .score-chip {
+      font-size: 0.7rem; font-weight: 800; padding: 1px 6px; border-radius: 999px;
+      background: rgba(255,255,255,0.08); color: #e4e4e7; font-variant-numeric: tabular-nums;
+    }
+
+    /* Upload Dropzone */
+    .dropzone {
+      position: relative; border: 1.5px dashed var(--border-hi); border-radius: 12px;
+      background: var(--bg); overflow: hidden; cursor: pointer; transition: border-color 150ms ease, background 150ms ease;
+      aspect-ratio: 16 / 9; display: grid; place-items: center; margin-bottom: 10px;
+    }
+    .dropzone:hover, .dropzone.dragover { border-color: var(--accent-hi); background: rgba(99,102,241,0.07); }
+    .dropzone img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .dz-overlay {
+      position: absolute; inset: 0; background: rgba(9,9,11,0.58);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      opacity: 0; transition: opacity 150ms ease; font-size: 0.78rem; font-weight: 700; text-align: center; padding: 8px;
+    }
+    .dropzone:hover .dz-overlay, .dropzone:focus-within .dz-overlay { opacity: 1; }
+    .dz-hint { font-size: 0.72rem; color: var(--muted-2); display: flex; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+
+    /* Form Controls */
+    .field { margin-bottom: 11px; }
+    .field label {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.74rem; font-weight: 700; color: var(--muted); margin-bottom: 5px;
+    }
+    .input, .select, .textarea {
+      width: 100%; padding: 9px 11px; border-radius: 10px;
+      background: var(--bg); border: 1px solid var(--border); color: var(--text); font-size: 0.86rem;
+    }
+    .textarea { resize: vertical; min-height: 58px; line-height: 1.4; }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--accent); outline: none; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .toggles { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+    .chip-toggle {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 700; border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      min-height: 32px;
+    }
+    .chip-toggle.on {
+      border-color: var(--accent); background: rgba(99,102,241,0.18); color: #fff;
+    }
+
+    /* Collapsible Mobile Panel */
+    .mobile-toggle-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border);
+      font-size: 0.8rem; font-weight: 700; color: #e4e4e7; margin-top: 8px;
+    }
+    @media (min-width: 1024px) {
+      .mobile-toggle-btn { display: none; }
+      .advanced-controls { display: block !important; }
+    }
+    .advanced-controls.collapsed { display: none; }
+
+    /* Toolbar Above Stage */
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    .tab-strip {
+      display: flex; gap: 4px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      max-width: 100%; padding-bottom: 2px;
+    }
+    .tab-strip::-webkit-scrollbar { display: none; }
+    .mode-btn {
+      padding: 7px 12px; border-radius: 9px; font-size: 0.78rem; font-weight: 700;
+      color: var(--muted); white-space: nowrap; flex-shrink: 0; border: 1px solid transparent; min-height: 34px;
+    }
+    .mode-btn:hover { color: #fff; background: var(--panel-2); }
+    .mode-btn.active { color: #fff; background: var(--accent); }
+    .toolbar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+    /* Lab Bar (Blur, Grayscale, Safe Zone, Theme) */
+    .lab-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+      padding: 10px 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border);
+      margin-bottom: 14px; font-size: 0.75rem;
+    }
+    .slider-wrap { display: flex; align-items: center; gap: 8px; color: var(--muted); font-weight: 700; }
+    .slider-wrap input[type="range"] { width: 92px; accent-color: var(--accent); }
+
+    /* Realistic YouTube Stage */
+    .yt-stage {
+      background: var(--yt-bg); color: var(--yt-text); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; transition: background 180ms ease, color 180ms ease;
+      min-width: 0; overflow: hidden;
+    }
+    @media (min-width: 640px) { .yt-stage { padding: 18px; } }
+    .yt-topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--yt-border);
+      font-size: 0.8rem;
+    }
+    .yt-brand { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; letter-spacing: -0.02em; }
+    .yt-search-mock {
+      flex: 1; max-width: 340px; height: 30px; border-radius: 999px; background: var(--yt-surface);
+      border: 1px solid var(--yt-border); display: none; align-items: center; padding: 0 12px; color: var(--yt-muted); font-size: 0.75rem;
+    }
+    @media (min-width: 640px) { .yt-search-mock { display: flex; } }
+    .yt-chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-bottom: 14px; }
+    .yt-chips::-webkit-scrollbar { display: none; }
+    .yt-chip {
+      padding: 5px 12px; border-radius: 8px; background: var(--yt-chip); color: var(--yt-text);
+      font-size: 0.75rem; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+    }
+    .yt-chip.active { background: var(--yt-text); color: var(--yt-bg); }
+
+    /* Feed Layouts */
+    .feed-home {
+      display: grid; grid-template-columns: 1fr; gap: 20px 16px;
+    }
+    @media (min-width: 580px) { .feed-home { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1180px) { .feed-home { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+    .feed-mobile-shell {
+      max-width: 390px; margin-inline: auto; border: 1px solid var(--yt-border);
+      border-radius: 26px; overflow: hidden; background: var(--yt-bg);
+      box-shadow: 0 18px 50px rgba(0,0,0,0.35);
+    }
+    .feed-mobile-list { display: flex; flex-direction: column; gap: 18px; padding-bottom: 16px; }
+    .feed-mobile-list .yt-thumb { border-radius: 0; }
+    .feed-mobile-list .yt-meta { padding: 0 12px; }
+
+    .feed-sidebar { max-width: 420px; display: flex; flex-direction: column; gap: 10px; }
+    .yt-card.row-sidebar { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 10px; align-items: start; }
+    .yt-card.row-sidebar .yt-avatar { display: none; }
+    .yt-card.row-sidebar .yt-title { font-size: 0.84rem; line-height: 1.3; }
+    .yt-card.row-sidebar .yt-sub { font-size: 0.72rem; }
+    @media (max-width: 420px) {
+      .yt-card.row-sidebar { grid-template-columns: 140px minmax(0, 1fr); }
+    }
+
+    .feed-search { display: flex; flex-direction: column; gap: 14px; }
+    .yt-card.row-search { display: grid; grid-template-columns: 1fr; gap: 12px; align-items: start; }
+    @media (min-width: 640px) {
+      .yt-card.row-search { grid-template-columns: minmax(220px, 340px) minmax(0, 1fr); gap: 16px; }
+    }
+    .yt-card.row-search .yt-title { font-size: 1.05rem; }
+    .yt-card.row-search .yt-search-desc { display: block; font-size: 0.78rem; color: var(--yt-muted); margin-top: 8px; line-height: 1.4; }
+    .yt-search-desc { display: none; }
+
+    .feed-compare { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 680px) { .feed-compare.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 900px) { .feed-compare.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+    .yt-card { min-width: 0; position: relative; }
+    .yt-card.is-yours .yt-thumb { box-shadow: 0 0 0 2px var(--accent); }
+    .yt-thumb {
+      position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden;
+      background: #1a1a1a;
+    }
+    .yt-thumb img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: filter 150ms ease;
+    }
+    .yt-yours-pill {
+      position: absolute; top: 8px; left: 8px; z-index: 4;
+      background: rgba(79,70,229,0.92); color: #fff; font-size: 0.65rem; font-weight: 800;
+      padding: 2px 8px; border-radius: 999px; letter-spacing: 0.04em;
+    }
+    .yt-badge-dur {
+      position: absolute; right: 7px; bottom: 7px; z-index: 3;
+      background: rgba(0,0,0,0.82); color: #fff; font-size: 0.7rem; font-weight: 700;
+      padding: 2px 5px; border-radius: 4px; font-variant-numeric: tabular-nums; letter-spacing: 0.02em;
+    }
+    .yt-badge-dur.live { background: #cc0000; display: inline-flex; align-items: center; gap: 4px; }
+    .yt-progress {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255,255,255,0.28); z-index: 3;
+    }
+    .yt-progress > span { display: block; height: 100%; background: #ff0033; }
+    .yt-safezone {
+      position: absolute; inset: 0; z-index: 5; pointer-events: none;
+    }
+    .sz-ts {
+      position: absolute; right: 2%; bottom: 3%; width: 20%; height: 18%;
+      border: 2px dashed #fb7185; background: rgba(251,113,133,0.24); border-radius: 5px;
+      display: grid; place-items: center; font-size: 0.58rem; font-weight: 800; color: #fff;
+      text-shadow: 0 1px 2px #000;
+    }
+    .sz-hover {
+      position: absolute; right: 2%; top: 4%; width: 12%; height: 34%;
+      border: 2px dashed #fbbf24; background: rgba(251,191,36,0.18); border-radius: 5px;
+      display: grid; place-items: center; font-size: 0.54rem; font-weight: 800; color: #fff; text-align: center;
+      text-shadow: 0 1px 2px #000;
+    }
+    .sz-bar {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: rgba(99,102,241,0.75);
+    }
+
+    .yt-meta { display: flex; gap: 11px; margin-top: 10px; align-items: flex-start; min-width: 0; }
+    .yt-avatar {
+      width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0; overflow: hidden;
+      display: grid; place-items: center; font-weight: 800; font-size: 0.85rem; color: #fff;
+      background: linear-gradient(135deg, #4f46e5, #8b5cf6);
+    }
+    .yt-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .yt-text { min-width: 0; flex: 1; }
+    .yt-title {
+      margin: 0; font-size: 0.94rem; font-weight: 600; line-height: 1.32; color: var(--yt-text);
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      overflow-wrap: anywhere;
+    }
+    .yt-sub { margin: 4px 0 0; font-size: 0.78rem; color: var(--yt-muted); line-height: 1.35; }
+    .yt-dots { color: var(--yt-muted); font-size: 1.05rem; line-height: 1; padding: 0 2px; flex-shrink: 0; }
+
+    /* Small-Screen Stress Strip */
+    .stress-strip {
+      margin-top: 14px; padding: 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border);
+    }
+    .stress-grid { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; }
+    .stress-item { display: flex; flex-direction: column; gap: 5px; }
+    .stress-item img { border-radius: 8px; display: block; object-fit: cover; aspect-ratio: 16 / 9; border: 1px solid var(--border); }
+    .stress-lbl { font-size: 0.7rem; color: var(--muted); font-weight: 700; }
+
+    /* Diagnostic Audit Cards */
+    .audit-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
+    @media (min-width: 680px) { .audit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1120px) { .audit-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .audit-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+    }
+    .audit-card.winner { border-color: rgba(52,211,153,0.45); background: rgba(16,185,129,0.04); }
+    .audit-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .audit-score {
+      font-size: 1.5rem; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1;
+    }
+    .check-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 6px 0; border-top: 1px solid rgba(255,255,255,0.05); font-size: 0.76rem;
+    }
+    .badge-ok { color: var(--emerald); font-weight: 700; }
+    .badge-warn { color: var(--amber); font-weight: 700; }
+    .badge-bad { color: var(--rose); font-weight: 700; }
+
+    /* Blind Vote */
+    .blind-card { cursor: pointer; padding: 8px; border-radius: 14px; border: 2px solid transparent; transition: border-color 140ms ease, transform 140ms ease; }
+    .blind-card:hover { border-color: var(--accent-hi); transform: translateY(-2px); }
+    .vote-bar { height: 8px; border-radius: 999px; background: var(--panel-2); overflow: hidden; margin-top: 5px; }
+    .vote-bar > span { display: block; height: 100%; background: linear-gradient(90deg, #4f46e5, #8b5cf6); transition: width 220ms ease; }
+
+    /* Share Panel */
+    .share-bar {
+      margin-top: 14px; padding: 14px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(79,70,229,0.12), rgba(139,92,246,0.08));
+      border: 1px solid rgba(99,102,241,0.3);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .share-copy h3 { margin: 0 0 2px; font-size: 0.95rem; font-weight: 800; }
+    .share-copy p { margin: 0; font-size: 0.78rem; color: var(--muted); }
+    .share-btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    /* SEO Content & FAQ */
+    .info-section { margin-top: 34px; display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 768px) { .info-section { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .info-card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+    .info-card h2 { margin: 0 0 8px; font-size: 1rem; }
+    .info-card p { margin: 0; font-size: 0.86rem; color: var(--muted); line-height: 1.55; }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: #18181b; border: 1px solid var(--accent); color: #fff; padding: 10px 16px;
+      border-radius: 999px; font-size: 0.82rem; font-weight: 700; opacity: 0; pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms ease; z-index: 60;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Related Tools Widget (rendered by /tools-widget.js without Tailwind CDN) */
+    #related-tools { margin-top: 34px; border-top: 1px solid var(--border); padding-top: 28px; }
+    #related-tools section { max-width: 100%; margin: 0; padding: 0; }
+    #related-tools section > div:first-child { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    #related-tools section > div:first-child > div:first-child { display: flex; align-items: center; gap: 10px; }
+    #related-tools section > div:first-child > div:first-child > div:first-child { width: 5px; height: 26px; border-radius: 99px; background: var(--accent); flex-shrink: 0; }
+    #related-tools h3 { margin: 0; font-size: 1.15rem; font-weight: 800; color: var(--text); }
+    #related-tools section > div:first-child p { margin: 2px 0 0; font-size: 0.76rem; color: var(--muted); }
+    #related-tools section > div:first-child p a { text-decoration: underline; color: var(--accent-hi); }
+    #related-tools section > div:first-child > a {
+      display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 10px;
+      font-size: 0.78rem; font-weight: 700; color: var(--accent-hi);
+      background: rgba(99,102,241,0.12); border: 1px solid rgba(99,102,241,0.28);
+    }
+    #related-tools section > div:first-child > a:hover { background: var(--accent); color: #fff; }
+    #related-tools .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 768px) { #related-tools .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    #related-tools a.group {
+      display: block; padding: 18px; border-radius: 14px; background: var(--panel);
+      border: 1px solid var(--border); transition: border-color 160ms ease, transform 160ms ease;
+    }
+    #related-tools a.group:hover { border-color: var(--accent); transform: translateY(-2px); }
+    #related-tools a.group > div { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    #related-tools a.group span { display: inline-grid; place-items: center; padding: 8px; border-radius: 10px; background: var(--panel-2); color: var(--accent-hi); flex-shrink: 0; }
+    #related-tools a.group h4 { margin: 0; font-size: 0.9rem; font-weight: 700; color: var(--text); }
+    #related-tools a.group p { margin: 0; font-size: 0.78rem; color: var(--muted); line-height: 1.45; }
+    #related-tools svg { width: 18px; height: 18px; display: block; }
+
+    .site-footer {
+      border-top: 1px solid var(--border); background: #0c0c0f; padding: 28px 0; margin-top: 40px; font-size: 0.8rem; color: var(--muted-2);
+    }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; color: var(--muted); }
+    .footer-links a:hover { color: #fff; }
+    .disclaimer-note { margin-top: 10px; font-size: 0.74rem; color: var(--muted-2); max-width: 920px; line-height: 1.5; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="wrap nav-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        K TOOLS<span>HQ</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/#tools">All Tools</a>
+        <a href="/photo-studio">Photo Studio</a>
+        <a href="/hook-scorer">Hook Scorer</a>
+        <a href="/guides">Guides</a>
+      </nav>
+      <div class="local-pill">
+        <span class="local-dot" aria-hidden="true"></span>
+        100% Local · No Uploads
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-row">
+        <div>
+          <div class="eyebrow">Creator &amp; Designer Lab</div>
+          <h1>YouTube Thumbnail A/B Feed Preview Tester</h1>
+          <p class="hero-sub">Compare up to 3 thumbnails and titles inside realistic Home, Mobile, Sidebar, and Search feeds. Run squint, grayscale, and timestamp safe-zone checks, blind-vote with friends, and export viral poll cards.</p>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="btnResetDemo">Reset Demo</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnTopShareCard">Export Poll Card PNG</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <!-- Controls Sidebar -->
+      <aside class="panel" aria-label="Thumbnail variants and settings">
+        <h2 class="panel-title">
+          <span>Your Variants</span>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnAddC">+ Add C</button>
+        </h2>
+
+        <div class="variant-tabs" id="variantTabs" role="tablist" aria-label="Select thumbnail variant"></div>
+
+        <div class="dropzone" id="thumbDropzone" tabindex="0" role="button" aria-label="Upload or drop thumbnail image">
+          <img id="editorThumbPreview" alt="Active thumbnail preview">
+          <div class="dz-overlay">
+            <span>Drop, click, or Ctrl+V paste</span>
+            <span style="color:#a1a1aa;font-weight:500;">PNG, JPG, WebP (recommended 1280×720)</span>
+          </div>
+          <input type="file" id="thumbFileInput" accept="image/*" class="sr-only">
+        </div>
+        <div class="dz-hint">
+          <span id="thumbDimInfo">1280×720 · 16:9</span>
+          <span id="thumbSizeInfo">Demo sample</span>
+        </div>
+
+        <div class="field">
+          <label for="titleInput">
+            <span>Video Title</span>
+            <span id="titleCounter" style="font-variant-numeric:tabular-nums;">0 / 70</span>
+          </label>
+          <textarea id="titleInput" class="textarea" rows="2" maxlength="100" placeholder="Enter your video title..."></textarea>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="durationInput">Duration</label>
+            <input id="durationInput" class="input" type="text" maxlength="12" placeholder="12:48">
+          </div>
+          <div class="field">
+            <label for="viewsInput">Views · Age</label>
+            <input id="viewsInput" class="input" type="text" maxlength="32" placeholder="148K views · 3 hours ago">
+          </div>
+        </div>
+
+        <div class="row-2" style="margin-bottom:8px;">
+          <button type="button" class="btn btn-ghost btn-sm" id="btnSwapAB">Swap A ↔ B</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnDupVariant">Copy to Next</button>
+        </div>
+
+        <button type="button" class="mobile-toggle-btn" id="btnToggleAdv" aria-expanded="false">
+          <span>Channel, Niche &amp; Competitors</span>
+          <span id="advArrow">▾</span>
+        </button>
+
+        <div class="advanced-controls collapsed" id="advancedControls">
+          <div style="border-top:1px solid var(--border);margin:12px 0;padding-top:12px;">
+            <div class="row-2">
+              <div class="field">
+                <label for="channelInput">Channel Name</label>
+                <input id="channelInput" class="input" type="text" maxlength="40" placeholder="Your Channel">
+              </div>
+              <div class="field">
+                <label for="nicheSelect">Feed Niche</label>
+                <select id="nicheSelect" class="select">
+                  <option value="mixed">Mixed Feed</option>
+                  <option value="tech">Tech &amp; AI</option>
+                  <option value="gaming">Gaming &amp; FPS</option>
+                  <option value="finance">Finance &amp; Biz</option>
+                  <option value="creator">Creator &amp; Vlog</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="toggles">
+              <button type="button" class="chip-toggle" id="togLive">LIVE Badge</button>
+              <button type="button" class="chip-toggle" id="togProgress">Watched Bar</button>
+              <label class="chip-toggle" style="cursor:pointer;">
+                <span>Avatar</span>
+                <input type="file" id="avatarFileInput" accept="image/*" class="sr-only">
+              </label>
+              <label class="chip-toggle" style="cursor:pointer;">
+                <span>+ Competitor</span>
+                <input type="file" id="compFileInput" accept="image/*" class="sr-only">
+              </label>
+            </div>
+            <p style="margin:0;font-size:0.72rem;color:var(--muted-2);">Shortcuts: <strong>1/2/3</strong> switch variant · <strong>D</strong> theme · <strong>G</strong> grayscale · <strong>O</strong> safe zone · <strong>Ctrl+V</strong> paste image.</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Live Feed Preview Stage -->
+      <section class="panel" aria-label="YouTube feed preview stage">
+        <div class="toolbar">
+          <div class="tab-strip" role="tablist" aria-label="Preview layout mode">
+            <button type="button" class="mode-btn active" data-mode="home">Home Feed</button>
+            <button type="button" class="mode-btn" data-mode="mobile">Mobile</button>
+            <button type="button" class="mode-btn" data-mode="sidebar">Sidebar</button>
+            <button type="button" class="mode-btn" data-mode="search">Search</button>
+            <button type="button" class="mode-btn" data-mode="compare">A/B Compare</button>
+            <button type="button" class="mode-btn" data-mode="blind">Blind Vote</button>
+          </div>
+          <div class="toolbar-right">
+            <button type="button" class="btn btn-ghost btn-sm" id="btnShuffle">Shuffle Slot</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnYtTheme">Light Mode</button>
+          </div>
+        </div>
+
+        <div class="lab-bar">
+          <label class="slider-wrap">
+            Squint Blur
+            <input id="blurSlider" type="range" min="0" max="12" step="0.5" value="0">
+            <span id="blurVal" style="color:var(--text);font-variant-numeric:tabular-nums;min-width:28px;">0px</span>
+          </label>
+          <button type="button" class="chip-toggle" id="togGray">Grayscale</button>
+          <button type="button" class="chip-toggle" id="togSafeZone">Safe Zone Overlay</button>
+          <button type="button" class="chip-toggle on" id="togYoursRing">Highlight Yours</button>
+        </div>
+
+        <div class="yt-stage" id="ytStage"></div>
+
+        <!-- Viral Share Bar -->
+        <div class="share-bar">
+          <div class="share-copy">
+            <h3>Get instant feedback before publishing</h3>
+            <p>Download a crisp A/B poll card for X, Reddit, Discord, WhatsApp, or Instagram Stories.</p>
+          </div>
+          <div class="share-btns">
+            <select id="pollFormatSelect" class="select" style="width:auto;padding:7px 10px;font-size:0.78rem;">
+              <option value="wide">1200×630 (X / Discord / Reddit)</option>
+              <option value="story">1080×1350 (Reels / Stories)</option>
+            </select>
+            <label class="chip-toggle on" id="lblIncludeScore" style="cursor:pointer;">
+              <input type="checkbox" id="chkIncludeScore" checked class="sr-only">
+              Show Scores
+            </label>
+            <button type="button" class="btn btn-primary btn-sm" id="btnDownloadPoll">Download Poll PNG</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnDownloadMockup">Card Mockup PNG</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnCopyCaption">Copy Poll Text</button>
+          </div>
+        </div>
+
+        <!-- Small-Size Stress Strip -->
+        <div class="stress-strip">
+          <h3 class="panel-title" style="margin-bottom:10px;">
+            <span id="stressTitle">Small-Screen Readability Strip (Variant A)</span>
+            <span style="font-size:0.72rem;color:var(--muted);font-weight:600;text-transform:none;">Can you still read it at sidebar size?</span>
+          </h3>
+          <div class="stress-grid" id="stressGrid"></div>
+        </div>
+
+        <!-- Heuristic Pixel Audit -->
+        <div style="margin-top:16px;">
+          <h3 class="panel-title" style="margin-bottom:6px;">
+            <span>Local Visual Feed Pop Audit</span>
+            <span style="font-size:0.7rem;color:var(--muted);font-weight:500;text-transform:none;">Heuristic pixel estimates only — not guaranteed YouTube CTR</span>
+          </h3>
+          <div class="audit-grid" id="auditGrid"></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="info-section" aria-label="Tips and privacy">
+      <div class="info-card">
+        <h2>Why Feed Context Matters</h2>
+        <p>A thumbnail that looks sharp at 1280×720 often loses contrast or text legibility at 168px inside the Sidebar feed. Test both dark and light YouTube backgrounds and dial up the Squint Blur slider to check your focal hierarchy.</p>
+      </div>
+      <div class="info-card">
+        <h2>Beat the Timestamp Dead Zone</h2>
+        <p>Toggle the <strong>Safe Zone Overlay</strong> to check YouTube's bottom-right duration badge and hover action buttons. Keeping key words and eyes out of the bottom 18% right corner stops accidental clipping.</p>
+      </div>
+      <div class="info-card">
+        <h2>Private, Free &amp; Unaffiliated</h2>
+        <p>All uploads, pixel analysis, blind votes, and PNG poll card exports happen inside your browser—nothing is uploaded to a server. K Tools HQ is independent and not affiliated with or endorsed by YouTube or Google.</p>
+      </div>
+    </section>
+
+    <div id="related-tools"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-inner">
+        <span>© 2026 K Tools HQ — Independent browser utilities.</span>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="/">All Tools</a>
+          <a href="/guides">Guides</a>
+          <a href="/about">About</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+          <a href="/disclaimer">Disclaimer</a>
+          <a href="/contact">Contact</a>
+        </nav>
+      </div>
+      <p class="disclaimer-note">Disclaimer: Feed layouts are reference mockups and visual scores are heuristic estimates computed locally from image pixels and title length. They do not predict actual YouTube CTR, views, or algorithm performance. Not affiliated with YouTube or Google.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    const VARIANT_COLORS = { A: '#6366f1', B: '#ec4899', C: '#10b981' };
+
+    function svgUri(svg) {
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function makeDemoThumb(opts) {
+      return svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${opts.c1}"/>
+            <stop offset="100%" stop-color="${opts.c2}"/>
+          </linearGradient>
+          <radialGradient id="glow" cx="72%" cy="42%" r="48%">
+            <stop offset="0%" stop-color="${opts.accent}" stop-opacity="0.72"/>
+            <stop offset="100%" stop-color="${opts.accent}" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="1280" height="720" fill="url(#bg)"/>
+        <rect width="1280" height="720" fill="url(#glow)"/>
+        <g opacity="0.16" stroke="#ffffff" stroke-width="2">
+          <path d="M0 180H1280M0 360H1280M0 540H1280M320 0V720M640 0V720M960 0V720"/>
+        </g>
+        ${opts.badge ? `<rect x="64" y="64" rx="18" width="${opts.badge.length * 24 + 54}" height="62" fill="${opts.badgeBg || '#ef4444'}"/>
+        <text x="91" y="106" fill="#fff" font-family="system-ui,sans-serif" font-size="34" font-weight="900" letter-spacing="2">${opts.badge}</text>` : ''}
+        <text x="64" y="${opts.y1 || 310}" fill="${opts.txt1 || '#ffffff'}" font-family="system-ui,sans-serif" font-size="${opts.fs1 || 128}" font-weight="900" letter-spacing="-4">${opts.line1}</text>
+        <text x="64" y="${opts.y2 || 455}" fill="${opts.accent}" font-family="system-ui,sans-serif" font-size="${opts.fs2 || 136}" font-weight="900" letter-spacing="-4">${opts.line2}</text>
+        ${opts.line3 ? `<text x="68" y="555" fill="#e4e4e7" font-family="system-ui,sans-serif" font-size="48" font-weight="700">${opts.line3}</text>` : ''}
+        <g transform="translate(880,155)">
+          <rect x="0" y="0" width="320" height="360" rx="28" fill="rgba(9,9,11,0.52)" stroke="${opts.accent}" stroke-width="8"/>
+          <circle cx="160" cy="135" r="76" fill="${opts.accent}" opacity="0.9"/>
+          <text x="160" y="160" text-anchor="middle" fill="#09090b" font-family="system-ui,sans-serif" font-size="78" font-weight="900">${opts.iconTxt}</text>
+          <rect x="52" y="250" width="216" height="22" rx="11" fill="#ffffff" opacity="0.9"/>
+          <rect x="78" y="292" width="164" height="16" rx="8" fill="#a1a1aa" opacity="0.8"/>
+        </g>
+      </svg>`);
+    }
+
+    const COMPETITORS = {
+      tech: [
+        { title: 'I Switched to This $199 Laptop for 30 Days', ch: 'CircuitLab', meta: '412K views · 2 days ago', dur: '14:22', desc: 'Can a budget laptop survive real editing, gaming, and battery tests?', img: makeDemoThumb({ c1:'#0f172a', c2:'#1e293b', accent:'#38bdf8', badge:'TESTED', badgeBg:'#0284c7', line1:'$199', line2:'WORTH IT?', iconTxt:'PC' }) },
+        { title: 'Every Browser Shortcut Pros Actually Use', ch: 'DevShortcut', meta: '188K views · 1 week ago', dur: '9:15', desc: 'Save an hour a day with these overlooked keyboard habits.', img: makeDemoThumb({ c1:'#111827', c2:'#312e81', accent:'#a78bfa', line1:'10X', line2:'FASTER', line3:'Zero extensions needed', iconTxt:'⌘' }) },
+        { title: 'Why Your Phone Battery Dies So Fast', ch: 'VoltCheck', meta: '904K views · 4 days ago', dur: '11:08', desc: 'Three settings silently draining battery overnight.', img: makeDemoThumb({ c1:'#1f2937', c2:'#450a0a', accent:'#facc15', badge:'FIX NOW', line1:'STOP', line2:'DOING THIS', iconTxt:'4%' }) },
+        { title: 'We Built a Silent Mini PC Under 1L', ch: 'ModBench', meta: '264K views · 5 days ago', dur: '18:40', desc: 'Thermals, acoustics, and 1440p benchmarks inside.', img: makeDemoThumb({ c1:'#09090b', c2:'#064e3b', accent:'#34d399', line1:'TINY', line2:'BEAST', line3:'22dB under load', iconTxt:'SFF' }) },
+        { title: 'AI Tools That Actually Save Real Time', ch: 'StackPulse', meta: '519K views · 3 days ago', dur: '16:04', desc: 'Skipping hype to test 7 practical tools on real client work.', img: makeDemoThumb({ c1:'#171717', c2:'#4c1d95', accent:'#fb7185', line1:'ONLY 3', line2:'MATTER', iconTxt:'AI' }) }
+      ],
+      gaming: [
+        { title: '8000Hz Mouse Polling: Placebo or Aim Hack?', ch: 'FrameZero', meta: '330K views · 2 days ago', dur: '12:19', desc: 'High-speed camera comparison at 1000Hz, 4000Hz, and 8000Hz.', img: makeDemoThumb({ c1:'#09090b', c2:'#1e1b4b', accent:'#22d3ee', badge:'8000HZ', badgeBg:'#0891b2', line1:'REAL', line2:'OR FAKE?', iconTxt:'Hz' }) },
+        { title: 'I Fixed My Aim in 14 Days With One Rule', ch: 'CrosshairHQ', meta: '620K views · 1 week ago', dur: '10:44', desc: 'Why lower sens + micro-tracking drills broke my plateau.', img: makeDemoThumb({ c1:'#18181b', c2:'#7f1d1d', accent:'#fb923c', line1:'NO MORE', line2:'WHIFFING', iconTxt:'+' }) },
+        { title: 'Top 5 Free Steam Games Worth 100+ Hours', ch: 'LootRadar', meta: '1.1M views · 5 days ago', dur: '15:02', desc: 'Zero pay-to-win games you can install tonight.', img: makeDemoThumb({ c1:'#0f172a', c2:'#14532d', accent:'#4ade80', badge:'FREE', badgeBg:'#16a34a', line1:'PLAY', line2:'TONIGHT', iconTxt:'GG' }) },
+        { title: 'OLED vs 360Hz IPS After 6 Months', ch: 'PixelSweep', meta: '275K views · 4 days ago', dur: '17:28', desc: 'Motion clarity, burn-in check, and competitive results.', img: makeDemoThumb({ c1:'#000000', c2:'#3b0764', accent:'#e879f9', line1:'360HZ', line2:'VS OLED', iconTxt:'vs' }) },
+        { title: 'Why Most Players Ruin Their Settings', ch: 'RankClimb', meta: '405K views · 6 days ago', dur: '8:53', desc: 'Fixing frame pacing, shadows, and input latency fast.', img: makeDemoThumb({ c1:'#111827', c2:'#1e3a8a', accent:'#facc15', line1:'FIX FPS', line2:'IN 5 MIN', iconTxt:'⚡' }) }
+      ],
+      finance: [
+        { title: 'The Simple Index Habit That Beat Stock Pickers', ch: 'ClearLedger', meta: '295K views · 3 days ago', dur: '13:11', desc: 'A realistic breakdown of automated investing over 10 years.', img: makeDemoThumb({ c1:'#022c22', c2:'#064e3b', accent:'#34d399', line1:'BORING', line2:'WINS', line3:'10-year data chart', iconTxt:'↑' }) },
+        { title: '7 Hidden Subscriptions Draining Cash', ch: 'SmartRupee', meta: '510K views · 5 days ago', dur: '9:47', desc: 'Audit checklist to trim recurring charges today.', img: makeDemoThumb({ c1:'#1c1917', c2:'#7f1d1d', accent:'#fbbf24', badge:'AUDIT', line1:'CHECK', line2:'THESE 7', iconTxt:'$' }) },
+        { title: 'Freelancing Rates: Stop Undercharging Clients', ch: 'SoloMargin', meta: '142K views · 1 week ago', dur: '11:36', desc: 'A simple pricing formula for designers and editors.', img: makeDemoThumb({ c1:'#0f172a', c2:'#312e81', accent:'#818cf8', line1:'2X YOUR', line2:'RATE', iconTxt:'2X' }) },
+        { title: 'Side Project Revenue Breakdown (Month 12)', ch: 'BuildPublic', meta: '89K views · 2 days ago', dur: '15:50', desc: 'Traffic, ad RPM, hosting costs, and what actually worked.', img: makeDemoThumb({ c1:'#18181b', c2:'#1e293b', accent:'#38bdf8', line1:'HONEST', line2:'NUMBERS', iconTxt:'#' }) },
+        { title: 'Emergency Fund Mistakes Beginners Make', ch: 'CashFrame', meta: '204K views · 4 days ago', dur: '10:02', desc: 'Where to park liquid savings without losing access.', img: makeDemoThumb({ c1:'#111827', c2:'#3f3f46', accent:'#f4f4f5', line1:'DON’T', line2:'DO THIS', iconTxt:'!' }) }
+      ],
+      creator: [
+        { title: 'How I Edit Reels 3× Faster on One Timeline', ch: 'CutFlow', meta: '240K views · 2 days ago', dur: '11:45', desc: 'Templates, captions, and pacing tricks that cut edit time.', img: makeDemoThumb({ c1:'#18181b', c2:'#581c87', accent:'#c084fc', line1:'EDIT', line2:'3X FAST', iconTxt:'✂' }) },
+        { title: '3-Second Hooks That Kept 78% Watching', ch: 'RetainLab', meta: '710K views · 6 days ago', dur: '13:20', desc: 'Breakdown of 10 opening frames across top shorts.', img: makeDemoThumb({ c1:'#09090b', c2:'#881337', accent:'#fb7185', badge:'DATA', line1:'78%', line2:'RETAIN', iconTxt:'▶' }) },
+        { title: 'Lighting Setup Under $50 That Looks Pro', ch: 'FrameDesk', meta: '315K views · 4 days ago', dur: '9:18', desc: 'One key light and bounce sheet vs expensive studio kits.', img: makeDemoThumb({ c1:'#171717', c2:'#78350f', accent:'#fbbf24', line1:'$50', line2:'STUDIO', iconTxt:'💡' }) },
+        { title: 'Why My Best Video Got Zero Views', ch: 'CreatorNotes', meta: '485K views · 1 week ago', dur: '14:05', desc: 'The thumbnail mistake that killed click-through rate.', img: makeDemoThumb({ c1:'#0f172a', c2:'#1e1b4b', accent:'#60a5fa', line1:'0.8%', line2:'CTR FAIL', iconTxt:'X' }) },
+        { title: 'Safe Zones Explained for Shorts & Reels', ch: 'VerticalPro', meta: '162K views · 3 days ago', dur: '7:42', desc: 'Stop hiding subtitles behind like and comment buttons.', img: makeDemoThumb({ c1:'#052e16', c2:'#0f172a', accent:'#4ade80', line1:'FIX YOUR', line2:'CAPTIONS', iconTxt:'CC' }) }
+      ]
+    };
+    COMPETITORS.mixed = [
+      COMPETITORS.creator[1], COMPETITORS.tech[0], COMPETITORS.gaming[0], COMPETITORS.finance[0], COMPETITORS.creator[2]
+    ];
+
+    const defaultVariants = () => ({
+      A: {
+        id: 'A',
+        title: 'I Rebuilt My YouTube Workflow in 10 Minutes (Free Tools)',
+        duration: '12:48',
+        views: '148K views · 3 hours ago',
+        live: false,
+        progress: 0,
+        src: makeDemoThumb({ c1:'#09090b', c2:'#312e81', accent:'#facc15', badge:'FREE', badgeBg:'#ef4444', line1:'10X', line2:'FASTER', line3:'No paid apps needed', iconTxt:'A' }),
+        width: 1280, height: 720, fileBytes: 0, isDemo: true, audit: null
+      },
+      B: {
+        id: 'B',
+        title: 'Stop Paying for Editing Apps — Try This Free Setup',
+        duration: '12:48',
+        views: '148K views · 3 hours ago',
+        live: false,
+        progress: 0,
+        src: makeDemoThumb({ c1:'#052e16', c2:'#0f172a', accent:'#34d399', badge:'TESTED', badgeBg:'#059669', line1:'$0', line2:'SETUP', line3:'Browser-only workflow', iconTxt:'B' }),
+        width: 1280, height: 720, fileBytes: 0, isDemo: true, audit: null
+      },
+      C: {
+        id: 'C',
+        title: 'The Free Creator Stack Nobody Talks About',
+        duration: '12:48',
+        views: '148K views · 3 hours ago',
+        live: false,
+        progress: 0,
+        src: makeDemoThumb({ c1:'#4c0519', c2:'#09090b', accent:'#fb7185', line1:'STOP', line2:'PAYING', line3:'My honest switch', iconTxt:'C' }),
+        width: 1280, height: 720, fileBytes: 0, isDemo: true, audit: null
+      }
+    });
+
+    const state = {
+      variants: defaultVariants(),
+      useC: false,
+      active: 'A',
+      mode: 'home',
+      ytLight: false,
+      blur: 0,
+      gray: false,
+      safeZone: false,
+      highlightYours: true,
+      channel: 'K Tools Creator',
+      avatarSrc: '',
+      niche: 'mixed',
+      customComps: [],
+      slotIndex: 1,
+      blindOrder: ['A', 'B'],
+      blindRound: 1,
+      votes: { A: 0, B: 0, C: 0 }
+    };
+
+    const $ = id => document.getElementById(id);
+    let toastTimer = null;
+    function toast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function activeIds() { return state.useC ? ['A', 'B', 'C'] : ['A', 'B']; }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+
+    function getFeedPool() {
+      const base = COMPETITORS[state.niche] || COMPETITORS.mixed;
+      return [...state.customComps, ...base].slice(0, 5);
+    }
+
+    // Local Canvas Pixel Analysis (100% browser-side, zero uploads)
+    function analyzeVariant(v) {
+      return new Promise(resolve => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          const w = img.naturalWidth || v.width || 1280;
+          const h = img.naturalHeight || v.height || 720;
+          const cv = document.createElement('canvas');
+          cv.width = 160; cv.height = 90;
+          const ctx = cv.getContext('2d', { willReadFrequently: true });
+          ctx.drawImage(img, 0, 0, 160, 90);
+          let data;
+          try { data = ctx.getImageData(0, 0, 160, 90).data; }
+          catch (_) { resolve(null); return; }
+
+          const lum = new Float32Array(160 * 90);
+          let satSum = 0, lumSum = 0;
+          for (let i = 0; i < 160 * 90; i++) {
+            const r = data[i*4] / 255, g = data[i*4+1] / 255, b = data[i*4+2] / 255;
+            const y = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            lum[i] = y; lumSum += y;
+            const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+            satSum += mx === 0 ? 0 : (mx - mn) / mx;
+          }
+          const lumMean = lumSum / (160 * 90);
+          let varSum = 0;
+          for (let i = 0; i < lum.length; i++) varSum += (lum[i] - lumMean) ** 2;
+          const lumStd = Math.sqrt(varSum / lum.length);
+          const avgSat = satSum / (160 * 90);
+
+          // Edge density overall & bottom-right timestamp corner (x>=124, y>=72)
+          let edgeAll = 0, edgeCorner = 0, cntCorner = 0;
+          for (let y = 1; y < 89; y++) {
+            for (let x = 1; x < 159; x++) {
+              const idx = y * 160 + x;
+              const gx = Math.abs(lum[idx+1] - lum[idx-1]);
+              const gy = Math.abs(lum[idx+160] - lum[idx-160]);
+              const e = gx + gy;
+              edgeAll += e;
+              if (x >= 124 && y >= 70) { edgeCorner += e; cntCorner++; }
+            }
+          }
+          const clutter = edgeAll / (158 * 88);
+          const cornerBusy = edgeCorner / Math.max(1, cntCorner);
+
+          // Aspect & resolution check
+          const ratio = w / Math.max(1, h);
+          const ratioOk = Math.abs(ratio - 16/9) < 0.05;
+          const resOk = w >= 1280 && h >= 720;
+          const sizeOk = !v.fileBytes || v.fileBytes <= 2 * 1024 * 1024;
+          const tLen = (v.title || '').trim().length;
+          const titleOk = tLen >= 25 && tLen <= 62;
+
+          // Heuristic Pop Score (0-100)
+          const contrastScore = Math.min(30, (lumStd / 0.27) * 30);
+          const satScore = Math.min(20, (avgSat / 0.55) * 20);
+          const clarityScore = clutter <= 0.16 ? 20 : Math.max(6, 20 - (clutter - 0.16) * 80);
+          const cornerScore = cornerBusy <= 0.12 ? 12 : Math.max(2, 12 - (cornerBusy - 0.12) * 55);
+          const techScore = (ratioOk ? 5 : 0) + (resOk ? 5 : 2) + (sizeOk ? 3 : 0);
+          const titleScore = titleOk ? 5 : (tLen > 0 && tLen <= 75 ? 3 : 1);
+          const total = Math.max(20, Math.min(100, Math.round(contrastScore + satScore + clarityScore + cornerScore + techScore + titleScore)));
+
+          v.width = w; v.height = h;
+          v.audit = {
+            score: total,
+            ratioOk, resOk, sizeOk,
+            contrast: Math.round(lumStd * 100),
+            saturation: Math.round(avgSat * 100),
+            cornerClear: cornerBusy <= 0.13,
+            clutterHigh: clutter > 0.19,
+            titleLen: tLen,
+            titleStatus: tLen === 0 ? 'bad' : (tLen <= 55 ? 'ok' : (tLen <= 70 ? 'warn' : 'bad'))
+          };
+          resolve(v.audit);
+        };
+        img.onerror = () => resolve(null);
+        img.src = v.src;
+      });
+    }
+
+    async function refreshAuditsAndRender() {
+      await Promise.all(activeIds().map(id => analyzeVariant(state.variants[id])));
+      renderAll();
+    }
+
+    function filterStyle() {
+      const parts = [];
+      if (state.blur > 0) parts.push(`blur(${state.blur}px)`);
+      if (state.gray) parts.push('grayscale(100%)');
+      return parts.length ? `filter:${parts.join(' ')};` : '';
+    }
+
+    function avatarHtml(name, isYours) {
+      if (isYours && state.avatarSrc) {
+        return `<span class="yt-avatar"><img src="${state.avatarSrc}" alt=""></span>`;
+      }
+      const ch = escapeHtml((name || 'K').trim().charAt(0).toUpperCase());
+      const bg = isYours ? 'linear-gradient(135deg,#4f46e5,#8b5cf6)' : '#3f3f46';
+      return `<span class="yt-avatar" style="background:${bg}">${ch}</span>`;
+    }
+
+    function cardHtml(item, opts = {}) {
+      const cls = ['yt-card'];
+      if (opts.layout) cls.push(opts.layout);
+      if (item.isYours && state.highlightYours && !opts.blind) cls.push('is-yours');
+      if (opts.blind) cls.push('blind-card');
+      const durBadge = item.live
+        ? `<span class="yt-badge-dur live">● LIVE</span>`
+        : `<span class="yt-badge-dur">${escapeHtml(item.dur || '10:24')}</span>`;
+      const prog = item.progress > 0 ? `<div class="yt-progress"><span style="width:${item.progress}%"></span></div>` : '';
+      const sz = state.safeZone ? `<div class="yt-safezone"><div class="sz-hover">Hover<br>Icons</div><div class="sz-ts">TIME</div><div class="sz-bar"></div></div>` : '';
+      const yoursPill = (item.isYours && state.highlightYours && !opts.blind)
+        ? `<span class="yt-yours-pill">VARIANT ${item.id}</span>` : '';
+      const voteAttr = opts.blind ? ` data-blind-vote="${item.id}" role="button" tabindex="0"` : '';
+
+      return `<article class="${cls.join(' ')}"${voteAttr}>
+        <div class="yt-thumb">
+          <img src="${item.img}" alt="${escapeHtml(item.title)}" style="${filterStyle()}">
+          ${yoursPill}${durBadge}${prog}${sz}
+        </div>
+        <div class="yt-meta">
+          ${avatarHtml(item.ch, item.isYours && !opts.blind)}
+          <div class="yt-text">
+            <h3 class="yt-title">${escapeHtml(item.title || 'Untitled Video')}</h3>
+            <p class="yt-sub">${escapeHtml(item.ch)}<br>${escapeHtml(item.meta)}</p>
+            <p class="yt-search-desc">${escapeHtml(item.desc || 'Preview snippet shown on YouTube Search results for desktop and tablet users.')}</p>
+          </div>
+          <span class="yt-dots" aria-hidden="true">⋮</span>
+        </div>
+      </article>`;
+    }
+
+    function variantToCard(v) {
+      return {
+        isYours: true,
+        id: v.id,
+        title: v.title,
+        ch: state.channel || 'Your Channel',
+        meta: v.views || '148K views · 3 hours ago',
+        dur: v.duration || '12:48',
+        live: v.live,
+        progress: v.progress,
+        img: v.src,
+        desc: 'Local mockup preview — check how clearly your title and thumbnail communicate the hook.'
+      };
+    }
+
+    function renderVariantTabs() {
+      const ids = activeIds();
+      $('btnAddC').style.display = state.useC ? 'none' : 'inline-flex';
+      $('variantTabs').innerHTML = ids.map(id => {
+        const v = state.variants[id];
+        const sc = v.audit ? v.audit.score : '–';
+        return `<button type="button" role="tab" aria-selected="${state.active===id}" class="vtab ${state.active===id?'active':''}" data-vid="${id}">
+          <span class="vdot" style="background:${VARIANT_COLORS[id]}"></span>
+          <span>${id}</span>
+          <span class="score-chip">${sc}</span>
+        </button>`;
+      }).join('');
+      $('variantTabs').querySelectorAll('.vtab').forEach(b => {
+        b.addEventListener('click', () => { state.active = b.dataset.vid; syncEditorFields(); renderAll(); });
+      });
+    }
+
+    function syncEditorFields() {
+      const v = state.variants[state.active];
+      $('editorThumbPreview').src = v.src;
+      $('titleInput').value = v.title;
+      $('durationInput').value = v.duration;
+      $('viewsInput').value = v.views;
+      $('channelInput').value = state.channel;
+      $('nicheSelect').value = state.niche;
+      $('togLive').classList.toggle('on', v.live);
+      $('togProgress').classList.toggle('on', v.progress > 0);
+      const len = (v.title || '').length;
+      const counter = $('titleCounter');
+      counter.textContent = `${len} / 70`;
+      counter.style.color = len > 70 ? '#fb7185' : (len > 55 ? '#fbbf24' : '#34d399');
+      const r = v.width && v.height ? `${v.width}×${v.height}` : '—';
+      $('thumbDimInfo').textContent = `${r} · ${(v.width/Math.max(1,v.height)).toFixed(2)}:1`;
+      $('thumbSizeInfo').textContent = v.isDemo ? 'Built-in sample' : (v.fileBytes > 0 ? `${Math.round(v.fileBytes/1024)} KB` : 'Custom image');
+    }
+
+    function renderStage() {
+      const stage = $('ytStage');
+      stage.classList.toggle('yt-light', state.ytLight);
+      $('btnYtTheme').textContent = state.ytLight ? 'Dark Mode' : 'Light Mode';
+      const v = state.variants[state.active];
+      const yours = variantToCard(v);
+      const pool = getFeedPool();
+
+      const ytHeader = `<div class="yt-topbar">
+        <span class="yt-brand">
+          <svg width="24" height="17" viewBox="0 0 24 17" aria-hidden="true"><rect width="24" height="17" rx="4" fill="#ff0033"/><path d="M9.8 5v7l6-3.5-6-3.5z" fill="#fff"/></svg>
+          YouTube <span style="font-weight:500;color:var(--yt-muted);font-size:0.7rem;">Preview</span>
+        </span>
+        <div class="yt-search-mock">Search</div>
+        <span style="font-size:0.72rem;color:var(--yt-muted);font-weight:600;">${state.ytLight ? 'Light' : 'Dark'}</span>
+      </div>`;
+
+      const chips = `<div class="yt-chips"><span class="yt-chip active">All</span><span class="yt-chip">New to you</span><span class="yt-chip">Gaming</span><span class="yt-chip">Tech</span><span class="yt-chip">Recently uploaded</span></div>`;
+
+      if (state.mode === 'home') {
+        const list = pool.map(c => ({ ...c, isYours: false }));
+        const idx = Math.min(state.slotIndex, list.length);
+        list.splice(idx, 0, yours);
+        stage.innerHTML = ytHeader + chips + `<div class="feed-home">${list.map(it => cardHtml(it)).join('')}</div>`;
+      } else if (state.mode === 'mobile') {
+        const list = pool.slice(0, 3).map(c => ({ ...c, isYours: false }));
+        const idx = Math.min(state.slotIndex % 4, list.length);
+        list.splice(idx, 0, yours);
+        stage.innerHTML = `<div class="feed-mobile-shell">${`<div style="padding:10px 14px;border-bottom:1px solid var(--yt-border);display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;font-weight:800;"><span class="yt-brand"><svg width="20" height="14" viewBox="0 0 24 17"><rect width="24" height="17" rx="4" fill="#ff0033"/><path d="M9.8 5v7l6-3.5-6-3.5z" fill="#fff"/></svg>YouTube</span><span style="color:var(--yt-muted);font-weight:600;">390px Mobile</span></div>`}<div style="padding:8px 12px;">${chips}</div><div class="feed-mobile-list">${list.map(it => cardHtml(it)).join('')}</div></div>`;
+      } else if (state.mode === 'sidebar') {
+        const list = pool.slice(0, 4).map(c => ({ ...c, isYours: false }));
+        const idx = Math.min(state.slotIndex % 4, list.length);
+        list.splice(idx, 0, yours);
+        stage.innerHTML = ytHeader + `<div class="feed-sidebar">${list.map(it => cardHtml(it, { layout: 'row-sidebar' })).join('')}</div>`;
+      } else if (state.mode === 'search') {
+        const list = pool.slice(0, 3).map(c => ({ ...c, isYours: false }));
+        const idx = Math.min(state.slotIndex % 3, list.length);
+        list.splice(idx, 0, yours);
+        stage.innerHTML = ytHeader + `<div class="feed-search">${list.map(it => cardHtml(it, { layout: 'row-search' })).join('')}</div>`;
+      } else if (state.mode === 'compare') {
+        const ids = activeIds();
+        stage.innerHTML = ytHeader + `<div class="feed-compare cols-${ids.length}">${ids.map(id => cardHtml(variantToCard(state.variants[id]))).join('')}</div>`;
+      } else if (state.mode === 'blind') {
+        const ids = activeIds();
+        const order = state.blindOrder.filter(x => ids.includes(x));
+        ids.forEach(x => { if (!order.includes(x)) order.push(x); });
+        const totalVotes = ids.reduce((s, id) => s + (state.votes[id] || 0), 0);
+        stage.innerHTML = ytHeader + `
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px;">
+            <div>
+              <strong style="font-size:0.95rem;">Blind Vote — Round ${state.blindRound}</strong>
+              <p style="margin:2px 0 0;font-size:0.78rem;color:var(--yt-muted);">Labels are hidden and shuffled. Tap the video you would click first—great for polling friends in person.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnResetVotes">Reset Votes</button>
+          </div>
+          <div class="feed-compare cols-${order.length}">
+            ${order.map(id => cardHtml(variantToCard(state.variants[id]), { blind: true })).join('')}
+          </div>
+          <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--yt-border);">
+            <div style="font-size:0.76rem;font-weight:700;color:var(--yt-muted);margin-bottom:8px;">Live Tally (${totalVotes} vote${totalVotes===1?'':'s'})</div>
+            ${ids.map(id => {
+              const cnt = state.votes[id] || 0;
+              const pct = totalVotes ? Math.round((cnt / totalVotes) * 100) : 0;
+              return `<div style="margin-bottom:8px;font-size:0.78rem;">
+                <div style="display:flex;justify-content:space-between;"><span><strong>Variant ${id}</strong></span><span style="font-variant-numeric:tabular-nums;">${cnt} (${pct}%)</span></div>
+                <div class="vote-bar"><span style="width:${pct}%;background:${VARIANT_COLORS[id]}"></span></div>
+              </div>`;
+            }).join('')}
+          </div>`;
+        stage.querySelectorAll('[data-blind-vote]').forEach(el => {
+          el.addEventListener('click', () => {
+            const vid = el.dataset.blindVote;
+            state.votes[vid] = (state.votes[vid] || 0) + 1;
+            state.blindRound += 1;
+            state.blindOrder = [...ids].sort(() => Math.random() - 0.5);
+            toast(`Vote recorded! Ready for Round ${state.blindRound}`);
+            renderStage();
+          });
+        });
+        const rb = $('btnResetVotes');
+        if (rb) rb.addEventListener('click', () => {
+          state.votes = { A: 0, B: 0, C: 0 }; state.blindRound = 1;
+          state.blindOrder = [...ids].sort(() => Math.random() - 0.5);
+          renderStage();
+        });
+      }
+    }
+
+    function renderStressStrip() {
+      const v = state.variants[state.active];
+      $('stressTitle').textContent = `Small-Screen Readability Strip (Variant ${v.id})`;
+      const sizes = [
+        { w: 120, lbl: '120px Tiny Mobile' },
+        { w: 168, lbl: '168px Sidebar' },
+        { w: 240, lbl: '240px Tablet' },
+        { w: 320, lbl: '320px Home Card' }
+      ];
+      $('stressGrid').innerHTML = sizes.map(s =>
+        `<div class="stress-item">
+          <img src="${v.src}" alt="" style="width:${s.w}px;max-width:100%;${filterStyle()}">
+          <span class="stress-lbl">${s.lbl}</span>
+        </div>`
+      ).join('');
+    }
+
+    function renderAudits() {
+      const ids = activeIds();
+      const grid = $('auditGrid');
+      grid.className = `audit-grid ${ids.length === 3 ? 'cols-3' : ''}`;
+      let best = -1;
+      ids.forEach(id => { const s = state.variants[id].audit?.score ?? -1; if (s > best) best = s; });
+      grid.innerHTML = ids.map(id => {
+        const v = state.variants[id];
+        const a = v.audit;
+        if (!a) return `<div class="audit-card"><strong>Variant ${id}</strong><p style="font-size:0.78rem;color:var(--muted);">Analyzing pixels…</p></div>`;
+        const isWin = a.score === best && ids.length > 1;
+        const scColor = a.score >= 78 ? 'var(--emerald)' : (a.score >= 58 ? 'var(--amber)' : 'var(--rose)');
+        return `<div class="audit-card ${isWin ? 'winner' : ''}">
+          <div class="audit-head">
+            <div>
+              <div style="display:flex;align-items:center;gap:6px;font-weight:800;font-size:0.9rem;">
+                <span class="vdot" style="background:${VARIANT_COLORS[id]}"></span> Variant ${id}
+                ${isWin ? `<span style="font-size:0.65rem;padding:2px 7px;border-radius:999px;background:rgba(16,185,129,0.18);color:var(--emerald);">TOP HEURISTIC</span>` : ''}
+              </div>
+              <div style="font-size:0.72rem;color:var(--muted);margin-top:2px;">Local Feed Pop Score</div>
+            </div>
+            <div class="audit-score" style="color:${scColor}">${a.score}</div>
+          </div>
+          <div class="check-row"><span>Resolution &amp; 16:9</span><span class="${a.resOk && a.ratioOk ? 'badge-ok' : 'badge-warn'}">${v.width}×${v.height} ${a.ratioOk ? '✓' : '(Crop!)'}</span></div>
+          <div class="check-row"><span>File Size (&le; 2 MB)</span><span class="${a.sizeOk ? 'badge-ok' : 'badge-bad'}">${v.fileBytes ? Math.round(v.fileBytes/1024)+' KB' : 'OK'}</span></div>
+          <div class="check-row"><span>Contrast / Value Spread</span><span class="${a.contrast>=20?'badge-ok':'badge-warn'}">${a.contrast}%</span></div>
+          <div class="check-row"><span>Color Vibrancy</span><span class="${a.saturation>=32?'badge-ok':'badge-warn'}">${a.saturation}%</span></div>
+          <div class="check-row"><span>Timestamp Corner Clear</span><span class="${a.cornerClear?'badge-ok':'badge-warn'}">${a.cornerClear?'Clear':'Busy!'}</span></div>
+          <div class="check-row"><span>Clutter Level</span><span class="${!a.clutterHigh?'badge-ok':'badge-warn'}">${a.clutterHigh?'Busy':'Clean'}</span></div>
+          <div class="check-row"><span>Title Length (${a.titleLen} ch)</span><span class="${a.titleStatus==='ok'?'badge-ok':(a.titleStatus==='warn'?'badge-warn':'badge-bad')}">${a.titleStatus==='ok'?'Mobile-safe':(a.titleStatus==='warn'?'May clamp':'Too long/empty')}</span></div>
+        </div>`;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderVariantTabs();
+      renderStage();
+      renderStressStrip();
+      renderAudits();
+    }
+
+    // File loading & paste handling
+    function loadImageFile(file, target) {
+      if (!file || !file.type.startsWith('image/')) { toast('Please pick an image file (PNG, JPG, WebP).'); return; }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const url = reader.result;
+        if (target === 'avatar') {
+          state.avatarSrc = url;
+          toast('Channel avatar updated!');
+          renderStage();
+          return;
+        }
+        if (target === 'competitor') {
+          state.customComps.unshift({
+            title: file.name.replace(/\.[^.]+$/, '').slice(0, 58) || 'Competitor Video',
+            ch: 'Competitor', meta: '290K views · 1 day ago', dur: '11:34', img: url,
+            desc: 'Custom competitor reference uploaded locally.'
+          });
+          toast('Added competitor to feed!');
+          renderStage();
+          return;
+        }
+        const v = state.variants[state.active];
+        v.src = url; v.fileBytes = file.size; v.isDemo = false;
+        refreshAuditsAndRender().then(() => { syncEditorFields(); toast(`Variant ${v.id} updated!`); });
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // PNG Export Helpers
+    function loadImgAsync(src) {
+      return new Promise((res, rej) => {
+        const i = new Image();
+        i.crossOrigin = 'anonymous';
+        i.onload = () => res(i);
+        i.onerror = rej;
+        i.src = src;
+      });
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x+r, y); ctx.arcTo(x+w, y, x+w, y+h, r); ctx.arcTo(x+w, y+h, x, y+h, r);
+      ctx.arcTo(x, y+h, x, y, r); ctx.arcTo(x, y, x+w, y, r); ctx.closePath();
+    }
+
+    function wrapText(ctx, text, x, y, maxW, lineH, maxLines) {
+      const words = String(text || '').split(/\s+/);
+      let line = '', lines = [];
+      for (const w of words) {
+        const test = line ? `${line} ${w}` : w;
+        if (ctx.measureText(test).width > maxW && line) {
+          lines.push(line); line = w;
+          if (lines.length === maxLines - 1) break;
+        } else { line = test; }
+      }
+      if (line) lines.push(line);
+      lines = lines.slice(0, maxLines);
+      lines.forEach((ln, idx) => {
+        let out = ln;
+        if (idx === maxLines - 1 && words.length > 0 && ctx.measureText(out).width > maxW) {
+          while (out.length > 3 && ctx.measureText(out + '…').width > maxW) out = out.slice(0, -1);
+          out += '…';
+        }
+        ctx.fillText(out, x, y + idx * lineH);
+      });
+    }
+
+    function drawCover(ctx, img, x, y, w, h) {
+      const ir = img.naturalWidth / Math.max(1, img.naturalHeight), br = w / h;
+      let sx=0, sy=0, sw=img.naturalWidth, sh=img.naturalHeight;
+      if (ir > br) { sw = img.naturalHeight * br; sx = (img.naturalWidth - sw)/2; }
+      else { sh = img.naturalWidth / br; sy = (img.naturalHeight - sh)/2; }
+      ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+    }
+
+    async function downloadCanvasBlob(cv, filename) {
+      return new Promise(resolve => {
+        cv.toBlob(async blob => {
+          if (!blob) return resolve();
+          // Use Web Share API on mobile when supported & user triggered
+          const file = new File([blob], filename, { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] }) && /Mobi|Android|iPhone/i.test(navigator.userAgent)) {
+            try { await navigator.share({ files: [file], title: 'Which YouTube thumbnail would you click?' }); resolve(); return; }
+            catch (_) {}
+          }
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob); a.download = filename; a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+          toast(`Downloaded ${filename}`);
+          resolve();
+        }, 'image/png');
+      });
+    }
+
+    async function exportPollCard() {
+      const ids = activeIds();
+      const format = $('pollFormatSelect').value;
+      const showScores = $('chkIncludeScore').checked;
+      const W = format === 'story' ? 1080 : 1200;
+      const H = format === 'story' ? 1350 : 630;
+      const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      const ctx = cv.getContext('2d');
+
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#09090b'); bg.addColorStop(0.55, '#111124'); bg.addColorStop(1, '#1a1230');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+      // Soft glow orbs
+      const g1 = ctx.createRadialGradient(W*0.18, H*0.15, 10, W*0.18, H*0.15, 360);
+      g1.addColorStop(0, 'rgba(99,102,241,0.32)'); g1.addColorStop(1, 'rgba(99,102,241,0)');
+      ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+
+      // Header
+      ctx.fillStyle = '#818cf8';
+      ctx.font = `800 ${format==='story'?26:19}px system-ui,sans-serif`;
+      ctx.fillText('THUMBNAIL A/B TEST · VOTE BELOW', 56, format==='story'?78:54);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `900 ${format==='story'?58:42}px system-ui,sans-serif`;
+      ctx.fillText('Which video would you click?', 56, format==='story'?146:104);
+
+      const imgs = await Promise.all(ids.map(id => loadImgAsync(state.variants[id].src)));
+      if (format === 'wide') {
+        const gap = 28, pad = 56;
+        const cardW = (W - pad*2 - gap*(ids.length-1)) / ids.length;
+        const thumbH = cardW * 9 / 16;
+        const topY = 148;
+        ids.forEach((id, i) => {
+          const v = state.variants[id];
+          const x = pad + i*(cardW + gap);
+          ctx.fillStyle = '#18181b'; roundRect(ctx, x, topY, cardW, thumbH + 148, 22); ctx.fill();
+          ctx.strokeStyle = VARIANT_COLORS[id]; ctx.lineWidth = 3; ctx.stroke();
+
+          ctx.save(); roundRect(ctx, x+10, topY+10, cardW-20, thumbH-10, 14); ctx.clip();
+          drawCover(ctx, imgs[i], x+10, topY+10, cardW-20, thumbH-10); ctx.restore();
+
+          // Label badge
+          ctx.fillStyle = VARIANT_COLORS[id]; roundRect(ctx, x+22, topY+22, 62, 34, 17); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = '900 19px system-ui,sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(id, x+53, topY+46); ctx.textAlign = 'left';
+
+          if (showScores && v.audit) {
+            ctx.fillStyle = 'rgba(9,9,11,0.86)'; roundRect(ctx, x+cardW-114, topY+22, 92, 34, 17); ctx.fill();
+            ctx.fillStyle = '#34d399'; ctx.font = '800 16px system-ui,sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText(`Pop ${v.audit.score}`, x+cardW-68, topY+45); ctx.textAlign = 'left';
+          }
+
+          ctx.fillStyle = '#f4f4f5'; ctx.font = `700 ${ids.length===3?18:22}px system-ui,sans-serif`;
+          wrapText(ctx, v.title, x+18, topY+thumbH+36, cardW-36, 26, 2);
+
+          ctx.fillStyle = '#a1a1aa'; ctx.font = '600 15px system-ui,sans-serif';
+          ctx.fillText(`${state.channel || 'Your Channel'} · ${v.duration || '12:48'}`, x+18, topY+thumbH+102);
+        });
+      } else {
+        const pad = 64, gap = 28;
+        const cardW = W - pad*2;
+        const availH = H - 270 - gap*(ids.length-1);
+        const cardH = availH / ids.length;
+        const thumbW = Math.min(cardW - 36, (cardH - 110) * 16 / 9);
+        const thumbH = thumbW * 9 / 16;
+        ids.forEach((id, i) => {
+          const v = state.variants[id];
+          const y = 186 + i*(cardH + gap);
+          ctx.fillStyle = '#18181b'; roundRect(ctx, pad, y, cardW, cardH, 26); ctx.fill();
+          ctx.strokeStyle = VARIANT_COLORS[id]; ctx.lineWidth = 4; ctx.stroke();
+
+          const tx = pad + (cardW - thumbW)/2;
+          ctx.save(); roundRect(ctx, tx, y+18, thumbW, thumbH, 16); ctx.clip();
+          drawCover(ctx, imgs[i], tx, y+18, thumbW, thumbH); ctx.restore();
+
+          ctx.fillStyle = VARIANT_COLORS[id]; roundRect(ctx, tx+16, y+34, 72, 40, 20); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = '900 24px system-ui,sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(id, tx+52, y+62); ctx.textAlign = 'left';
+
+          if (showScores && v.audit) {
+            ctx.fillStyle = 'rgba(9,9,11,0.88)'; roundRect(ctx, tx+thumbW-126, y+34, 110, 40, 20); ctx.fill();
+            ctx.fillStyle = '#34d399'; ctx.font = '800 20px system-ui,sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText(`Pop ${v.audit.score}`, tx+thumbW-71, y+61); ctx.textAlign = 'left';
+          }
+
+          ctx.fillStyle = '#f4f4f5'; ctx.font = '700 26px system-ui,sans-serif';
+          wrapText(ctx, v.title, pad+24, y+thumbH+54, cardW-48, 32, 2);
+        });
+      }
+
+      // Subtle Brand Footer
+      ctx.fillStyle = '#71717a'; ctx.font = `700 ${format==='story'?22:16}px system-ui,sans-serif`;
+      ctx.fillText(`Reply ${ids.join(' / ')} below!`, 56, H - 30);
+      ctx.textAlign = 'right'; ctx.fillStyle = '#a5b4fc';
+      ctx.fillText('ktoolshq.com/thumbnail-preview', W - 56, H - 30);
+
+      await downloadCanvasBlob(cv, `thumbnail-ab-poll-${format}.png`);
+      if (typeof gtag === 'function') gtag('event', 'poll_card_export', { format, variants: ids.length });
+    }
+
+    async function exportMockupCard() {
+      const v = state.variants[state.active];
+      const W = 900, H = 680;
+      const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      const ctx = cv.getContext('2d');
+      ctx.fillStyle = state.ytLight ? '#ffffff' : '#0f0f0f'; ctx.fillRect(0, 0, W, H);
+      const img = await loadImgAsync(v.src);
+      ctx.save(); roundRect(ctx, 40, 40, 820, 461, 20); ctx.clip();
+      drawCover(ctx, img, 40, 40, 820, 461); ctx.restore();
+      ctx.fillStyle = v.live ? '#cc0000' : 'rgba(0,0,0,0.84)'; roundRect(ctx, 760, 456, 86, 32, 6); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = '700 18px system-ui,sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(v.live ? '● LIVE' : (v.duration || '12:48'), 803, 478); ctx.textAlign = 'left';
+
+      ctx.fillStyle = '#6366f1'; ctx.beginPath(); ctx.arc(72, 558, 32, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = '800 26px system-ui,sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText((state.channel || 'K').charAt(0).toUpperCase(), 72, 567); ctx.textAlign = 'left';
+
+      ctx.fillStyle = state.ytLight ? '#0f0f0f' : '#f1f1f1'; ctx.font = '700 30px system-ui,sans-serif';
+      wrapText(ctx, v.title, 124, 550, 720, 38, 2);
+      ctx.fillStyle = state.ytLight ? '#606060' : '#aaaaaa'; ctx.font = '500 20px system-ui,sans-serif';
+      ctx.fillText(`${state.channel || 'Your Channel'} · ${v.views || '148K views · 3 hours ago'}`, 124, 622);
+      ctx.textAlign = 'right'; ctx.fillStyle = '#818cf8'; ctx.font = '600 15px system-ui,sans-serif';
+      ctx.fillText('ktoolshq.com/thumbnail-preview', 860, 658);
+      await downloadCanvasBlob(cv, `youtube-mockup-variant-${v.id}.png`);
+    }
+
+    // Event Bindings
+    const dz = $('thumbDropzone'), fi = $('thumbFileInput');
+    dz.addEventListener('click', () => fi.click());
+    dz.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); fi.click(); } });
+    fi.addEventListener('change', e => { if (e.target.files[0]) loadImageFile(e.target.files[0], 'variant'); fi.value = ''; });
+    ['dragenter','dragover'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('dragover'); }));
+    ['dragleave','drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('dragover'); }));
+    dz.addEventListener('drop', e => { if (e.dataTransfer.files[0]) loadImageFile(e.dataTransfer.files[0], 'variant'); });
+    document.addEventListener('paste', e => {
+      const item = Array.from(e.clipboardData?.items || []).find(i => i.type.startsWith('image/'));
+      if (item) loadImageFile(item.getAsFile(), 'variant');
+    });
+
+    $('avatarFileInput').addEventListener('change', e => { if (e.target.files[0]) loadImageFile(e.target.files[0], 'avatar'); e.target.value = ''; });
+    $('compFileInput').addEventListener('change', e => { if (e.target.files[0]) loadImageFile(e.target.files[0], 'competitor'); e.target.value = ''; });
+
+    $('titleInput').addEventListener('input', e => {
+      state.variants[state.active].title = e.target.value;
+      syncEditorFields(); refreshAuditsAndRender();
+    });
+    $('durationInput').addEventListener('input', e => { state.variants[state.active].duration = e.target.value; renderStage(); });
+    $('viewsInput').addEventListener('input', e => { state.variants[state.active].views = e.target.value; renderStage(); });
+    $('channelInput').addEventListener('input', e => { state.channel = e.target.value; renderStage(); });
+    $('nicheSelect').addEventListener('change', e => { state.niche = e.target.value; renderStage(); });
+
+    $('btnAddC').addEventListener('click', () => {
+      state.useC = true; state.active = 'C'; syncEditorFields(); refreshAuditsAndRender(); toast('Variant C enabled!');
+    });
+    $('btnSwapAB').addEventListener('click', () => {
+      const tmp = state.variants.A;
+      state.variants.A = { ...state.variants.B, id: 'A' };
+      state.variants.B = { ...tmp, id: 'B' };
+      syncEditorFields(); refreshAuditsAndRender(); toast('Swapped A ↔ B');
+    });
+    $('btnDupVariant').addEventListener('click', () => {
+      const ids = activeIds();
+      const next = ids[(ids.indexOf(state.active) + 1) % ids.length];
+      state.variants[next] = { ...state.variants[state.active], id: next };
+      state.active = next; syncEditorFields(); refreshAuditsAndRender(); toast(`Copied to Variant ${next}`);
+    });
+    $('btnResetDemo').addEventListener('click', () => {
+      state.variants = defaultVariants(); state.useC = false; state.active = 'A';
+      state.customComps = []; state.avatarSrc = ''; state.blur = 0; state.gray = false;
+      state.safeZone = false; state.ytLight = false; $('blurSlider').value = 0; $('blurVal').textContent = '0px';
+      $('togGray').classList.remove('on'); $('togSafeZone').classList.remove('on');
+      syncEditorFields(); refreshAuditsAndRender(); toast('Demo reset!');
+    });
+
+    $('togLive').addEventListener('click', () => {
+      const v = state.variants[state.active]; v.live = !v.live; syncEditorFields(); renderStage();
+    });
+    $('togProgress').addEventListener('click', () => {
+      const v = state.variants[state.active]; v.progress = v.progress > 0 ? 0 : 62; syncEditorFields(); renderStage();
+    });
+    $('togGray').addEventListener('click', () => {
+      state.gray = !state.gray; $('togGray').classList.toggle('on', state.gray); renderAll();
+    });
+    $('togSafeZone').addEventListener('click', () => {
+      state.safeZone = !state.safeZone; $('togSafeZone').classList.toggle('on', state.safeZone); renderStage();
+    });
+    $('togYoursRing').addEventListener('click', () => {
+      state.highlightYours = !state.highlightYours; $('togYoursRing').classList.toggle('on', state.highlightYours); renderStage();
+    });
+    $('blurSlider').addEventListener('input', e => {
+      state.blur = parseFloat(e.target.value); $('blurVal').textContent = `${state.blur}px`; renderStage(); renderStressStrip();
+    });
+    $('btnShuffle').addEventListener('click', () => {
+      state.slotIndex = (state.slotIndex + 1 + Math.floor(Math.random() * 4)) % 6; renderStage();
+    });
+    $('btnYtTheme').addEventListener('click', () => { state.ytLight = !state.ytLight; renderStage(); });
+    $('chkIncludeScore').addEventListener('change', e => $('lblIncludeScore').classList.toggle('on', e.target.checked));
+
+    document.querySelectorAll('.mode-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.mode-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active'); state.mode = b.dataset.mode;
+        if (state.mode === 'blind') state.blindOrder = [...activeIds()].sort(() => Math.random() - 0.5);
+        renderStage();
+      });
+    });
+
+    $('btnToggleAdv').addEventListener('click', () => {
+      const box = $('advancedControls');
+      const open = box.classList.toggle('collapsed');
+      $('btnToggleAdv').setAttribute('aria-expanded', String(!open));
+      $('advArrow').textContent = open ? '▾' : '▴';
+    });
+
+    $('btnDownloadPoll').addEventListener('click', exportPollCard);
+    $('btnTopShareCard').addEventListener('click', exportPollCard);
+    $('btnDownloadMockup').addEventListener('click', exportMockupCard);
+    $('btnCopyCaption').addEventListener('click', async () => {
+      const ids = activeIds();
+      const lines = ids.map(id => `${id}) "${state.variants[id].title}"`).join('\n');
+      const text = `Which YouTube video would you click? 👇\n\n${lines}\n\nReply ${ids.join(' or ')}! (Tested free at https://www.ktoolshq.com/thumbnail-preview)`;
+      try { await navigator.clipboard.writeText(text); toast('Poll caption copied!'); }
+      catch (_) { toast('Clipboard blocked — copy manually.'); }
+    });
+
+    document.addEventListener('keydown', e => {
+      if (['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)) return;
+      const k = e.key.toLowerCase();
+      if (k === '1') { state.active = 'A'; syncEditorFields(); renderAll(); }
+      else if (k === '2') { state.active = 'B'; syncEditorFields(); renderAll(); }
+      else if (k === '3' && state.useC) { state.active = 'C'; syncEditorFields(); renderAll(); }
+      else if (k === 'd') { state.ytLight = !state.ytLight; renderStage(); }
+      else if (k === 'g') { state.gray = !state.gray; $('togGray').classList.toggle('on', state.gray); renderAll(); }
+      else if (k === 'o') { state.safeZone = !state.safeZone; $('togSafeZone').classList.toggle('on', state.safeZone); renderStage(); }
+    });
+
+    syncEditorFields();
+    refreshAuditsAndRender();
+  })();
+  </script>
+  <script defer src="/tools-widget.js"></script>
+  <script defer src="/assets/k-assistant.js"></script>
+</body>
+</html>

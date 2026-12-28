@@ -54,11 +54,21 @@
     '/privacy',
     '/terms',
     '/disclaimer',
+    '/thumbnail-preview',
     '/contact'
   ]);
 
   // Complete K Tools HQ Tool Catalog (Single Source of Truth)
   const TOOLS = [
+    {
+      path: '/thumbnail-preview',
+      name: 'YouTube Thumbnail A/B Feed Preview Tester',
+      category: 'Creator & Video',
+      keywords: ['youtube', 'thumbnail', 'ab', 'a/b', 'preview', 'feed', 'ctr', 'poll', 'compare', 'safe zone', 'squint', 'blind vote'],
+      summary: 'Preview up to 3 YouTube thumbnails and titles in Home, Mobile, Sidebar, and Search feeds (dark & light), run blur/grayscale/timestamp checks, blind vote, and export shareable A/B poll PNGs locally.',
+      steps: 'Upload or paste Thumbnail A and B (plus optional C), type your titles, switch feed layouts and dark/light theme, toggle Squint Blur or Safe Zone, and download a Poll Card PNG.',
+      tips: 'Export a thumbnail from K Photo Studio (/photo-studio) straight into this tool to test legibility before uploading.'
+    },
     {
       path: '/photo-studio',
       name: 'K Photo Studio & PSD Editor',
