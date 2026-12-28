@@ -5,47 +5,144 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#09090b">
   <title>Privacy Policy — K Tools HQ</title>
-  <meta name="description" content="How K Tools HQ handles browser-based file processing, site analytics, hosting logs, cookies, advertising and third-party resources.">
+  <meta name="description" content="How K Tools HQ handles browser-based file processing, local storage, analytics, cookies, Google AdSense, third-party APIs, and GDPR/CCPA/DPDP privacy rights.">
+  <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://www.ktoolshq.com/privacy">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.ktoolshq.com/privacy">
+  <meta property="og:title" content="Privacy Policy — K Tools HQ">
+  <meta property="og:description" content="Clear explanation of browser-side processing, cookies, Google Analytics, AdSense, third-party CDNs, and user privacy rights on K Tools HQ.">
+  <meta property="og:image" content="https://www.ktoolshq.com/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <style>
     :root{color-scheme:dark;--bg:#09090b;--panel:#18181b;--line:#27272a;--text:#f4f4f5;--muted:#a1a1aa;--accent:#a5b4fc}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    a{color:var(--accent)}a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.wrap{width:min(900px,calc(100% - 32px));margin:auto}
-    header,footer{border-bottom:1px solid var(--line);background:#111113}header .wrap,footer .wrap{display:flex;gap:18px;align-items:center;justify-content:space-between;padding:18px 0;flex-wrap:wrap}
-    .brand{font-weight:850;text-decoration:none;letter-spacing:.02em;color:var(--text)}nav{display:flex;gap:16px;flex-wrap:wrap;font-size:.9rem}nav a{color:var(--muted)}main{padding:38px 0 56px}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;letter-spacing:-.03em;margin:0 0 10px}h2{font-size:1.25rem;line-height:1.3;margin:0 0 10px}p,li{color:var(--muted)}section{padding:22px 0;border-bottom:1px solid var(--line)}section:last-of-type{border:0}.date{color:var(--muted);font-size:.9rem}.note{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:12px}footer{border-top:1px solid var(--line);border-bottom:0;color:var(--muted);font-size:.85rem}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    .wrap{width:min(920px,calc(100% - 32px));margin:auto}
+    header,footer{background:#111113}
+    header{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40;backdrop-filter:blur(12px)}
+    header .wrap,footer .wrap{display:flex;gap:14px 20px;align-items:center;justify-content:space-between;padding:16px 0;flex-wrap:wrap}
+    .brand{display:inline-flex;align-items:center;gap:10px;font-weight:900;color:var(--text);letter-spacing:-.02em;font-size:1.1rem}
+    .brand:hover{text-decoration:none}
+    .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#4f46e5,#8b5cf6);display:grid;place-items:center;font-weight:900;color:#fff;font-size:1rem}
+    .brand span{color:#818cf8}
+    nav{display:flex;gap:14px 18px;flex-wrap:wrap;font-size:.875rem;font-weight:500}
+    nav a{color:var(--muted)}
+    nav a[aria-current="page"],nav a:hover{color:#fff;text-decoration:none}
+    main{padding:40px 0 64px}
+    h1{font-size:clamp(2rem,5vw,3rem);line-height:1.12;letter-spacing:-.03em;margin:0 0 10px}
+    h2{font-size:1.25rem;line-height:1.3;margin:0 0 10px;color:#fff}
+    p,li{color:var(--muted)}
+    ul{padding-left:20px;margin:8px 0 0}
+    li{margin-bottom:6px}
+    strong{color:#e4e4e7}
+    .bar{width:76px;height:4px;border-radius:99px;background:#6366f1;margin:14px 0 16px}
+    .date{color:#71717a;font-size:.875rem;margin-bottom:18px}
+    section{padding:24px 0;border-bottom:1px solid var(--line)}
+    section:last-of-type{border:0}
+    .note{background:var(--panel);border:1px solid var(--line);padding:16px 18px;border-radius:12px;margin-top:16px;font-size:.95rem}
+    footer{border-top:1px solid var(--line);color:#71717a;font-size:.85rem}
+    @media(max-width:600px){main{padding:28px 0 48px}header .wrap,footer .wrap{padding:12px 0}}
   </style>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="/">K TOOLS HQ</a><nav aria-label="Main navigation"><a href="/#tools">Utilities</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/terms">Terms</a></nav></div></header>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">K</span>K TOOLS<span>HQ</span></a>
+    <nav aria-label="Main navigation">
+      <a href="/#tools">All Tools</a>
+      <a href="/guides">Guides</a>
+      <a href="/about">About</a>
+      <a href="/privacy" aria-current="page">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="/disclaimer">Disclaimer</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
 <main class="wrap">
   <h1>Privacy Policy</h1>
-  <p class="date">Last updated: 17 October 2026</p>
-  <p>This policy explains how K Tools HQ handles information when you visit <a href="https://www.ktoolshq.com/">www.ktoolshq.com</a> and use its web utilities. Different tools use different code and third-party resources, so processing details should be checked on each tool page as well as here.</p>
-  <section><h2>1. Files and information entered into tools</h2>
-    <p>Several utilities read a selected image, video or PDF through browser APIs and process it on your device. The relevant pages describe what each tool does and whether external model or runtime files are required. The current client-side processing flows for the image compressor, background remover, caption tool, metadata utility and PDF utility do not use a K Tools file-upload endpoint for the selected file. This statement does not mean that the page makes no network requests: the browser may download JavaScript libraries, model files, fonts, analytics code and advertising resources from third parties.</p>
-    <p>Processing can fail because of a browser limitation, file format, encryption type, available memory, network access or a third-party resource. Keep your original files until you have verified any exported result. Do not upload highly sensitive material unless you are comfortable with the tool's described processing and third-party dependencies.</p>
+  <div class="bar"></div>
+  <p class="date">Last Updated: December 28, 2026</p>
+  <p>This Privacy Policy explains how <strong>K Tools HQ</strong> (<a href="https://www.ktoolshq.com/">www.ktoolshq.com</a>) handles information when you visit the site and use its web utilities. Please also review our <a href="/terms">Terms of Service</a> and <a href="/disclaimer">Disclaimer</a>.</p>
+
+  <section>
+    <h2>1. Files &amp; Inputs Processed in Your Browser</h2>
+    <p>Current client-side processing flows for tools such as K Photo Studio, Image Size Reducer, AI Background Remover, AI Auto Captions, EXIF Data Scrubber, and PDF Unlocker read selected files through browser APIs and process them on your device without uploading those files to a K Tools processing server.</p>
+    <p>That does <strong>not</strong> mean a page makes zero network requests: your browser still loads HTML/CSS/JS, fonts, optional AI model weights, analytics scripts, and advertising code from hosting providers and third-party CDNs. Do not load highly sensitive material unless you are comfortable with the processing model described on that tool's page, and keep original backups of your files.</p>
   </section>
-  <section><h2>2. Hosting and server logs</h2>
-    <p>The website is hosted using third-party infrastructure. Hosting providers may process ordinary request and security information such as IP address, user-agent/browser details, requested URLs, referrer information and timestamps to deliver the site, diagnose issues and protect infrastructure. The exact log fields and retention periods depend on the provider's configuration and policies; K Tools HQ does not make a blanket claim that these records are anonymous or never retained.</p>
+
+  <section>
+    <h2>2. Local Browser Storage &amp; Caching</h2>
+    <p>K Tools HQ does not require user accounts. Certain utilities store preferences or cache downloaded assets strictly inside your browser:</p>
+    <ul>
+      <li><strong>Shadowban Checker:</strong> May use <code>localStorage</code> to save local settings/state in your browser.</li>
+      <li><strong>AI Auto Captions &amp; AI Background Remover:</strong> May use the browser Cache API to retain large downloaded model files so repeat visits avoid re-downloading them.</li>
+      <li><strong>K-CORE Site Assistant:</strong> Operates locally by default with deterministic routing. Optional Chrome Built-in AI runs on-device only when you trigger it; optional open-source WebLLM weights download from jsDelivr only if you explicitly enable that button.</li>
+    </ul>
+    <p>You can clear cached data and local storage anytime through your browser settings.</p>
   </section>
-  <section><h2>3. Analytics</h2>
-    <p>Some pages load Google Analytics (GA4) and may send usage events such as tool interactions or processing status. Analytics providers may receive information about the page, device/browser and interaction, subject to the applicable configuration and provider policy. You can use browser controls and provider privacy controls to manage some tracking; blocking scripts may affect page functionality or measurement.</p>
+
+  <section>
+    <h2>3. Hosting Logs &amp; Third-Party APIs</h2>
+    <p>Our website is hosted on third-party infrastructure (such as Vercel), which may log standard request and security metadata (IP address, user-agent, requested URL, referrer, timestamp) to deliver pages and protect against abuse. In addition, the <strong>Gaming Deals &amp; Freebies Finder</strong> fetches live catalog data directly from external APIs (CheapShark and GamerPower), which receive standard browser request metadata under their own privacy policies.</p>
   </section>
-  <section><h2>4. Advertising and cookies</h2>
-    <p>Some pages include Google AdSense code or may use Google advertising features. Google and other relevant vendors may use cookies or similar technologies to deliver, measure, limit or personalize ads, depending on your settings, location and the services in use. Review <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google's advertising technologies information</a> and manage available preferences in <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">My Ad Center</a>. Third-party services operate under their own privacy policies.</p>
+
+  <section>
+    <h2>4. Analytics (Google Analytics 4)</h2>
+    <p>Many pages load Google Analytics (GA4) to understand aggregate traffic and feature events (such as file upload counts or processing completion/error states—not the contents of your files). Google may process page URLs, browser/device properties, and approximate location derived from IP addresses. You can opt out using browser privacy controls or the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google Analytics Opt-out Browser Add-on</a>.</p>
   </section>
-  <section><h2>5. Third-party libraries and model downloads</h2>
-    <p>Pages may load scripts, fonts, icons, image assets or AI model files from third-party content delivery networks. Those providers necessarily receive requests for the resources being downloaded and may process request metadata under their policies. A model download can be large on first use; later reuse depends on browser caching. The availability and behavior of these resources can change independently of K Tools HQ.</p>
+
+  <section>
+    <h2>5. Cookies &amp; Google AdSense Advertising</h2>
+    <p>Pages may display ads served by <strong>Google AdSense</strong> and third-party ad vendors. These vendors may use cookies, web beacons, or similar technologies to serve, measure, cap, or personalize ads based on your prior visits to this or other websites, subject to your browser settings and regional consent requirements.</p>
+    <ul>
+      <li>Learn how Google uses information from partner sites: <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google Advertising Technologies</a>.</li>
+      <li>Manage Google ad personalization: <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">My Ad Center</a>.</li>
+      <li>Opt out of many third-party vendors' interest-based ads: <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">Digital Advertising Alliance (aboutads.info)</a>.</li>
+    </ul>
   </section>
-  <section><h2>6. Accounts, storage and children</h2>
-    <p>K Tools HQ does not currently require a user account for the listed utilities. Some pages temporarily hold selected files or results in browser memory, and your browser may cache scripts or model resources. Downloaded outputs are saved by your browser to a location you choose or its default download folder. We do not describe this site as a service designed for children.</p>
+
+  <section>
+    <h2>6. Your Privacy Rights (GDPR, CCPA/CPRA &amp; India DPDP Act)</h2>
+    <p>Depending on where you live—including the EEA/UK (GDPR / UK GDPR), California (CCPA/CPRA), or India (Digital Personal Data Protection Act, 2023)—you may have rights to request access, correction, erasure, portability, withdrawal of consent, or objection regarding personal data processed directly by us, as well as to lodge a complaint with your local data protection authority. K Tools HQ does not directly sell personal information for monetary consideration; third-party advertising cookies may be controlled via the opt-out links above and your browser settings.</p>
+    <p>Because K Tools HQ maintains no user accounts or file database, requests related to analytics or ad cookies must generally be exercised directly via Google or your browser.</p>
   </section>
-  <section><h2>7. Changes and contact</h2>
-    <p>This policy may be updated when the site, tools, analytics or advertising integrations change. The date at the top identifies the latest revision. For privacy questions or correction requests, contact <a href="mailto:iammrkunwar@gmail.com">iammrkunwar@gmail.com</a>.</p>
-    <div class="note"><strong>Tool-specific note:</strong> If a tool page describes different inputs, external dependencies, or limitations, use that page's explanation for the specific utility. Do not treat browser-side file processing as a promise that the entire website operates without network requests.</div>
+
+  <section>
+    <h2>7. Children's Privacy</h2>
+    <p>K Tools HQ is a general-audience utility site and is not directed at children under 13. We do not knowingly collect personal information from children through accounts or forms. If you believe a child has submitted personal data via email, contact us so we can delete it.</p>
+  </section>
+
+  <section>
+    <h2>8. Changes &amp; Grievance / Privacy Contact</h2>
+    <p>We may update this policy as tools, analytics, ad networks, or legal requirements change; the "Last Updated" date reflects the latest revision. For privacy questions, data-rights requests, or grievance redressal, email <a href="mailto:iammrkunwar@gmail.com">iammrkunwar@gmail.com</a>.</p>
+    <div class="note"><strong>Tool-specific note:</strong> Always review individual tool pages for specific runtime libraries, CDN dependencies, and limitations. Browser-side file processing does not eliminate standard HTTP requests for scripts, fonts, APIs, analytics, or ads.</div>
   </section>
 </main>
-<footer><div class="wrap"><span>© 2026 K Tools HQ. Independent project maintained by K Tools HQ.</span><nav aria-label="Footer navigation"><a href="/about">About</a><a href="/terms">Terms</a><a href="/contact">Contact</a></nav></div></footer>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 K Tools HQ. Independent project maintained by K Tools HQ.</span>
+    <nav aria-label="Footer navigation">
+      <a href="/guides">Guides</a>
+      <a href="/about">About</a>
+      <a href="/privacy" aria-current="page">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="/disclaimer">Disclaimer</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </div>
+</footer>
 <script defer src="/assets/k-assistant.js"></script>
 </body>
 </html>

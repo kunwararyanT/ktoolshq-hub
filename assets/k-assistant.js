@@ -28,6 +28,7 @@
     '/about': 'About Us',
     '/privacy': 'Privacy Policy',
     '/terms': 'Terms of Service',
+    '/disclaimer': 'Disclaimer',
     '/contact': 'Contact'
   };
 
@@ -52,6 +53,7 @@
     '/about',
     '/privacy',
     '/terms',
+    '/disclaimer',
     '/contact'
   ]);
 

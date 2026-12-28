@@ -53,10 +53,16 @@ document.addEventListener('DOMContentLoaded', () => {
       icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>`
     },
     {
-      title: "DOM Smooth Scroll Tester",
+      title: "K Photo Studio & PSD Editor",
+      path: "/photo-studio",
+      desc: "Edit layered .PSD files, photos, thumbnails, and exports directly in your browser.",
+      icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>`
+    },
+    {
+      title: "Domscrool Shopping Simulator",
       path: "/dom-scroll",
-      desc: "Diagnose frame drops and browser scroll latency.",
-      icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>`
+      desc: "Satirical browser shopping game with an infinite feed, fake cart, and zero real purchases.",
+      icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>`
     },
     {
       title: "Video Hook Scorer",
@@ -71,9 +77,9 @@ document.addEventListener('DOMContentLoaded', () => {
       icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"></path></svg>`
     },
     {
-      title: "Retro Game Tools",
+      title: "Retro Arcade Games",
       path: "/retro-gaming",
-      desc: "Aspect ratio scaling and scanline visualizers.",
+      desc: "Play 6 endless 2D retro-inspired browser arcade games with zero installs.",
       icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`
     },
     {
@@ -126,12 +132,12 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="h-6 w-1.5 bg-indigo-500 rounded-full"></div>
           <div>
             <h3 class="text-xl font-bold text-zinc-100">Try More Free Utilities</h3>
-            <p class="text-xs text-zinc-400">Processing varies by tool; see each utility for its limits and dependencies.</p>
+            <p class="text-xs text-zinc-400">Processing varies by tool; see each utility and our <a href="/disclaimer" class="underline hover:text-zinc-200">disclaimer</a> for limits.</p>
           </div>
         </div>
 
         <a href="/" class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-indigo-400 bg-indigo-500/10 hover:bg-indigo-500 hover:text-white border border-indigo-500/20 rounded-lg transition-all duration-200">
-          Explore All 14+ Tools
+          Explore All 15 Tools
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
         </a>
       </div>

@@ -1,131 +1,156 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
+  <meta name="theme-color" content="#09090b">
   <title>Terms of Service — K Tools HQ</title>
-  <meta name="description" content="Terms of Service for K Tools HQ web utilities.">
+  <meta name="description" content="Terms of Service, acceptable use policy, liability limits, IP/DMCA rules, and tool disclaimers for K Tools HQ web utilities.">
+  <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://www.ktoolshq.com/terms">
-
-  
-
-  <!-- Tailwind CSS & Lucide Icons CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.ktoolshq.com/terms">
+  <meta property="og:title" content="Terms of Service — K Tools HQ">
+  <meta property="og:description" content="Terms of Service, acceptable use, limitation of liability, and governing terms for K Tools HQ browser utilities.">
+  <meta property="og:image" content="https://www.ktoolshq.com/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <style>
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    :root{color-scheme:dark;--bg:#09090b;--panel:#18181b;--line:#27272a;--text:#f4f4f5;--muted:#a1a1aa;--accent:#a5b4fc}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    .wrap{width:min(920px,calc(100% - 32px));margin:auto}
+    header,footer{background:#111113}
+    header{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40;backdrop-filter:blur(12px)}
+    header .wrap,footer .wrap{display:flex;gap:14px 20px;align-items:center;justify-content:space-between;padding:16px 0;flex-wrap:wrap}
+    .brand{display:inline-flex;align-items:center;gap:10px;font-weight:900;color:var(--text);letter-spacing:-.02em;font-size:1.1rem}
+    .brand:hover{text-decoration:none}
+    .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#4f46e5,#8b5cf6);display:grid;place-items:center;font-weight:900;color:#fff;font-size:1rem}
+    .brand span{color:#818cf8}
+    nav{display:flex;gap:14px 18px;flex-wrap:wrap;font-size:.875rem;font-weight:500}
+    nav a{color:var(--muted)}
+    nav a[aria-current="page"],nav a:hover{color:#fff;text-decoration:none}
+    main{padding:40px 0 64px}
+    h1{font-size:clamp(2rem,5vw,3rem);line-height:1.12;letter-spacing:-.03em;margin:0 0 10px}
+    h2{font-size:1.25rem;line-height:1.3;margin:0 0 10px;color:#fff}
+    p,li{color:var(--muted)}
+    ul{padding-left:20px;margin:8px 0 0}
+    li{margin-bottom:6px}
+    strong{color:#e4e4e7}
+    .bar{width:76px;height:4px;border-radius:99px;background:#6366f1;margin:14px 0 16px}
+    .date{color:#71717a;font-size:.875rem;margin-bottom:18px}
+    section{padding:24px 0;border-bottom:1px solid var(--line)}
+    section:last-of-type{border:0}
+    .note{background:var(--panel);border:1px solid var(--line);padding:16px 18px;border-radius:12px;margin-top:16px;font-size:.95rem}
+    .back{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem;margin-top:20px}
+    footer{border-top:1px solid var(--line);color:#71717a;font-size:.85rem}
+    @media(max-width:600px){main{padding:28px 0 48px}header .wrap,footer .wrap{padding:12px 0}}
   </style>
 </head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">K</span>K TOOLS<span>HQ</span></a>
+    <nav aria-label="Main navigation">
+      <a href="/#tools">All Tools</a>
+      <a href="/guides">Guides</a>
+      <a href="/about">About</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms" aria-current="page">Terms</a>
+      <a href="/disclaimer">Disclaimer</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </div>
+</header>
 
-<body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col font-sans selection:bg-indigo-500 selection:text-white">
+<main class="wrap">
+  <h1>Terms of Service</h1>
+  <div class="bar"></div>
+  <p class="date">Last Updated: December 28, 2026</p>
+  <p>Welcome to <strong>K Tools HQ</strong> (<a href="https://www.ktoolshq.com/">www.ktoolshq.com</a>). By accessing or using this website, its guides, or any browser-based utility, you agree to these Terms of Service, our <a href="/privacy">Privacy Policy</a>, and our <a href="/disclaimer">Disclaimer</a>. If you do not agree, please discontinue use of the site.</p>
 
-  <!-- Navigation Header -->
-  <header class="border-b border-zinc-800 bg-zinc-900/80 backdrop-blur sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
-      <a href="/" class="flex items-center gap-3 group">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center font-black text-white shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform">
-          K
-        </div>
-        <span class="font-black text-xl tracking-tight text-white group-hover:text-indigo-400 transition-colors">
-          K TOOLS<span class="text-indigo-500">HQ</span>
-        </span>
-      </a>
+  <section>
+    <h2>1. Eligibility &amp; Permitted License</h2>
+    <p>You may use K Tools HQ utilities for lawful personal, educational, or commercial tasks without an account. Users under the age of 13 (or the minimum age required in their jurisdiction) may only use the site with parental or guardian permission. Subject to your compliance with these terms, K Tools HQ grants you a limited, revocable, non-exclusive, non-transferable license to access and use the website.</p>
+  </section>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-400">
-        <a href="/#tools" class="hover:text-white transition-colors">All Utilities</a>
-        <a href="/about" class="hover:text-white transition-colors">About Studio</a>
-        <a href="/privacy" class="hover:text-white transition-colors">Privacy</a>
-        <a href="/terms" class="text-white transition-colors">Terms</a>
-      </nav>
+  <section>
+    <h2>2. Acceptable Use &amp; Restrictions</h2>
+    <p>You agree <strong>not</strong> to:</p>
+    <ul>
+      <li>Use PDF Unlocker, EXIF Scrubber, Photo Studio, or any utility on files, passwords, accounts, or copyrighted materials you do not own or lack explicit legal authorization to process.</li>
+      <li>Attempt to bypass security controls, reverse-engineer proprietary scripts, scrape site content or APIs at scale, or overload hosting infrastructure using bots or automated abuse.</li>
+      <li>Use any tool or exported output to create, distribute, or conceal unlawful, fraudulent, defamatory, infringing, or harmful material.</li>
+      <li>Interfere with advertisements, analytics disclosures, or security protections, or misrepresent K Tools HQ outputs as certified or endorsed by third-party platforms.</li>
+    </ul>
+  </section>
 
-      <div class="text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-        Browser-Based Utilities
-      </div>
-    </div>
-  </header>
+  <section>
+    <h2>3. User Content &amp; Local Processing</h2>
+    <p>You retain all ownership rights to files, text, images, videos, and documents you select inside K Tools HQ utilities, and you remain solely responsible for ensuring your use complies with applicable copyright, privacy, and data-protection laws. While many tools process selected files locally in your browser without uploading them to a K Tools processing server, individual tools load third-party scripts, fonts, AI models, or APIs—always verify details on each tool page and keep original backups.</p>
+  </section>
 
-  <!-- Page Content -->
-  <main class="max-w-3xl mx-auto px-6 py-16 flex-1 w-full">
-    <h1 class="text-4xl sm:text-5xl font-black text-white tracking-tight mb-6">Terms of Service</h1>
-    <div class="w-20 h-1 bg-indigo-500 mb-8 rounded-full"></div>
-    
-    <p class="text-sm text-zinc-500 mb-8 font-medium">Last Updated: 17 October 2026</p>
+  <section>
+    <h2>4. Tool-Specific Disclaimers &amp; Accuracy</h2>
+    <p>Several tools provide estimates, heuristics, AI-generated outputs, or third-party data feeds (including AI Auto Captions, AI Background Remover, K-CORE Assistant, Shadowban Checker, Hook Scorer, Sensitivity Matcher, Polling Rate &amp; Hz Tester, Safe Zone Visualizer, Gaming Deals, Domscrool, and Retro Gaming). None are guaranteed to be error-free, complete, or reflective of official third-party platform rules. See our full <a href="/disclaimer">Disclaimer</a> for tool-by-tool limitations.</p>
+  </section>
 
-    <div class="space-y-8 text-zinc-400 leading-relaxed">
-      <section>
-        <p>
-            Welcome to <strong class="text-white">K Tools HQ</strong>. By accessing or using our website and its suite of utilities, you agree to comply with and be bound by the following Terms of Service. If you disagree with any part of these terms, please do not use our platform.
-        </p>
-      </section>
+  <section>
+    <h2>5. Third-Party Services, Links &amp; Advertising</h2>
+    <p>K Tools HQ integrates third-party services such as Google Analytics (GA4), Google AdSense, CDN-hosted JavaScript/AI model providers, and public gaming-deal APIs (CheapShark, GamerPower), and links to external stores and websites. Those third parties operate independently under their own terms and privacy policies. K Tools HQ is not responsible for the availability, pricing, content, security, or practices of any external service or advertisement.</p>
+  </section>
 
-      <section>
-        <h2 class="text-2xl font-bold text-white mb-3">1. Universal Utility License</h2>
-        <p>
-            Permission is granted to temporarily use the tools on K Tools HQ (including all existing creator, gaming, and privacy tools, as well as future additions) for personal or commercial utility purposes. Under this license, you may not:
-        </p>
-        <ul class="list-disc pl-5 mt-3 space-y-2">
-          <li>Attempt to decompile or reverse-engineer the proprietary algorithms powering our tools.</li>
-          <li>Use automated scripts or bots to scrape data, bypass UI limitations, or overload our hosting infrastructure.</li>
-          <li>Use our security utilities (e.g., PDF Unlocker, Metadata Remover) for illegal activities or on files you do not legally own.</li>
-        </ul>
-      </section>
+  <section>
+    <h2>6. Intellectual Property, Trademarks &amp; DMCA</h2>
+    <p>Original site design, branding, guides, layout code, and curated assets on K Tools HQ are owned by K Tools HQ or used with permission. Third-party trademarks, game titles, and platform names belong to their respective owners and are referenced solely for compatibility or descriptive purposes. If you believe content on K Tools HQ infringes your intellectual property, send a detailed notice with the affected URL and proof of rights to <a href="mailto:iammrkunwar@gmail.com">iammrkunwar@gmail.com</a>.</p>
+  </section>
 
-      <section>
-        <h2 class="text-2xl font-bold text-white mb-3">2. Disclaimer of Accuracy & Results</h2>
-        <p>
-            All tools and materials on K Tools HQ are provided "as is". Some tools provide calculations or estimates (such as sensitivity mappings or aspect-ratio calculations), and their accuracy depends on the inputs, assumptions and supported mappings. K Tools HQ makes no warranties, expressed or implied, regarding the absolute accuracy, reliability, or real-world outcomes of the results generated. Social media algorithms (addressed by our Shadowban Checker) change frequently, and our tools provide estimations based on available data.
-        </p>
-      </section>
+  <section>
+    <h2>7. Disclaimer of Warranties</h2>
+    <p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, K TOOLS HQ AND ALL UTILITIES, CONTENT, AND GUIDES ARE PROVIDED <strong>"AS IS"</strong> AND <strong>"AS AVAILABLE"</strong>, WITHOUT WARRANTIES OF ANY KIND—EXPRESS, IMPLIED, OR STATUTORY—INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY, NON-INFRINGEMENT, OR UNINTERRUPTED, ERROR-FREE, OR VIRUS-FREE OPERATION.</p>
+  </section>
 
-      <section>
-        <h2 class="text-2xl font-bold text-white mb-3">3. Limitations of Liability</h2>
-        <p>
-            Some utilities process selected files in your browser, while the website also loads third-party libraries and services. Processing details and limitations vary by tool. Keep a backup of important files and verify each output before relying on it. In no event shall K Tools HQ or its operators be liable for any damages (including, without limitation, damages for loss of data, profit, or business interruption) arising out of the use or inability to use the utilities on our platform.
-        </p>
-      </section>
+  <section>
+    <h2>8. Limitation of Liability &amp; Indemnification</h2>
+    <p>To the maximum extent permitted by law, K Tools HQ, its founder, contributors, and affiliates shall not be liable for any indirect, incidental, special, consequential, punitive, or exemplary damages—including loss of data, files, revenue, profits, account reach, or business interruption—arising from or related to your use or inability to use the site, third-party APIs, AI models, or tool outputs. Where liability cannot be excluded by law, K Tools HQ's aggregate liability shall not exceed the amount you paid to access the site (zero, as the utilities are free).</p>
+    <p>You agree to indemnify and hold harmless K Tools HQ and its operators from any claims, liabilities, damages, losses, or expenses arising from your violation of these Terms, unlawful file processing, or infringement of third-party rights.</p>
+  </section>
 
-      <section>
-        <h2 class="text-2xl font-bold text-white mb-3">4. Platform Modifications</h2>
-        <p>
-            K Tools HQ reserves the right to revise, update, replace, or discontinue any current or future utility on the platform without prior notice. By continuing to use the platform after modifications are made to the site or these Terms of Service, you are bound by the current version of these terms.
-        </p>
-      </section>
-    </div>
+  <section>
+    <h2>9. Modifications, Availability &amp; Severability</h2>
+    <p>We may modify, update, suspend, or discontinue any tool, guide, or feature at any time without notice, and we may revise these Terms periodically. Continued use after changes are posted constitutes acceptance of the updated Terms. If any provision is held invalid or unenforceable by a court of competent jurisdiction, the remaining provisions continue in full force and effect. These Terms, together with the <a href="/privacy">Privacy Policy</a> and <a href="/disclaimer">Disclaimer</a>, form the entire agreement regarding your use of K Tools HQ.</p>
+  </section>
 
-    <div class="mt-12 pt-8 border-t border-zinc-800">
-        <a href="/" class="inline-flex items-center gap-2 text-sm font-bold text-indigo-400 hover:text-indigo-300 transition-colors">
-          <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Utilities
-        </a>
-    </div>
-  </main>
+  <section>
+    <h2>10. Governing Law &amp; Contact</h2>
+    <p>K Tools HQ is an independent web project operated from India. Unless mandatory consumer protection laws in your country require otherwise, these Terms are governed by the laws of India, without regard to conflict-of-law principles.</p>
+    <p>Questions, legal notices, takedown requests, or bug reports may be sent to <a href="mailto:iammrkunwar@gmail.com">iammrkunwar@gmail.com</a>.</p>
+    <div class="note"><strong>Legal Notice:</strong> These Terms are provided in plain language to define expectations for free browser utilities. They should be reviewed against your local legal requirements before commercial expansion.</div>
+  </section>
 
-  <!-- Footer Section -->
-  <footer class="border-t border-zinc-800 bg-zinc-950 py-12 mt-auto">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-      <div class="space-y-1 text-center md:text-left">
-        <div class="flex items-center justify-center md:justify-start gap-2">
-          <span class="font-extrabold text-white text-base">K TOOLS HQ</span>
-          <span class="text-xs text-zinc-500">v2.0</span>
-        </div>
-        <p class="text-xs text-zinc-500">© 2026 K Tools HQ. An independent project maintained by K Tools HQ.</p>
-      </div>
+  <a class="back" href="/">← Back to All Utilities</a>
+</main>
 
-      <div class="flex flex-wrap justify-center gap-6 text-xs text-zinc-400 font-medium">
-        <a href="/about" class="hover:text-white transition-colors">About Us</a>
-        <a href="/privacy" class="hover:text-white transition-colors">Privacy Policy</a>
-        <a href="/terms" class="hover:text-white transition-colors">Terms of Service</a>
-        <a href="/contact" class="hover:text-white transition-colors">Contact / Request Tool</a>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    if (window.lucide) lucide.createIcons();
-  </script>
+<footer>
+  <div class="wrap">
+    <span>© 2026 K Tools HQ. Independent project maintained by K Tools HQ.</span>
+    <nav aria-label="Footer navigation">
+      <a href="/guides">Guides</a>
+      <a href="/about">About</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms" aria-current="page">Terms</a>
+      <a href="/disclaimer">Disclaimer</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </div>
+</footer>
 <script defer src="/assets/k-assistant.js"></script>
 </body>
 </html>
