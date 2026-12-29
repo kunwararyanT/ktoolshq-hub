@@ -4,7 +4,45 @@ import { RenderPass } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
 import { UnrealBloomPass } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/OutputPass.js';
 import { createWorld3D } from '/gali-cricket/world3d.js';
-import { buildCharacterRig, poseRig } from '/gali-cricket/characters3d.js';
+import { buildCharacterRig, poseRig, disposeRig, tryLoadCustomGlbRig } from '/gali-cricket/characters3d.js';
+
+// Fallback Wave 1 Blender GLB models (used if /gali-cricket/models/manifest.json is unavailable)
+const FALLBACK_GLB_IDS = new Set(['chase', 'king', 'mantri', 'chaiwala', 'umpire']);
+const GLB_MANIFEST_URL = '/gali-cricket/models/manifest.json';
+let cachedGlbIdsPromise = null;
+let cachedGlbIds = null;
+
+function sanitizeGlbId(raw) {
+  const id = String(raw || '').trim().toLowerCase();
+  return /^[a-z0-9_-]+$/.test(id) ? id : '';
+}
+
+function getAvailableGlbIds() {
+  if (cachedGlbIds) return Promise.resolve(cachedGlbIds);
+  if (cachedGlbIdsPromise) return cachedGlbIdsPromise;
+  cachedGlbIdsPromise = (async () => {
+    try {
+      const res = await fetch(GLB_MANIFEST_URL, { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const list = Array.isArray(data?.models) ? data.models : [];
+      const parsed = new Set();
+      for (const item of list) {
+        const clean = sanitizeGlbId(item);
+        if (clean) parsed.add(clean);
+      }
+      if (parsed.size > 0) {
+        cachedGlbIds = parsed;
+        return cachedGlbIds;
+      }
+    } catch (_) {
+      // Offline, missing manifest, or parse error -> fall back cleanly to Wave 1 set
+    }
+    cachedGlbIds = new Set(FALLBACK_GLB_IDS);
+    return cachedGlbIds;
+  })();
+  return cachedGlbIdsPromise;
+}
 
 const QUALITY_PROFILES = {
   eco: { maxDpr: 1.0, shadows: false, bloom: false, bloomStrength: 0.0, bloomRadius: 0.3, bloomThreshold: 0.94 },
@@ -80,7 +118,9 @@ export function createCricket3D(container, opts = {}) {
   let requestedQuality = normalizeQuality(opts.quality || 'auto');
   let activeQuality = requestedQuality === 'auto' ? resolveAutoQuality() : requestedQuality;
   let cameraPreset = normalizePreset(opts.cameraPreset || opts.preset || 'dynamic');
+  const hasExplicitMood = Boolean(opts.skyMood || opts.mood);
   let skyMood = normalizeMood(opts.skyMood || opts.mood || 'night');
+  let activeMapId = typeof opts.mapId === 'string' && opts.mapId.trim() ? opts.mapId.trim() : 'mumbai-chawl';
   let reducedFlash = Boolean(opts.reducedFlash);
 
   const BASE_EXPOSURE = 1.06;
@@ -101,21 +141,27 @@ export function createCricket3D(container, opts = {}) {
   if (!scene.background) scene.background = new THREE.Color(0x090f24);
   if (!scene.fog) scene.fog = new THREE.FogExp2(0x0a1129, 0.0115);
 
-  const camera = new THREE.PerspectiveCamera(48, 16 / 10, 0.1, 260);
-  camera.position.set(0, 4.4, 15.5);
+  const camera = new THREE.PerspectiveCamera(48, 16 / 10, 0.1, 360);
+  camera.position.set(0, 4.75, 13.2);
 
   // Build world via world3d.js module
-  const world = createWorld3D(scene, renderer, { quality: activeQuality });
-  if (world.setSkyMood) world.setSkyMood(skyMood);
+  const world = createWorld3D(scene, renderer, { quality: activeQuality, mapId: activeMapId });
+  activeMapId = world.getMapId?.() || activeMapId;
+  if (hasExplicitMood && world.setSkyMood) world.setSkyMood(skyMood);
 
   // Defensive lighting check only if world3d.js didn't attach scene lights
+  const fallbackLights = [];
   let hasHemi = false;
   let hasDir = false;
   scene.traverse(obj => {
     if (obj.isHemisphereLight) hasHemi = true;
     if (obj.isDirectionalLight) hasDir = true;
   });
-  if (!hasHemi) scene.add(new THREE.HemisphereLight(0x8ba8ff, 0x0e4427, 0.72));
+  if (!hasHemi) {
+    const hemi = new THREE.HemisphereLight(0x8ba8ff, 0x0e4427, 0.72);
+    scene.add(hemi);
+    fallbackLights.push(hemi);
+  }
   if (!hasDir) {
     const key = new THREE.DirectionalLight(0xfff4d6, 1.9);
     key.position.set(12, 19, 10);
@@ -123,6 +169,7 @@ export function createCricket3D(container, opts = {}) {
     key.shadow.mapSize.set(1024, 1024);
     key.shadow.bias = -0.0008;
     scene.add(key);
+    fallbackLights.push(key);
   }
 
   // Derive pitch anchors directly from world stumps so alignments stay exact
@@ -140,7 +187,19 @@ export function createCricket3D(container, opts = {}) {
   function disposeComposer() {
     if (!composer) return;
     try {
-      if (bloomPass && typeof bloomPass.dispose === 'function') bloomPass.dispose();
+      const disposedPasses = new Set();
+      if (Array.isArray(composer.passes)) {
+        for (const p of composer.passes) {
+          if (p && !disposedPasses.has(p) && typeof p.dispose === 'function') {
+            disposedPasses.add(p);
+            try { p.dispose(); } catch (_) {}
+          }
+        }
+      }
+      if (bloomPass && !disposedPasses.has(bloomPass) && typeof bloomPass.dispose === 'function') {
+        disposedPasses.add(bloomPass);
+        bloomPass.dispose();
+      }
       if (composer.renderTarget1) composer.renderTarget1.dispose();
       if (composer.renderTarget2) composer.renderTarget2.dispose();
       if (typeof composer.dispose === 'function') composer.dispose();
@@ -256,13 +315,35 @@ export function createCricket3D(container, opts = {}) {
   let rivalRig = buildCharacterRig(null, { hasBat: false, hasHelmet: false, label: 'RIVAL', shadow: true });
   if (rivalRig.tagSprite) rivalRig.tagSprite.scale.set(1.25, 0.30, 1);
 
-  const umpRig = buildCharacterRig(
+  let umpRig = buildCharacterRig(
     { id: 'umpire', cat: 'sports', name: 'Umpire', num: '', color: '#e2e8f0', hat: '#f8fafc', style: 'jersey' },
     { hasBat: false, hasHelmet: false, ump: true, label: 'UMP', shadow: true }
   );
   if (umpRig.tagSprite) umpRig.tagSprite.scale.set(1.05, 0.26, 1);
   umpRig.root.position.set(2.55, 0, farStumpZ + 0.15);
   umpRig.root.rotation.y = 0;
+
+  const activeAbortControllers = new Set();
+  function createFetchAbort() {
+    if (typeof AbortController === 'undefined') return null;
+    const ctrl = new AbortController();
+    activeAbortControllers.add(ctrl);
+    return ctrl;
+  }
+  function releaseFetchAbort(ctrl) {
+    if (ctrl) activeAbortControllers.delete(ctrl);
+  }
+  function abortAllGlbFetches() {
+    for (const ctrl of activeAbortControllers) {
+      try { ctrl.abort(); } catch (_) {}
+    }
+    activeAbortControllers.clear();
+  }
+
+  let castSwapToken = 0;
+  let castAbortCtrl = null;
+  let umpireGlbUpgraded = false;
+  let fieldersGlbUpgraded = false;
 
   const fielders = FIELDER_HOMES.map(info => {
     const f = buildCharacterRig(
@@ -279,13 +360,115 @@ export function createCricket3D(container, opts = {}) {
   scene.add(heroRig.root);
   scene.add(rivalRig.root);
 
+  function upgradeUmpireGlb(ids) {
+    if (disposed || umpireGlbUpgraded || !ids.has('umpire')) return;
+    umpireGlbUpgraded = true;
+    const ctrl = createFetchAbort();
+    tryLoadCustomGlbRig('umpire', {
+      enabled: true,
+      hasBat: false,
+      label: 'UMP',
+      borderColor: '#e2e8f0',
+      shadow: true,
+      signal: ctrl?.signal
+    }).then(glb => {
+      releaseFetchAbort(ctrl);
+      if (!glb || disposed || !umpRig) { if (glb) disposeRig(glb); return; }
+      if (glb.tagSprite) glb.tagSprite.scale.set(1.05, 0.26, 1);
+      glb.root.position.copy(umpRig.root.position);
+      glb.root.rotation.copy(umpRig.root.rotation);
+      const old = umpRig;
+      umpRig = glb;
+      scene.add(umpRig.root);
+      scene.remove(old.root);
+      disposeRig(old);
+    }).catch(() => { releaseFetchAbort(ctrl); });
+  }
+
+  function upgradeFieldersGlb(ids) {
+    if (disposed || fieldersGlbUpgraded || !ids.has('fielder')) return;
+    fieldersGlbUpgraded = true;
+    fielders.forEach(f => {
+      if (disposed || !f || !f.rig) return;
+      const ctrl = createFetchAbort();
+      tryLoadCustomGlbRig('fielder', {
+        enabled: true,
+        hasBat: false,
+        label: '',
+        shadow: true,
+        signal: ctrl?.signal
+      }).then(glb => {
+        releaseFetchAbort(ctrl);
+        if (!glb || disposed || !f.rig) { if (glb) disposeRig(glb); return; }
+        glb.root.position.copy(f.rig.root.position);
+        glb.root.rotation.copy(f.rig.root.rotation);
+        const old = f.rig;
+        f.rig = glb;
+        scene.add(f.rig.root);
+        scene.remove(old.root);
+        disposeRig(old);
+      }).catch(() => { releaseFetchAbort(ctrl); });
+    });
+  }
+
+  function upgradeActiveCastGlbs(ids, token, meta, signal) {
+    const { pId, rId, isBat, rLabel, rColor } = meta;
+    if (pId && ids.has(pId) && !heroRig?.isCustomGlb) {
+      tryLoadCustomGlbRig(pId, { enabled: true, hasBat: isBat, label: '', shadow: true, signal }).then(glb => {
+        if (!glb || disposed || token !== castSwapToken || !heroRig) { if (glb) disposeRig(glb); return; }
+        glb.root.position.copy(heroRig.root.position);
+        glb.root.rotation.copy(heroRig.root.rotation);
+        const old = heroRig;
+        heroRig = glb;
+        scene.add(heroRig.root);
+        scene.remove(old.root);
+        disposeRig(old);
+      }).catch(() => {});
+    }
+    if (rId && ids.has(rId) && !rivalRig?.isCustomGlb) {
+      tryLoadCustomGlbRig(rId, {
+        enabled: true,
+        hasBat: !isBat,
+        label: rLabel,
+        borderColor: rColor,
+        shadow: true,
+        signal
+      }).then(glb => {
+        if (!glb || disposed || token !== castSwapToken || !rivalRig) { if (glb) disposeRig(glb); return; }
+        if (glb.tagSprite) glb.tagSprite.scale.set(1.25, 0.30, 1);
+        glb.root.position.copy(rivalRig.root.position);
+        glb.root.rotation.copy(rivalRig.root.rotation);
+        const old = rivalRig;
+        rivalRig = glb;
+        scene.add(rivalRig.root);
+        scene.remove(old.root);
+        disposeRig(old);
+      }).catch(() => {});
+    }
+  }
+
+  // Lazy single manifest fetch (non-blocking, zero 404s!)
+  getAvailableGlbIds().then(ids => {
+    if (disposed) return;
+    upgradeUmpireGlb(ids);
+    upgradeFieldersGlb(ids);
+  });
+
   function rebuildCast(playerChar, rivalChar, playerRole) {
-    scene.remove(heroRig.root);
-    scene.remove(rivalRig.root);
-    if (typeof heroRig.dispose === 'function') heroRig.dispose();
-    if (typeof rivalRig.dispose === 'function') rivalRig.dispose();
+    const oldHero = heroRig;
+    const oldRival = rivalRig;
+    if (oldHero) {
+      scene.remove(oldHero.root);
+      disposeRig(oldHero);
+    }
+    if (oldRival) {
+      scene.remove(oldRival.root);
+      disposeRig(oldRival);
+    }
 
     const isBat = playerRole === 'bat';
+    const rLabel = safeFirstName(rivalChar);
+    const rColor = rivalChar?.color || '#facc15';
     // Keep heroRig label empty so the near camera sightline stays 100% unobstructed
     heroRig = buildCharacterRig(playerChar || null, {
       hasBat: isBat,
@@ -298,13 +481,33 @@ export function createCricket3D(container, opts = {}) {
       hasBat: !isBat,
       hasHelmet: !isBat,
       ump: false,
-      label: safeFirstName(rivalChar),
+      label: rLabel,
       shadow: true
     });
     if (rivalRig.tagSprite) rivalRig.tagSprite.scale.set(1.25, 0.30, 1);
 
     scene.add(heroRig.root);
     scene.add(rivalRig.root);
+
+    // Abort any in-flight GLB upgrades from prior cast swaps & fetch manifest-verified models only
+    if (castAbortCtrl) {
+      try { castAbortCtrl.abort(); } catch (_) {}
+      releaseFetchAbort(castAbortCtrl);
+    }
+    castAbortCtrl = createFetchAbort();
+    const token = ++castSwapToken;
+    const meta = {
+      pId: sanitizeGlbId(playerChar?.id),
+      rId: sanitizeGlbId(rivalChar?.id),
+      isBat,
+      rLabel,
+      rColor
+    };
+    const localAbort = castAbortCtrl;
+    getAvailableGlbIds().then(ids => {
+      if (disposed || token !== castSwapToken) return;
+      upgradeActiveCastGlbs(ids, token, meta, localAbort?.signal);
+    });
   }
 
   // Ball trail ring buffer (reused Vector3 instances to avoid per-frame GC)
@@ -331,12 +534,17 @@ export function createCricket3D(container, opts = {}) {
     for (let i = 0; i < trailCap; i++) trailMeshes[i].visible = false;
   }
 
-  // Juice, hitstop, fireworks & FPS state
+  // Juice, hitstop, finisher FX, fireworks & FPS state
   let hitstopTimer = 0;
   let bloomPulse = 0;
   let fovPunch = 0;
   let internalShake = 0;
   let camRoll = 0;
+  let finisherCamTimer = 0;
+  let finisherCamDur = 1.3;
+  let finisherCamSide = 'bat';
+  let finisherColorHex = 0xf97316;
+  let activeBallVfx = 'normal';
   let resultFireworkTimer = 0.25;
   let fireworkIdx = 0;
 
@@ -351,7 +559,7 @@ export function createCricket3D(container, opts = {}) {
   let smoothedFps = 60;
 
   // Scratch vectors
-  const camTargetPos = new THREE.Vector3(0, 4.4, 15.5);
+  const camTargetPos = new THREE.Vector3(0, 4.75, 13.2);
   const camTargetLook = new THREE.Vector3(0, 1.4, 0);
   const curLook = new THREE.Vector3(0, 1.4, 0);
   const tmpBallPos = new THREE.Vector3();
@@ -366,6 +574,35 @@ export function createCricket3D(container, opts = {}) {
     internalShake = Math.max(internalShake, 7.5);
     bloomPulse = Math.max(bloomPulse, reducedFlash ? 0.06 : 0.24);
     fovPunch = Math.max(fovPunch, reducedFlash ? 1.8 : 3.6);
+  }
+
+  function triggerFinisherFX(side = 'bat', colorHex = 0xf97316) {
+    if (disposed) return;
+    const resolvedSide = side === 'bowl' ? 'bowl' : 'bat';
+    finisherColorHex = Number.isFinite(colorHex) ? colorHex : 0xf97316;
+    world.triggerFinisherFX?.(resolvedSide, finisherColorHex);
+    finisherCamSide = resolvedSide;
+    finisherCamDur = 1.3;
+    finisherCamTimer = 1.3;
+    hitstopTimer = Math.max(hitstopTimer, 0.095);
+    internalShake = Math.max(internalShake, 9.5);
+    bloomPulse = Math.max(bloomPulse, reducedFlash ? 0.10 : 0.42);
+    fovPunch = Math.max(fovPunch, reducedFlash ? 1.5 : 3.2);
+  }
+
+  function setBallVfx(mode = 'normal') {
+    if (disposed) return;
+    const next = mode === 'fire' || mode === 'ice' || mode === 'gold' ? mode : 'normal';
+    activeBallVfx = next;
+    world.setBallVfx?.(next);
+  }
+
+  function setMap(mapId) {
+    if (disposed) return activeMapId;
+    const nextId = world.setMap?.(mapId) || mapId || activeMapId;
+    activeMapId = nextId;
+    if (renderer.shadowMap) renderer.shadowMap.needsUpdate = true;
+    return activeMapId;
   }
 
   function burstConfetti(x = 0, y = 2, z = 0, count = 48) {
@@ -429,7 +666,15 @@ export function createCricket3D(container, opts = {}) {
       fps: Math.round(smoothedFps),
       quality: activeQuality,
       preset: cameraPreset,
-      bloomActive: isBloomActive()
+      bloomActive: isBloomActive(),
+      mapId: world.getMapId?.() || activeMapId,
+      mem: renderer.info?.memory
+        ? {
+            geometries: renderer.info.memory.geometries,
+            textures: renderer.info.memory.textures
+          }
+        : { geometries: 0, textures: 0 },
+      worldMem: world.getResourceStats?.() || null
     };
   }
 
@@ -444,15 +689,12 @@ export function createCricket3D(container, opts = {}) {
     let targetRoll = 0;
 
     if (G.phase === 'title') {
-      // Sweep gently across +Z hemisphere so stadium, apartments & live LED scoreboard shine
-      const sweep = Math.sin(t * 0.24) * 0.72;
-      const radius = 15.2 + portraitBack * 1.1;
-      camTargetPos.set(
-        Math.sin(sweep) * radius,
-        5.05 + portraitLift + Math.sin(t * 0.42) * 0.45,
-        Math.cos(sweep) * radius + 1.2
-      );
-      camTargetLook.set(0, 2.2, -3.4);
+      // Keep sweep strictly inside the open +Z cage corridor (walls x=±9.2, front masts z=14.25)
+      const camX = THREE.MathUtils.clamp(Math.sin(t * 0.24) * 4.6, -4.6, 4.6);
+      const camY = 4.75 + portraitLift * 0.55 + Math.sin(t * 0.42) * 0.35;
+      const camZ = Math.min(13.85, 13.2 + portraitBack * 0.3);
+      camTargetPos.set(camX, camY, camZ);
+      camTargetLook.set(0, 2.35, -5.4);
       baseFov = 50 + portraitFovBoost;
     } else if (G.phase === 'toss') {
       camTargetPos.set(Math.sin(t * 0.36) * 3.4, 2.95 + portraitLift * 0.4, 7.6 + portraitBack * 0.55);
@@ -552,9 +794,33 @@ export function createCricket3D(container, opts = {}) {
       }
     }
 
+    // Dramatic 1.3s finisher camera zoom & FOV tighten centered on active performer
+    if (finisherCamTimer > 0 && G.phase !== 'title' && G.phase !== 'toss' && heroRig && rivalRig) {
+      const p = 1 - finisherCamTimer / finisherCamDur;
+      const env = p < 0.2 ? (p / 0.2) * (2 - p / 0.2) : Math.pow(Math.max(0, 1 - (p - 0.2) / 0.8), 1.8);
+      const performer = (isBat === (finisherCamSide === 'bat')) ? heroRig : rivalRig;
+      const px = performer.root.position.x;
+      const pz = performer.root.position.z;
+      const towardZ = (performer === heroRig) ? 4.35 : 4.45;
+      const fxPosX = px + (isBat ? -0.95 : 0.95);
+      const fxPosY = 2.08 + portraitLift * 0.45;
+      const fxPosZ = pz + towardZ + portraitBack * 0.45;
+      camTargetPos.x = THREE.MathUtils.lerp(camTargetPos.x, fxPosX, env * 0.72);
+      camTargetPos.y = THREE.MathUtils.lerp(camTargetPos.y, fxPosY, env * 0.72);
+      camTargetPos.z = THREE.MathUtils.lerp(camTargetPos.z, fxPosZ, env * 0.72);
+      camTargetLook.x = THREE.MathUtils.lerp(camTargetLook.x, px, env * 0.82);
+      camTargetLook.y = THREE.MathUtils.lerp(camTargetLook.y, 1.48, env * 0.82);
+      camTargetLook.z = THREE.MathUtils.lerp(camTargetLook.z, pz, env * 0.82);
+      baseFov -= env * (reducedFlash ? 3.0 : 8.5);
+      if (!reducedFlash) {
+        targetRoll += (finisherCamSide === 'bat' ? -0.042 : 0.042) * env;
+      }
+    }
+
     const snapNow = pendingCamSnap;
     pendingCamSnap = false;
-    const lerpAmt = snapNow ? 1 : (realDt > 0 ? 1 - Math.exp(-realDt * 5.6) : 0);
+    const camLambda = finisherCamTimer > 0 ? 8.2 : 5.6;
+    const lerpAmt = snapNow ? 1 : (realDt > 0 ? 1 - Math.exp(-realDt * camLambda) : 0);
     if (lerpAmt > 0) {
       camera.position.lerp(camTargetPos, lerpAmt);
       curLook.lerp(camTargetLook, lerpAmt);
@@ -568,7 +834,7 @@ export function createCricket3D(container, opts = {}) {
     }
 
     // Smooth FOV punch decay
-    const nextFov = THREE.MathUtils.clamp(baseFov + fovPunch, 34, 72);
+    const nextFov = THREE.MathUtils.clamp(baseFov + fovPunch, 30, 72);
     if (Math.abs(camera.fov - nextFov) > 0.03 && (snapNow || realDt > 0)) {
       camera.fov = snapNow ? nextFov : THREE.MathUtils.lerp(camera.fov, nextFov, 1 - Math.exp(-realDt * 9));
       camera.updateProjectionMatrix();
@@ -640,11 +906,12 @@ export function createCricket3D(container, opts = {}) {
     if (!isPausedFrame) frozenAnimTime = Number.isFinite(t) ? t : wallNow * 0.001;
     const time = frozenAnimTime;
 
-    // Decay impact effects smoothly (paused cleanly when realDt === 0)
+    // Decay impact & finisher camera effects smoothly (paused cleanly when realDt === 0)
     if (realDt > 0) {
       if (internalShake > 0) internalShake = Math.max(0, internalShake - realDt * 24);
       if (bloomPulse > 0) bloomPulse *= Math.exp(-realDt * 4.5);
       if (fovPunch > 0) fovPunch *= Math.exp(-realDt * 5.2);
+      if (finisherCamTimer > 0) finisherCamTimer = Math.max(0, finisherCamTimer - realDt);
     }
 
     // Hitstop timer freezes action simulation briefly while shake & bloom stay alive
@@ -701,7 +968,7 @@ export function createCricket3D(container, opts = {}) {
 
     const isBat = G.playerRole !== 'bowl';
     const dancing = Boolean(G.danceMode || G.phase === 'result');
-    const exciting = Boolean(dancing || G.phase === 'hit_flight' || G.phase === 'kalesh' || G.phase === 'catch_qte');
+    const exciting = Boolean(dancing || G.phase === 'hit_flight' || G.phase === 'kalesh' || G.phase === 'catch_qte' || G.finisherPose || finisherCamTimer > 0);
 
     // Position batter & bowler accurately in real meters along the pitch
     const batZ = nearStumpZ - 0.72;
@@ -725,9 +992,22 @@ export function createCricket3D(container, opts = {}) {
       heroRig.root.rotation.y = Math.PI;
     }
 
-    // Animate hero & rival poses via characters3d.js
+    // Animate hero & rival poses via characters3d.js (with finisher poses)
     const swingAnim = G.swingAnim || 0;
     const shotOpts = { swingAnim, shotDir: G.shotDir || 0, loft: Boolean(G.loft) };
+    const finisherPose = G.finisherPose === 'bat' || G.finisherPose === 'bowl' ? G.finisherPose : null;
+    const activeFinisherColor = Number.isFinite(G.finisherColor) ? G.finisherColor : finisherColorHex;
+    const finisherBatOpts = {
+      swingAnim,
+      shotDir: G.shotDir || 0,
+      loft: Boolean(G.loft),
+      finisherColor: activeFinisherColor
+    };
+    const finisherBowlOpts = { finisherColor: activeFinisherColor };
+    if (Number.isFinite(G.finisherProg)) {
+      finisherBatOpts.finisherProg = G.finisherProg;
+      finisherBowlOpts.finisherProg = G.finisherProg;
+    }
 
     if (G.phase === 'kalesh') {
       poseRig(heroRig, 'kalesh', time, simDt, {});
@@ -736,18 +1016,24 @@ export function createCricket3D(container, opts = {}) {
       poseRig(heroRig, 'dance', time, simDt, {});
       poseRig(rivalRig, G.phase === 'result' ? 'dance' : 'idle', time + 0.45, simDt, {});
     } else if (isBat) {
-      const batPose = swingAnim > 0 ? 'swing' : 'idle_bat';
-      poseRig(heroRig, batPose, time, simDt, shotOpts);
-      const bowlPose = G.phase === 'bowling_run' ? 'bowl_run' : (G.phase === 'ball_flight' ? 'bowl_release' : 'idle');
-      poseRig(rivalRig, bowlPose, time, simDt, {});
+      const batPose = finisherPose === 'bat' ? 'finisher_bat' : (swingAnim > 0 ? 'swing' : 'idle_bat');
+      poseRig(heroRig, batPose, time, simDt, finisherPose === 'bat' ? finisherBatOpts : shotOpts);
+      const bowlPose = finisherPose === 'bowl'
+        ? 'finisher_bowl'
+        : (G.phase === 'bowling_run' ? 'bowl_run' : (G.phase === 'ball_flight' ? 'bowl_release' : 'idle'));
+      poseRig(rivalRig, bowlPose, time, simDt, finisherPose === 'bowl' ? finisherBowlOpts : {});
     } else {
-      const bowlPose = G.phase === 'bowling_run' ? 'bowl_run' : (G.phase === 'ball_flight' ? 'bowl_release' : 'idle');
-      poseRig(heroRig, bowlPose, time, simDt, {});
-      const isCpuSwing = G.phase === 'hit_flight' || G.phase === 'catch_qte';
-      poseRig(rivalRig, isCpuSwing ? 'swing' : 'idle_bat', time, simDt, {
-        swingAnim: isCpuSwing ? Math.max(0.08, prevBatSwing) : 0,
-        shotDir: 0,
-        loft: G.hitOutcome === 6 || G.phase === 'catch_qte'
+      const bowlPose = finisherPose === 'bowl'
+        ? 'finisher_bowl'
+        : (G.phase === 'bowling_run' ? 'bowl_run' : (G.phase === 'ball_flight' ? 'bowl_release' : 'idle'));
+      poseRig(heroRig, bowlPose, time, simDt, finisherPose === 'bowl' ? finisherBowlOpts : {});
+      const cpuSwingActive = (G.cpuSwingAnim || 0) > 0;
+      const isCpuSwing = cpuSwingActive || G.phase === 'hit_flight' || G.phase === 'catch_qte';
+      const cpuBatPose = finisherPose === 'bat' ? 'finisher_bat' : (isCpuSwing ? 'swing' : 'idle_bat');
+      poseRig(rivalRig, cpuBatPose, time, simDt, finisherPose === 'bat' ? finisherBatOpts : {
+        swingAnim: cpuSwingActive ? G.cpuSwingAnim : (isCpuSwing ? Math.max(0.08, prevBatSwing) : 0),
+        shotDir: Number.isFinite(G.cpuShotDir) ? G.cpuShotDir : 0,
+        loft: Boolean(G.cpuLoft || G.hitOutcome === 6 || G.phase === 'catch_qte')
       });
     }
     prevBatSwing = (G.phase === 'hit_flight' || G.phase === 'catch_qte')
@@ -799,7 +1085,7 @@ export function createCricket3D(container, opts = {}) {
           pushTrailPoint(tmpBallPos);
         }
 
-        // Dynamic trail tint matching shot energy
+        // Dynamic trail tint matching shot energy (preserve world special VFX palettes!)
         if (G.phase === 'hit_flight') {
           if (G.hitOutcome === 6) activeTrailColor.copy(trailColorSix);
           else if (G.hitOutcome === 4) activeTrailColor.copy(trailColorFour);
@@ -815,7 +1101,7 @@ export function createCricket3D(container, opts = {}) {
             const idx = (trailHead + i) % trailCap;
             sp.visible = true;
             sp.position.copy(trailBuf[idx]);
-            if (sp.material && sp.material.color) {
+            if (activeBallVfx === 'normal' && sp.material && sp.material.color) {
               sp.material.color.copy(activeTrailColor);
             }
           } else {
@@ -893,9 +1179,50 @@ export function createCricket3D(container, opts = {}) {
   function dispose() {
     if (disposed) return;
     disposed = true;
+    abortAllGlbFetches();
+    castAbortCtrl = null;
     window.removeEventListener('resize', resize);
     dom.removeEventListener('webglcontextlost', onContextLost);
     dom.removeEventListener('webglcontextrestored', onContextRestored);
+
+    if (heroRig) {
+      scene.remove(heroRig.root);
+      disposeRig(heroRig);
+      heroRig = null;
+    }
+    if (rivalRig) {
+      scene.remove(rivalRig.root);
+      disposeRig(rivalRig);
+      rivalRig = null;
+    }
+    if (umpRig) {
+      scene.remove(umpRig.root);
+      disposeRig(umpRig);
+      umpRig = null;
+    }
+    for (let i = 0; i < fielders.length; i++) {
+      const f = fielders[i];
+      if (f && f.rig) {
+        scene.remove(f.rig.root);
+        disposeRig(f.rig);
+        f.rig = null;
+      }
+    }
+    fielders.length = 0;
+
+    for (let i = 0; i < fallbackLights.length; i++) {
+      const l = fallbackLights[i];
+      if (l.shadow && l.shadow.map) {
+        try { l.shadow.map.dispose(); } catch (_) {}
+        l.shadow.map = null;
+      }
+      scene.remove(l);
+      if (typeof l.dispose === 'function') {
+        try { l.dispose(); } catch (_) {}
+      }
+    }
+    fallbackLights.length = 0;
+
     disposeComposer();
     if (typeof world.dispose === 'function') {
       try { world.dispose(); } catch (_) {}
@@ -909,6 +1236,9 @@ export function createCricket3D(container, opts = {}) {
     burstConfetti,
     triggerFirework,
     triggerHitstop,
+    triggerFinisherFX,
+    setBallVfx,
+    setMap,
     spawnDustPuff,
     shatterStumps,
     resetStumps,

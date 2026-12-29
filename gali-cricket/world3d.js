@@ -1,4 +1,5 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+import { getMapConfig, buildMapThemeProps } from '/gali-cricket/maps3d.js';
 
 // ---------- Seeded RNG for Deterministic Craftsmanship ----------
 function makeRng(seed = 1337) {
@@ -9,7 +10,7 @@ function makeRng(seed = 1337) {
   };
 }
 
-// ---------- CanvasTexture Helper ----------
+// ---------- CanvasTexture Helper (shared untracked factory for maps3d.js) ----------
 function makeCanvasTex(w, h, drawFn, repeatX = 1, repeatY = 1, srgb = true, maxAniso = 4) {
   const cv = document.createElement('canvas');
   cv.width = w;
@@ -26,18 +27,32 @@ function makeCanvasTex(w, h, drawFn, repeatX = 1, repeatY = 1, srgb = true, maxA
   return tex;
 }
 
+// ---------- Color Helpers for Dynamic Pitch Painting ----------
+function hexToRgb(hex) {
+  const c = new THREE.Color(hex || '#991b1b');
+  return {
+    r: Math.round(c.r * 255),
+    g: Math.round(c.g * 255),
+    b: Math.round(c.b * 255)
+  };
+}
+
+function shadeHex(hex, factor) {
+  const { r, g, b } = hexToRgb(hex);
+  const clamp = (v) => Math.max(0, Math.min(255, Math.round(v * factor)));
+  return `rgb(${clamp(r)},${clamp(g)},${clamp(b)})`;
+}
+
 // ---------- Procedural PBR Surface Maps ----------
-function createTurfMaps() {
+function createTurfMaps(makeTex) {
   const rng = makeRng(4201);
-  const albedo = makeCanvasTex(512, 512, (ctx, w, h) => {
-    // Alternating lush mowed synthetic turf bands
+  const albedo = makeTex(512, 512, (ctx, w, h) => {
     const bands = 2;
     const bw = w / bands;
     for (let b = 0; b < bands; b++) {
       ctx.fillStyle = b % 2 === 0 ? '#0d6b34' : '#138141';
       ctx.fillRect(b * bw, 0, bw, h);
     }
-    // Subtle blade streaks
     for (let i = 0; i < 18000; i++) {
       const x = rng() * w;
       const y = rng() * h;
@@ -47,14 +62,13 @@ function createTurfMaps() {
       else ctx.fillStyle = 'rgba(220, 252, 231, 0.09)';
       ctx.fillRect(x, y, 1.5, 3 + rng() * 2);
     }
-    // Black rubber turf infill granules
     for (let i = 0; i < 2400; i++) {
       ctx.fillStyle = 'rgba(3, 12, 8, 0.28)';
       ctx.fillRect(rng() * w, rng() * h, 1.5, 1.5);
     }
   }, 4, 6, true, 8);
 
-  const bump = makeCanvasTex(256, 256, (ctx, w, h) => {
+  const bump = makeTex(256, 256, (ctx, w, h) => {
     ctx.fillStyle = '#808080';
     ctx.fillRect(0, 0, w, h);
     for (let i = 0; i < 11000; i++) {
@@ -64,10 +78,9 @@ function createTurfMaps() {
     }
   }, 6, 9, false, 4);
 
-  const roughness = makeCanvasTex(256, 256, (ctx, w, h) => {
+  const roughness = makeTex(256, 256, (ctx, w, h) => {
     ctx.fillStyle = '#d4d4d4';
     ctx.fillRect(0, 0, w, h);
-    // Subtle dew dampness variance across turf
     for (let i = 0; i < 26; i++) {
       const x = rng() * w;
       const y = rng() * h;
@@ -88,116 +101,126 @@ function createTurfMaps() {
   return { albedo, bump, roughness };
 }
 
-function createPitchMaps() {
+function drawPitchAlbedo(ctx, w, h, surfaceColor = '#991b1b') {
   const rng = makeRng(8812);
   // Pitch mat is 2.85m × 19.6m (z: -9.8..+9.8). Stumps sit at z = ±8.15.
-  // In canvas Y (0..1024): stump crease = 512 ± (8.15 / 9.8) * 512 => 86px and 938px.
   const farStumpY = 512 - Math.round((8.15 / 9.8) * 512);  // 86
   const nearStumpY = 512 + Math.round((8.15 / 9.8) * 512); // 938
   const creaseOffset = Math.round((1.22 / 19.6) * 1024);   // 64px in front of stumps
 
-  const albedo = makeCanvasTex(512, 1024, (ctx, w, h) => {
-    const g = ctx.createLinearGradient(0, 0, w, 0);
-    g.addColorStop(0, '#7f1d1d');
-    g.addColorStop(0.08, '#991b1b');
-    g.addColorStop(0.5, '#c42b2b');
-    g.addColorStop(0.92, '#991b1b');
-    g.addColorStop(1, '#7f1d1d');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, w, h);
+  const edgeCol = shadeHex(surfaceColor, 0.78);
+  const midCol = shadeHex(surfaceColor, 1.18);
+  const g = ctx.createLinearGradient(0, 0, w, 0);
+  g.addColorStop(0, edgeCol);
+  g.addColorStop(0.08, surfaceColor);
+  g.addColorStop(0.5, midCol);
+  g.addColorStop(0.92, surfaceColor);
+  g.addColorStop(1, edgeCol);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, w, h);
 
-    // Woven ribbed synthetic mat grain
-    for (let y = 0; y < h; y += 3) {
-      ctx.fillStyle = y % 6 === 0 ? 'rgba(0,0,0,0.10)' : 'rgba(255,255,255,0.035)';
-      ctx.fillRect(0, y, w, 1.5);
+  // Woven ribbed synthetic mat grain
+  for (let y = 0; y < h; y += 3) {
+    ctx.fillStyle = y % 6 === 0 ? 'rgba(0,0,0,0.10)' : 'rgba(255,255,255,0.04)';
+    ctx.fillRect(0, y, w, 1.5);
+  }
+  for (let x = 0; x < w; x += 6) {
+    ctx.fillStyle = 'rgba(0,0,0,0.04)';
+    ctx.fillRect(x, 0, 1, h);
+  }
+
+  // Stitched outer gold border trim
+  ctx.strokeStyle = 'rgba(250, 204, 21, 0.58)';
+  ctx.lineWidth = 4;
+  ctx.setLineDash([12, 8]);
+  ctx.strokeRect(10, 10, w - 20, h - 20);
+  ctx.setLineDash([]);
+
+  // Scuff / chalk / footmark wear zones near creases & good length
+  const wearZones = [
+    [w * 0.5, farStumpY + creaseOffset + 25, 110, 95, 0.085],
+    [w * 0.5, nearStumpY - creaseOffset - 20, 120, 90, 0.095],
+    [w * 0.5, 290, 88, 120, 0.05],
+    [w * 0.5, h - 290, 88, 120, 0.05]
+  ];
+  wearZones.forEach(([cx, cy, rx, ry, alpha]) => {
+    for (let i = 0; i < 95; i++) {
+      const px = cx + (rng() - 0.5) * rx * 1.4;
+      const py = cy + (rng() - 0.5) * ry * 1.4;
+      ctx.fillStyle = rng() < 0.72
+        ? `rgba(255, 240, 220, ${alpha * (0.4 + rng() * 0.6)})`
+        : `rgba(18, 10, 10, ${alpha * 0.9})`;
+      ctx.beginPath();
+      ctx.ellipse(px, py, 3 + rng() * 14, 2 + rng() * 9, rng() * Math.PI, 0, Math.PI * 2);
+      ctx.fill();
     }
-    for (let x = 0; x < w; x += 6) {
-      ctx.fillStyle = 'rgba(0,0,0,0.04)';
-      ctx.fillRect(x, 0, 1, h);
-    }
+  });
 
-    // Stitched outer gold border trim
-    ctx.strokeStyle = 'rgba(250, 204, 21, 0.55)';
-    ctx.lineWidth = 4;
-    ctx.setLineDash([12, 8]);
-    ctx.strokeRect(10, 10, w - 20, h - 20);
-    ctx.setLineDash([]);
+  // Crisp outer chalk boundary frame
+  ctx.strokeStyle = 'rgba(248, 250, 252, 0.92)';
+  ctx.lineWidth = 8;
+  ctx.strokeRect(22, 16, w - 44, h - 32);
 
-    // Scuff / chalk / footmark wear zones near creases & good length
-    const wearZones = [
-      [w * 0.5, farStumpY + creaseOffset + 25, 110, 95, 0.085],
-      [w * 0.5, nearStumpY - creaseOffset - 20, 120, 90, 0.095],
-      [w * 0.5, 290, 88, 120, 0.05],
-      [w * 0.5, h - 290, 88, 120, 0.05]
-    ];
-    wearZones.forEach(([cx, cy, rx, ry, alpha]) => {
-      for (let i = 0; i < 95; i++) {
-        const px = cx + (rng() - 0.5) * rx * 1.4;
-        const py = cy + (rng() - 0.5) * ry * 1.4;
-        ctx.fillStyle = rng() < 0.72
-          ? `rgba(255, 236, 209, ${alpha * (0.4 + rng() * 0.6)})`
-          : `rgba(38, 10, 10, ${alpha * 0.9})`;
-        ctx.beginPath();
-        ctx.ellipse(px, py, 3 + rng() * 14, 2 + rng() * 9, rng() * Math.PI, 0, Math.PI * 2);
-        ctx.fill();
-      }
+  // Authentic bowling, popping & return creases at both ends
+  const drawEnd = (stumpY, dir) => {
+    const popY = stumpY + dir * creaseOffset;
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+    ctx.fillRect(w * 0.14, stumpY - 4, w * 0.72, 8);
+    ctx.fillRect(16, popY - 6, w - 32, 12);
+    ctx.fillRect(w * 0.14, Math.min(stumpY, popY) - 18, 9, Math.abs(popY - stumpY) + 52);
+    ctx.fillRect(w * 0.86 - 9, Math.min(stumpY, popY) - 18, 9, Math.abs(popY - stumpY) + 52);
+    [-0.18, 0, 0.18].forEach((ox) => {
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+      ctx.beginPath();
+      ctx.arc(w / 2 + (ox / 2.85) * w, stumpY, 5, 0, Math.PI * 2);
+      ctx.fill();
     });
+  };
+  drawEnd(farStumpY, 1);
+  drawEnd(nearStumpY, -1);
 
-    // Crisp outer chalk boundary frame
-    ctx.strokeStyle = 'rgba(248, 250, 252, 0.92)';
-    ctx.lineWidth = 8;
-    ctx.strokeRect(22, 16, w - 44, h - 32);
+  // Center "NIGHT TURF" stadium emblem
+  ctx.save();
+  ctx.translate(w / 2, h / 2);
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.26)';
+  ctx.beginPath();
+  ctx.arc(0, 0, 74, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(250, 204, 21, 0.65)';
+  ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.arc(0, 0, 68, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.36)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(0, 0, 56, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.fillStyle = 'rgba(250, 204, 21, 0.82)';
+  ctx.font = '900 22px system-ui, -apple-system, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('NIGHT', 0, -4);
+  ctx.fillStyle = 'rgba(248, 250, 252, 0.80)';
+  ctx.font = '800 20px system-ui, -apple-system, sans-serif';
+  ctx.fillText('TURF', 0, 20);
+  ctx.restore();
+}
 
-    // Authentic bowling, popping & return creases at both ends
-    const drawEnd = (stumpY, dir) => {
-      const popY = stumpY + dir * creaseOffset;
-      // Bowling crease (aligned right under the stumps!)
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
-      ctx.fillRect(w * 0.14, stumpY - 4, w * 0.72, 8);
-      // Popping crease
-      ctx.fillRect(16, popY - 6, w - 32, 12);
-      // Return creases
-      ctx.fillRect(w * 0.14, Math.min(stumpY, popY) - 18, 9, Math.abs(popY - stumpY) + 52);
-      ctx.fillRect(w * 0.86 - 9, Math.min(stumpY, popY) - 18, 9, Math.abs(popY - stumpY) + 52);
-      // Subtle stump slot dots
-      [-0.18, 0, 0.18].forEach((ox) => {
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
-        ctx.beginPath();
-        ctx.arc(w / 2 + (ox / 2.85) * w, stumpY, 5, 0, Math.PI * 2);
-        ctx.fill();
-      });
-    };
-    drawEnd(farStumpY, 1);
-    drawEnd(nearStumpY, -1);
+function createPitchMaps(makeTex, trackTex, initialColor = '#991b1b') {
+  const rng = makeRng(8815);
+  const pitchCanvas = document.createElement('canvas');
+  pitchCanvas.width = 512;
+  pitchCanvas.height = 1024;
+  const pitchCtx = pitchCanvas.getContext('2d');
+  drawPitchAlbedo(pitchCtx, 512, 1024, initialColor);
+  const albedo = trackTex(new THREE.CanvasTexture(pitchCanvas));
+  albedo.colorSpace = THREE.SRGBColorSpace;
+  albedo.wrapS = THREE.ClampToEdgeWrapping;
+  albedo.wrapT = THREE.ClampToEdgeWrapping;
+  albedo.anisotropy = 8;
+  albedo.needsUpdate = true;
 
-    // Center "NIGHT TURF" stadium emblem
-    ctx.save();
-    ctx.translate(w / 2, h / 2);
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.24)';
-    ctx.beginPath();
-    ctx.arc(0, 0, 74, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(250, 204, 21, 0.62)';
-    ctx.lineWidth = 6;
-    ctx.beginPath();
-    ctx.arc(0, 0, 68, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.34)';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.arc(0, 0, 56, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.fillStyle = 'rgba(250, 204, 21, 0.78)';
-    ctx.font = '900 22px system-ui, -apple-system, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('NIGHT', 0, -4);
-    ctx.fillStyle = 'rgba(248, 250, 252, 0.75)';
-    ctx.font = '800 20px system-ui, -apple-system, sans-serif';
-    ctx.fillText('TURF', 0, 20);
-    ctx.restore();
-  }, 1, 1, true, 8);
-
-  const bump = makeCanvasTex(256, 512, (ctx, w, h) => {
+  const bump = makeTex(256, 512, (ctx, w, h) => {
     ctx.fillStyle = '#7e7e7e';
     ctx.fillRect(0, 0, w, h);
     for (let y = 0; y < h; y += 3) {
@@ -211,10 +234,9 @@ function createPitchMaps() {
     }
   }, 1, 1, false, 4);
 
-  const roughness = makeCanvasTex(256, 512, (ctx, w, h) => {
+  const roughness = makeTex(256, 512, (ctx, w, h) => {
     ctx.fillStyle = '#b4b4b4';
     ctx.fillRect(0, 0, w, h);
-    // Scuffed dust patches slightly rougher
     [72, h - 72].forEach((cy) => {
       for (let i = 0; i < 45; i++) {
         ctx.fillStyle = 'rgba(235,235,235,0.22)';
@@ -225,15 +247,22 @@ function createPitchMaps() {
     });
   }, 1, 1, false, 4);
 
-  return { albedo, bump, roughness };
+  return {
+    albedo,
+    bump,
+    roughness,
+    repaint(colorHex) {
+      drawPitchAlbedo(pitchCtx, 512, 1024, colorHex);
+      albedo.needsUpdate = true;
+    }
+  };
 }
 
-function createRooftopConcreteMaps() {
+function createRooftopConcreteMaps(makeTex) {
   const rng = makeRng(2193);
-  const albedo = makeCanvasTex(512, 512, (ctx, w, h) => {
-    ctx.fillStyle = '#171f2e';
+  const albedo = makeTex(512, 512, (ctx, w, h) => {
+    ctx.fillStyle = '#1d2636';
     ctx.fillRect(0, 0, w, h);
-    // Expansion slab joints
     ctx.strokeStyle = 'rgba(5, 8, 16, 0.72)';
     ctx.lineWidth = 4;
     for (let x = 0; x <= w; x += 128) {
@@ -242,7 +271,6 @@ function createRooftopConcreteMaps() {
     for (let y = 0; y <= h; y += 128) {
       ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
     }
-    // Weathered aggregate speckles & damp blotches
     for (let i = 0; i < 40; i++) {
       const px = rng() * w;
       const py = rng() * h;
@@ -254,14 +282,13 @@ function createRooftopConcreteMaps() {
       ctx.fillRect(px - r, py - r, r * 2, r * 2);
     }
     for (let i = 0; i < 5500; i++) {
-      const v = rng() < 0.5 ? 12 : 48;
+      const v = rng() < 0.5 ? 12 : 54;
       ctx.fillStyle = `rgba(${v},${v + 6},${v + 18},0.28)`;
       ctx.fillRect(rng() * w, rng() * h, 2, 2);
     }
   }, 10, 10, true, 8);
 
-  // Specular puddle roughness map: dark = glossy wet puddle, bright = dry rough concrete
-  const roughness = makeCanvasTex(512, 512, (ctx, w, h) => {
+  const roughness = makeTex(512, 512, (ctx, w, h) => {
     ctx.fillStyle = '#e0e0e0';
     ctx.fillRect(0, 0, w, h);
     for (let i = 0; i < 18; i++) {
@@ -273,8 +300,8 @@ function createRooftopConcreteMaps() {
       ctx.translate(px, py);
       ctx.rotate(rng() * Math.PI);
       const g = ctx.createRadialGradient(0, 0, rx * 0.12, 0, 0, rx);
-      g.addColorStop(0, 'rgba(22, 22, 22, 0.92)');
-      g.addColorStop(0.65, 'rgba(42, 42, 42, 0.72)');
+      g.addColorStop(0, 'rgba(20, 20, 20, 0.94)');
+      g.addColorStop(0.65, 'rgba(40, 40, 40, 0.74)');
       g.addColorStop(1, 'rgba(224, 224, 224, 0)');
       ctx.scale(1, ry / rx);
       ctx.fillStyle = g;
@@ -288,19 +315,17 @@ function createRooftopConcreteMaps() {
   return { albedo, roughness };
 }
 
-function createNetTexture() {
-  return makeCanvasTex(256, 256, (ctx, w, h) => {
+function createNetTexture(makeTex) {
+  return makeTex(256, 256, (ctx, w, h) => {
     ctx.clearRect(0, 0, w, h);
     ctx.lineCap = 'round';
     const step = 32;
-    // Soft outer sheath sheen
     ctx.strokeStyle = 'rgba(110, 231, 183, 0.28)';
     ctx.lineWidth = 4.5;
     for (let i = -h; i < w + h; i += step) {
       ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + h, h); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(i, h); ctx.lineTo(i + h, 0); ctx.stroke();
     }
-    // Crisp inner nylon strand
     ctx.strokeStyle = 'rgba(167, 243, 208, 0.62)';
     ctx.lineWidth = 1.6;
     for (let i = -h; i < w + h; i += step) {
@@ -310,15 +335,14 @@ function createNetTexture() {
   }, 14, 5, true, 8);
 }
 
-function createHoardingTexture(title, sub, bg1, bg2, accent, tag = 'SPONSOR') {
-  return makeCanvasTex(1024, 256, (ctx, w, h) => {
+function createHoardingTexture(makeTex, title, sub, bg1, bg2, accent, tag = 'SPONSOR') {
+  return makeTex(1024, 256, (ctx, w, h) => {
     const g = ctx.createLinearGradient(0, 0, w, h);
     g.addColorStop(0, bg1);
     g.addColorStop(1, bg2);
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, w, h);
 
-    // Subtle diagonal print sheen stripes
     ctx.fillStyle = 'rgba(255,255,255,0.06)';
     for (let x = -120; x < w + 240; x += 86) {
       ctx.beginPath();
@@ -330,7 +354,6 @@ function createHoardingTexture(title, sub, bg1, bg2, accent, tag = 'SPONSOR') {
       ctx.fill();
     }
 
-    // Inner backlit frame border
     ctx.strokeStyle = accent;
     ctx.lineWidth = 12;
     ctx.strokeRect(10, 10, w - 20, h - 20);
@@ -338,7 +361,6 @@ function createHoardingTexture(title, sub, bg1, bg2, accent, tag = 'SPONSOR') {
     ctx.lineWidth = 2;
     ctx.strokeRect(24, 24, w - 48, h - 48);
 
-    // Tiny corner badge
     ctx.fillStyle = accent;
     ctx.beginPath();
     ctx.roundRect(38, 34, 150, 32, 8);
@@ -348,7 +370,6 @@ function createHoardingTexture(title, sub, bg1, bg2, accent, tag = 'SPONSOR') {
     ctx.textAlign = 'center';
     ctx.fillText(tag, 113, 56);
 
-    // Bold title
     ctx.fillStyle = '#ffffff';
     ctx.font = '900 88px system-ui, -apple-system, sans-serif';
     ctx.textAlign = 'center';
@@ -357,128 +378,15 @@ function createHoardingTexture(title, sub, bg1, bg2, accent, tag = 'SPONSOR') {
     ctx.fillText(title, w / 2, 146, w - 90);
     ctx.shadowBlur = 0;
 
-    // Subtitle
     ctx.fillStyle = accent;
     ctx.font = '800 40px system-ui, -apple-system, sans-serif';
     ctx.fillText(sub, w / 2, 212, w - 90);
   }, 1, 1, true, 8);
 }
 
-function createBuildingTextures(baseColor, seed) {
-  const rng = makeRng(seed * 997 + 31);
-  const w = 512, h = 512;
-  const cols = 4;
-  const floors = 8;
-  const cellW = w / cols;
-  const cellH = h / floors;
-
-  const albedoCv = document.createElement('canvas');
-  albedoCv.width = w; albedoCv.height = h;
-  const actx = albedoCv.getContext('2d');
-
-  const emitCv = document.createElement('canvas');
-  emitCv.width = w; emitCv.height = h;
-  const ectx = emitCv.getContext('2d');
-
-  actx.fillStyle = baseColor;
-  actx.fillRect(0, 0, w, h);
-  ectx.fillStyle = '#000000';
-  ectx.fillRect(0, 0, w, h);
-
-  // Monsoon vertical plaster stains
-  for (let i = 0; i < 28; i++) {
-    const sx = rng() * w;
-    actx.fillStyle = rng() < 0.5 ? 'rgba(0,0,0,0.09)' : 'rgba(255,255,255,0.03)';
-    actx.fillRect(sx, rng() * 140, 6 + rng() * 18, 120 + rng() * 340);
-  }
-
-  for (let r = 0; r < floors; r++) {
-    const fy = r * cellH;
-    // Floor slab ledge & shadow strip
-    actx.fillStyle = 'rgba(0,0,0,0.34)';
-    actx.fillRect(0, fy + cellH - 10, w, 10);
-    actx.fillStyle = 'rgba(255,255,255,0.06)';
-    actx.fillRect(0, fy, w, 3);
-
-    for (let c = 0; c < cols; c++) {
-      const fx = c * cellW;
-      const wx = fx + 22;
-      const wy = fy + 14;
-      const ww = cellW - 44;
-      const wh = cellH - 30;
-      const roll = rng();
-
-      // Recessed sill frame
-      actx.fillStyle = '#060a14';
-      actx.fillRect(wx - 4, wy - 4, ww + 8, wh + 8);
-
-      if (roll < 0.36) {
-        // Lit Indian flat interior variations: warm tube, tungsten, TV blue, festive curtain
-        let winColor = '#fde68a';
-        let tintBottom = '#b45309';
-        if (roll < 0.14) { winColor = '#fef08a'; tintBottom = '#d97706'; }
-        else if (roll < 0.24) { winColor = '#fed7aa'; tintBottom = '#9a3412'; }
-        else if (roll < 0.31) { winColor = '#bae6fd'; tintBottom = '#0284c7'; }
-        else { winColor = '#e9d5ff'; tintBottom = '#7e22ce'; }
-
-        const g = actx.createLinearGradient(wx, wy, wx, wy + wh);
-        g.addColorStop(0, winColor);
-        g.addColorStop(1, tintBottom);
-        actx.fillStyle = g;
-        actx.fillRect(wx, wy, ww, wh);
-        ectx.fillStyle = g;
-        ectx.fillRect(wx, wy, ww, wh);
-
-        // Occasional curtain silhouette
-        if (rng() < 0.55) {
-          actx.fillStyle = 'rgba(15, 23, 42, 0.38)';
-          ectx.fillStyle = 'rgba(0, 0, 0, 0.52)';
-          const cw = ww * (0.2 + rng() * 0.22);
-          actx.fillRect(wx, wy, cw, wh);
-          ectx.fillRect(wx, wy, cw, wh);
-        }
-      } else {
-        actx.fillStyle = '#0a1020';
-        actx.fillRect(wx, wy, ww, wh);
-      }
-
-      // Security window grille bars (very Indian apartment!)
-      actx.strokeStyle = 'rgba(10, 12, 18, 0.72)';
-      actx.lineWidth = 2.5;
-      actx.strokeRect(wx, wy, ww, wh);
-      actx.beginPath();
-      actx.moveTo(wx + ww * 0.5, wy);
-      actx.lineTo(wx + ww * 0.5, wy + wh);
-      actx.moveTo(wx, wy + wh * 0.55);
-      actx.lineTo(wx + ww, wy + wh * 0.55);
-      actx.stroke();
-
-      ectx.strokeStyle = '#000000';
-      ectx.lineWidth = 3;
-      ectx.beginPath();
-      ectx.moveTo(wx + ww * 0.5, wy);
-      ectx.lineTo(wx + ww * 0.5, wy + wh);
-      ectx.stroke();
-    }
-  }
-
-  const albedo = new THREE.CanvasTexture(albedoCv);
-  albedo.colorSpace = THREE.SRGBColorSpace;
-  albedo.wrapS = albedo.wrapT = THREE.RepeatWrapping;
-  albedo.anisotropy = 4;
-
-  const emissive = new THREE.CanvasTexture(emitCv);
-  emissive.colorSpace = THREE.SRGBColorSpace;
-  emissive.wrapS = emissive.wrapT = THREE.RepeatWrapping;
-  emissive.anisotropy = 2;
-
-  return { albedo, emissive };
-}
-
-function createBallMaps() {
+function createBallMaps(makeTex) {
   const rng = makeRng(771);
-  const albedo = makeCanvasTex(512, 256, (ctx, w, h) => {
-    // Vibrant fluorescent night-turf taped tennis ball
+  const albedo = makeTex(512, 256, (ctx, w, h) => {
     const g = ctx.createLinearGradient(0, 0, 0, h);
     g.addColorStop(0, '#bef264');
     g.addColorStop(0.5, '#d9f900');
@@ -486,12 +394,10 @@ function createBallMaps() {
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, w, h);
 
-    // Subtle felt nap texture
     for (let i = 0; i < 4500; i++) {
       ctx.fillStyle = rng() < 0.5 ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.10)';
       ctx.fillRect(rng() * w, rng() * h, 2, 2);
     }
-    // Red-ish/white crisp tennis-ball taped seam curves
     const drawSeam = (cx) => {
       ctx.strokeStyle = 'rgba(255,255,255,0.95)';
       ctx.lineWidth = 10;
@@ -513,14 +419,13 @@ function createBallMaps() {
     drawSeam(w * 0.25);
     ctx.restore();
 
-    // Classic half-taped electrical tape band (authentic Gali Cricket taped tennis ball!)
     ctx.fillStyle = 'rgba(15, 23, 42, 0.22)';
     ctx.fillRect(0, h * 0.46, w, 3);
     ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
     ctx.fillRect(0, h * 0.48, w, 10);
   }, 1, 1, true, 4);
 
-  const bump = makeCanvasTex(256, 128, (ctx, w, h) => {
+  const bump = makeTex(256, 128, (ctx, w, h) => {
     ctx.fillStyle = '#808080';
     ctx.fillRect(0, 0, w, h);
     for (let i = 0; i < 3500; i++) {
@@ -533,8 +438,8 @@ function createBallMaps() {
   return { albedo, bump };
 }
 
-function createSoftGlowSpriteTex(inner = 'rgba(255,255,255,1)', mid = 'rgba(255,255,255,0.45)') {
-  return makeCanvasTex(128, 128, (ctx, w, h) => {
+function createSoftGlowSpriteTex(makeTex, inner = 'rgba(255,255,255,1)', mid = 'rgba(255,255,255,0.45)') {
+  return makeTex(128, 128, (ctx, w, h) => {
     const g = ctx.createRadialGradient(w / 2, h / 2, 2, w / 2, h / 2, w / 2);
     g.addColorStop(0, inner);
     g.addColorStop(0.28, mid);
@@ -544,18 +449,16 @@ function createSoftGlowSpriteTex(inner = 'rgba(255,255,255,1)', mid = 'rgba(255,
   }, 1, 1, true, 1);
 }
 
-function createTossFaceTexture(isWet) {
+function createTossFaceTexture(makeTex, isWet) {
   const rng = makeRng(isWet ? 901 : 402);
-  return makeCanvasTex(256, 768, (ctx, w, h) => {
+  return makeTex(256, 768, (ctx, w, h) => {
     if (isWet) {
-      // GEELA: wet glossy dark indigo-blue saturated willow
       const g = ctx.createLinearGradient(0, 0, w, h);
       g.addColorStop(0, '#0f2544');
       g.addColorStop(0.5, '#1d4ed8');
       g.addColorStop(1, '#0b1e38');
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, w, h);
-      // Wet sheen streaks & droplets
       for (let i = 0; i < 55; i++) {
         ctx.fillStyle = rng() < 0.5 ? 'rgba(186,230,253,0.22)' : 'rgba(56,189,248,0.34)';
         ctx.beginPath();
@@ -576,7 +479,6 @@ function createTossFaceTexture(isWet) {
       ctx.fillText('WET SIDE', 0, 32);
       ctx.restore();
     } else {
-      // SOOKHA: dry warm Kashmir willow wood grain
       const g = ctx.createLinearGradient(0, 0, w, 0);
       g.addColorStop(0, '#d7a86e');
       g.addColorStop(0.5, '#f0d098');
@@ -610,13 +512,14 @@ function createTossFaceTexture(isWet) {
 
 // ---------- Procedural Night Environment Map (PMREM) ----------
 function createNightEnvironment(renderer) {
+  let pmrem = null;
+  let envScene = null;
   try {
-    const pmrem = new THREE.PMREMGenerator(renderer);
+    pmrem = new THREE.PMREMGenerator(renderer);
     pmrem.compileEquirectangularShader();
-    const envScene = new THREE.Scene();
+    envScene = new THREE.Scene();
     envScene.background = new THREE.Color(0x0b122c);
 
-    // Subtle dark turf floor bounce
     const floor = new THREE.Mesh(
       new THREE.PlaneGeometry(40, 40),
       new THREE.MeshBasicMaterial({ color: 0x0b4a26 })
@@ -625,15 +528,12 @@ function createNightEnvironment(renderer) {
     floor.position.y = -4;
     envScene.add(floor);
 
-    // Warm horizon skyline bounce band
     const band = new THREE.Mesh(
       new THREE.CylinderGeometry(18, 18, 4.5, 24, 1, true),
       new THREE.MeshBasicMaterial({ color: 0x2b1d42, side: THREE.BackSide })
     );
-    band.position.y = 0;
     envScene.add(band);
 
-    // 4 crisp warm LED floodlight panels for glossy reflections on helmets/shades/puddles
     const panelGeo = new THREE.PlaneGeometry(5, 2.6);
     const panelMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(3.2, 2.8, 2.1), side: THREE.DoubleSide });
     [[-10, 8, -10], [10, 8, -10], [-10, 8, 10], [10, 8, 10]].forEach(([x, y, z]) => {
@@ -643,7 +543,6 @@ function createNightEnvironment(renderer) {
       envScene.add(p);
     });
 
-    // Subtle purple/cyan neon rim strips
     const rimA = new THREE.Mesh(
       new THREE.PlaneGeometry(8, 2),
       new THREE.MeshBasicMaterial({ color: new THREE.Color(0.9, 0.35, 1.8), side: THREE.DoubleSide })
@@ -661,15 +560,26 @@ function createNightEnvironment(renderer) {
     envScene.add(rimB);
 
     const rt = pmrem.fromScene(envScene, 0.04);
-    pmrem.dispose();
-    // Clean temporary env scene meshes
-    envScene.traverse((obj) => {
-      if (obj.geometry) obj.geometry.dispose();
-      if (obj.material) obj.material.dispose();
-    });
-    return rt.texture;
+    return { envRT: rt, envTex: rt.texture };
   } catch {
-    return null;
+    return { envRT: null, envTex: null };
+  } finally {
+    if (pmrem) {
+      try { pmrem.dispose(); } catch (_) {}
+    }
+    if (envScene) {
+      const gSet = new Set();
+      const mSet = new Set();
+      envScene.traverse((obj) => {
+        if (obj.geometry) gSet.add(obj.geometry);
+        if (obj.material) {
+          if (Array.isArray(obj.material)) obj.material.forEach((m) => mSet.add(m));
+          else mSet.add(obj.material);
+        }
+      });
+      gSet.forEach((g) => g.dispose());
+      mSet.forEach((m) => m.dispose());
+    }
   }
 }
 
@@ -684,7 +594,7 @@ const SKY_MOODS = {
     moonCol: 0xfff8dc,
     moonHalo: 0x818cf8,
     fog: 0x091128,
-    fogDensity: 0.0115,
+    fogDensity: 0.0112,
     hemiSky: 0x88a8ff,
     hemiGround: 0x0e4427,
     hemiInt: 0.72,
@@ -705,7 +615,7 @@ const SKY_MOODS = {
     moonCol: 0xffe8b5,
     moonHalo: 0xf59e0b,
     fog: 0x16112b,
-    fogDensity: 0.012,
+    fogDensity: 0.0118,
     hemiSky: 0xfdba74,
     hemiGround: 0x143e25,
     hemiInt: 0.76,
@@ -726,7 +636,7 @@ const SKY_MOODS = {
     moonCol: 0xfef08a,
     moonHalo: 0xc084fc,
     fog: 0x1b0933,
-    fogDensity: 0.0115,
+    fogDensity: 0.0112,
     hemiSky: 0xc4b5fd,
     hemiGround: 0x143f26,
     hemiInt: 0.78,
@@ -740,8 +650,68 @@ const SKY_MOODS = {
   }
 };
 
+// ---------- Ball VFX Presets ----------
+const BALL_VFX_PRESETS = {
+  normal: {
+    ballColor: 0xffffff,
+    emissive: 0xa3e635,
+    emissiveIntensity: 0.34,
+    auraVisible: false,
+    auraColor: 0xfacc15,
+    auraOpacity: 0,
+    trailInner: 0xfef08a,
+    trailOuter: 0xfacc15,
+    trailOpacity: 0.62,
+    trailScale: 1.0,
+    sparkA: [1.0, 0.94, 0.54],
+    sparkB: [0.98, 0.8, 0.08]
+  },
+  fire: {
+    ballColor: 0xffedd5,
+    emissive: 0xff4500,
+    emissiveIntensity: 1.38,
+    auraVisible: true,
+    auraColor: 0xff5500,
+    auraOpacity: 0.42,
+    trailInner: 0xfff3b0,
+    trailOuter: 0xf97316,
+    trailOpacity: 0.82,
+    trailScale: 1.35,
+    sparkA: [1.9, 0.95, 0.16],
+    sparkB: [1.65, 0.24, 0.04]
+  },
+  ice: {
+    ballColor: 0xe0f2fe,
+    emissive: 0x06b6d4,
+    emissiveIntensity: 1.34,
+    auraVisible: true,
+    auraColor: 0x38bdf8,
+    auraOpacity: 0.40,
+    trailInner: 0xe0f2fe,
+    trailOuter: 0x0284c7,
+    trailOpacity: 0.80,
+    trailScale: 1.32,
+    sparkA: [1.35, 1.85, 2.1],
+    sparkB: [0.18, 1.15, 1.95]
+  },
+  gold: {
+    ballColor: 0xfef9c3,
+    emissive: 0xfacc15,
+    emissiveIntensity: 1.44,
+    auraVisible: true,
+    auraColor: 0xfbbf24,
+    auraOpacity: 0.44,
+    trailInner: 0xffffff,
+    trailOuter: 0xf59e0b,
+    trailOpacity: 0.84,
+    trailScale: 1.4,
+    sparkA: [2.05, 1.82, 0.52],
+    sparkB: [1.75, 1.12, 0.08]
+  }
+};
+
 // ---------- Procedural GLSL Sky Dome ----------
-function createSkyDome(initialMood) {
+function createSkyDome(initialMood, trackGeo, trackMat) {
   const m = SKY_MOODS[initialMood] || SKY_MOODS.night;
   const uniforms = {
     uTime: { value: 0 },
@@ -755,7 +725,7 @@ function createSkyDome(initialMood) {
     uMoonDir: { value: new THREE.Vector3(-0.34, 0.36, -0.87).normalize() }
   };
 
-  const mat = new THREE.ShaderMaterial({
+  const mat = trackMat(new THREE.ShaderMaterial({
     uniforms,
     side: THREE.BackSide,
     depthWrite: false,
@@ -812,20 +782,16 @@ function createSkyDome(initialMood) {
         vec3 d = normalize(vDir);
         float elev = clamp(d.y, 0.0, 1.0);
 
-        // Smooth vertical night sky gradient
         vec3 col = mix(uHorizon, uMid, smoothstep(0.0, 0.34, elev));
         col = mix(col, uZenith, smoothstep(0.24, 0.90, elev));
 
-        // Warm sodium city light-pollution glow at horizon band
         float cityGlow = pow(max(1.0 - elev, 0.0001), 6.2);
         col += uHaze * cityGlow * 0.24;
 
-        // Subtle horizon magenta-amber skyline undulation
         float azim = atan(d.x, d.z);
         float cityWave = 0.72 + 0.28 * sin(azim * 5.0 + 1.1) * cos(azim * 3.0);
         col += uHaze * pow(max(1.0 - abs(d.y + 0.02), 0.0001), 16.0) * 0.14 * cityWave;
 
-        // Crisp procedural twinkling starfield (suppressed low on horizon)
         if (d.y > 0.04) {
           vec2 starGrid = d.xz / (d.y + 0.38) * 145.0;
           vec2 cell = floor(starGrid);
@@ -841,7 +807,6 @@ function createSkyDome(initialMood) {
           }
         }
 
-        // Drifting volumetric-look night clouds
         if (d.y > 0.02) {
           vec2 cloudUv = d.xz / (d.y + 0.22) * 1.65;
           cloudUv += vec2(uTime * 0.014, uTime * 0.006);
@@ -849,14 +814,12 @@ function createSkyDome(initialMood) {
           float c2 = fbm(cloudUv * 1.9 - vec2(uTime * 0.010, 0.0));
           float density = smoothstep(0.46, 0.78, c1 * 0.7 + c2 * 0.35);
           float cloudFade = smoothstep(0.02, 0.20, d.y) * (1.0 - smoothstep(0.65, 0.98, d.y) * 0.35);
-          // Warm underlighting from Indian city glow + moon rim
           float moonLit = pow(max(dot(d, uMoonDir), 0.0001), 4.0);
           vec3 cloudShade = mix(uCloudCol, uHaze * 0.55 + uCloudCol, cityGlow * 0.65);
           cloudShade += uMoonHalo * moonLit * 0.22;
           col = mix(col, cloudShade, density * cloudFade * 0.52);
         }
 
-        // Crescent moon with atmospheric halo glow
         float md = dot(d, uMoonDir);
         float halo = pow(max(md, 0.0001), 22.0) * 0.28 + pow(max(md, 0.0001), 240.0) * 0.45;
         col += uMoonHalo * halo;
@@ -866,7 +829,6 @@ function createSkyDome(initialMood) {
           vec3 shadowDir = normalize(uMoonDir + vec3(0.024, 0.018, 0.0));
           float cutout = smoothstep(0.99842, 0.99888, dot(d, shadowDir));
           float crescent = clamp(moonDisc - cutout * 0.96, 0.0, 1.0);
-          // Soft earthshine on dark moon side
           col += uMoonHalo * moonDisc * 0.14;
           col += uMoonCol * crescent * 1.45;
         }
@@ -874,16 +836,16 @@ function createSkyDome(initialMood) {
         gl_FragColor = vec4(col, 1.0);
       }
     `
-  });
+  }));
 
-  const mesh = new THREE.Mesh(new THREE.SphereGeometry(158, 36, 22), mat);
+  const mesh = new THREE.Mesh(trackGeo(new THREE.SphereGeometry(158, 36, 22)), mat);
   mesh.frustumCulled = false;
   return { mesh, uniforms };
 }
 
 // ---------- Volumetric Additive Light Cone Shader ----------
-function createVolumetricBeamMat(hexColor) {
-  return new THREE.ShaderMaterial({
+function createVolumetricBeamMat(hexColor, trackMat) {
+  return trackMat(new THREE.ShaderMaterial({
     uniforms: {
       uColor: { value: new THREE.Color(hexColor) },
       uOpacity: { value: 0.085 }
@@ -917,17 +879,130 @@ function createVolumetricBeamMat(hexColor) {
         gl_FragColor = vec4(uColor * alpha, alpha);
       }
     `
+  }));
+}
+
+// ---------- Optional Zero-404 Blender Wave 3 Hero Landmark Props ----------
+const GLTF_LOADER_URL = 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js';
+const MODELS_MANIFEST_URL = '/gali-cricket/models/manifest.json';
+const HERO_PROP_ID_RE = /^[a-z0-9_-]+$/i;
+const HERO_PROP_TEX_KEYS = ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'bumpMap', 'alphaMap', 'aoMap', 'lightMap'];
+
+// Every landmark sits strictly outside the box-cricket cage (|x| > 9.4 or |z| > 14.5).
+const MAP_HERO_PROPS = Object.freeze({
+  'chandni-chowk': Object.freeze({ id: 'chandni_arch', x: -13.6, y: -0.05, z: 0.2, rotY: Math.PI / 2, scale: 1.0 }),
+  'mumbai-chawl': Object.freeze({ id: 'mumbai_cab', x: -14.0, y: -0.05, z: 0.8, rotY: 0.24, scale: 1.0 }),
+  'jaipur-pink': Object.freeze({ id: 'jaipur_chhatri', x: 14.8, y: -0.05, z: 0.4, rotY: 0, scale: 1.0 }),
+  'bengaluru-turf': Object.freeze({ id: 'bengaluru_tree', x: -11.8, y: -0.05, z: -21.8, rotY: 0.4, scale: 1.0 }),
+  'kolkata-para': Object.freeze({ id: 'kolkata_taxi', x: 14.2, y: -0.05, z: 0.6, rotY: -0.22, scale: 1.0 })
+});
+
+let cachedPropsManifestPromise = null;
+let cachedGltfLoaderPromise = null;
+
+function fetchPropsManifestOnce() {
+  if (cachedPropsManifestPromise) return cachedPropsManifestPromise;
+  if (typeof fetch !== 'function') {
+    cachedPropsManifestPromise = Promise.resolve(new Set());
+    return cachedPropsManifestPromise;
+  }
+  cachedPropsManifestPromise = fetch(MODELS_MANIFEST_URL, { cache: 'default' })
+    .then((res) => (res && res.ok ? res.json() : null))
+    .then((data) => {
+      const out = new Set();
+      if (data && Array.isArray(data.props)) {
+        for (const id of data.props) {
+          if (typeof id === 'string' && HERO_PROP_ID_RE.test(id)) {
+            out.add(id);
+          }
+        }
+      }
+      return out;
+    })
+    .catch(() => new Set());
+  return cachedPropsManifestPromise;
+}
+
+function getSharedGltfLoader() {
+  if (cachedGltfLoaderPromise) return cachedGltfLoaderPromise;
+  cachedGltfLoaderPromise = import(GLTF_LOADER_URL)
+    .then((mod) => new mod.GLTFLoader())
+    .catch(() => {
+      cachedGltfLoaderPromise = null;
+      return null;
+    });
+  return cachedGltfLoaderPromise;
+}
+
+function disposeObjectTree(root) {
+  if (!root) return;
+  const geos = new Set();
+  const mats = new Set();
+  const texs = new Set();
+  root.traverse((obj) => {
+    if (obj.geometry) geos.add(obj.geometry);
+    if (obj.material) {
+      const list = Array.isArray(obj.material) ? obj.material : [obj.material];
+      for (const m of list) {
+        if (!m) continue;
+        mats.add(m);
+        for (const k of HERO_PROP_TEX_KEYS) {
+          if (m[k] && m[k].isTexture) texs.add(m[k]);
+        }
+      }
+    }
   });
+  texs.forEach((tx) => {
+    try {
+      if (tx.source && tx.source.data && typeof tx.source.data.close === 'function') {
+        tx.source.data.close();
+      }
+    } catch (_) {}
+    try { tx.dispose(); } catch (_) {}
+  });
+  mats.forEach((m) => { try { m.dispose(); } catch (_) {} });
+  geos.forEach((g) => { try { g.dispose(); } catch (_) {} });
 }
 
 // ---------- Main Exported World Factory ----------
 export function createWorld3D(scene, renderer, options = {}) {
   let activeQuality = options.quality || 'high';
-  let activeMood = options.mood || 'night';
-  const moodTarget = { ...SKY_MOODS[activeMood] || SKY_MOODS.night };
+  let activeMood = SKY_MOODS[options.mood] ? options.mood : 'night';
+  let activeMapId = null;
+  let activePuddleOpacity = 0.45;
+  let activeBallVfx = 'normal';
+  let currentTheme = null;
+  let currentMapLabel = 'SHANTI NAGAR CUP • NIGHT TURF';
+  let heroPropsEnabled = options.heroProps !== false;
+  let heroPropOverrideSet = null;
+  let heroPropGroup = null;
+  let heroPropLoadedId = null;
+  let heroPropGen = 0;
+  let disposed = false;
 
-  // 1. Procedural Night Environment Reflection Map (PMREM)
-  const envTex = createNightEnvironment(renderer);
+  // Resource tracking Sets for leak-free dispose()
+  const geoSet = new Set();
+  const matSet = new Set();
+  const texSet = new Set();
+  const worldRoot = new THREE.Group();
+  worldRoot.name = 'gali_world_root';
+  scene.add(worldRoot);
+
+  const trackGeo = (g) => { if (g) geoSet.add(g); return g; };
+  const trackMat = (m) => { if (m) matSet.add(m); return m; };
+  const trackTex = (t) => { if (t) texSet.add(t); return t; };
+  const makeWorldTex = (w, h, drawFn, rx = 1, ry = 1, srgb = true, maxAniso = 4) =>
+    trackTex(makeCanvasTex(w, h, drawFn, rx, ry, srgb, maxAniso));
+
+  const moodTarget = { ...SKY_MOODS[activeMood] };
+  const baseBeamColor = new THREE.Color(moodTarget.beamCol);
+  const baseFlColor = new THREE.Color(moodTarget.flCol);
+  const baseFlInt = { value: moodTarget.flInt };
+  const finisherFlareColor = new THREE.Color(0xf97316);
+  let finisherFlareTimer = 0;
+
+  // 1. Procedural Night Environment Reflection Map (PMREM — retain envRT for disposal!)
+  let { envRT, envTex } = createNightEnvironment(renderer);
   if (envTex) {
     scene.environment = envTex;
     if ('environmentIntensity' in scene) scene.environmentIntensity = 0.85;
@@ -937,12 +1012,12 @@ export function createWorld3D(scene, renderer, options = {}) {
   scene.fog = new THREE.FogExp2(moodTarget.fog, moodTarget.fogDensity);
 
   // 2. Sky Dome
-  const sky = createSkyDome(activeMood);
-  scene.add(sky.mesh);
+  const sky = createSkyDome(activeMood, trackGeo, trackMat);
+  worldRoot.add(sky.mesh);
 
   // 3. Lighting Rig (floodlights + moonlight + turf bounce)
   const hemi = new THREE.HemisphereLight(moodTarget.hemiSky, moodTarget.hemiGround, moodTarget.hemiInt);
-  scene.add(hemi);
+  worldRoot.add(hemi);
 
   const keyLight = new THREE.DirectionalLight(moodTarget.keyCol, moodTarget.keyInt);
   keyLight.position.set(13, 22, 11);
@@ -956,11 +1031,11 @@ export function createWorld3D(scene, renderer, options = {}) {
   keyLight.shadow.camera.bottom = -20;
   keyLight.shadow.bias = -0.0007;
   keyLight.shadow.normalBias = 0.025;
-  scene.add(keyLight);
+  worldRoot.add(keyLight);
 
   const rimLight = new THREE.DirectionalLight(moodTarget.rimCol, moodTarget.rimInt);
   rimLight.position.set(-15, 13, -17);
-  scene.add(rimLight);
+  worldRoot.add(rimLight);
 
   const flPositions = [
     [-9.65, 11.4, -14.25],
@@ -971,120 +1046,100 @@ export function createWorld3D(scene, renderer, options = {}) {
   const flPointLights = flPositions.map(([lx, ly, lz]) => {
     const pt = new THREE.PointLight(moodTarget.flCol, moodTarget.flInt, 32, 1.45);
     pt.position.set(lx * 0.88, ly - 1.4, lz * 0.88);
-    scene.add(pt);
+    worldRoot.add(pt);
     return pt;
   });
 
-  // 4. Wet Concrete Rooftop Apron & Parapet
-  const concreteMaps = createRooftopConcreteMaps();
-  const deckMat = new THREE.MeshStandardMaterial({
+  // 4. Wet Concrete Ground Apron (outer buildings/landmarks/parapets owned by maps3d.js!)
+  const concreteMaps = createRooftopConcreteMaps(makeWorldTex);
+  const deckMat = trackMat(new THREE.MeshStandardMaterial({
     map: concreteMaps.albedo,
     roughnessMap: concreteMaps.roughness,
-    roughness: activeQuality === 'eco' ? 0.92 : 1.0,
+    roughness: activeQuality === 'eco' ? 0.92 : 0.95,
     metalness: activeQuality === 'eco' ? 0.04 : 0.22
-  });
-  const deck = new THREE.Mesh(new THREE.PlaneGeometry(160, 160), deckMat);
+  }));
+  const deck = new THREE.Mesh(trackGeo(new THREE.PlaneGeometry(180, 180)), deckMat);
   deck.rotation.x = -Math.PI / 2;
   deck.position.y = -0.06;
   deck.receiveShadow = true;
-  scene.add(deck);
+  worldRoot.add(deck);
 
-  // Subtle rooftop parapet border wall & concrete terrace trim outside the cage
-  const parapetMat = new THREE.MeshStandardMaterial({ color: 0x263144, roughness: 0.85, metalness: 0.08 });
-  const copingMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.72, metalness: 0.14 });
-  const addParapet = (w, d, x, z) => {
-    const wall = new THREE.Mesh(new THREE.BoxGeometry(w, 1.15, d), parapetMat);
-    wall.position.set(x, 0.51, z);
-    wall.receiveShadow = true;
-    scene.add(wall);
-    const cap = new THREE.Mesh(new THREE.BoxGeometry(w + 0.14, 0.12, d + 0.14), copingMat);
-    cap.position.set(x, 1.12, z);
-    scene.add(cap);
-  };
-  addParapet(34.6, 0.45, 0, -18.8);
-  addParapet(34.6, 0.45, 0, 20.8);
-  addParapet(0.45, 39.6, -17.2, 1.0);
-  addParapet(0.45, 39.6, 17.2, 1.0);
-
-  // Terrace stairwell entrance hut (iconic Mumbai/Delhi rooftop detail!)
-  const hutGroup = new THREE.Group();
-  const hutMat = new THREE.MeshStandardMaterial({ color: 0x2c3648, roughness: 0.88 });
-  const hutBody = new THREE.Mesh(new THREE.BoxGeometry(3.4, 2.7, 3.8), hutMat);
-  hutBody.position.y = 1.3;
-  hutGroup.add(hutBody);
-  const hutDoor = new THREE.Mesh(new THREE.BoxGeometry(1.1, 2.0, 0.12), new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.5, metalness: 0.45 }));
-  hutDoor.position.set(1.72, 0.96, 0.4);
-  hutDoor.rotation.y = Math.PI / 2;
-  hutGroup.add(hutDoor);
-  const hutRoof = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.22, 4.2), copingMat);
-  hutRoof.position.y = 2.74;
-  hutGroup.add(hutRoof);
-  // Warm stairwell sconce glow
-  const sconce = new THREE.Mesh(
-    new THREE.BoxGeometry(0.18, 0.34, 0.18),
-    new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xf59e0b, emissiveIntensity: 1.5, roughness: 0.2 })
-  );
-  sconce.position.set(1.78, 2.1, -0.55);
-  hutGroup.add(sconce);
-  hutGroup.position.set(-14.2, -0.04, 12.2);
-  scene.add(hutGroup);
+  function applyDeckPuddleState() {
+    const p = THREE.MathUtils.clamp(activePuddleOpacity, 0, 1);
+    if (activeQuality === 'eco') {
+      deckMat.metalness = 0.04 + p * 0.04;
+      deckMat.roughness = 0.96 - p * 0.06;
+      deckMat.envMapIntensity = 0.3;
+    } else if (activeQuality === 'ultra') {
+      deckMat.metalness = 0.08 + p * 0.42;
+      deckMat.roughness = 1.0 - p * 0.16;
+      deckMat.envMapIntensity = 0.45 + p * 0.95;
+    } else {
+      deckMat.metalness = 0.06 + p * 0.34;
+      deckMat.roughness = 1.0 - p * 0.14;
+      deckMat.envMapIntensity = 0.38 + p * 0.82;
+    }
+    // Damp concrete reads slightly darker/cooler than dry dusty concrete
+    const shade = 1.12 - p * 0.26;
+    deckMat.color.setRGB(shade, shade, shade + p * 0.05);
+  }
 
   // 5. Lush Striped Synthetic Turf, Cushioned Padding & Red-Carpet Pitch
-  const turfMaps = createTurfMaps();
-  const turfMat = new THREE.MeshStandardMaterial({
+  const turfMaps = createTurfMaps(makeWorldTex);
+  const turfMat = trackMat(new THREE.MeshStandardMaterial({
     map: turfMaps.albedo,
     bumpMap: turfMaps.bump,
     bumpScale: 0.032,
     roughnessMap: turfMaps.roughness,
     roughness: 0.96,
     metalness: 0.02
-  });
-  const turf = new THREE.Mesh(new THREE.BoxGeometry(18.3, 0.08, 28.4), turfMat);
+  }));
+  const turf = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(18.3, 0.08, 28.4)), turfMat);
   turf.position.y = -0.04;
   turf.receiveShadow = true;
-  scene.add(turf);
+  worldRoot.add(turf);
 
-  // Crisp cushioned turf border padding around playing rectangle
-  const padMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.55, metalness: 0.12 });
-  const padTrimMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.48, metalness: 0.18 });
+  const padMat = trackMat(new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.55, metalness: 0.12 }));
+  const padTrimMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.48, metalness: 0.18 }));
   const addBorderPad = (w, d, x, z, isTrim = true) => {
-    const p = new THREE.Mesh(new THREE.BoxGeometry(w, 0.24, d), padMat);
+    const p = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(w, 0.24, d)), padMat);
     p.position.set(x, 0.08, z);
     p.receiveShadow = true;
-    scene.add(p);
+    worldRoot.add(p);
     if (isTrim) {
-      const strip = new THREE.Mesh(new THREE.BoxGeometry(w > d ? w : 0.08, 0.05, d > w ? d : 0.08), padTrimMat);
+      const strip = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(w > d ? w : 0.08, 0.05, d > w ? d : 0.08)), padTrimMat);
       strip.position.set(x, 0.21, z);
-      scene.add(strip);
+      worldRoot.add(strip);
     }
   };
   addBorderPad(0.28, 28.6, -9.2, 0);
   addBorderPad(0.28, 28.6, 9.2, 0);
   addBorderPad(18.6, 0.28, 0, -14.2);
-  // Short side curb returns at +Z corners keeping center camera 100% open
   addBorderPad(3.6, 0.22, -7.45, 14.2, true);
   addBorderPad(3.6, 0.22, 7.45, 14.2, true);
 
-  // Stitched Red-Carpet Pitch Mat
-  const pitchMaps = createPitchMaps();
-  const pitchMat = new THREE.MeshStandardMaterial({
+  // Stitched Pitch Mat (dynamically repainted + subtly tinted per map!)
+  const initialMapCfg = getMapConfig(options.mapId || 'mumbai-chawl');
+  const pitchMaps = createPitchMaps(makeWorldTex, trackTex, initialMapCfg?.pitchProfile?.surfaceColor || '#7f1d1d');
+  const pitchMat = trackMat(new THREE.MeshStandardMaterial({
     map: pitchMaps.albedo,
     bumpMap: pitchMaps.bump,
     bumpScale: 0.018,
     roughnessMap: pitchMaps.roughness,
     roughness: 0.86,
-    metalness: 0.04
-  });
-  const pitch = new THREE.Mesh(new THREE.BoxGeometry(2.85, 0.03, 19.6), pitchMat);
+    metalness: 0.04,
+    color: 0xffffff
+  }));
+  const pitch = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(2.85, 0.03, 19.6)), pitchMat);
   pitch.position.y = 0.015;
   pitch.receiveShadow = true;
-  scene.add(pitch);
+  worldRoot.add(pitch);
 
   // 6. Heavy Box-Cricket Steel Truss Cage, Arched Rafters & Diamond-Mesh Netting
-  const steelMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.36, metalness: 0.78 });
-  const darkSteelMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.42, metalness: 0.74 });
-  const netTex = createNetTexture();
-  const netMat = new THREE.MeshStandardMaterial({
+  const steelMat = trackMat(new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.36, metalness: 0.78 }));
+  const darkSteelMat = trackMat(new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.42, metalness: 0.74 }));
+  const netTex = createNetTexture(makeWorldTex);
+  const netMat = trackMat(new THREE.MeshStandardMaterial({
     map: netTex,
     transparent: true,
     opacity: 0.56,
@@ -1092,16 +1147,15 @@ export function createWorld3D(scene, renderer, options = {}) {
     metalness: 0.22,
     side: THREE.DoubleSide,
     depthWrite: false
-  });
-  const roofNetMat = netMat.clone();
+  }));
+  const roofNetMat = trackMat(netMat.clone());
   roofNetMat.opacity = 0.38;
 
-  // Vertical I-beam/steel posts with bolted base plates
   const postXs = [-9.2, 9.2];
   const postZs = [-14.2, -9.4, -4.7, 0, 4.7, 9.4, 14.2];
-  const postGeo = new THREE.BoxGeometry(0.22, 7.85, 0.22);
-  const flangeGeo = new THREE.BoxGeometry(0.32, 7.85, 0.06);
-  const basePlateGeo = new THREE.BoxGeometry(0.56, 0.08, 0.56);
+  const postGeo = trackGeo(new THREE.BoxGeometry(0.22, 7.85, 0.22));
+  const flangeGeo = trackGeo(new THREE.BoxGeometry(0.32, 7.85, 0.06));
+  const basePlateGeo = trackGeo(new THREE.BoxGeometry(0.56, 0.08, 0.56));
   const postTotal = postXs.length * postZs.length;
   const postsIM = new THREE.InstancedMesh(postGeo, steelMat, postTotal);
   const baseIM = new THREE.InstancedMesh(basePlateGeo, darkSteelMat, postTotal);
@@ -1122,27 +1176,26 @@ export function createWorld3D(scene, renderer, options = {}) {
     }
   }
   postsIM.castShadow = true;
-  scene.add(postsIM, baseIM, flangeIM);
+  worldRoot.add(postsIM, baseIM, flangeIM);
 
-  // Top perimeter steel girders (left, right, far end)
-  const leftBeam = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.26, 28.6), steelMat);
+  const sideBeamGeo = trackGeo(new THREE.BoxGeometry(0.24, 0.26, 28.6));
+  const leftBeam = new THREE.Mesh(sideBeamGeo, steelMat);
   leftBeam.position.set(-9.2, 7.8, 0);
-  const rightBeam = leftBeam.clone();
-  rightBeam.position.x = 9.2;
-  const farBeam = new THREE.Mesh(new THREE.BoxGeometry(18.6, 0.30, 0.24), steelMat);
+  const rightBeam = new THREE.Mesh(sideBeamGeo, steelMat);
+  rightBeam.position.set(9.2, 7.8, 0);
+  const farBeam = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(18.6, 0.30, 0.24)), steelMat);
   farBeam.position.set(0, 7.8, -14.2);
-  const midRailL = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.10, 28.4), darkSteelMat);
+  const midRailGeo = trackGeo(new THREE.BoxGeometry(0.10, 0.10, 28.4));
+  const midRailL = new THREE.Mesh(midRailGeo, darkSteelMat);
   midRailL.position.set(-9.2, 4.1, 0);
-  const midRailR = midRailL.clone();
-  midRailR.position.x = 9.2;
-  scene.add(leftBeam, rightBeam, farBeam, midRailL, midRailR);
+  const midRailR = new THREE.Mesh(midRailGeo, darkSteelMat);
+  midRailR.position.set(9.2, 4.1, 0);
+  worldRoot.add(leftBeam, rightBeam, farBeam, midRailL, midRailR);
 
   // Overhead diagonal Warren-style truss arched rafters
   const festoonBulbPositions = [];
   const trussZs = [-14.0, -9.35, -4.65, 0, 4.65, 9.35, 14.0];
   const webMatrices = [];
-  const chordLowerPts = [];
-  const chordUpperPts = [];
   const dummyObj = new THREE.Object3D();
 
   trussZs.forEach((tz, ti) => {
@@ -1156,17 +1209,16 @@ export function createWorld3D(scene, renderer, options = {}) {
       new THREE.Vector3(0, 11.12, tz),
       new THREE.Vector3(9.2, 8.18, tz)
     );
-    const lowArch = new THREE.Mesh(new THREE.TubeGeometry(lowCurve, 20, 0.065, 6, false), steelMat);
-    const highArch = new THREE.Mesh(new THREE.TubeGeometry(highCurve, 20, 0.065, 6, false), darkSteelMat);
-    scene.add(lowArch, highArch);
+    const lowArch = new THREE.Mesh(trackGeo(new THREE.TubeGeometry(lowCurve, 20, 0.065, 6, false)), steelMat);
+    const highArch = new THREE.Mesh(trackGeo(new THREE.TubeGeometry(highCurve, 20, 0.065, 6, false)), darkSteelMat);
+    worldRoot.add(lowArch, highArch);
 
-    // Diagonal lattice struts between upper & lower chords
     const segs = 10;
     for (let s = 0; s < segs; s++) {
       const a = lowCurve.getPoint(s / segs);
       const b = highCurve.getPoint((s + 0.5) / segs);
       const c = lowCurve.getPoint((s + 1) / segs);
-      [ [a, b], [b, c] ].forEach(([p1, p2]) => {
+      [[a, b], [b, c]].forEach(([p1, p2]) => {
         const mid = p1.clone().add(p2).multiplyScalar(0.5);
         const len = p1.distanceTo(p2);
         dummyObj.position.copy(mid);
@@ -1178,7 +1230,6 @@ export function createWorld3D(scene, renderer, options = {}) {
       });
     }
 
-    // Festoon bulb positions hanging beneath every interior arch (skip extreme ends for cleaner scoreboard view)
     if (ti > 0 && ti < trussZs.length - 1) {
       for (let k = 1; k <= 9; k++) {
         const pt = lowCurve.getPoint(k / 10);
@@ -1186,19 +1237,11 @@ export function createWorld3D(scene, renderer, options = {}) {
         festoonBulbPositions.push(new THREE.Vector3(pt.x, pt.y - 0.14 - sag, pt.z));
       }
     }
-    if (ti === 1) {
-      for (let s = 0; s <= 12; s++) {
-        chordLowerPts.push(lowCurve.getPoint(s / 12));
-        chordUpperPts.push(highCurve.getPoint(s / 12));
-      }
-    }
   });
-  const webGeo = new THREE.CylinderGeometry(0.025, 0.025, 1, 5);
-  const webIM = new THREE.InstancedMesh(webGeo, darkSteelMat, webMatrices.length);
+  const webIM = new THREE.InstancedMesh(trackGeo(new THREE.CylinderGeometry(0.025, 0.025, 1, 5)), darkSteelMat, webMatrices.length);
   webMatrices.forEach((m, i) => webIM.setMatrixAt(i, m));
-  scene.add(webIM);
+  worldRoot.add(webIM);
 
-  // Side eave longitudinal festoon strings
   [-8.95, 8.95].forEach((sx) => {
     for (let z = -12.6; z <= 12.6; z += 1.68) {
       const sag = Math.sin(((z + 12.6) / 25.2) * Math.PI * 5) * 0.09;
@@ -1207,20 +1250,21 @@ export function createWorld3D(scene, renderer, options = {}) {
   });
 
   // Side & end diamond-mesh netting (leave +Z open for camera sightline!)
-  const leftNet = new THREE.Mesh(new THREE.PlaneGeometry(28.4, 7.7), netMat);
+  const sideNetGeo = trackGeo(new THREE.PlaneGeometry(28.4, 7.7));
+  const leftNet = new THREE.Mesh(sideNetGeo, netMat);
   leftNet.rotation.y = Math.PI / 2;
   leftNet.position.set(-9.18, 3.9, 0);
-  const rightNet = new THREE.Mesh(new THREE.PlaneGeometry(28.4, 7.7), netMat);
+  const rightNet = new THREE.Mesh(sideNetGeo, netMat);
   rightNet.rotation.y = -Math.PI / 2;
   rightNet.position.set(9.18, 3.9, 0);
-  // Far netting left/right wings flank the LED Scoreboard cleanly so ZERO mesh blurs scoreboard text!
-  const backNetL = new THREE.Mesh(new THREE.PlaneGeometry(4.7, 7.7), netMat);
+  const backWingGeo = trackGeo(new THREE.PlaneGeometry(4.7, 7.7));
+  const backNetL = new THREE.Mesh(backWingGeo, netMat);
   backNetL.position.set(-6.85, 3.9, -14.18);
-  const backNetR = new THREE.Mesh(new THREE.PlaneGeometry(4.7, 7.7), netMat);
+  const backNetR = new THREE.Mesh(backWingGeo, netMat);
   backNetR.position.set(6.85, 3.9, -14.18);
-  const backNetLow = new THREE.Mesh(new THREE.PlaneGeometry(9.2, 4.1), netMat);
+  const backNetLow = new THREE.Mesh(trackGeo(new THREE.PlaneGeometry(9.2, 4.1)), netMat);
   backNetLow.position.set(0, 2.05, -14.18);
-  scene.add(leftNet, rightNet, backNetL, backNetR, backNetLow);
+  worldRoot.add(leftNet, rightNet, backNetL, backNetR, backNetLow);
 
   // Curved translucent roof net above trusses
   const roofCurve = new THREE.QuadraticBezierCurve3(
@@ -1230,7 +1274,7 @@ export function createWorld3D(scene, renderer, options = {}) {
   );
   const roofSegs = 12;
   const roofPts = roofCurve.getPoints(roofSegs);
-  const roofGeo = new THREE.BufferGeometry();
+  const roofGeo = trackGeo(new THREE.BufferGeometry());
   const rVerts = [];
   const rUvs = [];
   const rIdx = [];
@@ -1247,14 +1291,12 @@ export function createWorld3D(scene, renderer, options = {}) {
   roofGeo.setAttribute('uv', new THREE.Float32BufferAttribute(rUvs, 2));
   roofGeo.setIndex(rIdx);
   roofGeo.computeVertexNormals();
-  const roofNet = new THREE.Mesh(roofGeo, roofNetMat);
-  scene.add(roofNet);
+  worldRoot.add(new THREE.Mesh(roofGeo, roofNetMat));
 
-  // Draped Festoon Bulbs (InstancedMesh for 1 draw call!)
-  const bulbGeo = new THREE.SphereGeometry(0.115, 10, 8);
-  const bulbMat = new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false });
+  // Draped Festoon Bulbs (InstancedMesh)
+  const bulbMat = trackMat(new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }));
   const festoonCount = festoonBulbPositions.length;
-  const festoonIM = new THREE.InstancedMesh(bulbGeo, bulbMat, festoonCount);
+  const festoonIM = new THREE.InstancedMesh(trackGeo(new THREE.SphereGeometry(0.115, 10, 8)), bulbMat, festoonCount);
   const bulbColors = festoonBulbPositions.map((pos, i) => {
     tmpM.makeTranslation(pos.x, pos.y, pos.z);
     festoonIM.setMatrixAt(i, tmpM);
@@ -1264,77 +1306,74 @@ export function createWorld3D(scene, renderer, options = {}) {
   });
   festoonIM.instanceMatrix.needsUpdate = true;
   if (festoonIM.instanceColor) festoonIM.instanceColor.needsUpdate = true;
-  scene.add(festoonIM);
+  worldRoot.add(festoonIM);
 
   // 7. 4 Corner Floodlight Masts, Bloom-Ready LED Head Panels & Volumetric Cones
-  const ledTileMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 2.25, 1.75), toneMapped: false });
-  const beamMat = createVolumetricBeamMat(moodTarget.beamCol);
+  const ledTileMat = trackMat(new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 2.25, 1.75), toneMapped: false }));
+  const beamMat = createVolumetricBeamMat(moodTarget.beamCol, trackMat);
   const beamMeshes = [];
-  const guyCableMat = new THREE.LineBasicMaterial({ color: 0x475569, transparent: true, opacity: 0.72 });
+  const guyCableMat = trackMat(new THREE.LineBasicMaterial({ color: 0x475569, transparent: true, opacity: 0.72 }));
+  const mastPoleGeo = trackGeo(new THREE.CylinderGeometry(0.15, 0.25, 11.4, 8));
+  const mastCollarGeo = trackGeo(new THREE.CylinderGeometry(0.28, 0.28, 0.14, 8));
+  const mastFrameGeo = trackGeo(new THREE.BoxGeometry(2.75, 1.45, 0.36));
+  const mastTileGeo = trackGeo(new THREE.PlaneGeometry(0.76, 0.52));
+  const coneGeo = trackGeo(new THREE.ConeGeometry(8.4, 19.5, 22, 1, true));
 
   flPositions.forEach(([lx, ly, lz]) => {
     const mastGrp = new THREE.Group();
-    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.25, ly, 8), steelMat);
+    const pole = new THREE.Mesh(mastPoleGeo, steelMat);
     pole.position.set(lx, ly / 2, lz);
     pole.castShadow = true;
     mastGrp.add(pole);
 
-    // Steel collar rings along mast
     [3.5, 7.2, 10.6].forEach((ry) => {
-      const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.14, 8), darkSteelMat);
+      const collar = new THREE.Mesh(mastCollarGeo, darkSteelMat);
       collar.position.set(lx, ry, lz);
       mastGrp.add(collar);
     });
 
-    // Taut steel diagonal guide cables anchored to rooftop parapet side
     const anchorX = lx + (lx < 0 ? -4.2 : 4.2);
     const anchorZ = lz + (lz < 0 ? -2.8 : 2.8);
-    const cableGeo = new THREE.BufferGeometry().setFromPoints([
+    const cableGeo = trackGeo(new THREE.BufferGeometry().setFromPoints([
       new THREE.Vector3(lx, ly - 0.8, lz),
       new THREE.Vector3(anchorX, 0.1, anchorZ)
-    ]);
+    ]));
     mastGrp.add(new THREE.Line(cableGeo, guyCableMat));
 
-    // Angled LED floodlight bank head housing
     const headGrp = new THREE.Group();
     headGrp.position.set(lx, ly + 0.3, lz);
     headGrp.lookAt(0, 1.2, lz > 0 ? 3.5 : -3.5);
-    const frame = new THREE.Mesh(new THREE.BoxGeometry(2.75, 1.45, 0.36), darkSteelMat);
-    headGrp.add(frame);
-    // 6 bright LED emitter tiles (3x2 grid)
+    headGrp.add(new THREE.Mesh(mastFrameGeo, darkSteelMat));
     for (let r = 0; r < 2; r++) {
       for (let c = 0; c < 3; c++) {
-        const tile = new THREE.Mesh(new THREE.PlaneGeometry(0.76, 0.52), ledTileMat);
+        const tile = new THREE.Mesh(mastTileGeo, ledTileMat);
         tile.position.set(-0.84 + c * 0.84, -0.32 + r * 0.64, 0.2);
         headGrp.add(tile);
       }
     }
     mastGrp.add(headGrp);
-    scene.add(mastGrp);
+    worldRoot.add(mastGrp);
 
-    // Volumetric soft additive light cone aiming diagonally onto pitch
-    const coneGeo = new THREE.ConeGeometry(8.4, 19.5, 22, 1, true);
     const cone = new THREE.Mesh(coneGeo, beamMat);
     const tgt = new THREE.Vector3(0, 0.4, lz > 0 ? 3.2 : -3.2);
     const orig = new THREE.Vector3(lx * 0.94, ly + 0.1, lz * 0.94);
-    const mid = orig.clone().lerp(tgt, 0.48);
-    cone.position.copy(mid);
+    cone.position.copy(orig.clone().lerp(tgt, 0.48));
     cone.lookAt(tgt);
     cone.rotateX(-Math.PI / 2);
-    scene.add(cone);
+    worldRoot.add(cone);
     beamMeshes.push(cone);
   });
 
-  // 8. Dark Matte Sightscreen Behind Far Stumps (for elite white/lime ball visibility!)
-  const sightFrame = new THREE.Mesh(new THREE.BoxGeometry(6.8, 2.75, 0.24), darkSteelMat);
+  // 8. Dark Matte Sightscreen Behind Far Stumps
+  const sightFrame = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(6.8, 2.75, 0.24)), darkSteelMat);
   sightFrame.position.set(0, 2.72, -13.92);
-  scene.add(sightFrame);
+  worldRoot.add(sightFrame);
   const sightFace = new THREE.Mesh(
-    new THREE.PlaneGeometry(6.4, 2.45),
-    new THREE.MeshStandardMaterial({ color: 0x0b1220, roughness: 0.94, metalness: 0.05 })
+    trackGeo(new THREE.PlaneGeometry(6.4, 2.45)),
+    trackMat(new THREE.MeshStandardMaterial({ color: 0x0b1220, roughness: 0.94, metalness: 0.05 }))
   );
   sightFace.position.set(0, 2.72, -13.78);
-  scene.add(sightFace);
+  worldRoot.add(sightFace);
 
   // 9. Backlit Parody Desi Hoardings inside glossy steel frames
   const hoardData = [
@@ -1347,95 +1386,93 @@ export function createWorld3D(scene, renderer, options = {}) {
     ['SHANTI NAGAR CUP', 'NIGHT TURF • SEASON 4', '#312e81', '#6d28d9', '#facc15', 'CUP'],
     ['ROYAL HEIGHTS', 'ROOFTOP BOX ARENA', '#1e1b4b', '#334155', '#34d399', 'VENUE']
   ];
-  const hoardingFrameMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.25, metalness: 0.85 });
-  const placeHoarding = (hd, w, h, x, y, z, rotY) => {
-    const tex = createHoardingTexture(...hd);
-    const faceMat = new THREE.MeshStandardMaterial({
-      map: tex,
-      emissive: 0xffffff,
-      emissiveMap: tex,
-      emissiveIntensity: 0.42,
-      roughness: 0.30,
-      metalness: 0.14
-    });
+  const hoardingFrameMat = trackMat(new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.25, metalness: 0.85 }));
+  const hoardingTexMap = hoardData.map((hd) => createHoardingTexture(makeWorldTex, ...hd));
+  const hoardingFaceMats = hoardingTexMap.map((tex) => trackMat(new THREE.MeshStandardMaterial({
+    map: tex,
+    emissive: 0xffffff,
+    emissiveMap: tex,
+    emissiveIntensity: 0.42,
+    roughness: 0.30,
+    metalness: 0.14
+  })));
+  const farBackGeo = trackGeo(new THREE.BoxGeometry(3.54, 1.36, 0.12));
+  const farFaceGeo = trackGeo(new THREE.PlaneGeometry(3.42, 1.24));
+  const sideBackGeo = trackGeo(new THREE.BoxGeometry(5.72, 1.34, 0.12));
+  const sideFaceGeo = trackGeo(new THREE.PlaneGeometry(5.6, 1.22));
+  const placeHoarding = (idx, backGeo, faceGeo, x, y, z, rotY) => {
     const grp = new THREE.Group();
-    const back = new THREE.Mesh(new THREE.BoxGeometry(w + 0.12, h + 0.12, 0.12), hoardingFrameMat);
-    const face = new THREE.Mesh(new THREE.PlaneGeometry(w, h), faceMat);
+    const back = new THREE.Mesh(backGeo, hoardingFrameMat);
+    const face = new THREE.Mesh(faceGeo, hoardingFaceMats[idx % hoardingFaceMats.length]);
     face.position.z = 0.068;
     grp.add(back, face);
     grp.position.set(x, y, z);
     grp.rotation.y = rotY;
-    scene.add(grp);
+    worldRoot.add(grp);
   };
-  // Far wall bottom hoardings (clean continuous strip)
   for (let i = 0; i < 5; i++) {
-    placeHoarding(hoardData[i], 3.42, 1.24, -7.12 + i * 3.56, 0.68, -13.94, 0);
+    placeHoarding(i, farBackGeo, farFaceGeo, -7.12 + i * 3.56, 0.68, -13.94, 0);
   }
-  // Left & Right side hoardings (facing inward!)
   [0, 1, 2, 3].forEach((i) => {
-    placeHoarding(hoardData[i + 4], 5.6, 1.22, -8.98, 0.68, -9.8 + i * 6.5, Math.PI / 2);
-    placeHoarding(hoardData[(i + 2) % hoardData.length], 5.6, 1.22, 8.98, 0.68, -9.8 + i * 6.5, -Math.PI / 2);
+    placeHoarding(i + 4, sideBackGeo, sideFaceGeo, -8.98, 0.68, -9.8 + i * 6.5, Math.PI / 2);
+    placeHoarding((i + 2) % hoardData.length, sideBackGeo, sideFaceGeo, 8.98, 0.68, -9.8 + i * 6.5, -Math.PI / 2);
   });
 
-  // 10. Live 3D LED Stadium Scoreboard (mounted cleanly above far sightscreen, facing +Z!)
+  // 10. Live 3D LED Stadium Scoreboard (mounted visibly above far sightscreen, facing +Z!)
   const sbCanvas = document.createElement('canvas');
   sbCanvas.width = 1024;
   sbCanvas.height = 384;
   const sbCtx = sbCanvas.getContext('2d');
-  const sbTex = new THREE.CanvasTexture(sbCanvas);
+  const sbTex = trackTex(new THREE.CanvasTexture(sbCanvas));
   sbTex.colorSpace = THREE.SRGBColorSpace;
   sbTex.anisotropy = 8;
 
   const sbGrp = new THREE.Group();
   sbGrp.position.set(0, 5.72, -14.12);
-  // Heavy outer steel housing + bezel
-  const sbBody = new THREE.Mesh(new THREE.BoxGeometry(8.9, 3.45, 0.55), darkSteelMat);
-  sbGrp.add(sbBody);
-  const sbTrimTop = new THREE.Mesh(
-    new THREE.BoxGeometry(8.6, 0.14, 0.12),
-    new THREE.MeshBasicMaterial({ color: new THREE.Color(1.4, 1.0, 0.18), toneMapped: false })
-  );
+  sbGrp.add(new THREE.Mesh(trackGeo(new THREE.BoxGeometry(8.9, 3.45, 0.55)), darkSteelMat));
+  const sbTrimMat = trackMat(new THREE.MeshBasicMaterial({ color: new THREE.Color(1.4, 1.0, 0.18), toneMapped: false }));
+  const sbTrimGeo = trackGeo(new THREE.BoxGeometry(8.6, 0.14, 0.12));
+  const sbTrimTop = new THREE.Mesh(sbTrimGeo, sbTrimMat);
   sbTrimTop.position.set(0, 1.76, 0.24);
-  sbGrp.add(sbTrimTop);
-  const sbTrimBot = sbTrimTop.clone();
-  sbTrimBot.position.y = -1.76;
-  sbGrp.add(sbTrimBot);
+  const sbTrimBot = new THREE.Mesh(sbTrimGeo, sbTrimMat);
+  sbTrimBot.position.set(0, -1.76, 0.24);
+  sbGrp.add(sbTrimTop, sbTrimBot);
 
-  // Side speaker array boxes flanking scoreboard
+  const spkGeo = trackGeo(new THREE.BoxGeometry(0.85, 2.8, 0.65));
+  const grilleGeo = trackGeo(new THREE.PlaneGeometry(0.65, 2.4));
+  const grilleMat = trackMat(new THREE.MeshStandardMaterial({ color: 0x090d16, roughness: 0.9, metalness: 0.3 }));
   [-4.95, 4.95].forEach((sx) => {
-    const spk = new THREE.Mesh(new THREE.BoxGeometry(0.85, 2.8, 0.65), hoardingFrameMat);
+    const spk = new THREE.Mesh(spkGeo, hoardingFrameMat);
     spk.position.set(sx, 0, -0.02);
     sbGrp.add(spk);
-    const grille = new THREE.Mesh(
-      new THREE.PlaneGeometry(0.65, 2.4),
-      new THREE.MeshStandardMaterial({ color: 0x090d16, roughness: 0.9, metalness: 0.3 })
-    );
+    const grille = new THREE.Mesh(grilleGeo, grilleMat);
     grille.position.set(sx, 0, 0.31);
     sbGrp.add(grille);
   });
 
-  // Grounded steel support legs behind sightscreen
+  const legGeo = trackGeo(new THREE.BoxGeometry(0.32, 6.2, 0.32));
   [-3.8, 3.8].forEach((lx) => {
-    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.32, 6.2, 0.32), steelMat);
+    const leg = new THREE.Mesh(legGeo, steelMat);
     leg.position.set(lx, -3.1, -0.18);
     sbGrp.add(leg);
   });
 
-  // Emissive LED screen face (facing +Z toward batter & camera)
-  const sbScreenMat = new THREE.MeshStandardMaterial({
+  const sbScreenMat = trackMat(new THREE.MeshStandardMaterial({
     map: sbTex,
     emissive: 0xffffff,
     emissiveMap: sbTex,
     emissiveIntensity: 0.85,
     roughness: 0.22,
     metalness: 0.1
-  });
-  const sbScreen = new THREE.Mesh(new THREE.PlaneGeometry(8.36, 3.12), sbScreenMat);
+  }));
+  const sbScreen = new THREE.Mesh(trackGeo(new THREE.PlaneGeometry(8.36, 3.12)), sbScreenMat);
   sbScreen.position.z = 0.29;
   sbGrp.add(sbScreen);
-  scene.add(sbGrp);
+  worldRoot.add(sbGrp);
 
+  let lastScoreboardData = null;
   function updateScoreboard(data = {}) {
+    lastScoreboardData = data ? { ...data } : {};
     const ctx = sbCtx;
     const w = sbCanvas.width;
     const h = sbCanvas.height;
@@ -1446,25 +1483,22 @@ export function createWorld3D(scene, renderer, options = {}) {
     const wickets = Number.isFinite(data.wickets) ? data.wickets : 0;
     const overs = data.overs != null ? String(data.overs) : '0.0';
     const maxOvers = data.maxOvers != null ? String(data.maxOvers) : '2';
-    const targetText = data.targetText ? String(data.targetText).toUpperCase() : 'SHANTI NAGAR CUP • NIGHT TURF';
+    const targetText = data.targetText ? String(data.targetText).toUpperCase() : currentMapLabel;
     const overLog = Array.isArray(data.overLog) ? data.overLog.slice(-6) : [];
     const freeHit = !!data.freeHit;
     const banner = data.banner ? String(data.banner).toUpperCase() : '';
 
-    // Deep glossy OLED black-navy screen bg
     const bg = ctx.createLinearGradient(0, 0, 0, h);
     bg.addColorStop(0, '#070b18');
     bg.addColorStop(1, '#0d1528');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, w, h);
 
-    // Subtle glowing gold/emerald header stripe
     ctx.fillStyle = '#111d38';
     ctx.fillRect(0, 0, w, 66);
     ctx.fillStyle = freeHit ? '#f59e0b' : '#34d399';
     ctx.fillRect(0, 64, w, 4);
 
-    // Header matchup text (sized cleanly so all 12 fictional captain names fit uncut)
     const maxSideW = w / 2 - 72;
     const batSize = batTeam.length > 12 ? 27 : 32;
     const bowlSize = bowlTeam.length > 12 ? 26 : 28;
@@ -1481,7 +1515,6 @@ export function createWorld3D(scene, renderer, options = {}) {
     ctx.textAlign = 'right';
     ctx.fillText(bowlTeam, w - 28, 44, maxSideW);
 
-    // Big crisp tabular score readout
     ctx.textAlign = 'left';
     ctx.fillStyle = '#ffffff';
     ctx.font = '900 148px ui-monospace, SFMono-Regular, Menlo, monospace';
@@ -1490,7 +1523,6 @@ export function createWorld3D(scene, renderer, options = {}) {
     ctx.fillText(`${score}/${wickets}`, 32, 232);
     ctx.shadowBlur = 0;
 
-    // Overs readout block on right
     ctx.fillStyle = 'rgba(30, 41, 59, 0.85)';
     ctx.beginPath();
     ctx.roundRect(w - 315, 92, 285, 112, 16);
@@ -1507,7 +1539,6 @@ export function createWorld3D(scene, renderer, options = {}) {
     ctx.font = '900 58px ui-monospace, monospace';
     ctx.fillText(`${overs}/${maxOvers}`, w - 172, 186);
 
-    // Free Hit badge
     if (freeHit) {
       ctx.fillStyle = '#f59e0b';
       ctx.beginPath();
@@ -1517,14 +1548,12 @@ export function createWorld3D(scene, renderer, options = {}) {
       ctx.font = '900 28px system-ui, sans-serif';
       ctx.fillText('FREE HIT!', w - 172, 252);
     } else {
-      // Target / match context line
       ctx.textAlign = 'left';
       ctx.fillStyle = '#fde047';
       ctx.font = '800 27px system-ui, sans-serif';
       ctx.fillText(targetText, 36, 276, w - 380);
     }
 
-    // Bottom bar: Over ball dots
     ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
     ctx.fillRect(0, 294, w, 90);
     ctx.fillStyle = '#64748b';
@@ -1561,7 +1590,6 @@ export function createWorld3D(scene, renderer, options = {}) {
       ctx.fillText(val === '•' || val === '.' ? '•' : val.slice(0, 2), bx, by + 9);
     }
 
-    // Event flash banner ribbon if present
     if (banner) {
       const isWkt = banner.includes('OUT') || banner.includes('WKT');
       const isSix = banner.includes('6') || banner.includes('CHHAKKA') || banner.includes('SIX');
@@ -1576,245 +1604,36 @@ export function createWorld3D(scene, renderer, options = {}) {
       ctx.fillText(banner.slice(0, 14), w - 209, 350, 338);
     }
 
-    // Crisp subtle LED matrix scanline overlay
     ctx.fillStyle = 'rgba(0, 0, 0, 0.14)';
     for (let y = 0; y < h; y += 6) ctx.fillRect(0, y, w, 2);
 
     sbTex.needsUpdate = true;
   }
-  updateScoreboard({});
 
-  // 11. Multi-Layered Indian Apartment Skyline (17 Detailed + 10 Distant Towers)
-  const bPalette = ['#232d40', '#2b283b', '#222f3c', '#332833', '#1f293b', '#2e2a28'];
-  const balconyMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.85, metalness: 0.1 });
-  const railMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.55, metalness: 0.6 });
-  const tankMat = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.44, metalness: 0.12 });
-  const tankRibMat = new THREE.MeshStandardMaterial({ color: 0x0369a1, roughness: 0.5 });
-  const pipeMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.55, metalness: 0.25 });
-  const acMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.65, metalness: 0.25 });
-  const dishMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.45, metalness: 0.35 });
-
-  // Inner ring surrounding all 360° (keeping clear corridor |x|<22 & z:-20..22 for camera orbits!)
-  const innerBuildings = [
-    [-26, -30, 11, 24, 10], [-13, -31, 11.5, 29, 10.5], [0, -32, 12, 22, 10],
-    [13, -31, 11.5, 30, 10.5], [26, -30, 11, 23, 10],
-    [-27, -18, 10.5, 21, 11], [-27, -4, 11, 26, 12], [-26, 10, 10.5, 19, 11], [-27, 23, 11, 22, 10],
-    [27, -17, 10.5, 25, 11], [27, -3, 11, 20, 12], [26, 11, 10.5, 24, 11], [27, 23, 11, 19, 10],
-    [-18, 31, 12, 20, 10], [-4, 33, 13, 24, 10], [11, 32, 11.5, 18, 10], [23, 33, 11, 21, 10]
-  ];
-
-  const acMatrices = [];
-  const dishMatrices = [];
-  const balconyMatrices = [];
+  // 11. Animated Perimeter Spectators & Twinkling Phone Flashlights (always grounded near cage!)
+  const rngWorld = makeRng(2026);
   const specPositions = [];
   const phonePts = [];
-  const rngWorld = makeRng(2026);
-
-  innerBuildings.forEach(([bx, bz, bw, bh, bd], idx) => {
-    const tex = createBuildingTextures(bPalette[idx % bPalette.length], idx + 1);
-    const bMat = new THREE.MeshStandardMaterial({
-      map: tex.albedo,
-      emissive: 0xffffff,
-      emissiveMap: tex.emissive,
-      emissiveIntensity: 0.42,
-      roughness: 0.86,
-      metalness: 0.05
-    });
-    const bldg = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bd), bMat);
-    bldg.position.set(bx, bh / 2 - 0.1, bz);
-    scene.add(bldg);
-
-    // Rooftop penthouse water-tank hut + blue overhead water tank + PVC pipe
-    const hut = new THREE.Mesh(new THREE.BoxGeometry(bw * 0.34, 2.4, bd * 0.32), parapetMat);
-    hut.position.set(bx + (idx % 2 ? -bw * 0.18 : bw * 0.18), bh + 1.1, bz);
-    scene.add(hut);
-
-    const tx = bx + (idx % 2 ? bw * 0.22 : -bw * 0.22);
-    const tz = bz + (idx % 3 === 0 ? -1.4 : 1.4);
-    const tank = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.05, 2.0, 12), tankMat);
-    tank.position.set(tx, bh + 0.9, tz);
-    scene.add(tank);
-    const rib = new THREE.Mesh(new THREE.TorusGeometry(1.07, 0.06, 6, 12), tankRibMat);
-    rib.rotation.x = Math.PI / 2;
-    rib.position.set(tx, bh + 1.35, tz);
-    scene.add(rib);
-    const pvc = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 3.2, 6), pipeMat);
-    pvc.position.set(tx + 1.0, bh - 0.4, tz);
-    scene.add(pvc);
-
-    // Determine building front face looking toward stadium center (0,0,0)
-    const dirToCenter = new THREE.Vector2(-bx, -bz).normalize();
-    const faceZ = Math.abs(dirToCenter.y) >= Math.abs(dirToCenter.x);
-    const faceSign = faceZ ? Math.sign(dirToCenter.y) : Math.sign(dirToCenter.x);
-    const faceDist = (faceZ ? bd : bw) / 2;
-
-    // 3D protruding balconies, AC outdoor units, DTH satellite dishes & spectators!
-    const numBalcFloors = Math.min(4, Math.floor((bh - 7) / 4.2));
-    for (let f = 0; f < numBalcFloors; f++) {
-      const fy = 7.8 + f * 4.2;
-      const offsetAlong = (f % 2 === 0 ? -1 : 1) * (faceZ ? bw : bd) * 0.2;
-      const px = faceZ ? bx + offsetAlong : bx + faceSign * (faceDist + 0.55);
-      const pz = faceZ ? bz + faceSign * (faceDist + 0.55) : bz + offsetAlong;
-
-      dummyObj.position.set(px, fy, pz);
-      dummyObj.rotation.set(0, faceZ ? 0 : Math.PI / 2, 0);
-      dummyObj.scale.set(faceZ ? 3.8 : 3.4, 1, 1);
-      dummyObj.updateMatrix();
-      balconyMatrices.push(dummyObj.matrix.clone());
-
-      // Populate spectators & phone flashlights on balconies!
-      const sCount = 1 + Math.floor(rngWorld() * 3);
-      for (let s = 0; s < sCount; s++) {
-        const slide = (s - (sCount - 1) / 2) * 0.85;
-        const sx = faceZ ? px + slide : px;
-        const sz = faceZ ? pz : pz + slide;
-        specPositions.push({ x: sx, y: fy + 0.14, z: sz, phase: rngWorld() * Math.PI * 2 });
-        if (rngWorld() < 0.72) {
-          phonePts.push(sx + (rngWorld() - 0.5) * 0.25, fy + 1.15 + rngWorld() * 0.35, sz + (rngWorld() - 0.5) * 0.25);
-        }
+  for (let z = -11.4; z <= 9.6; z += 2.1) {
+    [-1, 1].forEach((side) => {
+      const sx = side * (10.15 + rngWorld() * 0.65);
+      const sz = z + (rngWorld() - 0.5) * 0.6;
+      specPositions.push({ x: sx, y: 0.0, z: sz, phase: rngWorld() * Math.PI * 2 });
+      if (rngWorld() < 0.8) {
+        phonePts.push(sx + (rngWorld() - 0.5) * 0.25, 1.24 + rngWorld() * 0.26, sz + (rngWorld() - 0.5) * 0.2);
       }
-
-      // AC outdoor unit beside balcony
-      const acX = faceZ ? bx - offsetAlong : bx + faceSign * (faceDist + 0.22);
-      const acZ = faceZ ? bz + faceSign * (faceDist + 0.22) : bz - offsetAlong;
-      dummyObj.position.set(acX, fy + 1.1, acZ);
-      dummyObj.rotation.set(0, faceZ ? 0 : Math.PI / 2, 0);
-      dummyObj.scale.set(1, 1, 1);
-      dummyObj.updateMatrix();
-      acMatrices.push(dummyObj.matrix.clone());
-
-      // Satellite dish on upper balcony corners
-      if (f === numBalcFloors - 1 || rngWorld() < 0.32) {
-        dummyObj.position.set(px + (faceZ ? 1.55 : 0), fy + 0.82, pz + (faceZ ? 0 : 1.35));
-        dummyObj.rotation.set(-0.5, Math.atan2(-bx, -bz), 0);
-        dummyObj.scale.set(1, 1, 1);
-        dummyObj.updateMatrix();
-        dishMatrices.push(dummyObj.matrix.clone());
-      }
-    }
-
-    // Extra twinkling window phone lights across building facade
-    for (let k = 0; k < 4; k++) {
-      const fx = faceZ ? bx + (rngWorld() - 0.5) * (bw * 0.72) : bx + faceSign * (faceDist + 0.35);
-      const fz = faceZ ? bz + faceSign * (faceDist + 0.35) : bz + (rngWorld() - 0.5) * (bd * 0.72);
-      phonePts.push(fx, 4.5 + rngWorld() * (bh - 7), fz);
-    }
-  });
-
-  // Distant city skyline silhouette towers + aviation red beacons
-  const distantMat = new THREE.MeshBasicMaterial({ color: 0x0d152a });
-  const beaconMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 0.25, 0.2), toneMapped: false });
-  const beaconMeshes = [];
-  for (let i = 0; i < 10; i++) {
-    const ang = (i / 10) * Math.PI * 2 + 0.25;
-    const dist = 52 + rngWorld() * 14;
-    const bw = 10 + rngWorld() * 7;
-    const bh = 28 + rngWorld() * 24;
-    const bd = 10 + rngWorld() * 7;
-    const tx = Math.cos(ang) * dist;
-    const tz = Math.sin(ang) * dist;
-    const tower = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bd), distantMat);
-    tower.position.set(tx, bh / 2 - 2, tz);
-    scene.add(tower);
-    if (bh > 38) {
-      const bcn = new THREE.Mesh(new THREE.SphereGeometry(0.32, 6, 6), beaconMat);
-      bcn.position.set(tx, bh - 1.2, tz);
-      scene.add(bcn);
-      beaconMeshes.push(bcn);
-    }
-  }
-
-  // Batched InstancedMesh balconies, AC units, satellite dishes
-  if (balconyMatrices.length) {
-    const bSlabIM = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.16, 1.35), balconyMat, balconyMatrices.length);
-    const bRailIM = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.72, 0.08), railMat, balconyMatrices.length);
-    balconyMatrices.forEach((m, i) => {
-      bSlabIM.setMatrixAt(i, m);
-      const rm = m.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0.42, 0.62));
-      bRailIM.setMatrixAt(i, rm);
     });
-    scene.add(bSlabIM, bRailIM);
   }
-  if (acMatrices.length) {
-    const acIM = new THREE.InstancedMesh(new THREE.BoxGeometry(0.85, 0.58, 0.42), acMat, acMatrices.length);
-    acMatrices.forEach((m, i) => acIM.setMatrixAt(i, m));
-    scene.add(acIM);
-  }
-  if (dishMatrices.length) {
-    const dishIM = new THREE.InstancedMesh(new THREE.ConeGeometry(0.45, 0.25, 10), dishMat, dishMatrices.length);
-    dishMatrices.forEach((m, i) => dishIM.setMatrixAt(i, m));
-    scene.add(dishIM);
-  }
-
-  // 12. Streetlamps & Stylized Parked 3D Auto-Rickshaw / Scooters Outside Cage
-  const lampHeadMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.9, 1.25, 0.45), toneMapped: false });
-  [[-13.5, -15.6], [13.5, -15.6], [-14.2, 2.0], [14.2, 2.0]].forEach(([sx, sz]) => {
-    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.11, 5.2, 7), darkSteelMat);
-    pole.position.set(sx, 2.54, sz);
-    const arm = new THREE.Mesh(new THREE.BoxGeometry(sx < 0 ? 1.3 : -1.3, 0.09, 0.09), darkSteelMat);
-    arm.position.set(sx + (sx < 0 ? 0.55 : -0.55), 5.08, sz);
-    const head = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.14, 0.26), lampHeadMat);
-    head.position.set(sx + (sx < 0 ? 1.05 : -1.05), 5.0, sz);
-    scene.add(pole, arm, head);
+  // Extra far corner terrace fans flanking the scoreboard legs (well outside sightline)
+  [[-7.8, -14.85], [-6.1, -14.95], [6.1, -14.95], [7.8, -14.85]].forEach(([sx, sz], i) => {
+    specPositions.push({ x: sx, y: 0.0, z: sz, phase: i * 1.1 });
+    phonePts.push(sx, 1.32, sz);
   });
 
-  // Iconic yellow-green Indian auto-rickshaw silhouette parked outside corner fence
-  const makeAutoRickshaw = (x, z, rotY) => {
-    const g = new THREE.Group();
-    const greenMat = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.45, metalness: 0.3 });
-    const yellowMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.45, metalness: 0.2 });
-    const tireMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.9 });
-    const body = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.85, 2.2), greenMat);
-    body.position.y = 0.65;
-    const canopy = new THREE.Mesh(new THREE.BoxGeometry(1.26, 0.72, 1.9), yellowMat);
-    canopy.position.set(0, 1.38, -0.1);
-    const shield = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.55, 0.08), new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.15, metalness: 0.6 }));
-    shield.position.set(0, 1.25, 0.92);
-    const hl = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 8), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
-    hl.position.set(0, 0.65, 1.12);
-    [[-0.62, 0.25, -0.7], [0.62, 0.25, -0.7], [0, 0.25, 0.85]].forEach(([wx, wy, wz]) => {
-      const w = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.16, 10), tireMat);
-      w.rotation.z = Math.PI / 2;
-      w.position.set(wx, wy, wz);
-      g.add(w);
-    });
-    g.add(body, canopy, shield, hl);
-    g.position.set(x, -0.04, z);
-    g.rotation.y = rotY;
-    scene.add(g);
-  };
-  makeAutoRickshaw(-13.4, -12.6, 0.52);
-
-  // Stylized parked scooters near opposite terrace railing
-  const makeScooter = (x, z, rotY, col) => {
-    const g = new THREE.Group();
-    const bodyMat = new THREE.MeshStandardMaterial({ color: col, roughness: 0.35, metalness: 0.45 });
-    const deckB = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.42, 1.4), bodyMat);
-    deckB.position.y = 0.45;
-    const stem = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.82, 0.18), bodyMat);
-    stem.position.set(0, 0.78, 0.52);
-    stem.rotation.x = -0.22;
-    const handle = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.08, 0.08), darkSteelMat);
-    handle.position.set(0, 1.16, 0.44);
-    g.add(deckB, stem, handle);
-    g.position.set(x, -0.04, z);
-    g.rotation.y = rotY;
-    scene.add(g);
-  };
-  makeScooter(12.8, -12.4, -0.65, 0x38bdf8);
-  makeScooter(13.8, -10.8, -0.82, 0xf43f5e);
-
-  // 13. Animated Spectators (Balconies + Perimeter) & Twinkling Phone Flashlights
-  // Add perimeter terrace spectators outside side netting
-  [[-10.4, -5], [-10.6, 1.5], [-10.5, 6.2], [10.4, -4.2], [10.7, 2.2], [10.5, 7.0]].forEach(([sx, sz], i) => {
-    specPositions.push({ x: sx, y: 0.0, z: sz, phase: i * 1.15 });
-    phonePts.push(sx, 1.25, sz);
-  });
-
-  const specBodyGeo = new THREE.CapsuleGeometry(0.22, 0.65, 4, 7);
-  const specHeadGeo = new THREE.SphereGeometry(0.17, 7, 6);
-  const specBodyMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.78 });
-  const specHeadMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.7 });
+  const specBodyGeo = trackGeo(new THREE.CapsuleGeometry(0.22, 0.65, 4, 7));
+  const specHeadGeo = trackGeo(new THREE.SphereGeometry(0.17, 7, 6));
+  const specBodyMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.78 }));
+  const specHeadMat = trackMat(new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.7 }));
   const specCount = specPositions.length;
   const specBodyIM = new THREE.InstancedMesh(specBodyGeo, specBodyMat, specCount);
   const specHeadIM = new THREE.InstancedMesh(specHeadGeo, specHeadMat, specCount);
@@ -1827,10 +1646,9 @@ export function createWorld3D(scene, renderer, options = {}) {
     specHeadIM.setMatrixAt(i, tmpM);
   });
   if (specBodyIM.instanceColor) specBodyIM.instanceColor.needsUpdate = true;
-  scene.add(specBodyIM, specHeadIM);
+  worldRoot.add(specBodyIM, specHeadIM);
 
-  // Twinkling phone flashlights across apartments
-  const phoneGeo = new THREE.BufferGeometry();
+  const phoneGeo = trackGeo(new THREE.BufferGeometry());
   phoneGeo.setAttribute('position', new THREE.Float32BufferAttribute(phonePts, 3));
   const phoneBaseColors = new Float32Array(phonePts.length);
   for (let i = 0; i < phonePts.length / 3; i++) {
@@ -1839,8 +1657,8 @@ export function createWorld3D(scene, renderer, options = {}) {
     phoneBaseColors[i * 3 + 2] = 0.85;
   }
   phoneGeo.setAttribute('color', new THREE.BufferAttribute(phoneBaseColors, 3));
-  const glowTex = createSoftGlowSpriteTex('rgba(255,255,255,1)', 'rgba(254,240,138,0.65)');
-  const phoneMat = new THREE.PointsMaterial({
+  const glowTex = createSoftGlowSpriteTex(makeWorldTex, 'rgba(255,255,255,1)', 'rgba(254,240,138,0.65)');
+  const phoneMat = trackMat(new THREE.PointsMaterial({
     map: glowTex,
     size: 0.72,
     vertexColors: true,
@@ -1849,11 +1667,10 @@ export function createWorld3D(scene, renderer, options = {}) {
     blending: THREE.AdditiveBlending,
     depthWrite: false,
     toneMapped: false
-  });
-  const phonePoints = new THREE.Points(phoneGeo, phoneMat);
-  scene.add(phonePoints);
+  }));
+  worldRoot.add(new THREE.Points(phoneGeo, phoneMat));
 
-  // 14. Drifting Illuminated Night Dust Motes Inside Floodlight Cones
+  // 12. Drifting Illuminated Night Dust Motes Inside Floodlight Cones
   const MAX_MOTES = 620;
   const motePos = new Float32Array(MAX_MOTES * 3);
   const motePhase = new Float32Array(MAX_MOTES);
@@ -1863,9 +1680,9 @@ export function createWorld3D(scene, renderer, options = {}) {
     motePos[i * 3 + 2] = (rngWorld() - 0.5) * 26.0;
     motePhase[i] = rngWorld() * Math.PI * 2;
   }
-  const moteGeo = new THREE.BufferGeometry();
+  const moteGeo = trackGeo(new THREE.BufferGeometry());
   moteGeo.setAttribute('position', new THREE.BufferAttribute(motePos, 3));
-  const moteMat = new THREE.PointsMaterial({
+  const moteMat = trackMat(new THREE.PointsMaterial({
     map: glowTex,
     color: 0xfef3c7,
     size: 0.14,
@@ -1873,27 +1690,30 @@ export function createWorld3D(scene, renderer, options = {}) {
     opacity: 0.34,
     blending: THREE.AdditiveBlending,
     depthWrite: false
-  });
+  }));
   const dustMotes = new THREE.Points(moteGeo, moteMat);
   const setMoteDensity = (q) => {
     const count = q === 'eco' ? 120 : (q === 'ultra' ? MAX_MOTES : 360);
     moteGeo.setDrawRange(0, count);
   };
   setMoteDensity(activeQuality);
-  scene.add(dustMotes);
+  worldRoot.add(dustMotes);
 
-  // 15. Physics Wickets (3 Stumps + 2 Zing-Style LED Bails glowing orange on shatter!)
+  // 13. Physics Wickets (3 Stumps + 2 Zing-Style LED Bails)
+  const stumpStickGeo = trackGeo(new THREE.CylinderGeometry(0.030, 0.034, 0.90, 10));
+  const stumpBandGeo = trackGeo(new THREE.CylinderGeometry(0.033, 0.033, 0.14, 10));
+  const stumpBailGeo = trackGeo(new THREE.CylinderGeometry(0.018, 0.018, 0.17, 8));
   function makeStumpSet(zPos) {
     const group = new THREE.Group();
-    const woodMat = new THREE.MeshStandardMaterial({ color: 0xfde047, roughness: 0.42, metalness: 0.08, emissive: 0xca8a04, emissiveIntensity: 0.12 });
-    const bandMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.55 });
-    const bailMat = new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.32, emissive: 0xf97316, emissiveIntensity: 0.08 });
+    const woodMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xfde047, roughness: 0.42, metalness: 0.08, emissive: 0xca8a04, emissiveIntensity: 0.12 }));
+    const bandMat = trackMat(new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.55 }));
+    const bailMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.32, emissive: 0xf97316, emissiveIntensity: 0.08 }));
     const sticks = [];
     [-0.18, 0, 0.18].forEach((ox) => {
-      const m = new THREE.Mesh(new THREE.CylinderGeometry(0.030, 0.034, 0.90, 10), woodMat);
+      const m = new THREE.Mesh(stumpStickGeo, woodMat);
       m.position.set(ox, 0.45, 0);
       m.castShadow = true;
-      const stripe = new THREE.Mesh(new THREE.CylinderGeometry(0.033, 0.033, 0.14, 10), bandMat);
+      const stripe = new THREE.Mesh(stumpBandGeo, bandMat);
       stripe.position.y = 0.06;
       m.add(stripe);
       group.add(m);
@@ -1901,7 +1721,7 @@ export function createWorld3D(scene, renderer, options = {}) {
     });
     const bails = [];
     [-0.09, 0.09].forEach((ox) => {
-      const b = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.17, 8), bailMat);
+      const b = new THREE.Mesh(stumpBailGeo, bailMat);
       b.rotation.z = Math.PI / 2;
       b.position.set(ox, 0.92, 0);
       b.castShadow = true;
@@ -1909,7 +1729,7 @@ export function createWorld3D(scene, renderer, options = {}) {
       bails.push({ m: b, home: new THREE.Vector3(ox, 0.92, 0), v: new THREE.Vector3(), rv: new THREE.Vector3(), restY: 0.024 });
     });
     group.position.set(0, 0, zPos);
-    scene.add(group);
+    worldRoot.add(group);
 
     return {
       group,
@@ -1937,7 +1757,6 @@ export function createWorld3D(scene, renderer, options = {}) {
       shatter() {
         this.broken = true;
         this.flashTimer = 2.6;
-        // Zing LED bails ignite glowing orange/red!
         bailMat.emissive.setHex(0xff4d00);
         bailMat.emissiveIntensity = 2.8;
         bailMat.toneMapped = false;
@@ -1983,115 +1802,277 @@ export function createWorld3D(scene, renderer, options = {}) {
   const nearStumps = makeStumpSet(8.15);
   const farStumps = makeStumpSet(-8.15);
 
-  // 16. Hero Spinning Toss Bat (Geela glossy wet dark/blue side vs Sookha dry willow side)
+  // 14. Hero Spinning Toss Bat (Geela vs Sookha)
   const tossBat = new THREE.Group();
-  const wetFaceMat = new THREE.MeshStandardMaterial({
-    map: createTossFaceTexture(true),
+  const wetFaceMat = trackMat(new THREE.MeshStandardMaterial({
+    map: createTossFaceTexture(makeWorldTex, true),
     roughness: 0.14,
     metalness: 0.22
-  });
-  const dryFaceMat = new THREE.MeshStandardMaterial({
-    map: createTossFaceTexture(false),
+  }));
+  const dryFaceMat = trackMat(new THREE.MeshStandardMaterial({
+    map: createTossFaceTexture(makeWorldTex, false),
     roughness: 0.72,
     metalness: 0.02
-  });
-  const edgeMat = new THREE.MeshStandardMaterial({ color: 0xc29860, roughness: 0.58 });
-  // BoxGeometry material order: +X, -X, +Y, -Y, +Z (Geela), -Z (Sookha)
+  }));
+  const edgeMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xc29860, roughness: 0.58 }));
   const tbBlade = new THREE.Mesh(
-    new THREE.BoxGeometry(0.56, 2.35, 0.18),
+    trackGeo(new THREE.BoxGeometry(0.56, 2.35, 0.18)),
     [edgeMat, edgeMat, edgeMat, edgeMat, wetFaceMat, dryFaceMat]
   );
   tbBlade.castShadow = true;
-  const tbShoulders = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.24, 0.15), edgeMat);
+  const tbShoulders = new THREE.Mesh(trackGeo(new THREE.BoxGeometry(0.28, 0.24, 0.15)), edgeMat);
   tbShoulders.position.y = 1.24;
   const tbHandle = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.08, 0.085, 1.05, 12),
-    new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.9 })
+    trackGeo(new THREE.CylinderGeometry(0.08, 0.085, 1.05, 12)),
+    trackMat(new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.9 }))
   );
   tbHandle.position.y = 1.78;
   const tbGripRing = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.088, 0.088, 0.14, 12),
-    new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.45 })
+    trackGeo(new THREE.CylinderGeometry(0.088, 0.088, 0.14, 12)),
+    trackMat(new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.45 }))
   );
   tbGripRing.position.y = 2.02;
   tossBat.add(tbBlade, tbShoulders, tbHandle, tbGripRing);
   tossBat.position.set(0, 2.2, 0);
   tossBat.visible = false;
-  scene.add(tossBat);
+  worldRoot.add(tossBat);
 
-  // 17. Ball, Trail (16 fading glow spheres), Aim Reticle & Timing Ring
-  const ballMaps = createBallMaps();
-  const ball = new THREE.Mesh(
-    new THREE.SphereGeometry(0.118, 22, 18),
-    new THREE.MeshStandardMaterial({
-      map: ballMaps.albedo,
-      bumpMap: ballMaps.bump,
-      bumpScale: 0.012,
-      roughness: 0.44,
-      emissive: 0xa3e635,
-      emissiveIntensity: 0.34
-    })
-  );
+  // 15. Ball, Aura, Trail (16 spheres), Special VFX Spark Stream, Aim Reticle & Timing Ring
+  const ballMaps = createBallMaps(makeWorldTex);
+  const ballMat = trackMat(new THREE.MeshStandardMaterial({
+    map: ballMaps.albedo,
+    bumpMap: ballMaps.bump,
+    bumpScale: 0.012,
+    roughness: 0.44,
+    emissive: 0xa3e635,
+    emissiveIntensity: 0.34
+  }));
+  const ball = new THREE.Mesh(trackGeo(new THREE.SphereGeometry(0.118, 22, 18)), ballMat);
   ball.castShadow = true;
   ball.visible = false;
-  scene.add(ball);
+
+  // Additive outer energy aura around ball for 'fire' | 'ice' | 'gold' VFX
+  const ballAuraMat = trackMat(new THREE.MeshBasicMaterial({
+    color: 0xff5500,
+    transparent: true,
+    opacity: 0,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    toneMapped: false
+  }));
+  const ballAura = new THREE.Mesh(trackGeo(new THREE.SphereGeometry(0.205, 14, 12)), ballAuraMat);
+  ballAura.visible = false;
+  ball.add(ballAura);
+  worldRoot.add(ball);
 
   const ballTrail = [];
   for (let i = 0; i < 16; i++) {
     const f = 1 - i / 16;
     const sp = new THREE.Mesh(
-      new THREE.SphereGeometry(0.105 * (0.28 + f * 0.72), 8, 8),
-      new THREE.MeshBasicMaterial({
+      trackGeo(new THREE.SphereGeometry(0.105 * (0.28 + f * 0.72), 8, 8)),
+      trackMat(new THREE.MeshBasicMaterial({
         color: i < 4 ? 0xfef08a : 0xfacc15,
         transparent: true,
         opacity: f * 0.62,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
         toneMapped: false
-      })
+      }))
     );
     sp.visible = false;
-    scene.add(sp);
+    worldRoot.add(sp);
     ballTrail.push(sp);
   }
 
-  // Bowling pitch aim reticle (parent Mesh retains .material.color compatibility!)
+  // Dedicated 1-draw-call spark stream following the ball during special VFX modes
+  const MAX_BALL_SPARKS = 84;
+  const ballSparkPos = new Float32Array(MAX_BALL_SPARKS * 3);
+  const ballSparkCol = new Float32Array(MAX_BALL_SPARKS * 3);
+  const ballSparkData = [];
+  for (let i = 0; i < MAX_BALL_SPARKS; i++) {
+    ballSparkPos[i * 3 + 1] = -999;
+    ballSparkData.push({ life: 0, maxLife: 0.45, vel: new THREE.Vector3(), baseCol: new THREE.Color() });
+  }
+  const ballSparkGeo = trackGeo(new THREE.BufferGeometry());
+  ballSparkGeo.setAttribute('position', new THREE.BufferAttribute(ballSparkPos, 3));
+  ballSparkGeo.setAttribute('color', new THREE.BufferAttribute(ballSparkCol, 3));
+  const ballSparkMat = trackMat(new THREE.PointsMaterial({
+    map: glowTex,
+    size: 0.56,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.94,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    toneMapped: false
+  }));
+  const ballSparkPoints = new THREE.Points(ballSparkGeo, ballSparkMat);
+  ballSparkPoints.frustumCulled = false;
+  worldRoot.add(ballSparkPoints);
+
+  function setBallVfx(mode = 'normal') {
+    const key = BALL_VFX_PRESETS[mode] ? mode : 'normal';
+    activeBallVfx = key;
+    const preset = BALL_VFX_PRESETS[key];
+    ballMat.color.setHex(preset.ballColor);
+    ballMat.emissive.setHex(preset.emissive);
+    ballMat.emissiveIntensity = preset.emissiveIntensity;
+    ballAura.visible = preset.auraVisible;
+    ballAuraMat.color.setHex(preset.auraColor);
+    ballAuraMat.opacity = preset.auraOpacity;
+    for (let i = 0; i < ballTrail.length; i++) {
+      const f = 1 - i / ballTrail.length;
+      const sp = ballTrail[i];
+      sp.scale.setScalar(preset.trailScale);
+      sp.material.color.setHex(i < 4 ? preset.trailInner : preset.trailOuter);
+      sp.material.opacity = f * preset.trailOpacity;
+    }
+  }
+
+  function spawnBallSpark() {
+    const preset = BALL_VFX_PRESETS[activeBallVfx];
+    for (let i = 0; i < MAX_BALL_SPARKS; i++) {
+      const s = ballSparkData[i];
+      if (s.life <= 0) {
+        ballSparkPos[i * 3] = ball.position.x + (Math.random() - 0.5) * 0.16;
+        ballSparkPos[i * 3 + 1] = ball.position.y + (Math.random() - 0.5) * 0.16;
+        ballSparkPos[i * 3 + 2] = ball.position.z + (Math.random() - 0.5) * 0.16;
+        s.vel.set((Math.random() - 0.5) * 1.4, (Math.random() - 0.35) * 1.5, (Math.random() - 0.5) * 1.4);
+        s.maxLife = 0.25 + Math.random() * 0.24;
+        s.life = s.maxLife;
+        const c = Math.random() < 0.45 ? preset.sparkA : preset.sparkB;
+        s.baseCol.setRGB(c[0], c[1], c[2]);
+        ballSparkCol[i * 3] = c[0];
+        ballSparkCol[i * 3 + 1] = c[1];
+        ballSparkCol[i * 3 + 2] = c[2];
+        return;
+      }
+    }
+  }
+
+  // Bowling pitch aim reticle
   const aimRing = new THREE.Mesh(
-    new THREE.TorusGeometry(0.46, 0.055, 10, 32),
-    new THREE.MeshBasicMaterial({ color: 0xfacc15, transparent: true, opacity: 0.92, toneMapped: false })
+    trackGeo(new THREE.TorusGeometry(0.46, 0.055, 10, 32)),
+    trackMat(new THREE.MeshBasicMaterial({ color: 0xfacc15, transparent: true, opacity: 0.92, toneMapped: false }))
   );
   const aimInner = new THREE.Mesh(
-    new THREE.RingGeometry(0.08, 0.16, 20),
-    new THREE.MeshBasicMaterial({ color: 0xfff7ed, side: THREE.DoubleSide, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false })
+    trackGeo(new THREE.RingGeometry(0.08, 0.16, 20)),
+    trackMat(new THREE.MeshBasicMaterial({ color: 0xfff7ed, side: THREE.DoubleSide, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false }))
   );
   aimRing.add(aimInner);
   aimRing.rotation.x = Math.PI / 2;
   aimRing.position.set(0, 0.05, -5.5);
   aimRing.visible = false;
-  scene.add(aimRing);
+  worldRoot.add(aimRing);
 
   // Batting timing sweet-spot ring
   const sweetRing = new THREE.Mesh(
-    new THREE.TorusGeometry(0.66, 0.046, 10, 32),
-    new THREE.MeshBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0.92, toneMapped: false })
+    trackGeo(new THREE.TorusGeometry(0.66, 0.046, 10, 32)),
+    trackMat(new THREE.MeshBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0.92, toneMapped: false }))
   );
   const sweetHalo = new THREE.Mesh(
-    new THREE.RingGeometry(0.55, 0.78, 32),
-    new THREE.MeshBasicMaterial({ color: 0x34d399, side: THREE.DoubleSide, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false })
+    trackGeo(new THREE.RingGeometry(0.55, 0.78, 32)),
+    trackMat(new THREE.MeshBasicMaterial({ color: 0x34d399, side: THREE.DoubleSide, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false }))
   );
   sweetRing.add(sweetHalo);
   sweetRing.position.set(0, 1.05, 6.9);
   sweetRing.visible = false;
-  scene.add(sweetRing);
+  worldRoot.add(sweetRing);
 
-  // 18. Confetti Pool
+  // 16. Finisher FX (Dual Expanding Shockwave Rings on Pitch + Radial Spark Burst)
+  const fxRingGeo = trackGeo(new THREE.RingGeometry(0.62, 1.0, 48));
+  const fxRings = [0, 1].map((idx) => {
+    const mat = trackMat(new THREE.MeshBasicMaterial({
+      color: 0xf97316,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      toneMapped: false
+    }));
+    const mesh = new THREE.Mesh(fxRingGeo, mat);
+    mesh.rotation.x = -Math.PI / 2;
+    mesh.visible = false;
+    worldRoot.add(mesh);
+    return { mesh, mat, life: 0, maxLife: idx === 0 ? 0.85 : 0.65, delay: 0, maxScale: idx === 0 ? 10.5 : 6.8 };
+  });
+
+  const MAX_FX_SPARKS = 96;
+  const fxSparkPos = new Float32Array(MAX_FX_SPARKS * 3);
+  const fxSparkCol = new Float32Array(MAX_FX_SPARKS * 3);
+  const fxSparkData = [];
+  for (let i = 0; i < MAX_FX_SPARKS; i++) {
+    fxSparkPos[i * 3 + 1] = -999;
+    fxSparkData.push({ life: 0, maxLife: 0.8, vel: new THREE.Vector3(), baseCol: new THREE.Color() });
+  }
+  const fxSparkGeo = trackGeo(new THREE.BufferGeometry());
+  fxSparkGeo.setAttribute('position', new THREE.BufferAttribute(fxSparkPos, 3));
+  fxSparkGeo.setAttribute('color', new THREE.BufferAttribute(fxSparkCol, 3));
+  const fxSparkMat = trackMat(new THREE.PointsMaterial({
+    map: glowTex,
+    size: 0.82,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.96,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    toneMapped: false
+  }));
+  const fxSparkPoints = new THREE.Points(fxSparkGeo, fxSparkMat);
+  fxSparkPoints.frustumCulled = false;
+  worldRoot.add(fxSparkPoints);
+
+  function triggerFinisherFX(side = 'bat', colorHex = 0xf97316) {
+    const zOrigin = side === 'bowl' ? -7.2 : 6.95;
+    const baseColor = new THREE.Color(colorHex);
+    finisherFlareColor.copy(baseColor);
+    finisherFlareTimer = 0.95;
+
+    fxRings.forEach((ring, idx) => {
+      ring.mesh.position.set(0, 0.08 + idx * 0.04, zOrigin);
+      ring.mesh.scale.setScalar(0.35);
+      ring.mat.color.copy(baseColor).multiplyScalar(idx === 0 ? 1.65 : 1.9);
+      ring.mat.opacity = 0.95;
+      ring.delay = idx * 0.12;
+      ring.life = ring.maxLife;
+      ring.mesh.visible = ring.delay === 0;
+    });
+
+    let spawned = 0;
+    for (let i = 0; i < MAX_FX_SPARKS && spawned < 64; i++) {
+      const s = fxSparkData[i];
+      if (s.life <= 0) {
+        const ang = (spawned / 64) * Math.PI * 2 + (Math.random() - 0.5) * 0.18;
+        const spd = 4.2 + Math.random() * 8.6;
+        fxSparkPos[i * 3] = Math.cos(ang) * 0.35;
+        fxSparkPos[i * 3 + 1] = 0.25 + Math.random() * 0.45;
+        fxSparkPos[i * 3 + 2] = zOrigin + Math.sin(ang) * 0.35;
+        s.vel.set(Math.cos(ang) * spd, 2.2 + Math.random() * 4.8, Math.sin(ang) * spd);
+        s.maxLife = 0.55 + Math.random() * 0.45;
+        s.life = s.maxLife;
+        const boost = Math.random() < 0.25 ? 2.1 : 1.5;
+        s.baseCol.copy(baseColor).multiplyScalar(boost);
+        if (boost > 1.9) s.baseCol.lerp(new THREE.Color(2, 2, 2), 0.35);
+        fxSparkCol[i * 3] = s.baseCol.r;
+        fxSparkCol[i * 3 + 1] = s.baseCol.g;
+        fxSparkCol[i * 3 + 2] = s.baseCol.b;
+        spawned++;
+      }
+    }
+    fxSparkGeo.attributes.position.needsUpdate = true;
+    fxSparkGeo.attributes.color.needsUpdate = true;
+  }
+
+  // 17. Confetti Pool
   const confettiPool = [];
-  const confGeo = new THREE.BoxGeometry(0.19, 0.14, 0.03);
+  const confGeo = trackGeo(new THREE.BoxGeometry(0.19, 0.14, 0.03));
   const confCols = [0xfacc15, 0xf97316, 0x34d399, 0xec4899, 0x38bdf8, 0xa855f7];
+  const confMats = confCols.map((c) => trackMat(new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide })));
   for (let i = 0; i < 140; i++) {
-    const m = new THREE.Mesh(confGeo, new THREE.MeshBasicMaterial({ color: confCols[i % confCols.length], side: THREE.DoubleSide }));
+    const m = new THREE.Mesh(confGeo, confMats[i % confMats.length]);
     m.visible = false;
-    scene.add(m);
+    worldRoot.add(m);
     confettiPool.push({ m, v: new THREE.Vector3(), rv: new THREE.Vector3(), life: 0 });
   }
 
@@ -2110,22 +2091,22 @@ export function createWorld3D(scene, renderer, options = {}) {
     }
   }
 
-  // 19. Turf Bounce Chalk / Dust Puff Pool
-  const dustGeo = new THREE.PlaneGeometry(0.62, 0.62);
-  const dustTex = createSoftGlowSpriteTex('rgba(241,245,249,0.72)', 'rgba(203,213,225,0.28)');
+  // 18. Turf Bounce Chalk / Dust Puff Pool
+  const dustGeo = trackGeo(new THREE.PlaneGeometry(0.62, 0.62));
+  const dustTex = createSoftGlowSpriteTex(makeWorldTex, 'rgba(241,245,249,0.72)', 'rgba(203,213,225,0.28)');
   const dustPool = [];
   for (let i = 0; i < 42; i++) {
-    const mat = new THREE.MeshBasicMaterial({
+    const mat = trackMat(new THREE.MeshBasicMaterial({
       map: dustTex,
       color: 0xe2e8f0,
       transparent: true,
       opacity: 0,
       depthWrite: false,
       side: THREE.DoubleSide
-    });
+    }));
     const m = new THREE.Mesh(dustGeo, mat);
     m.visible = false;
-    scene.add(m);
+    worldRoot.add(m);
     dustPool.push({ m, mat, v: new THREE.Vector3(), life: 0, maxLife: 0.65 });
   }
 
@@ -2148,17 +2129,18 @@ export function createWorld3D(scene, renderer, options = {}) {
     }
   }
 
-  // 20. Real Fireworks Rocket + Glowing Ember Trails Pool (outside cage!)
+  // 19. Fireworks Rockets + Glowing Ember Trails Pool (outside cage!)
   const MAX_FW_ROCKETS = 6;
   const MAX_FW_EMBERS = 280;
+  const fwRocketGeo = trackGeo(new THREE.SphereGeometry(0.16, 6, 6));
   const fwRockets = [];
   for (let i = 0; i < MAX_FW_ROCKETS; i++) {
     const rMesh = new THREE.Mesh(
-      new THREE.SphereGeometry(0.16, 6, 6),
-      new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false })
+      fwRocketGeo,
+      trackMat(new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }))
     );
     rMesh.visible = false;
-    scene.add(rMesh);
+    worldRoot.add(rMesh);
     fwRockets.push({
       m: rMesh,
       active: false,
@@ -2176,10 +2158,10 @@ export function createWorld3D(scene, renderer, options = {}) {
     emberPos[i * 3 + 1] = -999;
     emberData.push({ life: 0, maxLife: 1.4, vel: new THREE.Vector3(), baseCol: new THREE.Color() });
   }
-  const emberGeo = new THREE.BufferGeometry();
+  const emberGeo = trackGeo(new THREE.BufferGeometry());
   emberGeo.setAttribute('position', new THREE.BufferAttribute(emberPos, 3));
   emberGeo.setAttribute('color', new THREE.BufferAttribute(emberCol, 3));
-  const emberMat = new THREE.PointsMaterial({
+  const emberMat = trackMat(new THREE.PointsMaterial({
     map: glowTex,
     size: 0.95,
     vertexColors: true,
@@ -2188,10 +2170,10 @@ export function createWorld3D(scene, renderer, options = {}) {
     blending: THREE.AdditiveBlending,
     depthWrite: false,
     toneMapped: false
-  });
+  }));
   const emberPoints = new THREE.Points(emberGeo, emberMat);
   emberPoints.frustumCulled = false;
-  scene.add(emberPoints);
+  worldRoot.add(emberPoints);
 
   function spawnEmberBurst(ox, oy, oz, color, count = 42) {
     let used = 0;
@@ -2202,14 +2184,12 @@ export function createWorld3D(scene, renderer, options = {}) {
         emberPos[i * 3] = ox;
         emberPos[i * 3 + 1] = oy;
         emberPos[i * 3 + 2] = oz;
-        // Spherical burst with slight ring emphasis
         const th = Math.random() * Math.PI * 2;
         const ph = Math.acos(2 * Math.random() - 1);
         const spd = 6.5 + Math.random() * 8.5;
         e.vel.set(Math.sin(ph) * Math.cos(th) * spd, Math.cos(ph) * spd + 1.8, Math.sin(ph) * Math.sin(th) * spd);
         e.maxLife = 1.05 + Math.random() * 0.85;
         e.life = e.maxLife;
-        // HDR boost so selective bloom lights up the embers!
         const mixWhite = Math.random() < 0.25 ? 1.8 : 1.35;
         e.baseCol.copy(color).multiplyScalar(mixWhite);
         emberCol[i * 3] = e.baseCol.r;
@@ -2244,7 +2224,6 @@ export function createWorld3D(scene, renderer, options = {}) {
   function triggerFirework(x, y, z, colorHex = 0xfacc15) {
     const rocket = fwRockets.find((r) => !r.active);
     if (!rocket) return;
-    // Keep launch safely outside the box cage if caller passes near-pitch coords
     let lx = x;
     let lz = z;
     if (Math.abs(lx) < 11.5 && lz > -15.5 && lz < 15.0) {
@@ -2261,37 +2240,231 @@ export function createWorld3D(scene, renderer, options = {}) {
     rocket.m.visible = true;
   }
 
-  // 21. Public Control API
-  function setSkyMood(mood) {
-    const key = SKY_MOODS[mood] ? mood : 'night';
-    activeMood = key;
-    const m = SKY_MOODS[key];
+  // 20. Lighting, Sky Mood & Dynamic Map Theme Switching
+  function applyAtmosphere(moodKey, mapCfg = null) {
+    const m = SKY_MOODS[moodKey] || SKY_MOODS.night;
     Object.assign(moodTarget, m);
 
-    sky.uniforms.uZenith.value.setHex(m.zenith);
-    sky.uniforms.uMid.value.setHex(m.mid);
-    sky.uniforms.uHorizon.value.setHex(m.horizon);
-    sky.uniforms.uHaze.value.setHex(m.haze);
-    sky.uniforms.uCloudCol.value.setHex(m.cloudCol);
-    sky.uniforms.uMoonCol.value.setHex(m.moonCol);
-    sky.uniforms.uMoonHalo.value.setHex(m.moonHalo);
+    const skyTop = mapCfg?.skyColors?.top ?? m.zenith;
+    const skyMid = mapCfg?.skyColors?.mid ?? m.mid;
+    const skyHorizon = mapCfg?.skyColors?.horizon ?? m.horizon;
+    const skyHaze = mapCfg?.skyColors?.haze ?? m.haze;
+    const skyCloud = mapCfg?.skyColors?.cloudCol ?? m.cloudCol;
+    const skyMoon = mapCfg?.skyColors?.moonCol ?? m.moonCol;
+    const skyMoonHalo = mapCfg?.skyColors?.moonHalo ?? m.moonHalo;
+    const fogHex = mapCfg?.fogHex ?? m.fog;
+    const fogDensity = Number.isFinite(mapCfg?.fogDensity) ? mapCfg.fogDensity : m.fogDensity;
+    const ambientTint = mapCfg?.ambientTint ?? null;
 
-    scene.background.setHex(m.fog);
-    scene.fog.color.setHex(m.fog);
-    scene.fog.density = m.fogDensity;
+    sky.uniforms.uZenith.value.set(skyTop);
+    sky.uniforms.uMid.value.set(skyMid);
+    sky.uniforms.uHorizon.value.set(skyHorizon);
+    sky.uniforms.uHaze.value.set(skyHaze);
+    sky.uniforms.uCloudCol.value.set(skyCloud);
+    sky.uniforms.uMoonCol.value.set(skyMoon);
+    sky.uniforms.uMoonHalo.value.set(skyMoonHalo);
+
+    scene.background.set(fogHex);
+    scene.fog.color.set(fogHex);
+    scene.fog.density = fogDensity;
 
     hemi.color.setHex(m.hemiSky);
+    keyLight.color.setHex(m.keyCol);
+    baseFlColor.setHex(m.flCol);
+    baseBeamColor.setHex(m.beamCol);
+    if (ambientTint != null) {
+      const tint = new THREE.Color(ambientTint);
+      hemi.color.lerp(tint, 0.42);
+      keyLight.color.lerp(tint, 0.25);
+      baseFlColor.lerp(tint, 0.45);
+      baseBeamColor.lerp(tint, 0.48);
+    }
+
     hemi.groundColor.setHex(m.hemiGround);
     hemi.intensity = m.hemiInt;
-    keyLight.color.setHex(m.keyCol);
     keyLight.intensity = m.keyInt;
     rimLight.color.setHex(m.rimCol);
     rimLight.intensity = m.rimInt;
+    baseFlInt.value = m.flInt;
     flPointLights.forEach((pt) => {
-      pt.color.setHex(m.flCol);
+      pt.color.copy(baseFlColor);
       pt.intensity = m.flInt;
     });
-    beamMat.uniforms.uColor.value.setHex(m.beamCol);
+    beamMat.uniforms.uColor.value.copy(baseBeamColor);
+  }
+
+  function setSkyMood(mood) {
+    const key = SKY_MOODS[mood] ? mood : 'night';
+    activeMood = key;
+    const cfg = activeMapId ? getMapConfig(activeMapId) : null;
+    applyAtmosphere(key, cfg && cfg.skyMood === key ? cfg : null);
+  }
+
+  function clearHeroProp() {
+    heroPropGen++;
+    if (heroPropGroup) {
+      worldRoot.remove(heroPropGroup);
+      disposeObjectTree(heroPropGroup);
+      heroPropGroup = null;
+    }
+    heroPropLoadedId = null;
+  }
+
+  function normalizePropIds(propIds) {
+    if (propIds == null) return null;
+    const next = new Set();
+    if (propIds instanceof Set || Array.isArray(propIds)) {
+      for (const id of propIds) {
+        if (typeof id === 'string' && HERO_PROP_ID_RE.test(id)) next.add(id);
+      }
+    }
+    return next;
+  }
+
+  async function syncHeroPropForMap(mapId) {
+    if (disposed || !heroPropsEnabled) {
+      clearHeroProp();
+      return null;
+    }
+    const spec = MAP_HERO_PROPS[mapId];
+    if (!spec || !HERO_PROP_ID_RE.test(spec.id)) {
+      clearHeroProp();
+      return null;
+    }
+    if (heroPropLoadedId === spec.id && heroPropGroup) {
+      return spec.id;
+    }
+
+    clearHeroProp();
+    const myGen = heroPropGen;
+    const available = heroPropOverrideSet ? heroPropOverrideSet : await fetchPropsManifestOnce();
+    if (disposed || myGen !== heroPropGen || !heroPropsEnabled) return null;
+    if (!available || !available.has(spec.id)) return null;
+
+    const loader = await getSharedGltfLoader();
+    if (disposed || myGen !== heroPropGen || !heroPropsEnabled || !loader) return null;
+
+    const url = `/gali-cricket/models/props/${spec.id}.glb`;
+    return new Promise((resolve) => {
+      loader.load(
+        url,
+        (gltf) => {
+          const sceneRoot = gltf && gltf.scene ? gltf.scene : null;
+          if (!sceneRoot) {
+            resolve(null);
+            return;
+          }
+          if (disposed || myGen !== heroPropGen || !heroPropsEnabled) {
+            disposeObjectTree(sceneRoot);
+            resolve(null);
+            return;
+          }
+          const holder = new THREE.Group();
+          holder.name = `hero_prop_${spec.id}`;
+          sceneRoot.traverse((obj) => {
+            if (obj.isMesh) {
+              obj.castShadow = activeQuality !== 'eco';
+              obj.receiveShadow = true;
+            }
+          });
+          sceneRoot.scale.setScalar(spec.scale || 1.0);
+          sceneRoot.rotation.y = spec.rotY || 0;
+          sceneRoot.updateMatrixWorld(true);
+          const box = new THREE.Box3().setFromObject(sceneRoot);
+          if (Number.isFinite(box.min.y)) {
+            sceneRoot.position.y -= box.min.y;
+          }
+          holder.position.set(spec.x, spec.y, spec.z);
+          holder.add(sceneRoot);
+          worldRoot.add(holder);
+          heroPropGroup = holder;
+          heroPropLoadedId = spec.id;
+          resolve(spec.id);
+        },
+        undefined,
+        () => resolve(null)
+      );
+    });
+  }
+
+  function setHeroPropsEnabled(enabled, propIds = undefined) {
+    heroPropsEnabled = Boolean(enabled);
+    if (propIds !== undefined) {
+      heroPropOverrideSet = normalizePropIds(propIds);
+    }
+    if (!heroPropsEnabled) {
+      clearHeroProp();
+      return Promise.resolve(null);
+    }
+    return syncHeroPropForMap(activeMapId || 'mumbai-chawl');
+  }
+
+  function getHeroPropsState() {
+    return {
+      enabled: heroPropsEnabled,
+      loadedId: heroPropLoadedId,
+      mapId: activeMapId || 'mumbai-chawl'
+    };
+  }
+
+  function setMap(mapId) {
+    if (disposed) return activeMapId;
+    const cfg = getMapConfig(mapId || 'mumbai-chawl');
+    const resolvedId = cfg?.id || 'mumbai-chawl';
+
+    if (currentTheme && activeMapId === resolvedId) {
+      return activeMapId;
+    }
+
+    // Dispose and unmount previous map theme and optional hero prop cleanly
+    clearHeroProp();
+    if (currentTheme) {
+      if (currentTheme.group) worldRoot.remove(currentTheme.group);
+      if (typeof currentTheme.dispose === 'function') {
+        try { currentTheme.dispose(); } catch (_) {}
+      }
+      currentTheme = null;
+    }
+
+    // Build and mount new themed neighborhood props (using untracked makeCanvasTex so theme owns disposal)
+    let nextTheme = null;
+    try {
+      nextTheme = buildMapThemeProps(resolvedId, THREE, makeCanvasTex);
+    } catch (err) {
+      console.warn('[world3d] buildMapThemeProps failed for', resolvedId, err);
+    }
+    if (nextTheme && nextTheme.group) {
+      worldRoot.add(nextTheme.group);
+    }
+    currentTheme = nextTheme;
+    activeMapId = resolvedId;
+    currentMapLabel = String(cfg?.name || cfg?.city || 'SHANTI NAGAR CUP • NIGHT TURF').toUpperCase();
+
+    // Optional zero-404 Wave 3 Blender landmark prop outside the cage
+    if (heroPropsEnabled) {
+      syncHeroPropForMap(resolvedId).catch(() => {});
+    }
+
+    // Sky mood, fog, floodlight ambient tint
+    activeMood = SKY_MOODS[cfg?.skyMood] ? cfg.skyMood : activeMood;
+    applyAtmosphere(activeMood, cfg);
+
+    // Pitch surface color repaint (keeps white creases & gold emblem crisp!) + mild surface tint
+    const surfaceColor = cfg?.pitchProfile?.surfaceColor || '#7f1d1d';
+    pitchMaps.repaint(surfaceColor);
+    pitchMat.color.set(surfaceColor).lerp(new THREE.Color(0xffffff), 0.84);
+
+    // Wet puddle reflectivity on concrete apron
+    activePuddleOpacity = Number.isFinite(cfg?.puddleOpacity) ? cfg.puddleOpacity : 0.45;
+    applyDeckPuddleState();
+
+    // Refresh scoreboard default map tagline without wiping active match scores
+    updateScoreboard(lastScoreboardData || {});
+    return activeMapId;
+  }
+
+  function getMapId() {
+    return activeMapId || 'mumbai-chawl';
   }
 
   function setQuality(quality) {
@@ -2299,17 +2472,16 @@ export function createWorld3D(scene, renderer, options = {}) {
     setMoteDensity(activeQuality);
 
     const aniso = activeQuality === 'eco' ? 1 : (activeQuality === 'ultra' ? 8 : 4);
+    const maxAniso = renderer.capabilities?.getMaxAnisotropy?.() || aniso;
     [turfMaps.albedo, pitchMaps.albedo, concreteMaps.albedo, netTex, sbTex].forEach((tx) => {
       if (tx) {
-        tx.anisotropy = Math.min(aniso, renderer.capabilities?.getMaxAnisotropy?.() || aniso);
+        tx.anisotropy = Math.min(aniso, maxAniso);
         tx.needsUpdate = true;
       }
     });
 
     if (activeQuality === 'eco') {
       keyLight.castShadow = false;
-      deckMat.metalness = 0.04;
-      deckMat.roughness = 0.94;
       beamMat.uniforms.uOpacity.value = 0.045;
       if ('environmentIntensity' in scene) scene.environmentIntensity = 0.55;
       beamMeshes.forEach((b) => { b.visible = false; });
@@ -2317,8 +2489,6 @@ export function createWorld3D(scene, renderer, options = {}) {
       keyLight.castShadow = true;
       keyLight.shadow.mapSize.set(2048, 2048);
       if (keyLight.shadow.map) { keyLight.shadow.map.dispose(); keyLight.shadow.map = null; }
-      deckMat.metalness = 0.28;
-      deckMat.roughness = 1.0;
       beamMat.uniforms.uOpacity.value = 0.095;
       if ('environmentIntensity' in scene) scene.environmentIntensity = 0.95;
       beamMeshes.forEach((b) => { b.visible = true; });
@@ -2326,18 +2496,103 @@ export function createWorld3D(scene, renderer, options = {}) {
       keyLight.castShadow = true;
       keyLight.shadow.mapSize.set(1024, 1024);
       if (keyLight.shadow.map) { keyLight.shadow.map.dispose(); keyLight.shadow.map = null; }
-      deckMat.metalness = 0.22;
-      deckMat.roughness = 1.0;
       beamMat.uniforms.uOpacity.value = 0.075;
       if ('environmentIntensity' in scene) scene.environmentIntensity = 0.85;
       beamMeshes.forEach((b) => { b.visible = true; });
     }
+    applyDeckPuddleState();
   }
+
+  // Mount initial theme & quality
+  setMap(options.mapId || 'mumbai-chawl');
   setQuality(activeQuality);
 
-  // 22. World Per-Frame Animation Loop
-  let beaconTimer = 0;
+  // 21. Resource Stats & Leak-Free dispose()
+  function collectLiveResources() {
+    const geos = new Set();
+    const mats = new Set();
+    const texs = new Set();
+    const texKeys = ['map', 'bumpMap', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'alphaMap', 'aoMap'];
+    worldRoot.traverse((obj) => {
+      if (obj.geometry) geos.add(obj.geometry);
+      if (obj.material) {
+        const list = Array.isArray(obj.material) ? obj.material : [obj.material];
+        for (const m of list) {
+          if (!m) continue;
+          mats.add(m);
+          for (const k of texKeys) {
+            if (m[k] && m[k].isTexture) texs.add(m[k]);
+          }
+        }
+      }
+    });
+    if (envRT && envRT.texture) texs.add(envRT.texture);
+    return { geos, mats, texs };
+  }
+
+  function getResourceStats() {
+    if (disposed) return { geometries: 0, textures: 0, materials: 0 };
+    const { geos, mats, texs } = collectLiveResources();
+    return {
+      geometries: geos.size,
+      textures: texs.size,
+      materials: mats.size
+    };
+  }
+
+  function dispose() {
+    if (disposed) return;
+    disposed = true;
+
+    // 1. Dispose active hero prop and map theme first
+    clearHeroProp();
+    if (currentTheme) {
+      if (currentTheme.group) worldRoot.remove(currentTheme.group);
+      if (typeof currentTheme.dispose === 'function') {
+        try { currentTheme.dispose(); } catch (_) {}
+      }
+      currentTheme = null;
+    }
+
+    // 2. Collect any remaining geometries, materials, and textures attached to worldRoot
+    const live = collectLiveResources();
+    live.geos.forEach((g) => geoSet.add(g));
+    live.mats.forEach((m) => matSet.add(m));
+    live.texs.forEach((t) => {
+      if (!envRT || t !== envRT.texture) texSet.add(t);
+    });
+
+    // 3. Remove worldRoot and shadow maps
+    if (keyLight.shadow && keyLight.shadow.map) {
+      try { keyLight.shadow.map.dispose(); } catch (_) {}
+      keyLight.shadow.map = null;
+    }
+    scene.remove(worldRoot);
+
+    // 4. Dispose all tracked GPU assets cleanly
+    texSet.forEach((t) => { try { t.dispose(); } catch (_) {} });
+    matSet.forEach((m) => { try { m.dispose(); } catch (_) {} });
+    geoSet.forEach((g) => { try { g.dispose(); } catch (_) {} });
+    texSet.clear();
+    matSet.clear();
+    geoSet.clear();
+
+    // 5. Dispose PMREM render target
+    if (envRT) {
+      if (scene.environment === envRT.texture) scene.environment = null;
+      try { envRT.dispose(); } catch (_) {}
+      envRT = null;
+      envTex = null;
+    }
+  }
+
+  // 22. World Per-Frame Animation Loop (zero per-frame allocations!)
+  const tmpCol = new THREE.Color();
+  const tmpFlareCol = new THREE.Color();
+  let ballSparkAccum = 0;
+
   function step(dt, t, ctx = {}) {
+    if (disposed) return;
     const safeDt = Math.min(0.05, Math.max(0.001, dt || 0.016));
     const exciting = !!ctx.exciting;
     const dancing = !!ctx.dancing;
@@ -2346,12 +2601,29 @@ export function createWorld3D(scene, renderer, options = {}) {
     // Sky clouds & twinkling starfield
     sky.uniforms.uTime.value = t;
 
-    // Aviation beacons gentle pulse
-    beaconTimer += safeDt;
-    if (beaconTimer > 0.06) {
-      beaconTimer = 0;
-      const bOn = reducedFlash ? 0.65 : (Math.sin(t * 2.8) > 0.2 ? 1.0 : 0.15);
-      beaconMat.color.setRGB(2.4 * bOn, 0.25 * bOn, 0.2 * bOn);
+    // Active map theme animations (palms, lanterns, sea shimmer, etc.)
+    if (currentTheme && typeof currentTheme.update === 'function') {
+      currentTheme.update(t, safeDt);
+    }
+
+    // Finisher floodlight flare pulse
+    if (finisherFlareTimer > 0) {
+      finisherFlareTimer = Math.max(0, finisherFlareTimer - safeDt);
+      const flare = (finisherFlareTimer / 0.95) * (reducedFlash ? 0.25 : 0.65);
+      tmpFlareCol.copy(baseFlColor).lerp(finisherFlareColor, flare);
+      flPointLights.forEach((pt) => {
+        pt.color.copy(tmpFlareCol);
+        pt.intensity = baseFlInt.value * (1 + flare * 0.45);
+      });
+      tmpFlareCol.copy(baseBeamColor).lerp(finisherFlareColor, flare);
+      beamMat.uniforms.uColor.value.copy(tmpFlareCol);
+      if (finisherFlareTimer === 0) {
+        flPointLights.forEach((pt) => {
+          pt.color.copy(baseFlColor);
+          pt.intensity = baseFlInt.value;
+        });
+        beamMat.uniforms.uColor.value.copy(baseBeamColor);
+      }
     }
 
     // Drifting dust motes in floodlight beams
@@ -2366,7 +2638,6 @@ export function createWorld3D(scene, renderer, options = {}) {
     moteGeo.attributes.position.needsUpdate = true;
 
     // Subtle warm festoon bulb shimmer
-    const tmpCol = new THREE.Color();
     const shimmerAmp = reducedFlash ? 0.03 : (exciting || dancing ? 0.24 : 0.08);
     for (let i = 0; i < festoonCount; i++) {
       const s = 1.0 + Math.sin(t * (dancing ? 9.5 : 2.6) + i * 0.85) * shimmerAmp;
@@ -2375,7 +2646,7 @@ export function createWorld3D(scene, renderer, options = {}) {
     }
     if (festoonIM.instanceColor) festoonIM.instanceColor.needsUpdate = true;
 
-    // Animated balcony & perimeter spectators cheering/bouncing
+    // Animated perimeter spectators cheering/bouncing
     const cheerSpd = dancing ? 11.0 : (exciting ? 7.5 : 2.4);
     const cheerAmp = dancing ? 0.24 : (exciting ? 0.16 : 0.045);
     for (let i = 0; i < specCount; i++) {
@@ -2389,7 +2660,7 @@ export function createWorld3D(scene, renderer, options = {}) {
     specBodyIM.instanceMatrix.needsUpdate = true;
     specHeadIM.instanceMatrix.needsUpdate = true;
 
-    // Twinkling glowing phone flashlights intensifying on excitement!
+    // Twinkling phone flashlights intensifying on excitement
     const pCols = phoneGeo.attributes.color.array;
     const nPhones = pCols.length / 3;
     const pSpd = reducedFlash ? 1.2 : (exciting || dancing ? 8.0 : 2.2);
@@ -2404,6 +2675,92 @@ export function createWorld3D(scene, renderer, options = {}) {
     }
     phoneGeo.attributes.color.needsUpdate = true;
     phoneMat.size = exciting || dancing ? (reducedFlash ? 0.75 : 1.02) : 0.68;
+
+    // Ball special VFX aura pulse + spark trail
+    if (ball.visible && activeBallVfx !== 'normal') {
+      const pulse = 1.0 + Math.sin(t * 24) * 0.14;
+      ballAura.scale.setScalar(pulse);
+      ballSparkAccum += safeDt;
+      if (ballSparkAccum >= 0.018) {
+        ballSparkAccum = 0;
+        spawnBallSpark();
+        if (!reducedFlash) spawnBallSpark();
+      }
+    }
+    let bsDirty = false;
+    for (let i = 0; i < MAX_BALL_SPARKS; i++) {
+      const s = ballSparkData[i];
+      if (s.life > 0) {
+        bsDirty = true;
+        s.life -= safeDt * (activeBallVfx === 'normal' ? 2.6 : 1.0);
+        if (s.life <= 0) {
+          ballSparkPos[i * 3 + 1] = -999;
+        } else {
+          const fade = s.life / s.maxLife;
+          ballSparkPos[i * 3] += s.vel.x * safeDt;
+          ballSparkPos[i * 3 + 1] += s.vel.y * safeDt;
+          ballSparkPos[i * 3 + 2] += s.vel.z * safeDt;
+          s.vel.y += (activeBallVfx === 'fire' ? 1.8 : -1.2) * safeDt;
+          ballSparkCol[i * 3] = s.baseCol.r * fade;
+          ballSparkCol[i * 3 + 1] = s.baseCol.g * fade;
+          ballSparkCol[i * 3 + 2] = s.baseCol.b * fade;
+        }
+      }
+    }
+    if (bsDirty) {
+      ballSparkGeo.attributes.position.needsUpdate = true;
+      ballSparkGeo.attributes.color.needsUpdate = true;
+    }
+
+    // Finisher shockwave rings & radial spark burst
+    for (const ring of fxRings) {
+      if (ring.life <= 0) continue;
+      if (ring.delay > 0) {
+        ring.delay -= safeDt;
+        if (ring.delay <= 0) ring.mesh.visible = true;
+        continue;
+      }
+      ring.life -= safeDt;
+      if (ring.life <= 0) {
+        ring.mesh.visible = false;
+        continue;
+      }
+      const p = 1 - ring.life / ring.maxLife;
+      const eased = 1 - Math.pow(1 - p, 2.2);
+      ring.mesh.scale.setScalar(0.35 + eased * ring.maxScale);
+      ring.mat.opacity = (1 - p) * (reducedFlash ? 0.55 : 0.92);
+    }
+
+    let fxDirty = false;
+    for (let i = 0; i < MAX_FX_SPARKS; i++) {
+      const s = fxSparkData[i];
+      if (s.life > 0) {
+        fxDirty = true;
+        s.life -= safeDt;
+        if (s.life <= 0) {
+          fxSparkPos[i * 3 + 1] = -999;
+        } else {
+          const fade = s.life / s.maxLife;
+          s.vel.y -= 9.8 * safeDt;
+          fxSparkPos[i * 3] += s.vel.x * safeDt;
+          fxSparkPos[i * 3 + 1] += s.vel.y * safeDt;
+          fxSparkPos[i * 3 + 2] += s.vel.z * safeDt;
+          if (fxSparkPos[i * 3 + 1] < 0.06) {
+            fxSparkPos[i * 3 + 1] = 0.06;
+            s.vel.y *= -0.35;
+            s.vel.x *= 0.82;
+            s.vel.z *= 0.82;
+          }
+          fxSparkCol[i * 3] = s.baseCol.r * fade;
+          fxSparkCol[i * 3 + 1] = s.baseCol.g * fade;
+          fxSparkCol[i * 3 + 2] = s.baseCol.b * fade;
+        }
+      }
+    }
+    if (fxDirty) {
+      fxSparkGeo.attributes.position.needsUpdate = true;
+      fxSparkGeo.attributes.color.needsUpdate = true;
+    }
 
     // Physics wickets
     nearStumps.step(safeDt);
@@ -2494,10 +2851,18 @@ export function createWorld3D(scene, renderer, options = {}) {
     sweetRing,
     setSkyMood,
     setQuality,
+    setMap,
+    getMapId,
+    setHeroPropsEnabled,
+    getHeroPropsState,
     updateScoreboard,
     burstConfetti,
     triggerFirework,
     spawnDustPuff,
+    triggerFinisherFX,
+    setBallVfx,
+    getResourceStats,
+    dispose,
     step
   };
 }

@@ -1,0 +1,32 @@
+{
+  "wave": 3,
+  "models": [
+    "chase",
+    "king",
+    "mantri",
+    "chaiwala",
+    "umpire",
+    "thala",
+    "hitman",
+    "boom",
+    "bhai",
+    "rocky",
+    "khiladi",
+    "neta",
+    "sarpanch",
+    "mla",
+    "rider",
+    "coder",
+    "uncle",
+    "fielder"
+  ],
+  "props": [
+    "chandni_arch",
+    "mumbai_cab",
+    "jaipur_chhatri",
+    "bengaluru_tree",
+    "kolkata_taxi",
+    "wickets_led",
+    "bat_hero"
+  ]
+}
