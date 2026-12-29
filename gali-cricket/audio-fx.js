@@ -63,12 +63,88 @@ function getSpeechSynth() {
   }
 }
 
+export const VOICE_CLIP_SLOTS = Object.freeze(['intro', 'six', 'four', 'out', 'kalesh', 'finisher']);
+
+const VOICE_DB_NAME = 'ktools_gali_voiceclips_v1';
+const VOICE_STORE_NAME = 'clips';
+const MAX_CLIP_BYTES = Math.floor(2.5 * 1024 * 1024); // 2.5 MB max import size
+const MAX_RECORD_MS = 5000; // 5s auto-stop cap for mic recordings
+const AUDIO_EXT_RE = /\.(mp3|wav|wave|ogg|oga|opus|webm|m4a|aac|flac|mp4)$/i;
+const VALID_VOICE_MODES = new Set(['off', 'browser', 'custom']);
+
+function isValidSlot(slot) {
+  return typeof slot === 'string' && VOICE_CLIP_SLOTS.includes(slot);
+}
+
+function readBlobAsArrayBuffer(file) {
+  if (file && typeof file.arrayBuffer === 'function') {
+    return file.arrayBuffer();
+  }
+  return new Promise((resolve, reject) => {
+    try {
+      const fr = new FileReader();
+      fr.onload = () => resolve(fr.result);
+      fr.onerror = () => reject(fr.error || new Error('Failed to read file'));
+      fr.readAsArrayBuffer(file);
+    } catch (err) {
+      reject(err);
+    }
+  });
+}
+
+function decodeAudioDataCompat(ctx, arrayBuf) {
+  return new Promise((resolve, reject) => {
+    try {
+      const maybePromise = ctx.decodeAudioData(
+        arrayBuf,
+        (decoded) => resolve(decoded),
+        (err) => reject(err || new Error('Unable to decode audio'))
+      );
+      if (maybePromise && typeof maybePromise.then === 'function') {
+        maybePromise.then(resolve, reject);
+      }
+    } catch (err) {
+      reject(err);
+    }
+  });
+}
+
+function releaseStreamTracks(stream) {
+  if (!stream || typeof stream.getTracks !== 'function') return;
+  try {
+    const tracks = stream.getTracks();
+    for (const track of tracks) {
+      try { track.stop(); } catch (_) {}
+    }
+  } catch (_) {}
+}
+
+function pickRecorderMime() {
+  if (typeof MediaRecorder === 'undefined' || typeof MediaRecorder.isTypeSupported !== 'function') {
+    return '';
+  }
+  const candidates = [
+    'audio/webm;codecs=opus',
+    'audio/webm',
+    'audio/ogg;codecs=opus',
+    'audio/mp4',
+    'audio/aac',
+  ];
+  for (const mime of candidates) {
+    try {
+      if (MediaRecorder.isTypeSupported(mime)) return mime;
+    } catch (_) {}
+  }
+  return '';
+}
+
 export function createAudioEngine() {
   let ac = null;
   let masterGain = null;
   let masterFilter = null;
   let compressor = null;
   let sfxBus = null;
+  let voiceBus = null;
   let ambienceBus = null;
 
   let whiteBuf = null;
@@ -90,6 +166,7 @@ export function createAudioEngine() {
   // Settings / runtime state.
   let muted = false;
   let voiceOn = true;
+  let voiceMode = 'browser'; // 'off' | 'browser' | 'custom'
   let ambienceOn = true;
   let reducedIntensity = false;
   let disposed = false;
@@ -101,6 +178,9 @@ export function createAudioEngine() {
   let lastBounceAt = 0;
   let lastUiTickAt = 0;
   let lastClangAt = 0;
+  let lastWallAt = 0;
+  let lastFinisherAt = 0;
+  let lastTrialBellAt = 0;
 
   // Web Speech state.
   let cachedVoice = null;
@@ -110,6 +190,31 @@ export function createAudioEngine() {
   let lastSpokenText = '';
   let lastSpokenAt = 0;
   let voiceListenerAttached = false;
+
+  // Custom voice clip pack state (IndexedDB + decoded AudioBuffer cache).
+  let idbHandle = null;
+  let idbOpenPromise = null;
+  const customClips = new Map(); // slot -> { name, mime, dur, rawBuffer, audioBuffer }
+  const touchedSlots = new Set(); // avoids stale hydration overwriting user actions
+  let activeClipSrc = null;
+  let activeClipNodes = [];
+  let activeClipOnState = null;
+  let activeClipTimer = null;
+  let clipGen = 0;
+  let lastClipSlot = '';
+  let lastClipAt = 0;
+
+  // Mic MediaRecorder state.
+  let activeRecorder = null;
+  let activeRecStream = null;
+  let activeRecSlot = null;
+  let activeRecChunks = [];
+  let activeRecMime = '';
+  let activeRecAutoStop = null;
+  let activeRecOnAutoStop = null;
+  let activeRecStopPromise = null;
+  let activeRecResolve = null;
+  let recSessionId = 0;
 
   function pickVoice() {
     const synth = getSpeechSynth();
@@ -214,10 +319,14 @@ export function createAudioEngine() {
     sfxBus = ctx.createGain();
     sfxBus.gain.value = 1.0;
 
+    voiceBus = ctx.createGain();
+    voiceBus.gain.value = 0.96;
+
     ambienceBus = ctx.createGain();
     ambienceBus.gain.value = 0.0001;
 
     sfxBus.connect(masterFilter);
+    voiceBus.connect(masterFilter);
     ambienceBus.connect(masterFilter);
     masterFilter.connect(compressor);
     compressor.connect(masterGain);
@@ -226,6 +335,28 @@ export function createAudioEngine() {
     whiteBuf = createNoiseBuffer(ctx, 2.0, 'white');
     pinkBuf = createNoiseBuffer(ctx, 3.0, 'pink');
     crackleBuf = createNoiseBuffer(ctx, 1.1, 'crackle');
+  }
+
+  function ensureDecodeContext() {
+    if (disposed) return null;
+    try {
+      if (!ac) {
+        const AC = getAudioCtor();
+        if (!AC) {
+          const OAC = typeof window !== 'undefined'
+            ? (window.OfflineAudioContext || window.webkitOfflineAudioContext)
+            : null;
+          if (!OAC) return null;
+          return new OAC(1, 44100, 44100);
+        }
+        ac = new AC();
+        buildGraph(ac);
+        applyMasterCurve();
+      }
+      return ac;
+    } catch (_) {
+      return null;
+    }
   }
 
   function ensureAudio() {
@@ -1257,10 +1388,863 @@ export function createAudioEngine() {
     });
   }
 
+  function playFinisher(side = 'bat') {
+    const ctx = getReadyCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    if (now - lastFinisherAt < 0.12) return;
+    lastFinisherAt = now;
+
+    if (side === 'bowl') {
+      // Dramatic rising filtered tension sweep.
+      noiseBurst({
+        buf: 'pink',
+        dur: 0.28,
+        vol: 0.14,
+        freq: 340,
+        endFreq: 3500,
+        q: 1.9,
+        attack: 0.03,
+      });
+      tone({
+        freq: 165,
+        endFreq: 1180,
+        dur: 0.26,
+        vol: 0.085,
+        type: 'sawtooth',
+        attack: 0.025,
+        filterType: 'bandpass',
+        filterFreq: 520,
+        filterEndFreq: 2600,
+        filterQ: 2.0,
+      });
+      // Thunderbolt crack + crisp electric snap.
+      noiseBurst({
+        buf: 'white',
+        dur: 0.095,
+        vol: 0.28,
+        freq: 3100,
+        endFreq: 900,
+        q: 1.1,
+        delay: 0.24,
+        attack: 0.002,
+      });
+      noiseBurst({
+        buf: 'crackle',
+        dur: 0.44,
+        vol: 0.17,
+        freq: 2200,
+        type: 'highpass',
+        q: 0.7,
+        delay: 0.26,
+        attack: 0.008,
+        hold: 0.12,
+      });
+      // Deep sub-drop rumble boom.
+      tone({
+        freq: 136,
+        midFreq: 58,
+        midRatio: 0.32,
+        endFreq: 34,
+        dur: 0.46,
+        vol: 0.26,
+        type: 'sine',
+        delay: 0.24,
+        attack: 0.005,
+      });
+      noiseBurst({
+        buf: 'pink',
+        dur: 0.48,
+        vol: 0.18,
+        freq: 380,
+        endFreq: 110,
+        type: 'lowpass',
+        q: 0.75,
+        delay: 0.26,
+        attack: 0.01,
+      });
+      // Punchy stadium siren blip (dual rising-falling synth pulse).
+      const sirenPulse = (delay) => {
+        tone({
+          freq: 720,
+          midFreq: 1180,
+          midRatio: 0.48,
+          endFreq: 760,
+          dur: 0.18,
+          vol: 0.075,
+          type: 'triangle',
+          delay,
+          attack: 0.012,
+          filterType: 'bandpass',
+          filterFreq: 1200,
+          filterQ: 1.5,
+        });
+        tone({
+          freq: 724,
+          midFreq: 1186,
+          midRatio: 0.48,
+          endFreq: 765,
+          dur: 0.18,
+          vol: 0.036,
+          type: 'sawtooth',
+          delay,
+          attack: 0.012,
+          filterType: 'lowpass',
+          filterFreq: 1950,
+          filterQ: 1.2,
+        });
+      };
+      sirenPulse(0.32);
+      sirenPulse(0.54);
+      return;
+    }
+
+    // 'bat' finisher: rising filtered sweep + accelerating dhol roll + deep sub-drop boom.
+    noiseBurst({
+      buf: 'pink',
+      dur: 0.34,
+      vol: 0.135,
+      freq: 260,
+      endFreq: 3800,
+      q: 1.85,
+      attack: 0.04,
+    });
+    tone({
+      freq: 196,
+      midFreq: 392,
+      midRatio: 0.55,
+      endFreq: 784,
+      dur: 0.33,
+      vol: 0.105,
+      type: 'sawtooth',
+      attack: 0.025,
+      filterType: 'lowpass',
+      filterFreq: 420,
+      filterEndFreq: 3400,
+      filterQ: 2.1,
+    });
+    // Crisp accelerating dhol roll leading into the drop.
+    dholBass(0.00, 0.20, false);
+    dholTreble(0.06, 0.13, false);
+    dholTreble(0.13, 0.14, true);
+    dholTreble(0.19, 0.15, false);
+    dholTreble(0.24, 0.17, true);
+    dholTreble(0.28, 0.19, true);
+    ghungroo(0.28, 0.045);
+
+    // Deep sub-drop boom + peak dhol impact slam.
+    tone({
+      freq: 156,
+      midFreq: 62,
+      midRatio: 0.28,
+      endFreq: 32,
+      dur: 0.52,
+      vol: 0.30,
+      type: 'sine',
+      delay: 0.32,
+      attack: 0.005,
+    });
+    tone({
+      freq: 294,
+      endFreq: 72,
+      dur: 0.22,
+      vol: 0.11,
+      type: 'triangle',
+      delay: 0.32,
+      attack: 0.004,
+      filterType: 'lowpass',
+      filterFreq: 640,
+    });
+    dholBass(0.32, 0.32, true);
+    dholTreble(0.32, 0.20, true);
+    clap(0.32, 0.085);
+    ghungroo(0.32, 0.052);
+    dholBass(0.49, 0.28, true);
+    dholTreble(0.49, 0.17, true);
+    clap(0.49, 0.065);
+
+    // Heroic original brass hit anchoring the drop.
+    brassStab(293.66, 296, 0.28, 0.11, 0.32, 1900);
+    brassStab(440.0, 444, 0.32, 0.10, 0.34, 2100);
+    brassStab(587.33, 592, 0.38, 0.095, 0.36, 2350);
+  }
+
+  function playWallThud() {
+    const ctx = getReadyCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    if (now - lastWallAt < 0.045) return;
+    lastWallAt = now;
+
+    // Concrete / masonry boundary wall rebound thud for Gully 1-tip catches.
+    tone({
+      freq: 198,
+      endFreq: 56,
+      dur: 0.095,
+      vol: 0.22,
+      type: 'sine',
+      attack: 0.002,
+    });
+    tone({
+      freq: 325,
+      endFreq: 142,
+      dur: 0.068,
+      vol: 0.12,
+      type: 'triangle',
+      attack: 0.002,
+      filterType: 'lowpass',
+      filterFreq: 680,
+    });
+    noiseBurst({
+      buf: 'pink',
+      dur: 0.062,
+      vol: 0.17,
+      freq: 640,
+      endFreq: 320,
+      q: 1.55,
+      attack: 0.002,
+    });
+    noiseBurst({
+      buf: 'white',
+      dur: 0.024,
+      vol: 0.075,
+      freq: 1780,
+      q: 2.2,
+      attack: 0.001,
+    });
+  }
+
+  function playTrialBell() {
+    const ctx = getReadyCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    if (now - lastTrialBellAt < 0.12) return;
+    lastTrialBellAt = now;
+
+    // Subtle brass chime for Trial Ball / Powerplay start.
+    const ring = (freq, delay, vol, dur) => {
+      tone({ freq, endFreq: freq * 0.999, dur, vol, type: 'sine', delay, attack: 0.004 });
+      tone({ freq: freq * 2, endFreq: freq * 1.998, dur: dur * 0.65, vol: vol * 0.28, type: 'sine', delay, attack: 0.003 });
+      tone({ freq: freq * 3, endFreq: freq * 2.996, dur: dur * 0.35, vol: vol * 0.11, type: 'sine', delay, attack: 0.002 });
+      noiseBurst({ buf: 'white', dur: 0.012, vol: vol * 0.16, freq: freq * 2.4, q: 2.2, delay, attack: 0.001 });
+    };
+    ring(880.0, 0.0, 0.085, 0.58);
+    ring(1318.51, 0.115, 0.065, 0.68);
+  }
+
+  // ---------- IndexedDB Custom Voice Clip Persistence ----------
+
+  function openVoiceDb() {
+    if (disposed) return Promise.resolve(null);
+    if (idbHandle) return Promise.resolve(idbHandle);
+    if (idbOpenPromise) return idbOpenPromise;
+    if (typeof indexedDB === 'undefined' || !indexedDB || typeof indexedDB.open !== 'function') {
+      return Promise.resolve(null);
+    }
+
+    idbOpenPromise = new Promise((resolve) => {
+      let settled = false;
+      const done = (db) => {
+        if (settled) return;
+        settled = true;
+        if (!db) idbOpenPromise = null;
+        resolve(db);
+      };
+      try {
+        const req = indexedDB.open(VOICE_DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          try {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(VOICE_STORE_NAME)) {
+              db.createObjectStore(VOICE_STORE_NAME, { keyPath: 'slot' });
+            }
+          } catch (_) {}
+        };
+        req.onsuccess = () => {
+          const db = req.result;
+          if (disposed) {
+            try { db.close(); } catch (_) {}
+            done(null);
+            return;
+          }
+          idbHandle = db;
+          db.onversionchange = () => {
+            try { db.close(); } catch (_) {}
+            if (idbHandle === db) {
+              idbHandle = null;
+              idbOpenPromise = null;
+            }
+          };
+          done(db);
+        };
+        req.onerror = () => done(null);
+        req.onblocked = () => done(null);
+      } catch (_) {
+        done(null);
+      }
+    });
+    return idbOpenPromise;
+  }
+
+  async function dbPutClip(record) {
+    const db = await openVoiceDb();
+    if (!db || disposed) return false;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(VOICE_STORE_NAME, 'readwrite');
+        tx.objectStore(VOICE_STORE_NAME).put(record);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+        tx.onabort = () => resolve(false);
+      } catch (_) {
+        resolve(false);
+      }
+    });
+  }
+
+  async function dbDeleteClip(slot) {
+    const db = await openVoiceDb();
+    if (!db || disposed) return false;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(VOICE_STORE_NAME, 'readwrite');
+        tx.objectStore(VOICE_STORE_NAME).delete(slot);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+        tx.onabort = () => resolve(false);
+      } catch (_) {
+        resolve(false);
+      }
+    });
+  }
+
+  async function hydrateClipsFromDb() {
+    const db = await openVoiceDb();
+    if (!db || disposed) return;
+    await new Promise((resolve) => {
+      try {
+        const tx = db.transaction(VOICE_STORE_NAME, 'readonly');
+        const store = tx.objectStore(VOICE_STORE_NAME);
+        if (typeof store.getAll === 'function') {
+          const req = store.getAll();
+          req.onsuccess = () => {
+            if (!disposed && Array.isArray(req.result)) {
+              for (const rec of req.result) {
+                if (!rec || !isValidSlot(rec.slot) || touchedSlots.has(rec.slot)) continue;
+                let rawBuffer = null;
+                if (rec.buffer instanceof ArrayBuffer) {
+                  rawBuffer = rec.buffer;
+                } else if (ArrayBuffer.isView(rec.buffer)) {
+                  rawBuffer = rec.buffer.buffer.slice(
+                    rec.buffer.byteOffset,
+                    rec.buffer.byteOffset + rec.buffer.byteLength
+                  );
+                }
+                if (!rawBuffer || rawBuffer.byteLength === 0) continue;
+                customClips.set(rec.slot, {
+                  name: String(rec.name || rec.slot).slice(0, 64),
+                  mime: String(rec.mime || 'audio/webm'),
+                  dur: Math.max(0, safeNum(rec.dur, 0)),
+                  rawBuffer,
+                  audioBuffer: null,
+                });
+              }
+            }
+            resolve();
+          };
+          req.onerror = () => resolve();
+        } else {
+          resolve();
+        }
+      } catch (_) {
+        resolve();
+      }
+    });
+  }
+
+  // ---------- Custom Clip Playback Helpers ----------
+
+  function clearClipTimer() {
+    if (activeClipTimer) {
+      clearTimeout(activeClipTimer);
+      activeClipTimer = null;
+    }
+  }
+
+  function restoreMixAfterClip() {
+    if (disposed || !ac) return;
+    if (sfxBus) rampParam(sfxBus.gain, 1.0, 0.14);
+    syncAmbience();
+  }
+
+  function stopActiveClip(restoreMix = true) {
+    clipGen += 1;
+    clearClipTimer();
+    const prevSrc = activeClipSrc;
+    const prevNodes = activeClipNodes;
+    const prevCb = activeClipOnState;
+    activeClipSrc = null;
+    activeClipNodes = [];
+    activeClipOnState = null;
+
+    if (prevSrc) {
+      try { prevSrc.onended = null; } catch (_) {}
+      try { prevSrc.stop(); } catch (_) {}
+    }
+    for (const node of prevNodes) {
+      try { node.disconnect(); } catch (_) {}
+    }
+    if (restoreMix) restoreMixAfterClip();
+    if (typeof prevCb === 'function') {
+      try { prevCb(false); } catch (_) {}
+    }
+  }
+
+  function startDecodedClipBuffer(audioBuf, onState, expectedGen) {
+    const ctx = getReadyCtx();
+    if (!ctx || !voiceBus || disposed || muted || !voiceOn || voiceMode !== 'custom') return false;
+    if (expectedGen !== clipGen) return false;
+
+    try {
+      const src = ctx.createBufferSource();
+      src.buffer = audioBuf;
+
+      const g = ctx.createGain();
+      g.gain.value = reducedIntensity ? 0.72 : 1.0;
+
+      src.connect(g);
+      g.connect(voiceBus);
+
+      activeClipSrc = src;
+      activeClipNodes = [src, g];
+      activeClipOnState = typeof onState === 'function' ? onState : null;
+
+      // Gently duck SFX/ambience while a human voice clip plays.
+      if (sfxBus) rampParam(sfxBus.gain, 0.72, 0.04);
+      if (ambienceBus && ambienceOn && desiredAmbActive) {
+        rampParam(ambienceBus.gain, 0.25, 0.06);
+      }
+
+      const finish = () => {
+        if (expectedGen !== clipGen) return;
+        clearClipTimer();
+        const cb = activeClipOnState;
+        const nodes = activeClipNodes;
+        activeClipSrc = null;
+        activeClipNodes = [];
+        activeClipOnState = null;
+        for (const n of nodes) {
+          try { n.disconnect(); } catch (_) {}
+        }
+        restoreMixAfterClip();
+        if (typeof cb === 'function') {
+          try { cb(false); } catch (_) {}
+        }
+      };
+
+      src.onended = finish;
+      const durMs = Math.ceil(Math.max(0.1, safeNum(audioBuf.duration, 1)) * 1000);
+      activeClipTimer = setTimeout(finish, durMs + 1200);
+
+      if (activeClipOnState) {
+        try { activeClipOnState(true); } catch (_) {}
+      }
+      src.start(0);
+      return true;
+    } catch (_) {
+      stopActiveClip(true);
+      return false;
+    }
+  }
+
+  function playCustomClipEntry(slot, onState) {
+    const entry = customClips.get(slot);
+    if (!entry) return false;
+
+    stopActiveClip(false);
+    const myGen = clipGen;
+
+    if (entry.audioBuffer) {
+      return startDecodedClipBuffer(entry.audioBuffer, onState, myGen);
+    }
+
+    const ctx = getReadyCtx();
+    if (!ctx || !entry.rawBuffer) {
+      restoreMixAfterClip();
+      return false;
+    }
+    const copy = entry.rawBuffer.slice(0);
+    decodeAudioDataCompat(ctx, copy)
+      .then((decoded) => {
+        if (disposed || myGen !== clipGen || !voiceOn || voiceMode !== 'custom' || muted) {
+          if (myGen === clipGen) restoreMixAfterClip();
+          return;
+        }
+        if (!decoded || !Number.isFinite(decoded.duration) || decoded.duration <= 0) {
+          restoreMixAfterClip();
+          return;
+        }
+        entry.audioBuffer = decoded;
+        entry.dur = Math.round(decoded.duration * 100) / 100;
+        startDecodedClipBuffer(decoded, onState, myGen);
+      })
+      .catch(() => {
+        if (myGen === clipGen) restoreMixAfterClip();
+      });
+    return true;
+  }
+
+  // ---------- Custom Clip Import / Recording / Listing API ----------
+
+  async function saveClipBuffer(slot, rawBuffer, name, mime) {
+    if (disposed) return { ok: false, slot, dur: 0, error: 'Audio engine disposed' };
+    if (!rawBuffer || rawBuffer.byteLength === 0) {
+      return { ok: false, slot, dur: 0, error: 'Empty audio data' };
+    }
+    if (rawBuffer.byteLength > MAX_CLIP_BYTES) {
+      return { ok: false, slot, dur: 0, error: 'Clip exceeds 2.5 MB limit' };
+    }
+
+    const ctx = ensureDecodeContext();
+    if (!ctx) {
+      return { ok: false, slot, dur: 0, error: 'Audio decoding unavailable in this browser' };
+    }
+
+    let decoded;
+    try {
+      decoded = await decodeAudioDataCompat(ctx, rawBuffer.slice(0));
+    } catch (_) {
+      return { ok: false, slot, dur: 0, error: 'Unsupported or corrupted audio clip' };
+    }
+
+    if (disposed) return { ok: false, slot, dur: 0, error: 'Audio engine disposed' };
+    if (!decoded || !Number.isFinite(decoded.duration) || decoded.duration <= 0) {
+      return { ok: false, slot, dur: 0, error: 'Decoded clip has zero duration' };
+    }
+
+    const dur = Math.round(decoded.duration * 100) / 100;
+    const cleanName = String(name || slot).trim().slice(0, 64) || slot;
+    const cleanMime = String(mime || 'audio/webm');
+
+    touchedSlots.add(slot);
+    customClips.set(slot, {
+      name: cleanName,
+      mime: cleanMime,
+      dur,
+      rawBuffer,
+      audioBuffer: ac ? decoded : null,
+    });
+
+    // Persist to IndexedDB best-effort (graceful in-memory fallback if blocked).
+    await dbPutClip({
+      slot,
+      name: cleanName,
+      mime: cleanMime,
+      dur,
+      buffer: rawBuffer,
+      updatedAt: Date.now(),
+    });
+
+    return { ok: true, slot, name: cleanName, dur, error: null };
+  }
+
+  async function importCustomClip(slot, file) {
+    if (disposed) return { ok: false, slot, dur: 0, error: 'Audio engine disposed' };
+    if (!isValidSlot(slot)) return { ok: false, slot, dur: 0, error: 'Invalid voice clip slot' };
+    if (!file) return { ok: false, slot, dur: 0, error: 'No file selected' };
+
+    const mime = String(file.type || '').trim();
+    const name = String(file.name || slot).trim();
+    const validMime = /^audio\//i.test(mime);
+    const validExt = (!mime || /^application\/octet-stream$/i.test(mime)) && AUDIO_EXT_RE.test(name);
+    if (!validMime && !validExt) {
+      return { ok: false, slot, dur: 0, error: 'Please select a valid audio file (.mp3, .wav, .ogg, .m4a, .webm)' };
+    }
+
+    const size = Number(file.size || 0);
+    if (size <= 0) {
+      return { ok: false, slot, dur: 0, error: 'Audio file is empty' };
+    }
+    if (size > MAX_CLIP_BYTES) {
+      return { ok: false, slot, dur: 0, error: 'File too large (max 2.5 MB)' };
+    }
+
+    let rawBuffer;
+    try {
+      rawBuffer = await readBlobAsArrayBuffer(file);
+    } catch (_) {
+      return { ok: false, slot, dur: 0, error: 'Failed to read audio file' };
+    }
+    if (!(rawBuffer instanceof ArrayBuffer)) {
+      return { ok: false, slot, dur: 0, error: 'Invalid audio buffer' };
+    }
+
+    return saveClipBuffer(slot, rawBuffer, name, mime || 'audio/mpeg');
+  }
+
+  function clearRecTimer() {
+    if (activeRecAutoStop) {
+      clearTimeout(activeRecAutoStop);
+      activeRecAutoStop = null;
+    }
+  }
+
+  function resetRecorderRefs() {
+    clearRecTimer();
+    const stream = activeRecStream;
+    activeRecorder = null;
+    activeRecStream = null;
+    activeRecSlot = null;
+    activeRecChunks = [];
+    activeRecMime = '';
+    activeRecOnAutoStop = null;
+    activeRecStopPromise = null;
+    activeRecResolve = null;
+    releaseStreamTracks(stream);
+  }
+
+  function forceAbortRecording() {
+    recSessionId += 1;
+    clearRecTimer();
+    const rec = activeRecorder;
+    const stream = activeRecStream;
+    const resolvePending = activeRecResolve;
+    const slot = activeRecSlot;
+    activeRecorder = null;
+    activeRecStream = null;
+    activeRecSlot = null;
+    activeRecChunks = [];
+    activeRecMime = '';
+    activeRecOnAutoStop = null;
+    activeRecStopPromise = null;
+    activeRecResolve = null;
+
+    if (rec) {
+      try { rec.ondataavailable = null; } catch (_) {}
+      try { rec.onstop = null; } catch (_) {}
+      try { rec.onerror = null; } catch (_) {}
+      try {
+        if (rec.state !== 'inactive') rec.stop();
+      } catch (_) {}
+    }
+    releaseStreamTracks(stream);
+    if (typeof resolvePending === 'function') {
+      resolvePending({ ok: false, slot, dur: 0, error: 'Recording cancelled' });
+    }
+  }
+
+  function triggerStopRecording(wasAutoStop = false) {
+    if (activeRecStopPromise) return activeRecStopPromise;
+    const rec = activeRecorder;
+    const slot = activeRecSlot;
+    if (!rec) {
+      return Promise.resolve({ ok: false, slot: null, dur: 0, error: 'No active recording' });
+    }
+
+    clearRecTimer();
+    activeRecStopPromise = new Promise((resolve) => {
+      let settled = false;
+      const done = (res) => {
+        if (settled) return;
+        settled = true;
+        resolve(res);
+      };
+      activeRecResolve = done;
+      rec.__ktoolsAutoStopped = wasAutoStop;
+
+      try {
+        if (rec.state === 'inactive') {
+          const stream = activeRecStream;
+          resetRecorderRefs();
+          releaseStreamTracks(stream);
+          done({ ok: false, slot, dur: 0, error: 'Recording already stopped' });
+          return;
+        }
+        rec.stop();
+      } catch (_) {
+        resetRecorderRefs();
+        done({ ok: false, slot, dur: 0, error: 'Could not stop recording cleanly' });
+      }
+    });
+    return activeRecStopPromise;
+  }
+
+  async function startRecordingClip(slot, onAutoStop = null) {
+    if (disposed) return { ok: false, slot, error: 'Audio engine disposed' };
+    if (!isValidSlot(slot)) return { ok: false, slot, error: 'Invalid voice clip slot' };
+
+    if (
+      typeof navigator === 'undefined' ||
+      !navigator.mediaDevices ||
+      typeof navigator.mediaDevices.getUserMedia !== 'function' ||
+      typeof MediaRecorder === 'undefined'
+    ) {
+      return { ok: false, slot, error: 'Microphone recording is not supported in this browser' };
+    }
+
+    if (activeRecorder || activeRecStream) {
+      forceAbortRecording();
+    }
+
+    const mySession = ++recSessionId;
+    let stream = null;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch (_) {
+      return { ok: false, slot, error: 'Microphone permission denied or unavailable' };
+    }
+
+    // Release mic immediately if cancelled or disposed while awaiting permission.
+    if (disposed || mySession !== recSessionId) {
+      releaseStreamTracks(stream);
+      return { ok: false, slot, error: 'Recording cancelled' };
+    }
+
+    let recorder = null;
+    const preferredMime = pickRecorderMime();
+    try {
+      recorder = preferredMime
+        ? new MediaRecorder(stream, { mimeType: preferredMime })
+        : new MediaRecorder(stream);
+    } catch (_) {
+      try {
+        recorder = new MediaRecorder(stream);
+      } catch (__) {
+        releaseStreamTracks(stream);
+        return { ok: false, slot, error: 'MediaRecorder could not be initialized' };
+      }
+    }
+
+    const recChunks = [];
+    const recMime = recorder.mimeType || preferredMime || 'audio/webm';
+    activeRecorder = recorder;
+    activeRecStream = stream;
+    activeRecSlot = slot;
+    activeRecChunks = recChunks;
+    activeRecMime = recMime;
+    activeRecOnAutoStop = typeof onAutoStop === 'function' ? onAutoStop : null;
+    activeRecStopPromise = null;
+    activeRecResolve = null;
+
+    recorder.ondataavailable = (ev) => {
+      if (ev && ev.data && ev.data.size > 0) {
+        recChunks.push(ev.data);
+      }
+    };
+
+    recorder.onerror = () => {
+      if (mySession !== recSessionId) {
+        releaseStreamTracks(stream);
+        return;
+      }
+      const autoCb = activeRecOnAutoStop;
+      const resolvePending = activeRecResolve;
+      resetRecorderRefs();
+      const errRes = { ok: false, slot, dur: 0, error: 'Microphone recording error' };
+      if (typeof resolvePending === 'function') resolvePending(errRes);
+      else if (typeof autoCb === 'function') {
+        try { autoCb(errRes); } catch (_) {}
+      }
+    };
+
+    recorder.onstop = async () => {
+      const wasAuto = Boolean(recorder.__ktoolsAutoStopped);
+      const autoCb = activeRecOnAutoStop;
+      const resolvePending = activeRecResolve;
+
+      // Immediately release all microphone tracks before async decode.
+      if (mySession === recSessionId) {
+        activeRecStream = null;
+        resetRecorderRefs();
+      }
+      releaseStreamTracks(stream);
+
+      if (disposed || mySession !== recSessionId) {
+        const cancelRes = { ok: false, slot, dur: 0, error: 'Recording cancelled' };
+        if (typeof resolvePending === 'function') resolvePending(cancelRes);
+        return;
+      }
+
+      let res;
+      if (recChunks.length === 0) {
+        res = { ok: false, slot, dur: 0, error: 'Empty recording' };
+      } else {
+        try {
+          const blob = new Blob(recChunks, { type: recMime });
+          if (blob.size <= 0) {
+            res = { ok: false, slot, dur: 0, error: 'Empty recording' };
+          } else {
+            const rawBuf = await readBlobAsArrayBuffer(blob);
+            res = await saveClipBuffer(slot, rawBuf, `Mic (${slot})`, recMime);
+          }
+        } catch (_) {
+          res = { ok: false, slot, dur: 0, error: 'Failed to save recording' };
+        }
+      }
+
+      if (wasAuto) res = { ...res, autoStopped: true };
+      if (typeof resolvePending === 'function') resolvePending(res);
+      if (wasAuto && typeof autoCb === 'function') {
+        try { autoCb(res); } catch (_) {}
+      }
+    };
+
+    try {
+      recorder.start();
+    } catch (_) {
+      resetRecorderRefs();
+      return { ok: false, slot, error: 'Failed to start microphone recorder' };
+    }
+
+    activeRecAutoStop = setTimeout(() => {
+      if (mySession === recSessionId && activeRecorder === recorder) {
+        triggerStopRecording(true);
+      }
+    }, MAX_RECORD_MS);
+
+    return { ok: true, slot, error: null };
+  }
+
+  function stopRecordingClip() {
+    // Cancel any pending getUserMedia request if stop is called before stream resolves.
+    if (!activeRecorder) {
+      recSessionId += 1;
+      if (activeRecStream) {
+        releaseStreamTracks(activeRecStream);
+        activeRecStream = null;
+      }
+      return Promise.resolve({ ok: false, slot: null, dur: 0, error: 'No active recording' });
+    }
+    return triggerStopRecording(false);
+  }
+
+  async function clearCustomClip(slot) {
+    if (!isValidSlot(slot)) return { ok: false, slot };
+    touchedSlots.add(slot);
+    customClips.delete(slot);
+    if (lastClipSlot === slot) lastClipSlot = '';
+    await dbDeleteClip(slot);
+    return { ok: true, slot };
+  }
+
+  function listCustomClips() {
+    const out = {};
+    for (const slot of VOICE_CLIP_SLOTS) {
+      const entry = customClips.get(slot);
+      if (entry) {
+        out[slot] = { hasClip: true, name: entry.name, dur: entry.dur };
+      } else {
+        out[slot] = { hasClip: false, name: '', dur: 0 };
+      }
+    }
+    return out;
+  }
+
   // ---------- Settings & State Controls ----------
 
   function setMuted(flag) {
     muted = Boolean(flag);
+    if (muted) stopActiveClip(true);
     if (!ac) return;
     applyMasterCurve();
     syncAmbience();
@@ -1268,7 +2252,33 @@ export function createAudioEngine() {
 
   function setVoiceOn(flag) {
     voiceOn = Boolean(flag);
-    if (!voiceOn) cancelSpeech();
+    if (!voiceOn) {
+      cancelSpeech();
+    } else if (voiceMode === 'off') {
+      voiceMode = 'browser';
+    }
+  }
+
+  function setVoiceMode(mode) {
+    const next = typeof mode === 'string' ? mode.toLowerCase().trim() : '';
+    if (!VALID_VOICE_MODES.has(next)) return voiceMode;
+    voiceMode = next;
+    if (voiceMode === 'off') {
+      voiceOn = false;
+      cancelSpeech();
+    } else if (voiceMode === 'browser') {
+      voiceOn = true;
+      stopActiveClip(true);
+    } else {
+      // 'custom': silence browser speech synthesis so robotic voice never interrupts.
+      voiceOn = true;
+      cancelSpeechOnly();
+    }
+    return voiceMode;
+  }
+
+  function getVoiceMode() {
+    return voiceMode;
   }
 
   function setAmbienceOn(flag) {
@@ -1306,7 +2316,7 @@ export function createAudioEngine() {
     }
   }
 
-  function cancelSpeech() {
+  function cancelSpeechOnly() {
     const prevCb = activeOnState;
     activeOnState = null;
     clearSpeechTimer();
@@ -1320,6 +2330,11 @@ export function createAudioEngine() {
     }
   }
 
+  function cancelSpeech() {
+    stopActiveClip(true);
+    cancelSpeechOnly();
+  }
+
   function speak(text, char = null, onState = null) {
     if (disposed || !text) return;
     const clean = String(text).trim();
@@ -1327,7 +2342,7 @@ export function createAudioEngine() {
 
     const cb = typeof onState === 'function' ? onState : null;
     const synth = getSpeechSynth();
-    if (!voiceOn || !synth) return;
+    if (!voiceOn || voiceMode !== 'browser' || !synth) return;
 
     const nowMs = Date.now();
     // Skip duplicate back-to-back voice lines inside cooldown window.
@@ -1397,9 +2412,35 @@ export function createAudioEngine() {
     }
   }
 
+  function playVoiceSlot(slot, fallbackText = '', char = null, onState = null) {
+    if (disposed || !voiceOn || voiceMode === 'off') return false;
+
+    if (voiceMode === 'custom') {
+      if (muted || !isValidSlot(slot) || !customClips.has(slot)) {
+        // Silent fallback to SFX — never trigger robotic AI speech in 'custom' mode.
+        return false;
+      }
+      const nowMs = Date.now();
+      if (slot === lastClipSlot && nowMs - lastClipAt < 180) {
+        return false;
+      }
+      lastClipSlot = slot;
+      lastClipAt = nowMs;
+      cancelSpeechOnly();
+      return playCustomClipEntry(slot, onState);
+    }
+
+    if (voiceMode === 'browser' && fallbackText) {
+      speak(fallbackText, char, onState);
+      return true;
+    }
+    return false;
+  }
+
   function dispose() {
     if (disposed) return;
     disposed = true;
+    forceAbortRecording();
     cancelSpeech();
     stopAmbienceNodes();
 
@@ -1410,6 +2451,7 @@ export function createAudioEngine() {
     voiceListenerAttached = false;
 
     try { sfxBus?.disconnect(); } catch (_) {}
+    try { voiceBus?.disconnect(); } catch (_) {}
     try { ambienceBus?.disconnect(); } catch (_) {}
     try { masterFilter?.disconnect(); } catch (_) {}
     try { compressor?.disconnect(); } catch (_) {}
@@ -1418,16 +2460,29 @@ export function createAudioEngine() {
     if (ac) {
       try { ac.close().catch(() => {}); } catch (_) {}
     }
+    if (idbHandle) {
+      try { idbHandle.close(); } catch (_) {}
+    }
+    idbHandle = null;
+    idbOpenPromise = null;
+    customClips.clear();
+    touchedSlots.clear();
+
     ac = null;
-    sfxBus = ambienceBus = masterFilter = compressor = masterGain = null;
+    sfxBus = voiceBus = ambienceBus = masterFilter = compressor = masterGain = null;
     whiteBuf = pinkBuf = crackleBuf = null;
     cachedVoice = null;
   }
+
+  // Kick off non-blocking IndexedDB hydration on engine boot.
+  hydrateClipsFromDb().catch(() => {});
 
   return {
     ensureAudio,
     setMuted,
     setVoiceOn,
+    setVoiceMode,
+    getVoiceMode,
     setAmbienceOn,
     setReducedIntensity,
     playBat,
@@ -1437,7 +2492,10 @@ export function createAudioEngine() {
     playDot,
     playBounce,
     playNetClang,
+    playWallThud,
+    playTrialBell,
     playPower,
+    playFinisher,
     playKalesh,
     playHorn,
     playToss,
@@ -1448,6 +2506,12 @@ export function createAudioEngine() {
     playUiTick,
     updateAmbience,
     speak,
+    playVoiceSlot,
+    importCustomClip,
+    startRecordingClip,
+    stopRecordingClip,
+    clearCustomClip,
+    listCustomClips,
     cancelSpeech,
     dispose,
   };
