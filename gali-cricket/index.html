@@ -11,6 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://www.googletagmanager.com">
   <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
 
@@ -164,7 +165,8 @@
       .canvas-box { aspect-ratio: 4 / 3.5; min-height: 315px; }
       .canvas-box:has(#ovTitle:not(.hidden)) { min-height: 700px; }
     }
-    canvas#gameCanvas { width: 100%; height: 100%; display: block; }
+    #threeMount { position: absolute; inset: 0; width: 100%; height: 100%; }
+    canvas#gameCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; z-index: 6; }
 
     .commentary {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -223,7 +225,9 @@
       background: rgba(5, 8, 20, 0.86); backdrop-filter: blur(8px);
       display: flex; align-items: center; justify-content: center; padding: 10px;
     }
-    .overlay.hidden { display: none; }
+    .hidden { display: none !important; }
+    .overlay.hidden { display: none !important; }
+    #ovToss { background: rgba(5, 8, 20, 0.28); backdrop-filter: none; align-items: flex-end; padding-bottom: 18px; }
     .modal {
       width: min(640px, 100%); max-height: 95%; overflow-y: auto;
       background: linear-gradient(180deg, #121a30, #0c1120);
@@ -380,10 +384,11 @@
       </div>
 
       <div class="canvas-box" id="canvasBox">
-        <canvas id="gameCanvas" aria-label="Night Box Cricket Turf"></canvas>
+        <div id="threeMount" aria-hidden="true"></div>
+        <canvas id="gameCanvas" aria-label="Night Box Cricket HUD Overlay"></canvas>
 
         <!-- Start & Character Select Overlay -->
-        <div class="overlay" id="ovTitle">
+        <div class="overlay" id="ovTitle" style="background:rgba(5,8,20,0.58);backdrop-filter:blur(4px);">
           <div class="modal">
             <span class="modal-badge">12 Fictional Captains · Voice Lines · Gali Cup</span>
             <h1>Gali Cricket: <span style="color:var(--gold)">Night Turf</span></h1>
@@ -532,13 +537,16 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script>
+  <script type="module">
+  import { createCricket3D } from '/gali-cricket/game3d.js';
   (() => {
     'use strict';
 
     const $ = id => document.getElementById(id);
     const canvas = $('gameCanvas');
     const ctx = canvas.getContext('2d');
+    const mount3D = $('threeMount');
+    let engine3D = null;
     let W = 960, H = 600, DPR = 1;
 
     function resize() {
@@ -549,8 +557,10 @@
       canvas.width = Math.round(W * DPR);
       canvas.height = Math.round(H * DPR);
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      if (engine3D && engine3D.resize) engine3D.resize();
     }
     window.addEventListener('resize', resize);
+    if ('ResizeObserver' in window) new ResizeObserver(resize).observe($('canvasBox'));
     resize();
 
     // ---------- 12 Original Fictional Archetype Characters (100% Parody, Zero Real Names) ----------
@@ -918,6 +928,10 @@
       G.phase = 'ready';
       G.ball.active = false; G.ball.trail = []; G.ball.bounced = false;
       G.bowlerProg = 0; G.swingAnim = 0; G.umpirePose = 'idle'; G.meterActive = false;
+      if (engine3D) {
+        engine3D.resetStumps();
+        engine3D.setSkyMood(G.cup.active && G.cup.round === 2 ? 'final' : (G.mode === 'classic' ? 'classic' : 'night'));
+      }
       updateHUD(); renderControls();
       if (G.playerRole === 'bat') setTimeout(() => { if (G.phase === 'ready') launchCpuBowl(); }, delay);
       else setComm(T('Pitch target set karo &amp; <em>BOWL</em> dabao!', 'Aim pitch target &amp; press <em>BOWL</em>!'));
@@ -1018,6 +1032,7 @@
       if (outcome === 'W') {
         if (battingPlayer) G.scores.pW++; else { G.scores.oW++; G.stats.wkts++; }
         G.overLog.push('W'); G.umpirePose = 'out'; G.shake = 12; G.flash = 0.45;
+        if (engine3D) { engine3D.shatterStumps(battingPlayer ? 'near' : 'far'); engine3D.burstConfetti(0, 1.8, battingPlayer ? 7 : -7, 36); }
         showBanner('OUT!', '#fb7185'); SFX.wkt();
         G.danceMode = !battingPlayer; G.celebTimer = G.danceMode ? 1.9 : 1.0;
         const speaker = battingPlayer ? pChar() : rChar();
@@ -1031,6 +1046,7 @@
         G.overLog.push(String(r));
         if (r >= 6) {
           G.umpirePose = 'six'; G.shake = 14; G.flash = 0.65;
+          if (engine3D) engine3D.burstConfetti(0, 2.2, battingPlayer ? 6 : -6, 65);
           showBanner(r>6?`MASS ${r}!`:'CHHAKKA! 6', '#facc15'); SFX.six();
           G.danceMode = true; G.celebTimer = 2.0;
           const sp = battingPlayer ? pChar() : rChar();
@@ -1039,6 +1055,7 @@
           spawnParticles(0, 1.4, 0.72, '#facc15', 36);
         } else if (r === 4) {
           G.umpirePose = 'four'; G.shake = 8; G.flash = 0.3;
+          if (engine3D) engine3D.burstConfetti(0, 1.5, -10, 28);
           showBanner('CHAUKA! 4', '#34d399'); SFX.four();
           setComm(T('<em>CHAUKA!</em> Deewar pe seedha dhamaka!', '<em>FOUR!</em> Wall crunch!'));
           spawnParticles(0, 0.9, 0.85, '#34d399', 20);
@@ -1314,129 +1331,55 @@
     }
 
     function render(now) {
-      const t = now*0.001;
+      const t = now * 0.001;
+      if (engine3D) engine3D.renderFrame(G, pChar(), rChar(), lastDt, t);
+
+      ctx.clearRect(0, 0, W, H);
       ctx.save();
-      if(G.shake>0) ctx.translate((Math.random()-0.5)*G.shake,(Math.random()-0.5)*G.shake);
-      const sky = ctx.createLinearGradient(0,0,0,H*0.44);
-      sky.addColorStop(0,'#040711'); sky.addColorStop(1, G.cup.active&&G.cup.round===2?'#2c1646':'#182047');
-      ctx.fillStyle=sky; ctx.fillRect(0,0,W,H);
-      for(let i=0;i<12;i++){
-        const bx=(i/12)*W-8, bw=W/11+8, bh=78+((i*47)%88), by=H*0.39-bh;
-        ctx.fillStyle=i%2===0?'#0b1024':'#0f1630'; ctx.fillRect(bx,by,bw,bh+40);
-        for(let wy=by+10;wy<H*0.37;wy+=14) for(let wx=bx+9;wx<bx+bw-12;wx+=16) if(((Math.floor(wx)*7+Math.floor(wy)*3)%5)===0){
-          ctx.fillStyle=(wx+wy)%3===0?'rgba(250,204,21,0.5)':'rgba(125,211,252,0.34)'; ctx.fillRect(wx,wy,6,7);
-        }
-      }
-      [W*0.14, W*0.86].forEach(lx=>{
-        const lg=ctx.createRadialGradient(lx,H*0.12,8,lx,H*0.12,W*0.44);
-        lg.addColorStop(0,'rgba(255,250,220,0.6)'); lg.addColorStop(0.28,'rgba(250,204,21,0.14)'); lg.addColorStop(1,'rgba(0,0,0,0)');
-        ctx.fillStyle=lg; ctx.fillRect(0,0,W,H); ctx.fillStyle='#fffde7'; ctx.fillRect(lx-15,H*0.1,30,8);
-      });
-      const fl=proj(-1.14,0,1.0), fr=proj(1.14,0,1.0), nr=proj(1.14,0,0.0), nl=proj(-1.14,0,0.0);
-      const tg=ctx.createLinearGradient(0,fl.y,0,H); tg.addColorStop(0,'#0f5132'); tg.addColorStop(0.55,'#15803d'); tg.addColorStop(1,'#0d4a26');
-      drawPoly([nl,fl,fr,nr], tg);
-      for(let i=0;i<6;i++) if(i%2===0) drawPoly([proj(-1.14,0,i/6),proj(-1.14,0,(i+1)/6),proj(1.14,0,(i+1)/6),proj(1.14,0,i/6)],'rgba(255,255,255,0.045)');
-      drawPoly([proj(-0.24,0,0.02),proj(-0.24,0,0.98),proj(0.24,0,0.98),proj(0.24,0,0.02)],'#b91c1c','rgba(255,255,255,0.6)',1.5);
-      [0.14,0.86].forEach(cz=>{ const a=proj(-0.36,0,cz),b=proj(0.36,0,cz); ctx.strokeStyle='rgba(255,255,255,0.9)'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); });
 
-      HOARDINGS.forEach((hd,i)=>{
-        const x0=-1.14+i*0.456, x1=x0+0.44;
-        const p1=proj(x0,0.52,1.0), p2=proj(x1,0.52,1.0), p3=proj(x1,0.02,1.0), p4=proj(x0,0.02,1.0);
-        const pw=Math.max(20,p2.x-p1.x-8);
-        drawPoly([p1,p2,p3,p4],hd.bg,'rgba(255,255,255,0.28)',1.2);
-        ctx.fillStyle=hd.fg; ctx.font=`900 ${Math.max(8,Math.round(pw*0.14))}px system-ui,sans-serif`; ctx.textAlign='center';
-        ctx.fillText(hd.txt,(p1.x+p2.x)/2,(p1.y+p4.y)/2+1,pw);
-        ctx.fillStyle='rgba(255,255,255,0.72)'; ctx.font=`700 ${Math.max(6,Math.round(pw*0.095))}px system-ui,sans-serif`;
-        ctx.fillText(hd.sub,(p1.x+p2.x)/2,(p1.y+p4.y)/2+Math.max(9,pw*0.14),pw); ctx.textAlign='left';
-      });
-      ctx.strokeStyle='rgba(52,211,153,0.2)'; ctx.lineWidth=1;
-      for(let i=0;i<=8;i++){ const z=i/8; const l0=proj(-1.14,0,z),l1=proj(-1.14,2,z),r1=proj(1.14,2,z),r0=proj(1.14,0,z); ctx.beginPath(); ctx.moveTo(l0.x,l0.y); ctx.lineTo(l1.x,l1.y); ctx.lineTo(r1.x,r1.y); ctx.lineTo(r0.x,r0.y); ctx.stroke(); }
-
-      if(G.playerRole==='bowl'&&G.phase==='ready'){
-        const m=proj(G.aimX,0.01,G.aimZ+0.45);
-        ctx.strokeStyle='#facc15'; ctx.lineWidth=3; ctx.beginPath(); ctx.ellipse(m.x,m.y,m.s*0.13,m.s*0.045,0,0,Math.PI*2); ctx.stroke();
-      }
-
-      const oppC = rChar(), meC = pChar();
-      drawPlayerRig(-0.76,0.80,{color:'#2563eb',style:'jersey',num:'07'},'field',t,'');
-      drawPlayerRig(0.76,0.76,{color:'#2563eb',style:'jersey',num:'45'},'field',t,'');
-      drawPlayerRig(0.32,0.90,{color:'#e2e8f0',style:'jersey',num:''},G.umpirePose==='idle'?'ump':G.umpirePose,t,'UMP');
-      drawStumps(0.92, G.umpirePose==='out'&&G.playerRole==='bowl');
-
-      if(G.playerRole==='bat'){
-        drawPlayerRig(-0.04, 0.92-G.bowlerProg*0.16, oppC, 'field', t, oppC.name.split(' ')[0].toUpperCase());
-        drawPlayerRig(-0.62,0.44,{color:'#2563eb',style:'jersey',num:'11'},'field',t,'');
-        drawPlayerRig(0.66,0.42,{color:'#2563eb',style:'jersey',num:'03'},'field',t,'');
-        drawStumps(0.10, G.umpirePose==='out');
-        drawPlayerRig(-0.22+G.shotDir*0.12, 0.06, meC, 'bat', t, meC.name.split(' ')[0].toUpperCase(), 0.9);
-      } else {
-        drawPlayerRig(0.0,0.88,oppC,'bat',t,oppC.name.split(' ')[0].toUpperCase());
-        drawPlayerRig(-0.62,0.44,{color:'#2563eb',style:'jersey',num:'11'},'field',t,'');
-        drawPlayerRig(0.66,0.42,{color:'#2563eb',style:'jersey',num:'03'},'field',t,'');
-        drawStumps(0.10,false);
-        drawPlayerRig(-0.20,0.06+G.bowlerProg*0.12,meC,'field',t,meC.name.split(' ')[0].toUpperCase(),0.9);
-      }
-
-      if(G.ball.active||G.phase==='ball_flight'||G.phase==='hit_flight'){
-        const tr=G.ball.trail;
-        for(let i=1;i<tr.length;i++){
-          const p0=proj(tr[i-1].x,tr[i-1].y,tr[i-1].z), p1=proj(tr[i].x,tr[i].y,tr[i].z);
-          ctx.strokeStyle=`rgba(250,204,21,${i/tr.length*0.85})`; ctx.lineWidth=Math.max(1.5,p1.s*0.032*(i/tr.length));
-          ctx.beginPath(); ctx.moveTo(p0.x,p0.y); ctx.lineTo(p1.x,p1.y); ctx.stroke();
-        }
-        const sh=proj(G.ball.x,0.01,G.ball.z); ctx.fillStyle='rgba(0,0,0,0.48)'; ctx.beginPath(); ctx.ellipse(sh.x,sh.y,Math.max(3,sh.s*0.055),Math.max(1.5,sh.s*0.02),0,0,Math.PI*2); ctx.fill();
-        const bp=proj(G.ball.x,G.ball.y,G.ball.z); ctx.fillStyle='#fde047'; ctx.beginPath(); ctx.arc(bp.x,bp.y,Math.max(4,bp.s*0.048),0,Math.PI*2); ctx.fill();
-        if(G.playerRole==='bat'&&G.phase==='ball_flight'&&G.ball.swingable){
-          const tp=proj(G.ball.x,0.16,G.ball.sweetZ), dist=Math.abs(G.ball.z-G.ball.sweetZ);
-          ctx.strokeStyle=dist<0.09?'#34d399':'#facc15'; ctx.lineWidth=3;
-          ctx.beginPath(); ctx.arc(tp.x,tp.y,Math.max(12,Math.min(48,dist*W*0.095)),0,Math.PI*2); ctx.stroke();
-        }
-      }
-
-      if(G.meterActive){
-        const bw=Math.min(280,W*0.65), bh=16, bx=(W-bw)/2, by=H-36;
-        ctx.fillStyle='rgba(9,13,26,0.88)'; ctx.beginPath(); ctx.roundRect(bx-4,by-4,bw+8,bh+8,10); ctx.fill();
-        const g=ctx.createLinearGradient(bx,0,bx+bw,0);
+      if (G.meterActive) {
+        const bw = Math.min(300, W * 0.68), bh = 18, bx = (W - bw) / 2, by = H - 38;
+        ctx.fillStyle = 'rgba(6,9,22,0.88)'; ctx.beginPath(); ctx.roundRect(bx - 5, by - 5, bw + 10, bh + 10, 11); ctx.fill();
+        const g = ctx.createLinearGradient(bx, 0, bx + bw, 0);
         g.addColorStop(0,'#ef4444'); g.addColorStop(0.36,'#eab308'); g.addColorStop(0.5,'#22c55e'); g.addColorStop(0.64,'#eab308'); g.addColorStop(1,'#ef4444');
-        ctx.fillStyle=g; ctx.beginPath(); ctx.roundRect(bx,by,bw,bh,7); ctx.fill();
-        ctx.fillStyle='#fff'; ctx.fillRect(bx+G.meterPos*bw-3,by-5,6,bh+10);
+        ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 8); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.fillRect(bx + G.meterPos * bw - 3, by - 6, 6, bh + 12);
       }
 
-      if(G.phase==='catch_qte'){
-        const cx=W/2, cy=H*0.44, br=Math.min(W,H)*0.22;
-        ctx.fillStyle='rgba(0,0,0,0.28)'; ctx.fillRect(0,0,W,H);
-        ctx.strokeStyle='#34d399'; ctx.lineWidth=5; ctx.beginPath(); ctx.arc(cx,cy,br*G.catchTarget,0,Math.PI*2); ctx.stroke();
-        ctx.strokeStyle='#facc15'; ctx.lineWidth=6; ctx.beginPath(); ctx.arc(cx,cy,Math.max(10,br*G.catchR),0,Math.PI*2); ctx.stroke();
-        ctx.fillStyle='#fff'; ctx.font='900 18px system-ui,sans-serif'; ctx.textAlign='center'; ctx.fillText('TAP / SPACE!',cx,cy+6); ctx.textAlign='left';
+      if (G.phase === 'catch_qte') {
+        const cx = W/2, cy = H*0.44, br = Math.min(W,H)*0.22;
+        ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.fillRect(0,0,W,H);
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(cx,cy,br*G.catchTarget,0,Math.PI*2); ctx.stroke();
+        ctx.strokeStyle = '#facc15'; ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(cx,cy,Math.max(10,br*G.catchR),0,Math.PI*2); ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.font = '900 18px system-ui,sans-serif'; ctx.textAlign='center'; ctx.fillText('TAP / SPACE!',cx,cy+6); ctx.textAlign='left';
       }
 
-      // Live Comic Speech Bubble on Canvas
-      if(G.speechBubble.timer>0 && !['title'].includes(G.phase)){
-        const msg=G.speechBubble.text;
-        const fs=Math.max(11,Math.min(14,Math.round(W*0.015)));
-        ctx.font=`800 ${fs}px system-ui,sans-serif`;
-        const maxW=Math.min(W*0.62, 340);
-        const tw=Math.min(maxW, ctx.measureText(msg).width + 24);
-        const bx=G.speechBubble.who==='opp'?Math.max(12,W*0.58-tw/2):(G.speechBubble.who==='ump'?W/2-tw/2:Math.min(W-tw-12,Math.max(12,W*0.26-tw/2)));
-        const by=14;
-        ctx.fillStyle='#f8fafc'; ctx.beginPath(); ctx.roundRect(bx,by,tw,32,16); ctx.fill();
-        ctx.strokeStyle='#0f172a'; ctx.lineWidth=2; ctx.stroke();
-        ctx.fillStyle='#0f172a'; ctx.textAlign='center'; ctx.fillText(msg,bx+tw/2,by+20,tw-18); ctx.textAlign='left';
+      if (G.speechBubble.timer > 0 && G.phase !== 'title') {
+        const msg = G.speechBubble.text;
+        const fs = Math.max(12, Math.min(15, Math.round(W * 0.015)));
+        ctx.font = `800 ${fs}px system-ui,sans-serif`;
+        const maxW = Math.min(W * 0.72, 380);
+        const tw = Math.min(maxW, ctx.measureText(msg).width + 28);
+        const bx = G.speechBubble.who === 'opp' ? Math.max(12, W * 0.62 - tw/2) : (G.speechBubble.who === 'ump' ? W/2 - tw/2 : Math.min(W-tw-12, Math.max(12, W*0.24 - tw/2)));
+        const by = 14;
+        ctx.fillStyle = 'rgba(248,250,252,0.96)'; ctx.beginPath(); ctx.roundRect(bx, by, tw, 36, 18); ctx.fill();
+        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.5; ctx.stroke();
+        ctx.fillStyle = '#0f172a'; ctx.textAlign = 'center'; ctx.fillText(msg, bx + tw/2, by + 23, tw - 20); ctx.textAlign = 'left';
       }
 
-      G.particles.forEach(pt=>{ const pp=proj(pt.x,pt.y,pt.z); ctx.globalAlpha=Math.max(0,pt.life); ctx.fillStyle=pt.color; ctx.beginPath(); ctx.arc(pp.x,pp.y,pt.size,0,Math.PI*2); ctx.fill(); });
-      ctx.globalAlpha=1;
-      if(G.flash>0){ ctx.fillStyle=`rgba(255,255,255,${G.flash*0.26})`; ctx.fillRect(0,0,W,H); }
-      if(G.bannerTimer>0){
-        const scl=1+(G.bannerTimer>1.05?(G.bannerTimer-1.05)*1.4:0);
-        ctx.save(); ctx.translate(W/2,H*0.28); ctx.scale(scl,scl);
-        ctx.font=`900 ${Math.round(Math.min(60,W*0.09))}px system-ui,sans-serif`;
-        ctx.textAlign='center'; ctx.lineWidth=8; ctx.strokeStyle='#040711'; ctx.strokeText(G.banner,0,0); ctx.fillStyle=G.bannerColor; ctx.fillText(G.banner,0,0); ctx.restore();
+      if (G.flash > 0) { ctx.fillStyle = `rgba(255,255,255,${G.flash * 0.25})`; ctx.fillRect(0,0,W,H); }
+      if (G.bannerTimer > 0) {
+        const scl = 1 + (G.bannerTimer > 1.05 ? (G.bannerTimer - 1.05) * 1.35 : 0);
+        ctx.save(); ctx.translate(W/2, H*0.27); ctx.scale(scl, scl);
+        ctx.font = `900 ${Math.round(Math.min(68, W*0.095))}px system-ui,sans-serif`;
+        ctx.textAlign = 'center'; ctx.lineWidth = 10; ctx.strokeStyle = '#040711'; ctx.strokeText(G.banner, 0, 0);
+        ctx.fillStyle = G.bannerColor; ctx.fillText(G.banner, 0, 0); ctx.restore();
       }
       ctx.restore();
     }
 
-    function loop(now){ const dt=Math.min(0.05,Math.max(0.001,(now-lastT)/1000)); lastT=now; update(dt); render(now); requestAnimationFrame(loop); }
+    let lastDt = 0.016;
+    function loop(now){ lastDt=Math.min(0.05,Math.max(0.001,(now-lastT)/1000)); lastT=now; update(lastDt); render(now); requestAnimationFrame(loop); }
 
     async function exportScorecard(fmt) {
       const isStory=fmt==='story', cw=isStory?1080:1200, ch=isStory?1350:630;
@@ -1500,9 +1443,9 @@
       const txt=`Played as ${pChar().name} in Gali Cricket: Night Turf! Runs: ${G.stats.pRuns}, Sixes: ${G.stats.sixes}, Wkts: ${G.stats.wkts}, Kalesh Won: ${G.stats.kaleshWon}. Beat me at https://www.ktoolshq.com/gali-cricket`;
       try{await navigator.clipboard.writeText(txt);toast('Challenge copied!');}catch(_){toast('Clipboard blocked');}
     };
-    canvas.addEventListener('pointerdown', e => {
+    mount3D.addEventListener('pointerdown', e => {
       if(G.phase==='catch_qte'){ triggerCatch(); return; }
-      if(G.playerRole==='bowl'&&G.phase==='ready'){ const r=canvas.getBoundingClientRect(); G.aimX=Math.max(-0.55,Math.min(0.55,((e.clientX-r.left)/r.width-0.5)*2.2)); }
+      if(G.playerRole==='bowl'&&G.phase==='ready'){ const r=mount3D.getBoundingClientRect(); G.aimX=Math.max(-0.55,Math.min(0.55,((e.clientX-r.left)/r.width-0.5)*2.2)); }
     });
     document.addEventListener('keydown', e => {
       const k=e.key.toLowerCase();
@@ -1514,6 +1457,7 @@
       else if(k==='shift'&&G.playerRole==='bat'){ G.loft=!G.loft; renderControls(); }
     });
 
+    try { engine3D = createCricket3D(mount3D, {}); } catch (e) { console.error(e); }
     renderCharPicker();
     updateBestUI();
     updateHUD();
