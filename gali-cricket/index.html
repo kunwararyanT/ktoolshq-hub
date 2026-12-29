@@ -929,6 +929,23 @@
     .verdict-box .v-chyron { font-size: 0.76rem; font-weight: 800; color: #fca5a5; margin-bottom: 2px; }
     .verdict-box .v-roast { font-size: 0.78rem; color: #cbd5e1; margin: 0; }
 
+    .verdict-box .v-roast { font-size: 0.78rem; color: #cbd5e1; margin: 0; }
+    .vp-cta-card {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px;
+      margin: 6px 0; padding: 8px 11px; border-radius: 11px; text-align: left; font-size: 0.76rem;
+      background: rgba(168,85,247,0.14); border: 1px solid rgba(192,132,252,0.5); color: #f8fafc;
+    }
+    .vp-cta-card strong { color: #e9d5ff; font-size: 0.78rem; display: block; }
+    .vp-cta-card small { color: #cbd5e1; font-size: 0.72rem; line-height: 1.3; }
+    .vp-highlight {
+      border-radius: 10px; padding: 6px;
+      box-shadow: 0 0 0 2px var(--gold), 0 0 18px rgba(250,204,21,0.45);
+      transition: box-shadow 260ms ease;
+    }
+    .ready-pill {
+      background: rgba(56,189,248,0.22); border-color: rgba(56,189,248,0.65); color: #e0f2fe;
+    }
+
     /* Respect OS Reduced Motion preference */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -1040,6 +1057,14 @@
                 <button type="button" class="s-tog on" id="togDailyRule" aria-pressed="true" style="min-height:38px;padding:4px 9px;"><span>Daily</span><span class="dot"></span></button>
               </div>
               <div class="unlock-row" id="titleUnlocks"></div>
+
+              <div class="vp-cta-card" id="voiceChaosCard">
+                <div style="flex:1;min-width:170px;">
+                  <strong>🎙️ Record Your Own Voice Lines</strong>
+                  <small>Record mic shouts or import <code>.gcvp.json</code> packs to banter your squad — 100% stored locally in your browser (zero server upload; you're responsible for your own audio).</small>
+                </div>
+                <button type="button" class="vp-btn" id="btnOpenVoicePack" style="border-color:#c084fc;color:#f3e8ff;">Open Voice Pack</button>
+              </div>
 
               <div class="sec-lbl"><span>1. City Map (Live 3D Preview)</span><span id="mapCoords" style="color:var(--gold)">19.0178°N, 72.8478°E</span></div>
               <div class="mode-grid cols-5" id="mapPick"></div>
@@ -1207,13 +1232,15 @@
                 <button type="button" class="m-opt" data-vmode="custom">Custom Clips<small>Your voice</small></button>
               </div>
 
-              <div class="sec-lbl"><span>Custom Meme Voice Pack (Local Only)</span><span>Max 5s mic / 2.5 MB</span></div>
-              <p style="font-size:0.78rem;color:var(--muted);margin:0 0 6px;">Record your own reaction shout or upload <strong>your own non-copyrighted</strong> <code>.mp3</code>, <code>.wav</code>, or <code>.ogg</code> soundbites. Share your squad's own recorded jokes on WhatsApp via <code>.gcvp.json</code> — 100% local in your browser, never uploaded to any server.</p>
-              <div class="btn-row" style="margin:4px 0 8px;">
-                <button type="button" class="btn-alt" id="btnExportPack">⬇ Export .gcvp.json</button>
-                <label class="btn-alt" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer;" aria-label="Import squad voice pack JSON">⬆ Import .gcvp.json<input type="file" id="inpImportPack" accept=".json,application/json" class="sr-only"></label>
+              <div id="voicePackSection">
+                <div class="sec-lbl"><span>Custom Meme Voice Pack (Local Only)</span><span>Max 5s mic / 2.5 MB</span></div>
+                <p style="font-size:0.78rem;color:var(--muted);margin:0 0 6px;">Stored only in your browser — never uploaded to any server. You are responsible for any audio or pack you record or import. Share your squad's own clips via <code>.gcvp.json</code>.</p>
+                <div class="btn-row" style="margin:4px 0 8px;">
+                  <button type="button" class="btn-alt" id="btnExportPack">⬇ Export .gcvp.json</button>
+                  <label class="btn-alt" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer;" aria-label="Import squad voice pack JSON">⬆ Import .gcvp.json<input type="file" id="inpImportPack" accept=".json,application/json" class="sr-only"></label>
+                </div>
+                <div class="vp-list" id="voicePackList"></div>
               </div>
-              <div class="vp-list" id="voicePackList"></div>
             </div>
 
             <div class="modal-footer">
@@ -1962,6 +1989,8 @@
       hitIsNoBall: false,
       hitIsFreeHit: false,
       ballResolved: false,
+      battingReadyTimer: 0,
+      battingReadyActive: false,
       matchGen: 0,
       ballGen: 0,
       cpuDecided: false,
@@ -2903,7 +2932,7 @@
       const touchMode = useTouchControls();
       const userSide = activeTurnOwner();
       const finReady = isHypeReady(userSide) || G.finisherArmed;
-      const sig = `${liveNow}|${postBallNow}|${touchMode}|${G.phase}|${G.playerRole}|${G.shotDir}|${G.loft}|${G.bowlType}|${G.meterActive}|${G.powerUsed}|${finReady}|${G.finisherArmed}|${G.playerCharId}`;
+      const sig = `${liveNow}|${postBallNow}|${touchMode}|${G.phase}|${G.playerRole}|${G.battingReadyActive}|${Math.ceil(G.battingReadyTimer || 0)}|${G.shotDir}|${G.loft}|${G.bowlType}|${G.meterActive}|${G.powerUsed}|${finReady}|${G.finisherArmed}|${G.playerCharId}`;
       if (!force && sig === lastCtrlSig) return;
       lastCtrlSig = sig;
       shell.classList.toggle('touch-playing', liveNow && touchMode);
@@ -2960,7 +2989,7 @@
             <div class="touch-cluster right">
               ${finPillTouch}
               ${powPill}
-              <button type="button" class="tbtn primary swing" id="tSwing"><span class="big-ico">${BAT_SVG}</span><span>SWING!</span></button>
+              <button type="button" class="tbtn primary swing" id="tSwing"><span class="big-ico">${BAT_SVG}</span><span>${G.battingReadyActive ? `READY ${Math.max(1, Math.ceil(G.battingReadyTimer))}s` : 'SWING!'}</span></button>
             </div>
           `;
           touchHud.querySelectorAll('[data-tdir]').forEach(b => b.addEventListener('pointerdown', e => {
@@ -3030,7 +3059,7 @@
             ${powBtn}
             ${finBtnDeck}
           </div>
-          <button type="button" class="cbtn swing" id="btnSwing" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;">${BAT_SVG}<span>SWING! (SPACE)</span></button>
+          <button type="button" class="cbtn swing" id="btnSwing" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;">${BAT_SVG}<span>${G.battingReadyActive ? `FACE BALL (${Math.max(1, Math.ceil(G.battingReadyTimer))}s · SPACE)` : 'SWING! (SPACE)'}</span></button>
         `;
         deck.querySelectorAll('[data-dir]').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); audio.ensureAudio(); G.shotDir = Number(b.dataset.dir); renderControls(); }));
         $('btnLoft').addEventListener('pointerdown', e => { e.preventDefault(); audio.ensureAudio(); G.loft = !G.loft; renderControls(); });
@@ -3166,7 +3195,7 @@
       const rb = activeRulebook();
       G.innings = 1; G.balls = 0; G.overLog = []; G.freeHit = false; G.powerUsed = false; G.activeBuff = null;
       G.finisherArmed = false; G.finisherPose = null; G.finisherProg = 0;
-      G.ballResolved = false; G.cpuDecided = false; G.cpuSwingAnim = 0; G.cpuShotDir = 0; G.cpuLoft = false;
+      G.ballResolved = false; G.battingReadyTimer = 0; G.battingReadyActive = false; G.cpuDecided = false; G.cpuSwingAnim = 0; G.cpuShotDir = 0; G.cpuLoft = false;
       G.hitOutcome = null; G.hitDismissal = null; G.hitIsNoBall = false; G.hitIsFreeHit = false; G.kaleshData = null;
       G.lastCpuBowlType = ''; G.lastCpuAimX = 0; G.bouncersThisOver = 0;
       G.trialPending = Boolean(rb.trialBall);
@@ -3295,14 +3324,20 @@
       const myBallGen = G.ballGen;
       if (G.playerRole === 'bat') {
         if (mp.getState().connected) {
+          G.battingReadyActive = false;
+          G.battingReadyTimer = 0;
           setComm(T(`${rChar().name} ball daalne wala hai… ready raho!`, `Waiting for ${rChar().name} to bowl…`));
         } else {
-          scheduleAction(() => {
-            if (G.phase === 'ready' && !currentOverlay && !G.ballResolved) launchCpuBowl();
-          }, delay, { matchGen: myMatchGen, ballGen: myBallGen });
+          // Calm Ready Period so player can set shot direction, loft, perk (E), or finisher (Q) first!
+          G.battingReadyActive = true;
+          G.battingReadyTimer = 3.2;
+          setComm(T('Shot/Loft/Perk set karo — <em>READY · 3s</em> ya <em>FACE BALL (SPACE)</em>!', 'Set shot/loft/perk — <em>READY · 3s</em> or press <em>SPACE</em> to face ball!'));
+          renderControls(true);
         }
       } else {
-        setComm(T('Pitch target set karo &amp; <em>BOWL</em> dabao!', 'Aim pitch target &amp; press <em>BOWL</em>!'));
+        G.battingReadyActive = false;
+        G.battingReadyTimer = 0;
+        setComm(T('Ball type &amp; pitch target set karo → <em>BOWL (SPACE)</em>!', 'Pick ball &amp; aim → <em>BOWL (SPACE)</em> when ready!'));
       }
     }
 
@@ -3326,6 +3361,8 @@
 
     function launchCpuBowl() {
       if (G.phase !== 'ready' || G.ballResolved || currentOverlay) return;
+      G.battingReadyActive = false;
+      G.battingReadyTimer = 0;
       const pp = activeMap().pitchProfile;
       const rb = activeRulebook();
       const cpuDiff = G.diff === 'gali' ? 'normal' : G.diff;
@@ -3452,8 +3489,15 @@
         if (mp.getState().connected) mp.send('swing', { shotDir: G.shotDir, loft: G.loft, timingErr, isFinisher: useFin, seed });
         applySwingResolution(G.shotDir, G.loft, timingErr, useFin, seed);
       } else if (G.phase === 'ready') {
-        G.swingAnim = 0.24;
-        audio.playDot();
+        if (G.battingReadyActive && !mp.getState().connected) {
+          G.battingReadyActive = false;
+          G.battingReadyTimer = 0;
+          launchCpuBowl();
+          renderControls(true);
+        } else {
+          G.swingAnim = 0.24;
+          audio.playDot();
+        }
       }
     }
 
@@ -4041,8 +4085,20 @@
       if (G.swipeViz.timer > 0) G.swipeViz.timer = Math.max(0, G.swipeViz.timer - dt);
       if (G.finisherPose) G.finisherProg = Math.min(1, G.finisherProg + dt * 1.45);
 
-      // Strict overlay guard: never advance meter or ball physics in the background behind any modal!
+      // Strict overlay guard: never advance meter, ready timer, or ball physics behind any modal!
       if (currentOverlay || G.ballResolved) return;
+
+      if (G.phase === 'ready' && G.playerRole === 'bat' && G.battingReadyActive && !mp.getState().connected) {
+        const prevSec = Math.ceil(G.battingReadyTimer);
+        G.battingReadyTimer = Math.max(0, G.battingReadyTimer - dt);
+        const curSec = Math.ceil(G.battingReadyTimer);
+        if (curSec !== prevSec) renderControls();
+        if (G.battingReadyTimer <= 0) {
+          G.battingReadyActive = false;
+          launchCpuBowl();
+          renderControls(true);
+        }
+      }
 
       if (G.meterActive) {
         const sp = (G.diff === 'pro' ? 1.78 : (G.diff === 'easy' ? 0.78 : 1.22)) * ((G.activeBuff === 'calm' || G.activeBuff === 'chai') ? 0.58 : 1);
@@ -4570,7 +4626,7 @@
       clearScheduled(); paused = false; pausedByOverlay = null; overlayStack.length = 0;
       audio.cancelSpeech(); audio.playUiTick();
       G.phase = 'title'; G.cup.active = false; G.danceMode = false; G.finisherPose = null;
-      G.ballResolved = false; G.kaleshData = null; G.ball.active = false; G.ball.swingable = false;
+      G.ballResolved = false; G.battingReadyTimer = 0; G.battingReadyActive = false; G.kaleshData = null; G.ball.active = false; G.ball.swingable = false;
       G.cpuDecided = false; G.cpuSwingAnim = 0; G.meterActive = false;
       if (engine3D && engine3D.setBallVfx) engine3D.setBallVfx('normal');
       showOverlay('ovTitle'); syncSetupUI(); renderCharPicker(); renderControls(); updateHUD(); syncAmbience();
@@ -4700,6 +4756,20 @@
     $('togAmbience').onclick = () => updateSetting('ambienceOn', !settings.ambienceOn);
     $('togReduceFlash').onclick = () => updateSetting('reduceFlashes', !settings.reduceFlashes);
     $('togFps').onclick = () => updateSetting('showFps', !settings.showFps);
+
+    // Open Settings straight to Voice Pack section from Title CTA
+    const openVpBtn = $('btnOpenVoicePack');
+    if (openVpBtn) openVpBtn.onclick = () => {
+      openSettings();
+      setTimeout(() => {
+        const sec = $('voicePackSection');
+        if (sec) {
+          sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          sec.classList.add('vp-highlight');
+          setTimeout(() => sec.classList.remove('vp-highlight'), 1800);
+        }
+      }, 120);
+    };
 
     // Share buttons
     $('btnShareWide').onclick = () => exportScorecard('wide');

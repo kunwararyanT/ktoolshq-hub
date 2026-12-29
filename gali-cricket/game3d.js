@@ -1159,18 +1159,20 @@ export function createCricket3D(container, opts = {}) {
       heroRig.root.rotation.y = Math.PI;
     }
 
-    // Animate hero & rival poses via characters3d.js (with finisher poses)
+    // Animate hero & rival poses via characters3d.js (with finisher poses & speed-matched timeScale)
     const swingAnim = G.swingAnim || 0;
-    const shotOpts = { swingAnim, shotDir: G.shotDir || 0, loft: Boolean(G.loft) };
+    const speedTs = G.bowlType === 'spin' ? 0.94 : (G.bowlType === 'fast' || G.bowlType === 'york' ? 1.12 : 1.0);
+    const shotOpts = { swingAnim, shotDir: G.shotDir || 0, loft: Boolean(G.loft), timeScale: G.loft ? 1.1 : 1.0 };
     const finisherPose = G.finisherPose === 'bat' || G.finisherPose === 'bowl' ? G.finisherPose : null;
     const activeFinisherColor = Number.isFinite(G.finisherColor) ? G.finisherColor : finisherColorHex;
     const finisherBatOpts = {
       swingAnim,
       shotDir: G.shotDir || 0,
       loft: Boolean(G.loft),
-      finisherColor: activeFinisherColor
+      finisherColor: activeFinisherColor,
+      timeScale: 1.15
     };
-    const finisherBowlOpts = { finisherColor: activeFinisherColor };
+    const finisherBowlOpts = { finisherColor: activeFinisherColor, timeScale: 1.15 };
     if (Number.isFinite(G.finisherProg)) {
       finisherBatOpts.finisherProg = G.finisherProg;
       finisherBowlOpts.finisherProg = G.finisherProg;
@@ -1188,19 +1190,20 @@ export function createCricket3D(container, opts = {}) {
       const bowlPose = finisherPose === 'bowl'
         ? 'finisher_bowl'
         : (G.phase === 'bowling_run' ? 'bowl_run' : (G.phase === 'ball_flight' ? 'bowl_release' : 'idle'));
-      poseRig(rivalRig, bowlPose, time, simDt, finisherPose === 'bowl' ? finisherBowlOpts : {});
+      poseRig(rivalRig, bowlPose, time, simDt, finisherPose === 'bowl' ? finisherBowlOpts : { timeScale: speedTs });
     } else {
       const bowlPose = finisherPose === 'bowl'
         ? 'finisher_bowl'
         : (G.phase === 'bowling_run' ? 'bowl_run' : (G.phase === 'ball_flight' ? 'bowl_release' : 'idle'));
-      poseRig(heroRig, bowlPose, time, simDt, finisherPose === 'bowl' ? finisherBowlOpts : {});
+      poseRig(heroRig, bowlPose, time, simDt, finisherPose === 'bowl' ? finisherBowlOpts : { timeScale: speedTs });
       const cpuSwingActive = (G.cpuSwingAnim || 0) > 0;
       const isCpuSwing = cpuSwingActive || G.phase === 'hit_flight' || G.phase === 'catch_qte';
       const cpuBatPose = finisherPose === 'bat' ? 'finisher_bat' : (isCpuSwing ? 'swing' : 'idle_bat');
       poseRig(rivalRig, cpuBatPose, time, simDt, finisherPose === 'bat' ? finisherBatOpts : {
         swingAnim: cpuSwingActive ? G.cpuSwingAnim : (isCpuSwing ? Math.max(0.08, prevBatSwing) : 0),
         shotDir: Number.isFinite(G.cpuShotDir) ? G.cpuShotDir : 0,
-        loft: Boolean(G.cpuLoft || G.hitOutcome === 6 || G.phase === 'catch_qte')
+        loft: Boolean(G.cpuLoft || G.hitOutcome === 6 || G.phase === 'catch_qte'),
+        timeScale: speedTs
       });
     }
     prevBatSwing = (G.phase === 'hit_flight' || G.phase === 'catch_qte')

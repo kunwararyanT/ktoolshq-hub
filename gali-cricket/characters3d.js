@@ -2459,22 +2459,33 @@ function applySlashRibbons(rig, s, sp, safeDt) {
   }
 }
 
+const ONE_SHOT_GLB_CLIPS = new Set(['swing', 'bowl_release', 'dive_catch', 'throw', 'finisher_bat', 'finisher_bowl']);
+const SNAPPY_GLB_CLIPS = new Set(['swing', 'bowl_release', 'dive_catch', 'throw', 'finisher_bat', 'finisher_bowl']);
+
 export function poseRig(rig, pose, t, dt = 0.016, opts = {}) {
   if (!rig) return;
   const s = ensurePoseState(rig);
   const safeDt = dt === 0 ? 0 : Math.min(0.05, Math.max(0.001, dt || 0.016));
   const phOff = s.beatOffset * Math.PI * 2;
 
-  // Optional Blender .glb AnimationMixer support (keeps HDR crescent slash ribbon alive!)
+  // Optional Blender .glb AnimationMixer support (smooth cross-fades, LoopOnce one-shots, speed scaling, HDR slash ribbon!)
   if (rig.isCustomGlb && rig.mixer && rig.actions) {
     const rawKey = String(pose || 'idle').toLowerCase();
     const clipKey = (rawKey === 'throw' && !rig.actions.throw && rig.actions.bowl_release) ? 'bowl_release' : rawKey;
     const nextAction = rig.actions[clipKey] || rig.actions.idle || null;
     if (nextAction && s.activeAction !== nextAction) {
-      if (s.activeAction) s.activeAction.fadeOut(0.18);
-      nextAction.reset().fadeIn(0.18).play();
+      const fadeDur = SNAPPY_GLB_CLIPS.has(rawKey) ? 0.08 : 0.22;
+      const isOneShot = ONE_SHOT_GLB_CLIPS.has(rawKey);
+      if (typeof nextAction.setLoop === 'function') {
+        nextAction.setLoop(isOneShot ? THREE.LoopOnce : THREE.LoopRepeat, isOneShot ? 1 : Infinity);
+        nextAction.clampWhenFinished = isOneShot;
+      }
+      if (s.activeAction) s.activeAction.fadeOut(fadeDur);
+      nextAction.reset().fadeIn(fadeDur).play();
       s.activeAction = nextAction;
     }
+    const ts = Number.isFinite(opts.timeScale) ? Math.max(0.65, Math.min(1.45, opts.timeScale)) : 1.0;
+    rig.mixer.timeScale = ts;
     if (safeDt > 0) rig.mixer.update(safeDt);
     // Let Blender AnimationMixer clips drive matched bones cleanly unless caller forces procedural override
     if ((nextAction || !rig._hasMatchedBones) && opts.driveBones !== true) {
@@ -2574,29 +2585,31 @@ export function poseRig(rig, pose, t, dt = 0.016, opts = {}) {
     const loft = !!opts.loft;
     lambda = 34.0; // Explosive whip snap during active shot!
 
-    // 3-phase biomechanics: coil (0..0.24) -> explosive whip (0.24..0.64) -> high follow-through (0.64..1)
-    const whip = p < 0.24 ? -Math.sin((p / 0.24) * Math.PI * 0.5) * 0.32
+    // 3-phase biomechanics: coil (0..0.24) -> hip-leads-shoulder whip (0.24..0.64) -> high follow-through (0.64..1)
+    const whip = p < 0.24 ? -Math.sin((p / 0.24) * Math.PI * 0.5) * 0.34
       : Math.min(1.0, (p - 0.24) / 0.40);
-    const easedWhip = whip < 0 ? whip : (1 - Math.pow(1 - whip, 2.4));
+    const hipWhip = whip < 0 ? whip : (1 - Math.pow(1 - whip, 2.8));
+    const shWhip = whip < 0 ? whip : (1 - Math.pow(1 - Math.max(0, whip - 0.08) / 0.92, 2.2));
+    const easedWhip = shWhip;
     const follow = Math.max(0, (p - 0.58) / 0.42);
     const arc = Math.sin(p * Math.PI);
 
     // Directional footwork step toward leg / straight / off
-    hX = dir * 0.19 * Math.min(1, p * 1.5);
-    hZ = 0.12 + Math.min(1, p * 1.4) * 0.26;
-    hY = 0.855 - arc * 0.045 + (loft ? follow * 0.10 : 0);
+    hX = dir * 0.20 * Math.min(1, p * 1.5);
+    hZ = 0.12 + Math.min(1, p * 1.4) * 0.28;
+    hY = 0.85 - arc * 0.045 + (loft ? follow * 0.11 : 0);
 
-    // Explosive hip-to-shoulder uncoil
-    hrY = 0.85 - easedWhip * (dir < 0 ? 1.45 : (dir > 0 ? 0.65 : 1.05));
-    trY = 0.35 - easedWhip * (dir < 0 ? 1.15 : (dir > 0 ? 0.45 : 0.82));
-    trX = 0.28 - (loft ? follow * 0.42 : follow * 0.10);
-    trZ = -dir * 0.14 * easedWhip;
-    hdY = -(hrY + trY) * 0.72; // Eyes track ball at contact!
-    hdX = loft ? -0.25 * follow : -0.08;
+    // Authentic kinetic chain: hips fire slightly BEFORE shoulders uncoil!
+    hrY = 0.88 - hipWhip * (dir < 0 ? 1.52 : (dir > 0 ? 0.72 : 1.12));
+    trY = 0.36 - shWhip * (dir < 0 ? 1.18 : (dir > 0 ? 0.48 : 0.86));
+    trX = 0.28 - (loft ? follow * 0.44 : follow * 0.10);
+    trZ = -dir * 0.15 * shWhip;
+    hdY = -(hrY + trY) * 0.74; // Eyes lock down at ball contact!
+    hdX = loft ? -0.25 * follow : -0.09;
 
-    // Front leg lunges cleanly forward; back heel pivots
-    lLHX = -0.58 - easedWhip * 0.16; lLHZ = -0.10; lLSX = 0.68 - easedWhip * 0.12; lLFX = -0.10;
-    lRHX = 0.22 + easedWhip * 0.18;  lRHZ = 0.14;  lRSX = 0.34; lRFX = -0.35;
+    // Firm braced front knee on contact; back heel pivots smoothly
+    lLHX = -0.60 - hipWhip * 0.16; lLHZ = -0.10; lLSX = Math.max(0.18, 0.64 - hipWhip * 0.34); lLFX = -0.10;
+    lRHX = 0.24 + hipWhip * 0.18;  lRHZ = 0.14;  lRSX = 0.38; lRFX = -0.35;
 
     // Bat arms whip through arc and finish high on lofted shots!
     const loftLift = loft ? 0.85 : 0.32;
@@ -2679,90 +2692,111 @@ export function poseRig(rig, pose, t, dt = 0.016, opts = {}) {
       aRElX = -0.12;
       // Front arm pulls down hard across left ribs
       aLShX = -2.35 + u * 2.85; aLShZ = -0.38; aLElX = -1.15;
-      // Front leg braces rigidly straight on landing
-      lLHX = -0.58 + u * 0.14; lLSX = 0.15;
-      lRHX = 0.42 - u * 0.22;  lRSX = 0.48;
+      // Front leg braces rigidly straight on landing for real kinetic lever!
+      lLHX = -0.62 + u * 0.12; lLSX = 0.08;
+      lRHX = 0.44 - u * 0.22;  lRSX = 0.50;
     } else {
-      // Explosive snap follow-through (1.15..0.85 normalized matches end of -4.0 mod 2pi!)
+      // Explosive snap follow-through crunch across body!
       const u = (cycle - 0.68) / 0.32;
       hop = 0;
-      hrY = 0.27;
-      trX = 0.42 - u * 0.16;
-      trY = 0.30;
-      aRShX = 1.15 - u * 0.30; aRShZ = -0.45; aRElX = -0.85;
-      aLShX = 0.50; aLShZ = -0.35; aLElX = -0.95;
-      lLHX = -0.32; lLSX = 0.28;
-      lRHX = 0.26;  lRSX = 0.36;
+      hrY = 0.32;
+      trX = 0.50 - u * 0.18;
+      trY = 0.38 - u * 0.08;
+      aRShX = 1.18 - u * 0.34; aRShZ = -0.48; aRElX = -0.88;
+      aLShX = 0.54; aLShZ = -0.38; aLElX = -0.98;
+      lLHX = -0.34; lLSX = 0.32;
+      lRHX = 0.28;  lRSX = 0.40;
     }
     hY = 0.90 + hop;
     hdX = -trX * 0.65;
     lambda = 28.0;
   } else if (pose === 'dive_catch') {
-    // Athletic flying horizontal lunge reaching BOTH hands forward!
-    const bob = Math.sin(t * 7.5) * 0.025;
-    hY = 0.46 + bob;
-    hZ = 0.36;
-    hrX = 0.25;
-    trX = 1.18;             // Nearly horizontal torso diving forward (+Z)
-    trZ = Math.sin(t * 3.0) * 0.08;
-    hdX = -1.02;            // Eyes lifted looking straight ahead toward ball!
-
-    // Both arms stretched straight ahead reaching for catch!
-    aLShX = -2.42; aLShZ = -0.22; aLElX = -0.18;
-    aRShX = -2.42; aRShZ = 0.22;  aRElX = -0.18;
-
-    // Legs trailing dynamically behind body
-    lLHX = 0.65; lLSX = 0.45;
-    lRHX = 0.48; lRSX = 0.68;
-    lambda = 14.0;
+    // 3-phase diving lunge: explosive launch -> full horizontal extension reach -> soft landing roll absorb!
+    const dp = typeof opts.diveProg === 'number'
+      ? Math.max(0, Math.min(1, opts.diveProg))
+      : ((t * 1.45) % 1);
+    if (dp < 0.25) {
+      const u = dp / 0.25;
+      hY = 0.72 - u * 0.16;
+      hZ = u * 0.20;
+      hrX = 0.18 * u;
+      trX = 0.62 + u * 0.46;
+      hdX = -0.58 - u * 0.34;
+      aLShX = -1.65 - u * 0.72; aLShZ = -0.22; aLElX = -0.24;
+      aRShX = -1.65 - u * 0.72; aRShZ = 0.22;  aRElX = -0.24;
+      lLHX = 0.35 + u * 0.28; lLSX = 0.72 - u * 0.28;
+      lRHX = 0.28 + u * 0.22; lRSX = 0.84 - u * 0.18;
+    } else if (dp < 0.72) {
+      const bob = Math.sin(t * 8.0) * 0.025;
+      hY = 0.46 + bob;
+      hZ = 0.38;
+      hrX = 0.26;
+      trX = 1.18;
+      trZ = Math.sin(t * 3.0) * 0.08;
+      hdX = -1.02;
+      aLShX = -2.44; aLShZ = -0.20; aLElX = -0.14;
+      aRShX = -2.44; aRShZ = 0.20;  aRElX = -0.14;
+      lLHX = 0.66; lLSX = 0.44;
+      lRHX = 0.50; lRSX = 0.68;
+    } else {
+      const u = (dp - 0.72) / 0.28;
+      hY = 0.42 + u * 0.08;
+      hZ = 0.40;
+      hrX = 0.22 * (1 - u * 0.4);
+      trX = 1.08 - u * 0.36;
+      hdX = -0.78 + u * 0.32;
+      aLShX = -2.18 + u * 0.92; aLShZ = -0.32; aLElX = -0.68;
+      aRShX = -2.18 + u * 0.92; aRShZ = 0.32;  aRElX = -0.68;
+      lLHX = 0.42 - u * 0.36; lLSX = 0.76;
+      lRHX = 0.34 - u * 0.28; lRSX = 0.86;
+    }
+    lambda = 18.0;
   } else if (pose === 'throw') {
-    // Athletic cricket fielder pickup -> crow-hop cock -> whip arm throw toward stumps!
+    // Athletic cricket fielder crow-hop gather -> arm cock back -> hip-lead whip release -> knee-bent deceleration!
     const p = typeof opts.throwProg === 'number'
       ? Math.max(0, Math.min(1, opts.throwProg))
       : ((t * 2.2) % 1);
     lambda = 30.0;
     if (p < 0.34) {
-      // Coil sideways, right throwing hand cocks high behind ear, left points at target
       const u = p / 0.34;
-      hY = 0.88 + Math.sin(u * Math.PI) * 0.08;
-      hrY = -0.82 * u;
-      trX = -0.14 * u;
-      trY = -0.45 * u;
-      hdY = 0.65 * u;
+      hY = 0.86 + Math.sin(u * Math.PI) * 0.11;
+      hrY = -0.88 * u;
+      trX = -0.16 * u;
+      trY = -0.48 * u;
+      hdY = 0.68 * u;
       hdX = -0.06;
-      aLShX = -1.42 * u; aLShZ = -0.22; aLElX = -0.25;
-      aRShX = 0.85 * u;  aRShZ = 0.46;  aRElX = -1.35 * u;
-      lLHX = -0.42 * u; lLSX = 0.56 * u;
-      lRHX = 0.24 * u;  lRSX = 0.32;
+      aLShX = -1.48 * u; aLShZ = -0.22; aLElX = -0.22;
+      aRShX = 0.92 * u;  aRShZ = 0.48;  aRElX = -1.38 * u;
+      lLHX = -0.46 * u; lLSX = 0.62 * u;
+      lRHX = 0.26 * u;  lRSX = 0.36;
     } else if (p < 0.66) {
-      // Explosive over-the-top whip throw straight at target (+Z)
       const u = (p - 0.34) / 0.32;
-      const e = 1 - Math.pow(1 - u, 2.2);
-      hY = 0.90;
-      hZ = u * 0.24;
-      hrY = -0.82 + e * 1.18;
-      trX = -0.14 + e * 0.54;
-      trY = -0.45 + e * 0.92;
-      hdY = 0.65 - e * 0.65;
-      hdX = -0.18 * e;
-      aRShX = 0.85 - e * 3.15;
-      aRShZ = 0.46 - e * 0.34;
-      aRElX = -1.35 + e * 1.18;
-      aLShX = -1.42 + e * 1.92; aLShZ = -0.35; aLElX = -1.15;
-      lLHX = -0.58; lLSX = 0.16;
-      lRHX = 0.38;  lRSX = 0.48;
+      const hipLead = 1 - Math.pow(1 - u, 2.6);
+      const armLead = 1 - Math.pow(1 - Math.max(0, u - 0.08) / 0.92, 2.1);
+      hY = 0.89;
+      hZ = u * 0.26;
+      hrY = -0.88 + hipLead * 1.28;
+      trX = -0.16 + armLead * 0.58;
+      trY = -0.48 + armLead * 0.96;
+      hdY = 0.68 - armLead * 0.68;
+      hdX = -0.18 * armLead;
+      aRShX = 0.92 - armLead * 3.25;
+      aRShZ = 0.48 - armLead * 0.36;
+      aRElX = -1.38 + armLead * 1.22;
+      aLShX = -1.48 + armLead * 2.0; aLShZ = -0.35; aLElX = -1.18;
+      lLHX = -0.60; lLSX = 0.14;
+      lRHX = 0.40;  lRSX = 0.52;
     } else {
-      // Balanced follow-through deceleration
       const u = (p - 0.66) / 0.34;
-      hY = 0.88;
-      hZ = 0.24;
-      hrY = 0.36;
-      trX = 0.40 - u * 0.14;
-      trY = 0.47 - u * 0.14;
-      aRShX = -2.30 + u * 2.95; aRShZ = -0.38; aRElX = -0.82;
-      aLShX = 0.50; aLShZ = -0.32; aLElX = -0.92;
-      lLHX = -0.46; lLSX = 0.34;
-      lRHX = 0.32;  lRSX = 0.44;
+      hY = 0.84 + u * 0.05;
+      hZ = 0.26;
+      hrY = 0.40;
+      trX = 0.42 - u * 0.16;
+      trY = 0.48 - u * 0.16;
+      aRShX = -2.33 + u * 3.0; aRShZ = -0.38; aRElX = -0.84;
+      aLShX = 0.52; aLShZ = -0.32; aLElX = -0.94;
+      lLHX = -0.52; lLSX = 0.48;
+      lRHX = 0.36;  lRSX = 0.54;
     }
   } else if (pose === 'dance') {
     // Energetic Desi Bhangra! Bouncy knees, shoulder pump, high angled arms!
