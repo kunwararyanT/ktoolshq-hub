@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#060916">
-  <title>Gali Cricket: Night Turf — Free Box Cricket &amp; Kalesh Browser Game | K Tools HQ</title>
-  <meta name="description" content="Play free night box cricket right in your browser! Geela ya Sookha toss, 2-over matches, bowling &amp; batting timing rings, hilarious Kalesh arguments, Desi dhol celebrations, and shareable WhatsApp/Reels scorecards—zero installs.">
+  <title>Gali Cricket: Night Turf — Free Box Cricket, Tournament &amp; Kalesh Game | K Tools HQ</title>
+  <meta name="description" content="Play free night box cricket with 12 original comedy characters (Sports, Filmy &amp; Local Neta archetypes), spoken voice lines, 5 match formats including Gali Cup Tournament, Geela ya Sookha toss, Kalesh disputes, and shareable scorecards.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://www.ktoolshq.com/gali-cricket">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -17,8 +17,8 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.ktoolshq.com/gali-cricket">
-  <meta property="og:title" content="Gali Cricket: Night Turf — Free Browser Box Cricket Game">
-  <meta property="og:description" content="11 PM rooftop turf cricket with Geela ya Sookha toss, timing rings, Kalesh disputes, dhol beats, and shareable scorecards. Play free on mobile or desktop!">
+  <meta property="og:title" content="Gali Cricket: Night Turf — Box Cricket &amp; Gali Cup Tournament">
+  <meta property="og:description" content="12 fictional comedy captains, spoken Hinglish/English voice lines, 5 match formats, knockout tournament, Kalesh disputes, and shareable scorecards!">
   <meta property="og:site_name" content="K Tools HQ">
   <meta property="og:image" content="https://www.ktoolshq.com/assets/og-card.png">
   <meta property="og:image:width" content="1200">
@@ -27,7 +27,7 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Gali Cricket: Night Turf — Free Browser Box Cricket Game">
-  <meta name="twitter:description" content="Play 11 PM Indian box cricket in your browser with Hinglish commentary, Kalesh disputes, and shareable scorecards.">
+  <meta name="twitter:description" content="Play 11 PM Indian box cricket with Gali Cup Tournament, 12 parody captains, voice lines, and Kalesh disputes.">
   <meta name="twitter:image" content="https://www.ktoolshq.com/assets/og-card.png">
 
   <!-- Google Analytics -->
@@ -56,7 +56,7 @@
         "operatingSystem": "Any",
         "applicationCategory": "Game",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "description": "Free browser-based Indian night box cricket game featuring Geela ya Sookha toss, batting and bowling timing rings, humorous Kalesh dispute moments, synthesized dhol celebrations, and shareable PNG scorecards."
+        "description": "Free browser-based Indian night box cricket game featuring 12 original fictional comedy archetypes, Web Speech voice lines, 5 match formats including a knockout Gali Cup tournament, Geela ya Sookha toss, Kalesh disputes, and shareable PNG scorecards."
       },
       {
         "@type": "BreadcrumbList",
@@ -75,7 +75,7 @@
       --bg: #060916;
       --panel: #101524;
       --panel-2: #182036;
-      --border: rgba(148, 163, 184, 0.18);
+      --border: rgba(148, 163, 184, 0.2);
       --text: #f8fafc;
       --muted: #94a3b8;
       --gold: #facc15;
@@ -93,13 +93,12 @@
     a { color: inherit; text-decoration: none; }
     button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
     button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-    .wrap { width: min(1160px, calc(100% - 20px)); margin-inline: auto; }
-    @media (min-width: 640px) { .wrap { width: min(1160px, calc(100% - 36px)); } }
+    .wrap { width: min(1180px, calc(100% - 20px)); margin-inline: auto; }
+    @media (min-width: 640px) { .wrap { width: min(1180px, calc(100% - 36px)); } }
 
-    /* Top Site Nav */
     .top-nav {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(6, 9, 22, 0.88); backdrop-filter: blur(12px);
+      background: rgba(6, 9, 22, 0.9); backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner { min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -115,11 +114,9 @@
     @media (min-width: 720px) { .nav-links { display: flex; } }
     .pill-live {
       font-size: 0.68rem; font-weight: 800; padding: 5px 10px; border-radius: 999px;
-      background: rgba(250, 204, 21, 0.14); border: 1px solid rgba(250, 204, 21, 0.35); color: var(--gold);
-      white-space: nowrap;
+      background: rgba(250, 204, 21, 0.14); border: 1px solid rgba(250, 204, 21, 0.35); color: var(--gold); white-space: nowrap;
     }
 
-    /* Game Stage Shell */
     .stage-wrap { padding: 14px 0 8px; }
     .game-shell {
       position: relative; width: 100%; border-radius: 18px; overflow: hidden;
@@ -127,195 +124,224 @@
       box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
     }
     .hud-top {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 8px 12px; background: rgba(10, 14, 28, 0.96); border-bottom: 1px solid var(--border);
-      font-size: 0.76rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px;
+      padding: 8px 12px; background: rgba(10, 14, 28, 0.97); border-bottom: 1px solid var(--border); font-size: 0.74rem;
     }
-    .score-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+    .score-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; font-variant-numeric: tabular-nums; }
     .team-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 8px;
-      background: var(--panel-2); font-weight: 800; font-size: 0.74rem; border: 1px solid var(--border);
+      display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 8px;
+      background: var(--panel-2); font-weight: 800; font-size: 0.72rem; border: 1px solid var(--border);
     }
     .team-dot { width: 8px; height: 8px; border-radius: 50%; }
     .score-big { font-size: 1rem; font-weight: 900; color: var(--gold); }
     .hud-meta { color: var(--muted); font-weight: 700; }
-    .hud-btns { display: flex; align-items: center; gap: 6px; }
+    .free-hit-pill {
+      padding: 2px 7px; border-radius: 999px; background: #eab308; color: #09090b; font-size: 0.65rem; font-weight: 900;
+    }
+    .tourney-strip {
+      display: none; align-items: center; justify-content: center; gap: 6px; padding: 5px 10px;
+      background: linear-gradient(90deg, rgba(79,70,229,0.22), rgba(234,179,8,0.18), rgba(79,70,229,0.22));
+      border-bottom: 1px solid var(--border); font-size: 0.72rem; font-weight: 800; flex-wrap: wrap;
+    }
+    .tourney-strip.show { display: flex; }
+    .t-node { padding: 2px 8px; border-radius: 6px; background: rgba(15,23,42,0.8); border: 1px solid var(--border); color: var(--muted); }
+    .t-node.cur { border-color: var(--gold); color: var(--gold); }
+    .t-node.won { border-color: var(--emerald); color: var(--emerald); }
+
+    .hud-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
     .icon-btn {
-      padding: 5px 9px; border-radius: 8px; font-size: 0.72rem; font-weight: 700;
-      background: var(--panel-2); border: 1px solid var(--border); color: #e2e8f0; min-height: 30px;
+      padding: 5px 8px; border-radius: 8px; font-size: 0.7rem; font-weight: 700;
+      background: var(--panel-2); border: 1px solid var(--border); color: #e2e8f0; min-height: 28px;
     }
     .icon-btn:hover { border-color: var(--gold); color: #fff; }
+    .icon-btn.on { border-color: var(--emerald); color: var(--emerald); }
 
-    /* Canvas Aspect Container */
     .canvas-box {
-      position: relative; width: 100%; aspect-ratio: 16 / 10; min-height: 300px; max-height: 620px;
+      position: relative; width: 100%; aspect-ratio: 16 / 10; min-height: 310px; max-height: 620px;
       background: #060916; touch-action: none; user-select: none;
     }
     @media (max-width: 639px) {
-      .canvas-box { aspect-ratio: 4 / 3.4; min-height: 295px; }
+      .canvas-box { aspect-ratio: 4 / 3.5; min-height: 315px; }
+      .canvas-box:has(#ovTitle:not(.hidden)) { min-height: 700px; }
     }
     canvas#gameCanvas { width: 100%; height: 100%; display: block; }
 
-    /* Live Commentary Bar */
     .commentary {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 9px 14px; background: linear-gradient(90deg, rgba(15, 23, 42, 0.98), rgba(24, 24, 48, 0.98));
-      border-top: 1px solid var(--border); font-size: 0.82rem; min-height: 44px;
+      padding: 8px 14px; background: linear-gradient(90deg, rgba(15, 23, 42, 0.98), rgba(24, 24, 48, 0.98));
+      border-top: 1px solid var(--border); font-size: 0.8rem; min-height: 44px;
     }
     .comm-text { font-weight: 700; color: #f8fafc; overflow-wrap: anywhere; }
     .comm-text em { color: var(--gold); font-style: normal; }
-    .ball-track { display: flex; gap: 5px; flex-shrink: 0; align-items: center; }
+    .ball-track { display: flex; gap: 4px; flex-shrink: 0; align-items: center; }
     .b-dot {
-      min-width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
-      font-size: 0.68rem; font-weight: 900; background: #1e293b; border: 1px solid var(--border); color: #cbd5e1;
-      padding: 0 4px;
+      min-width: 23px; height: 23px; border-radius: 50%; display: grid; place-items: center;
+      font-size: 0.65rem; font-weight: 900; background: #1e293b; border: 1px solid var(--border); color: #cbd5e1; padding: 0 3px;
     }
     .b-dot.six { background: #eab308; color: #09090b; border-color: #fde047; }
     .b-dot.four { background: #10b981; color: #042f2e; border-color: #6ee7b7; }
     .b-dot.wkt { background: #e11d48; color: #fff; border-color: #fda4af; }
-    .b-dot.dot { background: #334155; color: #cbd5e1; }
 
-    /* Interactive Control Deck (Touch + Desktop) */
     .control-deck {
-      padding: 12px; background: #0a0f1f; border-top: 1px solid var(--border);
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;
-      min-height: 74px;
+      padding: 10px 12px; background: #0a0f1f; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; min-height: 70px;
     }
     .ctrl-group { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
     .cbtn {
-      padding: 10px 14px; border-radius: 12px; font-weight: 800; font-size: 0.8rem;
+      padding: 9px 12px; border-radius: 11px; font-weight: 800; font-size: 0.78rem;
       background: var(--panel-2); border: 1px solid var(--border); color: #e2e8f0;
-      min-height: 44px; min-width: 64px; transition: transform 100ms ease, border-color 140ms ease, background 140ms ease;
+      min-height: 42px; min-width: 58px; transition: transform 100ms ease, border-color 140ms ease;
     }
     .cbtn:active { transform: scale(0.95); }
     .cbtn.active { border-color: var(--gold); background: rgba(250, 204, 21, 0.18); color: #fff; }
+    .cbtn.loft.on { border-color: var(--orange); background: rgba(249, 115, 22, 0.25); color: #fed7aa; }
+    .cbtn.power {
+      border-color: #a855f7; background: rgba(168, 85, 247, 0.22); color: #f3e8ff;
+    }
+    .cbtn.power.used { opacity: 0.38; cursor: not-allowed; }
+    .cbtn.power.ready { box-shadow: 0 0 16px rgba(168,85,247,0.45); }
     .cbtn.swing {
-      min-width: 150px; padding: 12px 24px; font-size: 0.96rem; letter-spacing: 0.02em;
-      background: linear-gradient(135deg, #f97316, #eab308); color: #09090b;
-      box-shadow: 0 8px 24px rgba(249, 115, 22, 0.35); border: 0;
+      min-width: 145px; padding: 11px 22px; font-size: 0.94rem;
+      background: linear-gradient(135deg, #f97316, #eab308); color: #09090b; border: 0;
+      box-shadow: 0 8px 22px rgba(249, 115, 22, 0.35);
     }
     .cbtn.bowl {
-      min-width: 150px; padding: 12px 24px; font-size: 0.95rem;
-      background: linear-gradient(135deg, #4f46e5, #8b5cf6); color: #fff;
-      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35); border: 0;
+      min-width: 145px; padding: 11px 22px; font-size: 0.92rem;
+      background: linear-gradient(135deg, #4f46e5, #8b5cf6); color: #fff; border: 0;
+      box-shadow: 0 8px 22px rgba(99, 102, 241, 0.35);
     }
-    .cbtn.loft.on { border-color: var(--orange); background: rgba(249, 115, 22, 0.25); color: #fed7aa; }
     .cbtn.catch {
-      min-width: 190px; padding: 14px 26px; font-size: 1.02rem;
+      min-width: 190px; padding: 13px 26px; font-size: 1rem;
       background: linear-gradient(135deg, #10b981, #eab308); color: #09090b;
       animation: pulseCatch 0.5s ease-in-out infinite alternate;
     }
     @keyframes pulseCatch { from { transform: scale(1); } to { transform: scale(1.06); } }
 
-    /* Overlay Modals Inside Game Shell */
+    /* Overlay Modals */
     .overlay {
       position: absolute; inset: 0; z-index: 25;
-      background: rgba(5, 8, 20, 0.82); backdrop-filter: blur(7px);
-      display: flex; align-items: center; justify-content: center; padding: 14px;
+      background: rgba(5, 8, 20, 0.86); backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center; padding: 10px;
     }
     .overlay.hidden { display: none; }
     .modal {
-      width: min(500px, 100%); max-height: 94%; overflow-y: auto;
+      width: min(640px, 100%); max-height: 95%; overflow-y: auto;
       background: linear-gradient(180deg, #121a30, #0c1120);
-      border: 1px solid rgba(250, 204, 21, 0.32); border-radius: 20px; padding: 20px;
+      border: 1px solid rgba(250, 204, 21, 0.32); border-radius: 18px; padding: 16px 18px;
       text-align: center; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72);
     }
-    .modal-kalesh { border-color: rgba(251, 113, 133, 0.55); }
+    .modal-kalesh { border-color: rgba(251, 113, 133, 0.6); max-width: 480px; }
     .modal-badge {
-      display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.7rem; font-weight: 800;
-      letter-spacing: 0.08em; text-transform: uppercase;
-      background: rgba(250, 204, 21, 0.14); color: var(--gold); margin-bottom: 8px;
+      display: inline-block; padding: 3px 11px; border-radius: 999px; font-size: 0.66rem; font-weight: 800;
+      letter-spacing: 0.08em; text-transform: uppercase; background: rgba(250,204,21,0.14); color: var(--gold); margin-bottom: 6px;
     }
-    .modal-kalesh .modal-badge { background: rgba(251, 113, 133, 0.18); color: #fda4af; }
-    .modal h1, .modal h2 {
-      margin: 0 0 8px; font-size: clamp(1.35rem, 4vw, 2rem); font-weight: 900; line-height: 1.1; letter-spacing: -0.02em;
+    .modal-kalesh .modal-badge { background: rgba(251,113,133,0.2); color: #fda4af; }
+    .modal h1, .modal h2 { margin: 0 0 6px; font-size: clamp(1.25rem, 3.6vw, 1.85rem); font-weight: 900; line-height: 1.1; }
+    .modal p { margin: 0 0 10px; font-size: 0.82rem; color: #cbd5e1; line-height: 1.4; }
+    .sec-lbl {
+      font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em;
+      color: var(--muted); text-align: left; margin: 10px 0 5px;
+      display: flex; justify-content: space-between; align-items: center;
     }
-    .modal p { margin: 0 0 14px; font-size: 0.88rem; color: #cbd5e1; line-height: 1.45; }
-    .mode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .mode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    @media (min-width: 560px) { .mode-grid.cols-5 { grid-template-columns: repeat(5, 1fr); } }
     .m-opt {
-      padding: 10px 6px; border-radius: 12px; border: 1px solid var(--border); background: #0a0f1f;
-      font-size: 0.76rem; font-weight: 800; color: var(--muted);
+      padding: 8px 5px; border-radius: 10px; border: 1px solid var(--border); background: #0a0f1f;
+      font-size: 0.72rem; font-weight: 800; color: var(--muted);
     }
-    .m-opt.active { border-color: var(--gold); background: rgba(250, 204, 21, 0.14); color: #fff; }
-    .m-opt small { display: block; font-size: 0.65rem; font-weight: 600; color: #94a3b8; margin-top: 2px; }
+    .m-opt.active { border-color: var(--gold); background: rgba(250,204,21,0.15); color: #fff; }
+    .m-opt small { display: block; font-size: 0.61rem; font-weight: 600; color: #94a3b8; margin-top: 2px; }
+
+    /* Character Tabs & Cards */
+    .char-tabs { display: flex; gap: 6px; margin-bottom: 6px; }
+    .ctab {
+      flex: 1; padding: 6px 8px; border-radius: 9px; border: 1px solid var(--border);
+      background: #0a0f1f; color: var(--muted); font-size: 0.72rem; font-weight: 800;
+    }
+    .ctab.active { background: rgba(99,102,241,0.2); border-color: var(--indigo); color: #fff; }
+    .char-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; text-align: left; }
+    @media (min-width: 540px) { .char-grid { grid-template-columns: repeat(4, 1fr); } }
+    .char-card {
+      padding: 8px; border-radius: 11px; border: 1px solid var(--border); background: #0a0f1f;
+      cursor: pointer; transition: border-color 140ms ease, background 140ms ease;
+    }
+    .char-card:hover { border-color: #64748b; }
+    .char-card.active { border-color: var(--gold); background: rgba(250,204,21,0.1); }
+    .char-top { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+    .char-av {
+      width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center;
+      font-size: 0.72rem; font-weight: 900; color: #fff; flex-shrink: 0;
+    }
+    .char-name { font-size: 0.74rem; font-weight: 900; line-height: 1.1; color: #f8fafc; }
+    .char-tag { font-size: 0.62rem; color: var(--gold); font-weight: 700; display: block; margin-top: 1px; }
+    .char-perk { font-size: 0.62rem; color: var(--muted); line-height: 1.25; }
+
     .btn-big {
-      width: 100%; padding: 13px 18px; border-radius: 12px; font-size: 0.96rem; font-weight: 900;
-      background: linear-gradient(135deg, #f97316, #facc15); color: #09090b;
-      box-shadow: 0 10px 26px rgba(249, 115, 22, 0.3);
+      width: 100%; padding: 12px 18px; border-radius: 12px; font-size: 0.94rem; font-weight: 900;
+      background: linear-gradient(135deg, #f97316, #facc15); color: #09090b; margin-top: 10px;
+      box-shadow: 0 10px 26px rgba(249,115,22,0.3);
     }
-    .btn-big:hover { filter: brightness(1.06); }
-    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
-    .btn-col { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .btn-col { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
     .btn-alt {
-      padding: 11px 14px; border-radius: 12px; font-size: 0.84rem; font-weight: 800;
+      padding: 10px 12px; border-radius: 11px; font-size: 0.8rem; font-weight: 800;
       background: var(--panel-2); border: 1px solid var(--border); color: #f8fafc;
     }
     .btn-alt:hover { border-color: var(--gold); }
     .btn-k {
-      text-align: left; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--border);
+      text-align: left; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--border);
       background: #0b1224; display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      font-weight: 800; font-size: 0.85rem;
+      font-weight: 800; font-size: 0.82rem;
     }
     .btn-k:hover { border-color: var(--gold); background: #141e38; }
-    .btn-k small { font-size: 0.72rem; font-weight: 600; color: var(--muted); }
-    .stats-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0;
-    }
-    .st-box {
-      padding: 10px 6px; border-radius: 12px; background: #0a0f1f; border: 1px solid var(--border);
-    }
-    .st-box strong { display: block; font-size: 1.25rem; font-weight: 900; color: var(--gold); font-variant-numeric: tabular-nums; }
-    .st-box span { font-size: 0.68rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
-    .vote-bar-wrap { margin: 8px 0; text-align: left; font-size: 0.78rem; }
+    .btn-k small { font-size: 0.7rem; font-weight: 600; color: var(--muted); }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
+    @media (max-width: 440px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    .st-box { padding: 9px 5px; border-radius: 11px; background: #0a0f1f; border: 1px solid var(--border); }
+    .st-box strong { display: block; font-size: 1.15rem; font-weight: 900; color: var(--gold); font-variant-numeric: tabular-nums; }
+    .st-box span { font-size: 0.64rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .vote-bar-wrap { margin: 7px 0; text-align: left; font-size: 0.76rem; }
     .vote-bar { height: 9px; border-radius: 99px; background: #1e293b; overflow: hidden; margin-top: 4px; }
-    .vote-bar > span { display: block; height: 100%; background: linear-gradient(90deg, #f97316, #facc15); transition: width 400ms ease; }
-    .best-line { margin-top: 10px; font-size: 0.75rem; color: var(--muted); }
+    .vote-bar > span { display: block; height: 100%; background: linear-gradient(90deg, #f97316, #facc15); transition: width 350ms ease; }
+    .best-line { margin-top: 8px; font-size: 0.72rem; color: var(--muted); }
 
-    /* Info Cards Below Game */
-    .info-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 24px; }
+    .info-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 22px; }
     @media (min-width: 768px) { .info-grid { grid-template-columns: repeat(3, 1fr); } }
-    .info-card {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
-    }
-    .info-card h2 { margin: 0 0 8px; font-size: 1rem; color: #fff; }
-    .info-card p, .info-card li { margin: 0; font-size: 0.85rem; color: var(--muted); line-height: 1.55; }
+    .info-card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 17px; }
+    .info-card h2 { margin: 0 0 8px; font-size: 0.96rem; color: #fff; }
+    .info-card p, .info-card li { margin: 0; font-size: 0.83rem; color: var(--muted); line-height: 1.5; }
     .info-card ul { padding-left: 18px; margin: 6px 0 0; }
 
-    /* Related Tools Widget */
-    #related-tools { margin-top: 32px; border-top: 1px solid var(--border); padding-top: 24px; }
+    #related-tools { margin-top: 30px; border-top: 1px solid var(--border); padding-top: 22px; }
     #related-tools section { max-width: 100%; margin: 0; padding: 0; }
     #related-tools section > div:first-child { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
     #related-tools section > div:first-child > div:first-child { display: flex; align-items: center; gap: 10px; }
     #related-tools section > div:first-child > div:first-child > div:first-child { width: 5px; height: 24px; border-radius: 99px; background: var(--indigo); }
-    #related-tools h3 { margin: 0; font-size: 1.1rem; font-weight: 800; color: #fff; }
-    #related-tools section > div:first-child p { margin: 2px 0 0; font-size: 0.75rem; color: var(--muted); }
+    #related-tools h3 { margin: 0; font-size: 1.08rem; font-weight: 800; color: #fff; }
+    #related-tools section > div:first-child p { margin: 2px 0 0; font-size: 0.74rem; color: var(--muted); }
     #related-tools section > div:first-child p a { text-decoration: underline; color: #a5b4fc; }
     #related-tools section > div:first-child > a {
       display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 9px;
-      font-size: 0.78rem; font-weight: 700; color: #a5b4fc; background: rgba(99,102,241,0.12); border: 1px solid rgba(99,102,241,0.3);
+      font-size: 0.76rem; font-weight: 700; color: #a5b4fc; background: rgba(99,102,241,0.12); border: 1px solid rgba(99,102,241,0.3);
     }
     #related-tools .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
     @media (min-width: 768px) { #related-tools .grid { grid-template-columns: repeat(3, 1fr); } }
-    #related-tools a.group {
-      display: block; padding: 16px; border-radius: 14px; background: var(--panel); border: 1px solid var(--border);
-    }
+    #related-tools a.group { display: block; padding: 15px; border-radius: 14px; background: var(--panel); border: 1px solid var(--border); }
     #related-tools a.group:hover { border-color: var(--indigo); }
     #related-tools a.group > div { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
     #related-tools a.group span { display: inline-grid; place-items: center; padding: 7px; border-radius: 9px; background: var(--panel-2); color: #a5b4fc; }
-    #related-tools a.group h4 { margin: 0; font-size: 0.88rem; font-weight: 700; color: #fff; }
-    #related-tools a.group p { margin: 0; font-size: 0.76rem; color: var(--muted); }
+    #related-tools a.group h4 { margin: 0; font-size: 0.86rem; font-weight: 700; color: #fff; }
+    #related-tools a.group p { margin: 0; font-size: 0.75rem; color: var(--muted); }
     #related-tools svg { width: 18px; height: 18px; display: block; }
 
-    .site-footer {
-      border-top: 1px solid var(--border); padding: 26px 0; margin-top: 34px; font-size: 0.78rem; color: #64748b;
-    }
+    .site-footer { border-top: 1px solid var(--border); padding: 24px 0; margin-top: 32px; font-size: 0.76rem; color: #64748b; }
     .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
     .footer-links { display: flex; flex-wrap: wrap; gap: 14px; color: var(--muted); }
     .footer-links a:hover { color: #fff; }
     .toast {
       position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
       padding: 9px 16px; border-radius: 999px; background: #111827; border: 1px solid var(--gold);
-      color: #fff; font-size: 0.8rem; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 180ms ease; z-index: 70;
+      color: #fff; font-size: 0.78rem; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 180ms ease; z-index: 70;
     }
     .toast.show { opacity: 1; }
   </style>
@@ -330,56 +356,72 @@
         <a href="/dom-scroll">Domscrool</a>
         <a href="/guides">Guides</a>
       </nav>
-      <div class="pill-live">11:00 PM TURF SLOT</div>
+      <div class="pill-live" id="slotBadge">11:00 PM TURF SLOT</div>
     </div>
   </header>
 
   <main class="wrap stage-wrap">
     <section class="game-shell" aria-label="Gali Cricket Night Turf Game">
+      <div class="tourney-strip" id="tourneyStrip"></div>
       <div class="hud-top">
         <div class="score-cluster">
-          <span class="team-pill"><span class="team-dot" style="background:#f97316"></span><span id="hudBatTeam">SHANTI NAGAR</span></span>
+          <span class="team-pill"><span class="team-dot" id="hudDot" style="background:#f97316"></span><span id="hudBatTeam">SHANTI NAGAR</span></span>
           <span class="score-big" id="hudScore">0/0</span>
           <span class="hud-meta" id="hudOvers">(0.0/2)</span>
           <span class="hud-meta" id="hudTarget"></span>
+          <span class="free-hit-pill hidden" id="freeHitPill" style="display:none;">FREE HIT</span>
         </div>
         <div class="hud-btns">
           <button type="button" class="icon-btn" id="btnLang" title="Toggle Hinglish / English">Hinglish</button>
-          <button type="button" class="icon-btn" id="btnMute" title="Toggle Sound">🔊 Sound</button>
-          <button type="button" class="icon-btn" id="btnRestartTop" title="Restart Match">↺ New</button>
+          <button type="button" class="icon-btn on" id="btnVoice" title="Toggle Spoken Voice Lines">🗣️ Voice</button>
+          <button type="button" class="icon-btn on" id="btnMute" title="Toggle Sound Effects">🔊 SFX</button>
+          <button type="button" class="icon-btn" id="btnRestartTop" title="New Match / Setup">↺ Setup</button>
         </div>
       </div>
 
       <div class="canvas-box" id="canvasBox">
         <canvas id="gameCanvas" aria-label="Night Box Cricket Turf"></canvas>
 
-        <!-- Start Screen Overlay -->
+        <!-- Start & Character Select Overlay -->
         <div class="overlay" id="ovTitle">
           <div class="modal">
-            <span class="modal-badge">K Tools HQ Original · Browser 3D-Style Turf</span>
-            <h1>Gali Cricket:<br><span style="color:var(--gold)">Night Turf</span></h1>
-            <p>11 PM society box cricket: <strong>Geela ya Sookha</strong> toss, timing-ring batting &amp; bowling, <strong>Kalesh</strong> disputes when Vicky refuses to walk, and original Desi dhol celebrations.</p>
-            <div class="mode-grid" id="modePick">
-              <button type="button" class="m-opt active" data-mode="quick">2-Over Match<small>Bat + Bowl</small></button>
-              <button type="button" class="m-opt" data-mode="chase">Chase 24<small>12 balls</small></button>
+            <span class="modal-badge">12 Fictional Captains · Voice Lines · Gali Cup</span>
+            <h1>Gali Cricket: <span style="color:var(--gold)">Night Turf</span></h1>
+
+            <div class="sec-lbl"><span>1. Match Format</span><span id="fmtHint">Bat + Bowl · 2 Overs</span></div>
+            <div class="mode-grid cols-5" id="modePick">
               <button type="button" class="m-opt" data-mode="super">Super Over<small>6 balls</small></button>
+              <button type="button" class="m-opt active" data-mode="quick">2-Over<small>12 balls</small></button>
+              <button type="button" class="m-opt" data-mode="classic">5-Over<small>30 balls</small></button>
+              <button type="button" class="m-opt" data-mode="chase">Chase 24<small>12 balls</small></button>
+              <button type="button" class="m-opt" data-mode="cup">🏆 Gali Cup<small>3-Match KO</small></button>
             </div>
+
+            <div class="sec-lbl"><span>2. Difficulty</span><span id="bestLine">Best: 0 · Cups: 0</span></div>
             <div class="mode-grid" id="diffPick">
               <button type="button" class="m-opt" data-diff="easy">Chill<small>Easy</small></button>
               <button type="button" class="m-opt active" data-diff="gali">Gali<small>Balanced</small></button>
-              <button type="button" class="m-opt" data-diff="pro">Tournament<small>Fast</small></button>
+              <button type="button" class="m-opt" data-diff="pro">Night Pro<small>Fast</small></button>
             </div>
+
+            <div class="sec-lbl"><span>3. Pick Your Captain (100% Fictional Archetypes)</span><span id="selCapLabel" style="color:var(--gold)">Chase Bhai #18</span></div>
+            <div class="char-tabs" id="charTabs">
+              <button type="button" class="ctab active" data-cat="sports">🏏 Sports</button>
+              <button type="button" class="ctab" data-cat="actor">🎬 Filmy</button>
+              <button type="button" class="ctab" data-cat="neta">🎤 Local Neta</button>
+            </div>
+            <div class="char-grid" id="charGrid"></div>
+
             <button type="button" class="btn-big" id="btnPlay">Start Toss (Geela ya Sookha)</button>
-            <div class="best-line" id="bestLine">Best Score: — · Matches Won: 0</div>
           </div>
         </div>
 
         <!-- Toss Overlay -->
         <div class="overlay hidden" id="ovToss">
-          <div class="modal">
-            <span class="modal-badge">Society Toss · No Coin Available</span>
+          <div class="modal" style="max-width:460px;">
+            <span class="modal-badge" id="tossBadge">Society Toss · No Coin Available</span>
             <h2>Geela ya Sookha?</h2>
-            <p id="tossText">Bunty spins the wet bat! Pick Wet side (<strong>Geela</strong>) or Dry side (<strong>Sookha</strong>).</p>
+            <p id="tossText">Call Wet side (<strong>Geela</strong>) or Dry side (<strong>Sookha</strong>)!</p>
             <div class="btn-row" id="tossBtns">
               <button type="button" class="btn-big" id="btnGeela">💧 Geela (Wet)</button>
               <button type="button" class="btn-big" id="btnSookha" style="background:linear-gradient(135deg,#38bdf8,#6366f1);color:#fff;">☀️ Sookha (Dry)</button>
@@ -395,8 +437,8 @@
         <div class="overlay hidden" id="ovKalesh">
           <div class="modal modal-kalesh">
             <span class="modal-badge">⚠ Turf Kalesh Detected</span>
-            <h2 id="kaleshTitle">Vicky nahi ja raha!</h2>
-            <p id="kaleshDesc">"Bat pe nahi lagi bhai, kasam se! Edge nahi tha!"</p>
+            <h2 id="kaleshTitle">Chintu nahi ja raha!</h2>
+            <p id="kaleshDesc">"Bat pe nahi lagi bhai, kasam se!"</p>
             <div id="kaleshChoices" class="btn-col"></div>
             <div id="kaleshVotes" class="hidden"></div>
           </div>
@@ -404,27 +446,29 @@
 
         <!-- Innings Break Overlay -->
         <div class="overlay hidden" id="ovBreak">
-          <div class="modal">
+          <div class="modal" style="max-width:460px;">
             <span class="modal-badge">Innings Complete</span>
             <h2 id="breakTitle">Target: 19 Runs</h2>
-            <p id="breakDesc">Royal Heights need 19 runs in 12 balls. Time to defend under the floodlights!</p>
+            <p id="breakDesc">Time to defend under the floodlights!</p>
             <button type="button" class="btn-big" id="btnNextInnings">Start 2nd Innings</button>
           </div>
         </div>
 
-        <!-- Result Overlay -->
+        <!-- Result / Tournament Advance Overlay -->
         <div class="overlay hidden" id="ovResult">
-          <div class="modal">
+          <div class="modal" style="max-width:520px;">
             <span class="modal-badge" id="resRank">Gali Ka Sikandar</span>
-            <h2 id="resTitle">Shanti Nagar Won!</h2>
-            <p id="resDesc">Floodlights buzzing, Raju Chai on the house!</p>
+            <h2 id="resTitle">Match Won!</h2>
+            <p id="resDesc">Floodlights buzzing, chai on the house!</p>
             <div class="stats-grid">
               <div class="st-box"><strong id="stRuns">0</strong><span>Your Runs</span></div>
               <div class="st-box"><strong id="stSix">0</strong><span>Sixes</span></div>
               <div class="st-box"><strong id="stWkts">0</strong><span>Wickets</span></div>
+              <div class="st-box"><strong id="stKal">0</strong><span>Kalesh Won</span></div>
             </div>
+            <button type="button" class="btn-big hidden" id="btnNextRound">Next Tournament Round →</button>
             <div class="btn-row">
-              <button type="button" class="btn-big" id="btnPlayAgain">Play Again</button>
+              <button type="button" class="btn-big" id="btnPlayAgain" style="margin-top:0;">New Match</button>
               <button type="button" class="btn-alt" id="btnShareWide">Share Card (1200×630)</button>
             </div>
             <div class="btn-row" style="margin-top:8px;">
@@ -436,35 +480,33 @@
       </div>
 
       <div class="commentary">
-        <div class="comm-text" id="commText"><em>Welcome!</em> Shanti Nagar vs Royal Heights — 11:00 PM Turf Slot.</div>
+        <div class="comm-text" id="commText"><em>Welcome!</em> Pick your match format &amp; captain above.</div>
         <div class="ball-track" id="ballTrack" aria-label="Current over balls"></div>
       </div>
 
       <div class="control-deck" id="controlDeck">
-        <span style="font-size:0.78rem;color:var(--muted);">Desktop: <strong>A/W/D</strong> aim · <strong>Space</strong> swing / bowl / catch · Mobile: tap big buttons below.</span>
+        <span style="font-size:0.76rem;color:var(--muted);">Desktop: <strong>A/W/D</strong> aim · <strong>E</strong> signature power · <strong>Space</strong> action · Mobile: tap buttons below.</span>
       </div>
     </section>
 
-    <section class="info-grid" aria-label="How to play and legal note">
+    <section class="info-grid" aria-label="Features and legal note">
       <div class="info-card">
-        <h2>How to Play (Desktop &amp; Mobile)</h2>
+        <h2>5 Formats &amp; Gali Cup</h2>
         <ul>
-          <li><strong>Batting:</strong> Pick <strong>LEG (A)</strong>, <strong>STRAIGHT (W)</strong>, or <strong>OFF (D)</strong>, toggle <strong>LOFT</strong> for big Sixes, and hit <strong>SWING (Space)</strong> as the ball meets the glowing ring.</li>
-          <li><strong>Bowling:</strong> Aim your pitch marker, pick <em>Fast, Yorker, Spin,</em> or <em>Bouncer</em>, then stop the timing bar in the gold/green sweet spot.</li>
-          <li><strong>Catch QTE:</strong> Tap/Space when the closing ring hits the ball circle!</li>
+          <li><strong>Super Over (6b)</strong>, <strong>2-Over (12b)</strong>, <strong>5-Over Classic (30b)</strong>, &amp; <strong>Chase 24</strong>.</li>
+          <li><strong>Gali Cup Knockout:</strong> Beat 3 rival captains across <em>Quarter-Final → Semi-Final → Grand Final</em> to lift the rooftop trophy!</li>
         </ul>
       </div>
       <div class="info-card">
-        <h2>Box Cricket Rules &amp; Kalesh</h2>
+        <h2>12 Parody Captains &amp; Voice Lines</h2>
         <ul>
-          <li><strong>Turf walls:</strong> Side nets bounce for <strong>1–2 runs</strong>, back wall = <strong>4</strong>, clearing the high zone = <strong>CHHAKKA (6)</strong>!</li>
-          <li><strong>Kalesh Disputes:</strong> Close wickets trigger classic street arguments—settle via <em>Maa Kasam Khal</em>, <em>Squad Vote</em>, or <em>Dobara Ball</em>.</li>
-          <li><strong>Best scores</strong> save locally in your browser via <code>localStorage</code>.</li>
+          <li>Choose from <strong>Sports</strong>, <strong>Filmy</strong>, &amp; <strong>Local Neta</strong> archetypes—each has a custom outfit, <strong>1×/innings Power (`E`)</strong>, and spoken Web Speech voice lines!</li>
+          <li>Toggle <strong>🗣️ Voice</strong>, <strong>🔊 SFX</strong>, and <strong>Hinglish / English</strong> anytime in the top bar.</li>
         </ul>
       </div>
       <div class="info-card">
-        <h2>Original Audio &amp; Photosensitivity Notice</h2>
-        <p>All SFX, crowd reactions, auto horns, and celebration dhol beats are synthesized live with the Web Audio API—zero copyrighted songs or external assets. Flashing floodlight bursts occur on Sixes and Wickets; stop playing if you feel discomfort. Purely fictional satire—no real people or brands are represented.</p>
+        <h2>Original Fiction, Audio &amp; Safety Notice</h2>
+        <p>All 12 captains, names, outfits, dialogues, and hoardings are <strong>100% fictional comedy archetypes</strong> inspired by generic cricket, cinema, and local-society tropes—not real living athletes, actors, politicians, or parties. All SFX and dhol beats are synthesized via Web Audio API; voice lines use your browser's built-in Speech Synthesis. Flashing lights occur on Sixes/Wickets.</p>
       </div>
     </section>
 
@@ -474,7 +516,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <div class="footer-inner">
-        <span>© 2026 K Tools HQ — Gali Cricket: Night Turf (Original Browser Game).</span>
+        <span>© 2026 K Tools HQ — Gali Cricket: Night Turf (Original Parody Browser Game).</span>
         <nav class="footer-links" aria-label="Footer navigation">
           <a href="/">All Tools</a>
           <a href="/retro-gaming">Retro Arcade</a>
@@ -511,8 +553,43 @@
     window.addEventListener('resize', resize);
     resize();
 
+    // ---------- 12 Original Fictional Archetype Characters (100% Parody, Zero Real Names) ----------
+    const CHARACTERS = [
+      // Sports Archetypes
+      { id:'chase', cat:'sports', name:'Chase Bhai', tag:'Cover Drive Pro', num:'18', color:'#f97316', hat:'#1e293b', style:'jersey', power:'laser', powerName:'Cover Laser', perk:'Next good hit = auto Boundary!', pitch:1.05, rate:1.06,
+        lines:{ intro:'Run bhaag, excuses mat maar!', six:'Boom! Seedha balcony mein!', out:'Walk karo bhai, scorecard jhoot nahi bolta!', kalesh:'Bat pe lagi thi, clear dikh raha hai!', power:'Laser mode ON — field dekho!' } },
+      { id:'thala', cat:'sports', name:'Captain Coolji', tag:'Last-Ball Finisher', num:'07', color:'#eab308', hat:'#0f172a', style:'jersey', power:'heli', powerName:'Chopper Six', perk:'Wider sweet-spot + big Six boost!', pitch:0.88, rate:0.9,
+        lines:{ intro:'Match last ball tak jaayega.', six:'Simple math: ball slot mein, bahar!', out:'Process pe focus rakho, next ball.', kalesh:'Cool raho, voting karwa lete hain.', power:'Helicopter blade spinning!' } },
+      { id:'hitman', cat:'sports', name:'Sharmaji Hit', tag:'Lazy Opener', num:'45', color:'#2563eb', hat:'#1d4ed8', style:'jersey', power:'pull', powerName:'Sleepy Pull', perk:'Auto-upgrades single to Four!', pitch:0.92, rate:0.96,
+        lines:{ intro:'Arre bro, abhi aankh khuli hai!', six:'Neend mein pull maar diya maine!', out:'Arre yeh kaisa ball daala yaar?', kalesh:'Garden mein mat ghoomo, batting do!', power:'Wake up call — pull shot ready!' } },
+      { id:'boom', cat:'sports', name:'Toe-Crusher Rao', tag:'Yorker Specialist', num:'93', color:'#06b6d4', hat:'#083344', style:'jersey', power:'yorker', powerName:'Magic Yorker', perk:'Bowling sweet-spot is 2× wider!', pitch:1.0, rate:1.12,
+        lines:{ intro:'Pad tight bandh lo, yorker aa raha!', six:'Okay bad ball, next wala dekh!', out:'Stumps gaye! Seedha middle!', kalesh:'Review mein pakda jaayega!', power:'Toe-crusher loaded!' } },
+      // Filmy / Actor Archetypes
+      { id:'king', cat:'actor', name:'Romesh Romantic', tag:'Arms-Open Hero', num:'01', color:'#dc2626', hat:'#18181b', style:'filmy', power:'slowmo', powerName:'Slow-Mo Hero', perk:'Slows incoming ball dramatically!', pitch:0.96, rate:0.95,
+        lines:{ intro:'Picture abhi baaki hai mere dost!', six:'Naam toh suna hi hoga — CHHAKKA!', out:'Bade bade matches mein aisi out hoti hai.', kalesh:'Hero haar nahi sakta, re-bowl!', power:'Background violin + Slow Motion!' } },
+      { id:'bhai', cat:'actor', name:'Dabangg Chacha', tag:'Bracelet Swag', num:'10', color:'#7c3aed', hat:'#3b0764', style:'filmy', power:'mass', powerName:'Mass Smash', perk:'Next hit adds +2 bonus fireworks runs!', pitch:0.8, rate:0.92,
+        lines:{ intro:'Ek baar maine bat utha liya toh bas!', six:'Swag se maara, wall se bahar!', out:'Commitment hai — isliye walk kar raha.', kalesh:'Umpire bhai, ek baar phir soch lo!', power:'Swag level MAX!' } },
+      { id:'rocky', cat:'actor', name:'Rocky Bhau', tag:'Shades & Beard', num:'88', color:'#b45309', hat:'#451a03', style:'filmy', power:'intimidate', powerName:'Mass Entry', perk:'Forces Free Hit on next ball!', pitch:0.75, rate:0.88,
+        lines:{ intro:'Turf mein sirf sixes pasand hain.', six:'Dhamaka! Shanti Nagar hil gaya!', out:'Temporary break hai, wapas aayega.', kalesh:'Rule mere bat se bante hain!', power:'Slow walk! FREE HIT activated!' } },
+      { id:'khiladi', cat:'actor', name:'Subah 4AM Raju', tag:'Stuntman Captain', num:'04', color:'#059669', hat:'#064e3b', style:'filmy', power:'dive', powerName:'Stunt Catch', perk:'Doubles Catch QTE ring forgiveness!', pitch:1.08, rate:1.15,
+        lines:{ intro:'Subah 4 baje utho, ball slow dikhegi!', six:'Full stunt six! Zero CGI!', out:'Koi baat nahi, agli film mein!', kalesh:'Paisa vasool drama chal raha hai!', power:'Stuntman reflexes ON!' } },
+      // Local Society / Fictional Politics Archetypes
+      { id:'mantri', cat:'neta', name:'Mantri Ji', tag:'Mic & Waistcoat', num:'00', color:'#e2e8f0', hat:'#ea580c', style:'neta', power:'freehit', powerName:'Gali Promise', perk:'Declares next ball a FREE HIT!', pitch:0.84, rate:0.86,
+        lines:{ intro:'Mitron… yeh ball… boundary jaayegi!', six:'Vikaas ki raftaar — 6 runs!', out:'Vipaksh ki saazish hai yeh!', kalesh:'Bhaaiyon behno, yeh totally NOT OUT hai!', power:'New scheme announced: FREE HIT!' } },
+      { id:'neta', cat:'neta', name:'Chunav Bhaiya', tag:'Free Floodlights', num:'24', color:'#f8fafc', hat:'#2563eb', style:'neta', power:'calm', powerName:'Chai Break', perk:'Slows bowling meter for control!', pitch:0.9, rate:1.0,
+        lines:{ intro:'Vote do, light 2 AM tak jalegi!', six:'Seedha manifesto ke bahar!', out:'Abhi recounting baaqi hai!', kalesh:'Chai pe baith ke suljha lete hain!', power:'Budget passed: Meter slowed!' } },
+      { id:'sarpanch', cat:'neta', name:'Sarpanch Ji', tag:'On-Spot Faisla', num:'99', color:'#fef3c7', hat:'#b45309', style:'neta', power:'veto', powerName:'VIP Veto', perk:'Auto-wins the next Kalesh dispute!', pitch:0.78, rate:0.88,
+        lines:{ intro:'Panchayat shuru — batting seedhi rakho!', six:'Chaukhat paar! Shabash!', out:'Panchayat ne kaha… thoda doubtful hai.', kalesh:'Faisla mere paas hai — DO-BA-RA!', power:'Sarpanch Veto armed!' } },
+      { id:'mla', cat:'neta', name:'VIP Siren Babu', tag:'Convoy Entry', num:'05', color:'#cbd5e1', hat:'#0f172a', style:'neta', power:'rebowl', powerName:'Siren Re-Bowl', perk:'Saves 1 wicket or adds +4 bonus!', pitch:0.95, rate:1.04,
+        lines:{ intro:'Gaadi bahar khadi hai, jaldi out ho!', six:'VIP pass! Ball seedha ghar!', out:'Protocol break mat karo bhai!', kalesh:'Siren bajao — dobara daalo!', power:'VIP protocol triggered!' } }
+    ];
+
+    const CHAR_MAP = Object.fromEntries(CHARACTERS.map(c => [c.id, c]));
+
     // ---------- Procedural Original Web Audio Engine ----------
-    let audioCtx = null, muted = false;
+    let audioCtx = null, muted = false, voiceOn = true, hinglish = true;
+    const T = (hi, en) => hinglish ? hi : en;
+
     function ensureAudio() {
       if (muted) return null;
       if (!audioCtx) {
@@ -545,123 +622,175 @@
       o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + dur + 0.02);
     }
     const SFX = {
-      bat(power=1) { playNoise(0.09, 1200 + power*600, 1.4, 0.35); playTone(260 + power*90, 0.07, 0.2, 'triangle', 110); },
+      bat(power=1) { playNoise(0.09, 1200 + power*600, 1.4, 0.34); playTone(260 + power*90, 0.07, 0.2, 'triangle', 110); },
       four() { SFX.cheer(0.55); playTone(523, 0.14, 0.12, 'square', 659, 0.02); playTone(659, 0.18, 0.12, 'square', 784, 0.15); },
       six() { SFX.cheer(0.95); SFX.dhol(); },
-      wkt() { playNoise(0.14, 700, 2.2, 0.35); playTone(380, 0.08, 0.18, 'sawtooth', 120, 0.03); playTone(290, 0.08, 0.14, 'sawtooth', 90, 0.09); SFX.cheer(0.7); },
-      dot() { playNoise(0.05, 420, 2, 0.15); },
-      kalesh() { playTone(165, 0.4, 0.22, 'sawtooth', 62); playTone(124, 0.35, 0.18, 'square', 55, 0.12); },
-      horn() { playTone(410, 0.12, 0.07, 'sawtooth'); playTone(515, 0.12, 0.06, 'sawtooth'); playTone(410, 0.15, 0.07, 'sawtooth', null, 0.17); playTone(515, 0.15, 0.06, 'sawtooth', null, 0.17); },
-      cheer(dur=0.6) { playNoise(dur, 1000, 0.7, 0.18, 'bandpass'); playNoise(dur*0.9, 1900, 0.8, 0.08, 'highpass'); },
+      wkt() { playNoise(0.14, 700, 2.2, 0.34); playTone(380, 0.08, 0.18, 'sawtooth', 120, 0.03); playTone(290, 0.08, 0.14, 'sawtooth', 90, 0.09); SFX.cheer(0.7); },
+      dot() { playNoise(0.05, 420, 2, 0.14); },
+      power() { playTone(260, 0.22, 0.16, 'sawtooth', 780); playTone(520, 0.26, 0.14, 'triangle', 1040, 0.1); },
+      kalesh() { playTone(165, 0.38, 0.22, 'sawtooth', 62); playTone(124, 0.32, 0.18, 'square', 55, 0.12); },
+      horn() { playTone(410, 0.11, 0.06, 'sawtooth'); playTone(515, 0.11, 0.05, 'sawtooth'); playTone(410, 0.14, 0.06, 'sawtooth', null, 0.16); },
+      cheer(dur=0.6) { playNoise(dur, 1000, 0.7, 0.17, 'bandpass'); playNoise(dur*0.9, 1900, 0.8, 0.08, 'highpass'); },
       dhol() {
-        // Original upbeat Desi dhol pattern: DHA - tin - DHA DHA - tin
-        [0, 0.26, 0.44, 0.7].forEach((dt, i) => {
-          playTone(i%2===0 ? 115 : 230, 0.16, 0.26, 'sine', i%2===0 ? 54 : 110, dt);
-          playNoise(0.07, i%2===0 ? 600 : 1900, 1.5, 0.14, 'bandpass');
+        [0, 0.24, 0.42, 0.68].forEach((dt, i) => {
+          playTone(i%2===0 ? 115 : 230, 0.15, 0.24, 'sine', i%2===0 ? 54 : 110, dt);
+          playNoise(0.07, i%2===0 ? 600 : 1900, 1.5, 0.12, 'bandpass');
         });
-        playTone(440, 0.12, 0.09, 'triangle', 587, 0.12);
-        playTone(587, 0.14, 0.09, 'triangle', 659, 0.56);
+        playTone(440, 0.12, 0.08, 'triangle', 587, 0.12);
+        playTone(587, 0.14, 0.08, 'triangle', 659, 0.56);
       },
-      toss() { playTone(600, 0.08, 0.12, 'sine', 900); playTone(750, 0.08, 0.1, 'sine', 520, 0.09); playTone(660, 0.12, 0.12, 'triangle', 880, 0.18); }
+      toss() { playTone(600, 0.08, 0.11, 'sine', 900); playTone(750, 0.08, 0.1, 'sine', 520, 0.09); playTone(660, 0.12, 0.11, 'triangle', 880, 0.18); }
     };
 
-    // ---------- Localized Commentary Dictionary ----------
-    let hinglish = true;
-    const T = (hi, en) => hinglish ? hi : en;
-    const COMM = {
-      six: () => T('<em>CHHAKKA!</em> Uncle ki balcony tak gaya ball! Dhol bajao!', '<em>MAXIMUM SIX!</em> Launched over the rooftop net! Queue the dhol!'),
-      four: () => T('<em>CHAUKA!</em> Deewar pe seedha dhamaka! 4 runs!', '<em>FOUR!</em> Rocket straight into the back wall!'),
-      two: () => T('Tez bhaage dono! Net ricochet se <em>2 runs</em>.', 'Quick running off the side net — <em>2 runs</em>.'),
-      one: () => T('Halka shot, single le liya. <em>1 run</em>.', 'Soft tap into the gap for <em>1 run</em>.'),
-      dot: () => T('Beat ho gaya! <em>Bal bal bache!</em>', 'Swing and a miss! <em>Close call!</em>'),
-      bowled: () => T('<em>CLEAN BOLD!</em> Dandiya ud gaya bhai!', '<em>BOWLED!</em> Stumps shattered under the lights!'),
-      caught: () => T('<em>OUT! PAKAD LIYA!</em> Seedha haath mein!', '<em>OUT! CAUGHT!</em> Clean grab by the fielder!'),
-      wide: () => T('<em>WIDE BALL!</em> Extra run aur free chance!', '<em>WIDE BALL!</em> One extra run and re-bowl!'),
-      kalesh: () => T('<em>ARE RUKO!</em> Vicky crease chhodne ko ready nahi!', '<em>HOLD ON!</em> Drama on the pitch—he refuses to walk!')
-    };
+    // ---------- Browser-Native Spoken Voice Line Engine (Zero Copyright MP3s!) ----------
+    let cachedVoice = null;
+    function pickVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const list = speechSynthesis.getVoices() || [];
+      cachedVoice = list.find(v => /hi-IN/i.test(v.lang)) || list.find(v => /en-IN/i.test(v.lang)) || list.find(v => /^en/i.test(v.lang)) || null;
+      return cachedVoice;
+    }
+    if ('speechSynthesis' in window) {
+      pickVoice();
+      speechSynthesis.onvoiceschanged = pickVoice;
+    }
+    function speak(text, char=null, who='you') {
+      if (!text) return;
+      G.speechBubble = { text, who, timer: 2.35 };
+      if (!voiceOn || !('speechSynthesis' in window)) return;
+      try {
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        if (cachedVoice) u.voice = cachedVoice;
+        u.pitch = char ? char.pitch : 1.0;
+        u.rate = char ? char.rate : 1.05;
+        u.volume = 0.85;
+        speechSynthesis.speak(u);
+      } catch (_) {}
+    }
 
     // ---------- Game State ----------
-    const BEST_KEY = 'ktools_gali_cricket_v1';
-    let best = { high: 0, wins: 0 };
-    try { const raw = JSON.parse(localStorage.getItem(BEST_KEY) || '{}'); if (raw.high) best = raw; } catch (_) {}
-    function saveBest() { try { localStorage.setItem(BEST_KEY, JSON.stringify(best)); } catch (_) {} }
-    function updateBestUI() { $('bestLine').textContent = `Best Score: ${best.high} · Matches Won: ${best.wins}`; }
+    const BEST_KEY = 'ktools_gali_cricket_v2';
+    let best = { high: 0, wins: 0, cups: 0 };
+    try { const raw = JSON.parse(localStorage.getItem(BEST_KEY) || '{}'); if (raw.high !== undefined) best = { ...best, ...raw }; } catch (_) {}
+    const saveBest = () => { try { localStorage.setItem(BEST_KEY, JSON.stringify(best)); } catch (_) {} };
+    const updateBestUI = () => { $('bestLine').textContent = `Best: ${best.high} · Wins: ${best.wins} · Cups: ${best.cups}`; };
+
+    const FORMAT_META = {
+      super:   { label:'Super Over', balls:6,  hint:'Bat + Bowl · 1 Over' },
+      quick:   { label:'2-Over Match', balls:12, hint:'Bat + Bowl · 2 Overs' },
+      classic: { label:'5-Over Classic', balls:30, hint:'Bat + Bowl · 5 Overs' },
+      chase:   { label:'Chase 24', balls:12, hint:'Chase 24 in 12 balls' },
+      cup:     { label:'Gali Cup KO', balls:6, hint:'QF (1o) → SF (2o) → Final (2o)' }
+    };
 
     const G = {
-      phase: 'title', // title | toss | role | ready | bowling_run | ball_flight | hit_flight | catch_qte | kalesh | celeb | break | result
-      mode: 'quick', // quick (12b both) | chase (12b bat) | super (6b both)
+      phase: 'title',
+      mode: 'quick',
       diff: 'gali',
+      catTab: 'sports',
+      playerCharId: 'chase',
+      rivalCharId: 'mantri',
       maxBalls: 12,
       innings: 1,
-      playerRole: 'bat', // bat | bowl
+      playerRole: 'bat',
       scores: { player: 0, opp: 0, pW: 0, oW: 0 },
       balls: 0,
       overLog: [],
       target: null,
+      freeHit: false,
+      powerUsed: false,
+      activeBuff: null, // laser | heli | pull | yorker | slowmo | mass | dive | veto | calm | bonus4
       stats: { sixes: 0, fours: 0, wkts: 0, kaleshWon: 0, pRuns: 0 },
-      // Controls
-      shotDir: 0, // -1 leg, 0 straight, 1 off
-      loft: false,
-      bowlType: 'fast', // fast | york | spin | bounce
-      aimX: 0, // -0.6 to 0.6
-      aimZ: 0.25, // 0.1 to 0.5
-      // Timing Bar (bowling)
+      cup: { active: false, round: 0, rivals: [], results: [] }, // round 0=QF, 1=SF, 2=Final
+      shotDir: 0, loft: false, bowlType: 'fast', aimX: 0, aimZ: 0.25,
       meterPos: 0, meterDir: 1, meterActive: false,
-      // Ball & Flight
-      ball: { x: 0, y: 1.5, z: 1.0, vx: 0, vy: 0, vz: 0, bounced: false, active: false, trail: [], spin: 0, speed: 1, swingable: false, sweetZ: 0.08 },
+      ball: { x:0, y:1.15, z:0.96, vx:0, vy:0, vz:0, bounced:false, active:false, trail:[], spin:0, speed:1, swingable:false, sweetZ:0.10 },
       hitOutcome: null,
-      // Catch QTE
-      catchR: 1.0, catchTarget: 0.42, catchTimer: 0,
-      // Visual FX
+      catchR: 1.0, catchTarget: 0.42,
       shake: 0, flash: 0, banner: '', bannerColor: '#facc15', bannerTimer: 0,
       celebTimer: 0, danceMode: false, particles: [],
       bowlerProg: 0, swingAnim: 0, umpirePose: 'idle',
-      kaleshPending: null, kaleshData: null, kaleshResult: null,
-      pendingEnd: false
+      kaleshData: null, speechBubble: { text:'', who:'you', timer:0 }
     };
+
+    const pChar = () => CHAR_MAP[G.playerCharId] || CHARACTERS[0];
+    const rChar = () => CHAR_MAP[G.rivalCharId] || CHARACTERS[8];
 
     const HOARDINGS = [
       { txt: 'RAJU CHAI', sub: 'CUTTING ₹10', bg: '#78350f', fg: '#fde68a' },
       { txt: 'GUPTA CATERERS', sub: 'PURE VEG', bg: '#14532d', fg: '#86efac' },
       { txt: 'SURESH DJ', sub: 'SHAADI & TURF', bg: '#581c87', fg: '#e9d5ff' },
       { txt: 'LUCKY PROPERTY', sub: '1 & 2 BHK', bg: '#1e3a8a', fg: '#93c5fd' },
-      { txt: 'SKYLINE GYM', sub: 'LEG DAY TOMORROW', bg: '#7f1d1d', fg: '#fecaca' }
+      { txt: 'SKYLINE GYM', sub: 'LEG DAY? KAL', bg: '#7f1d1d', fg: '#fecaca' }
     ];
 
-    const KALESH_EVENTS = [
-      { title: 'Vicky nahi ja raha!', desc: '"Bat pe nahi lagi bhai, hawa ka edge tha! Kasam se!"', kind: 'wicket' },
-      { title: 'Height No-Ball Drama!', desc: '"Bouncer sar ke upar tha! Dead ball hai, main nahi maanta!"', kind: 'wicket' },
-      { title: 'Net Touch Claim!', desc: '"Fielder ne jaali pakad ke catch liya hai — NOT OUT!"', kind: 'wicket' }
-    ];
+    const setComm = html => { $('commText').innerHTML = html; };
+    const toast = m => { const el = $('toast'); el.textContent = m; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'), 2000); };
+    const showOverlay = id => ['ovTitle','ovToss','ovKalesh','ovBreak','ovResult'].forEach(k => $(k).classList.toggle('hidden', k !== id));
 
-    function setComm(html) { $('commText').innerHTML = html; }
-    function toast(m) { const el = $('toast'); el.textContent = m; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'), 1900); }
-    function showOverlay(id) {
-      ['ovTitle','ovToss','ovKalesh','ovBreak','ovResult'].forEach(k => $(k).classList.toggle('hidden', k !== id));
+    function renderCharPicker() {
+      const list = CHARACTERS.filter(c => c.cat === G.catTab);
+      $('charGrid').innerHTML = list.map(c => `
+        <div class="char-card ${G.playerCharId===c.id?'active':''}" data-cid="${c.id}" role="button" tabindex="0">
+          <div class="char-top">
+            <span class="char-av" style="background:${c.hat};border:2px solid ${c.color};">${c.num}</span>
+            <div>
+              <span class="char-name">${c.name}</span>
+              <span class="char-tag">${c.tag}</span>
+            </div>
+          </div>
+          <div class="char-perk">⚡ <strong>${c.powerName}:</strong> ${c.perk}</div>
+        </div>
+      `).join('');
+      $('charGrid').querySelectorAll('.char-card').forEach(el => {
+        el.onclick = () => {
+          G.playerCharId = el.dataset.cid;
+          const ch = pChar();
+          $('selCapLabel').textContent = `${ch.name} #${ch.num}`;
+          renderCharPicker();
+          speak(ch.lines.intro, ch, 'you');
+        };
+      });
+    }
+
+    function updateTourneyStrip() {
+      const strip = $('tourneyStrip');
+      if (!G.cup.active) { strip.classList.remove('show'); $('slotBadge').textContent = '11:00 PM TURF SLOT'; return; }
+      strip.classList.add('show');
+      const labels = ['Quarter-Final', 'Semi-Final', 'Grand Final'];
+      $('slotBadge').textContent = `🏆 ${labels[G.cup.round].toUpperCase()}`;
+      strip.innerHTML = labels.map((lb, i) => {
+        const cls = i < G.cup.round ? 'won' : (i === G.cup.round ? 'cur' : '');
+        const rName = CHAR_MAP[G.cup.rivals[i]]?.name || 'TBD';
+        return `<span class="t-node ${cls}">${i<G.cup.round?'✓ ':''}${lb}: vs ${rName}</span>`;
+      }).join('<span>→</span>');
     }
 
     function updateHUD() {
       const battingPlayer = G.playerRole === 'bat';
-      $('hudBatTeam').textContent = battingPlayer ? 'SHANTI NAGAR (YOU)' : 'ROYAL HEIGHTS (CPU)';
+      const pc = pChar(), rc = rChar();
+      $('hudDot').style.background = battingPlayer ? pc.color : rc.color;
+      $('hudBatTeam').textContent = battingPlayer ? `${pc.name.toUpperCase()} (YOU)` : `${rc.name.toUpperCase()} (CPU)`;
       const sc = battingPlayer ? G.scores.player : G.scores.opp;
       const wk = battingPlayer ? G.scores.pW : G.scores.oW;
       $('hudScore').textContent = `${sc}/${wk}`;
-      const overs = `${Math.floor(G.balls / 6)}.${G.balls % 6}`;
-      $('hudOvers').textContent = `(${overs}/${G.maxBalls / 6})`;
+      $('hudOvers').textContent = `(${Math.floor(G.balls/6)}.${G.balls%6}/${G.maxBalls/6})`;
       $('hudTarget').textContent = G.target !== null
-        ? (battingPlayer ? `Need ${Math.max(0, G.target - sc)} off ${G.maxBalls - G.balls}` : `Defend ${Math.max(0, G.target - sc)} (${G.maxBalls - G.balls}b)`)
+        ? (battingPlayer ? `Need ${Math.max(0, G.target-sc)} off ${G.maxBalls-G.balls}` : `Defend ${Math.max(0, G.target-sc)} (${G.maxBalls-G.balls}b)`)
         : (G.mode === 'chase' ? 'Target 24' : '1st Innings');
-
+      $('freeHitPill').style.display = G.freeHit ? 'inline-block' : 'none';
       $('ballTrack').innerHTML = G.overLog.slice(-6).map(x => {
-        const c = x === '6' ? 'six' : x === '4' ? 'four' : x === 'W' ? 'wkt' : 'dot';
+        const c = x==='6'?'six':x==='4'?'four':x==='W'?'wkt':'dot';
         return `<span class="b-dot ${c}">${x}</span>`;
       }).join('');
+      updateTourneyStrip();
     }
 
     function renderControls() {
       const deck = $('controlDeck');
-      if (G.phase === 'title' || G.phase === 'toss' || G.phase === 'break' || G.phase === 'result' || G.phase === 'kalesh') {
-        deck.innerHTML = `<span style="font-size:0.78rem;color:var(--muted);">Desktop: <strong>A/W/D</strong> aim · <strong>Space</strong> action · Mobile: big tap buttons appear during play.</span>`;
+      if (['title','toss','break','result','kalesh'].includes(G.phase)) {
+        deck.innerHTML = `<span style="font-size:0.75rem;color:var(--muted);">Desktop: <strong>A/W/D</strong> aim · <strong>E</strong> power · <strong>Space</strong> action · Mobile: tap buttons during play.</span>`;
         return;
       }
       if (G.phase === 'catch_qte') {
@@ -669,6 +798,8 @@
         $('btnCatchTap').addEventListener('pointerdown', e => { e.preventDefault(); triggerCatch(); });
         return;
       }
+      const ch = pChar();
+      const powBtn = `<button type="button" class="cbtn power ${G.powerUsed?'used':'ready'}" id="btnPower" ${G.powerUsed?'disabled':''}>⚡ ${ch.powerName} (E)</button>`;
       if (G.playerRole === 'bat') {
         deck.innerHTML = `
           <div class="ctrl-group">
@@ -676,12 +807,11 @@
             <button type="button" class="cbtn ${G.shotDir===0?'active':''}" data-dir="0">↑ STR (W)</button>
             <button type="button" class="cbtn ${G.shotDir===1?'active':''}" data-dir="1">→ OFF (D)</button>
             <button type="button" class="cbtn loft ${G.loft?'on':''}" id="btnLoft">🚀 LOFT</button>
+            ${powBtn}
           </div>
           <button type="button" class="cbtn swing" id="btnSwing">🏏 SWING! (SPACE)</button>
         `;
-        deck.querySelectorAll('[data-dir]').forEach(b => b.addEventListener('pointerdown', e => {
-          e.preventDefault(); G.shotDir = Number(b.dataset.dir); renderControls();
-        }));
+        deck.querySelectorAll('[data-dir]').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); G.shotDir = Number(b.dataset.dir); renderControls(); }));
         $('btnLoft').addEventListener('pointerdown', e => { e.preventDefault(); G.loft = !G.loft; renderControls(); });
         $('btnSwing').addEventListener('pointerdown', e => { e.preventDefault(); triggerSwing(); });
       } else {
@@ -691,6 +821,7 @@
             <button type="button" class="cbtn ${G.bowlType==='york'?'active':''}" data-bt="york">🎯 YORKER</button>
             <button type="button" class="cbtn ${G.bowlType==='spin'?'active':''}" data-bt="spin">🌀 SPIN</button>
             <button type="button" class="cbtn ${G.bowlType==='bounce'?'active':''}" data-bt="bounce">☄ BOUNCE</button>
+            ${powBtn}
           </div>
           <div class="ctrl-group">
             <button type="button" class="cbtn" id="btnAimL">←</button>
@@ -698,844 +829,692 @@
             <button type="button" class="cbtn" id="btnAimR">→</button>
           </div>
         `;
-        deck.querySelectorAll('[data-bt]').forEach(b => b.addEventListener('pointerdown', e => {
-          e.preventDefault(); G.bowlType = b.dataset.bt; renderControls();
-        }));
+        deck.querySelectorAll('[data-bt]').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); G.bowlType = b.dataset.bt; renderControls(); }));
         $('btnAimL').addEventListener('pointerdown', e => { e.preventDefault(); G.aimX = Math.max(-0.55, G.aimX - 0.16); });
         $('btnAimR').addEventListener('pointerdown', e => { e.preventDefault(); G.aimX = Math.min(0.55, G.aimX + 0.16); });
         $('btnBowl').addEventListener('pointerdown', e => { e.preventDefault(); triggerBowl(); });
       }
+      const pb = $('btnPower');
+      if (pb && !G.powerUsed) pb.addEventListener('pointerdown', e => { e.preventDefault(); triggerPower(); });
     }
 
-    // ---------- Match Flow ----------
-    function startMatch() {
+    function triggerPower() {
+      if (G.powerUsed) return;
+      G.powerUsed = true;
+      const ch = pChar();
+      SFX.power();
+      G.activeBuff = ch.power;
+      if (ch.power === 'freehit' || ch.power === 'intimidate') G.freeHit = true;
+      if (ch.power === 'rebowl') {
+        if (G.playerRole === 'bat') { G.scores.player += 4; G.stats.pRuns += 4; G.stats.fours++; }
+        else if (G.scores.oW < 2) { G.scores.oW++; G.stats.wkts++; }
+      }
+      showBanner(`${ch.powerName.toUpperCase()}!`, '#c084fc');
+      speak(ch.lines.power, ch, 'you');
+      toast(`⚡ ${ch.powerName} active!`);
+      updateHUD(); renderControls();
+    }
+
+    // ---------- Match & Tournament Setup ----------
+    function pickRandomRival(exclude=[]) {
+      const pool = CHARACTERS.filter(c => c.id !== G.playerCharId && !exclude.includes(c.id));
+      return pool[Math.floor(Math.random() * pool.length)].id;
+    }
+
+    function startNewEntry() {
       ensureAudio(); SFX.horn();
-      G.maxBalls = G.mode === 'super' ? 6 : 12;
-      G.innings = 1; G.balls = 0; G.overLog = []; G.pendingEnd = false;
+      if (G.mode === 'cup') {
+        G.cup.active = true; G.cup.round = 0; G.cup.results = [];
+        const r1 = pickRandomRival();
+        const r2 = pickRandomRival([r1]);
+        const r3 = pickRandomRival([r1, r2]);
+        G.cup.rivals = [r1, r2, r3];
+        G.rivalCharId = r1;
+        G.maxBalls = 6;
+      } else {
+        G.cup.active = false;
+        G.rivalCharId = pickRandomRival();
+        G.maxBalls = FORMAT_META[G.mode].balls;
+      }
+      startSingleMatch();
+    }
+
+    function startSingleMatch() {
+      G.innings = 1; G.balls = 0; G.overLog = []; G.freeHit = false; G.powerUsed = false; G.activeBuff = null;
       G.scores = { player: 0, opp: 0, pW: 0, oW: 0 };
       G.stats = { sixes: 0, fours: 0, wkts: 0, kaleshWon: 0, pRuns: 0 };
       G.target = G.mode === 'chase' ? 24 : null;
       if (G.mode === 'chase') {
-        G.playerRole = 'bat';
-        showOverlay(null);
-        setComm(T('Target <em>24 runs</em> in 12 balls! Floodlights on!', 'Chase <em>24 runs</em> off 12 balls under the lights!'));
-        beginNextBall(900);
-        return;
+        G.playerRole = 'bat'; showOverlay(null);
+        speak(pChar().lines.intro, pChar(), 'you');
+        setComm(T(`Chase <em>24 runs</em> off 12 balls vs <em>${rChar().name}</em>!`, `Target: <em>24 off 12</em> vs <em>${rChar().name}</em>!`));
+        beginNextBall(900); return;
       }
       G.phase = 'toss';
-      $('tossBtns').classList.remove('hidden');
-      $('roleBtns').classList.add('hidden');
-      $('tossText').innerHTML = T('Bunty spins the bat! Pick <strong>Geela (Wet)</strong> or <strong>Sookha (Dry)</strong>.', 'Captain flips the bat! Call <strong>Geela (Wet)</strong> or <strong>Sookha (Dry)</strong>.');
-      showOverlay('ovToss');
-      renderControls();
+      $('tossBtns').classList.remove('hidden'); $('roleBtns').classList.add('hidden');
+      $('tossBadge').textContent = G.cup.active ? `Gali Cup · ${['Quarter-Final','Semi-Final','Grand Final'][G.cup.round]}` : 'Society Toss · No Coin';
+      $('tossText').innerHTML = T(`<strong>${pChar().name}</strong> vs <strong>${rChar().name}</strong>! Pick <strong>Geela (Wet)</strong> or <strong>Sookha (Dry)</strong>.`, `<strong>${pChar().name}</strong> vs <strong>${rChar().name}</strong>! Call Wet or Dry:`);
+      speak(T('Geela ya Sookha? Toss time!', 'Wet or dry? Call the toss!'), null, 'ump');
+      showOverlay('ovToss'); updateHUD(); renderControls();
     }
 
     function resolveToss(pick) {
       SFX.toss();
       const actual = Math.random() < 0.5 ? 'geela' : 'sookha';
       if (pick === actual) {
-        $('tossBtns').classList.add('hidden');
-        $('roleBtns').classList.remove('hidden');
-        $('tossText').innerHTML = T(`<strong>${actual==='geela'?'Geela':'Sookha'} aaya!</strong> Toss jeet gaye kaptaan — Batting ya Bowling?`, `It landed <strong>${actual==='geela'?'Wet':'Dry'}!</strong> You won the toss — pick your call:`);
+        $('tossBtns').classList.add('hidden'); $('roleBtns').classList.remove('hidden');
+        $('tossText').innerHTML = T(`<strong>${actual==='geela'?'Geela':'Sookha'} aaya!</strong> Toss jeet gaye — Bat ya Bowl?`, `Landed <strong>${actual==='geela'?'Wet':'Dry'}!</strong> You won the toss!`);
       } else {
         G.playerRole = Math.random() < 0.5 ? 'bat' : 'bowl';
-        setComm(T(`Toss Royal Heights jeete — aap <em>${G.playerRole==='bat'?'BATTING':'BOWLING'}</em> karoge!`, `Royal Heights won the toss — you are <em>${G.playerRole==='bat'?'BATTING':'BOWLING'}</em> first!`));
         showOverlay(null);
-        beginNextBall(900);
+        speak(rChar().lines.intro, rChar(), 'opp');
+        setComm(T(`${rChar().name} toss jeete — aap <em>${G.playerRole==='bat'?'BAT':'BOWL'}</em> karoge!`, `${rChar().name} won toss — you <em>${G.playerRole==='bat'?'BAT':'BOWL'}</em> first!`));
+        beginNextBall(950);
       }
     }
 
-    function beginNextBall(delay = 1100) {
+    function beginNextBall(delay = 1050) {
       if (checkInningsOver()) return;
       G.phase = 'ready';
       G.ball.active = false; G.ball.trail = []; G.ball.bounced = false;
       G.bowlerProg = 0; G.swingAnim = 0; G.umpirePose = 'idle'; G.meterActive = false;
       updateHUD(); renderControls();
-      if (G.playerRole === 'bat') {
-        setTimeout(() => { if (G.phase === 'ready') launchCpuBowl(); }, delay);
-      } else {
-        setComm(T('Target set karo &amp; <em>BOWL</em> dabao! (Sweet spot = lethal!)', 'Move target &amp; press <em>BOWL</em> to stop the timing bar!'));
-      }
+      if (G.playerRole === 'bat') setTimeout(() => { if (G.phase === 'ready') launchCpuBowl(); }, delay);
+      else setComm(T('Pitch target set karo &amp; <em>BOWL</em> dabao!', 'Aim pitch target &amp; press <em>BOWL</em>!'));
     }
 
     function launchCpuBowl() {
       const types = ['fast', 'york', 'spin', 'bounce'];
       G.bowlType = types[Math.floor(Math.random() * types.length)];
-      G.phase = 'bowling_run';
-      G.bowlerProg = 0;
-      const diffMult = G.diff === 'easy' ? 0.78 : (G.diff === 'pro' ? 1.18 : 0.96);
-      const speedMap = { fast: 0.78, york: 0.88, spin: 0.54, bounce: 0.72 };
-      const spd = speedMap[G.bowlType] * diffMult;
+      G.phase = 'bowling_run'; G.bowlerProg = 0;
+      const diffMult = (G.diff === 'easy' ? 0.78 : (G.diff === 'pro' ? 1.15 : 0.96)) * (G.activeBuff === 'slowmo' ? 0.62 : 1);
+      const spd = ({ fast: 0.78, york: 0.88, spin: 0.54, bounce: 0.72 })[G.bowlType] * diffMult;
       G.ball = {
-        x: (Math.random() - 0.5) * 0.22, y: 1.15, z: 0.96,
-        vx: (Math.random() - 0.5) * 0.18,
-        vy: G.bowlType === 'york' ? -2.2 : (G.bowlType === 'bounce' ? -1.4 : -1.75),
-        vz: -spd,
-        bounced: false, active: false, trail: [],
-        spin: G.bowlType === 'spin' ? (Math.random() < 0.5 ? 0.36 : -0.36) : 0,
+        x: (Math.random()-0.5)*0.22, y: 1.15, z: 0.96,
+        vx: (Math.random()-0.5)*0.18,
+        vy: G.bowlType==='york'?-2.2:(G.bowlType==='bounce'?-1.4:-1.75),
+        vz: -spd, bounced: false, active: false, trail: [],
+        spin: G.bowlType==='spin'?(Math.random()<0.5?0.36:-0.36):0,
         speed: spd, swingable: true, sweetZ: 0.10
       };
-      setComm(T(`Bowler daud raha hai… <em>${G.bowlType.toUpperCase()}!</em>`, `Here comes a <em>${G.bowlType.toUpperCase()}</em> delivery!`));
+      setComm(T(`${rChar().name} daud raha hai… <em>${G.bowlType.toUpperCase()}!</em>`, `${rChar().name} bowls a <em>${G.bowlType.toUpperCase()}</em>!`));
     }
 
     function triggerSwing() {
       if (G.playerRole !== 'bat') return;
       if (G.phase === 'ball_flight' && G.ball.swingable && !G.swingAnim) {
-        G.swingAnim = 0.36;
-        G.ball.swingable = false;
+        G.swingAnim = 0.36; G.ball.swingable = false;
         const dist = Math.abs(G.ball.z - G.ball.sweetZ);
         const dirDiff = Math.abs(G.shotDir * 0.25 - G.ball.x);
-        const perfect = dist < 0.075 && dirDiff < 0.35;
-        const good = dist < 0.145;
-        const edge = dist < 0.205;
+        const bonusWin = (G.activeBuff === 'heli' || G.activeBuff === 'slowmo') ? 0.055 : 0;
+        const perfect = dist < (0.08 + bonusWin) && dirDiff < 0.4;
+        const good = dist < (0.15 + bonusWin);
+        const edge = dist < 0.215;
 
         if (perfect) {
-          SFX.bat(1.2); spawnParticles(0, 0.9, 0.06, '#facc15', 18); G.shake = 10;
-          const six = G.loft ? Math.random() < 0.85 : Math.random() < 0.32;
+          SFX.bat(1.2); spawnParticles(0, 0.9, 0.08, '#facc15', 18); G.shake = 10;
+          const six = (G.loft || G.activeBuff === 'heli' || G.activeBuff === 'mass') ? Math.random() < 0.88 : Math.random() < 0.38;
+          if (G.activeBuff === 'laser' || G.activeBuff === 'heli' || G.activeBuff === 'slowmo') G.activeBuff = null;
           launchHitBall(six ? 6 : 4, true);
         } else if (good) {
-          SFX.bat(0.8); spawnParticles(0, 0.9, 0.06, '#38bdf8', 10); G.shake = 5;
-          const r = G.loft ? (Math.random() < 0.35 ? 'caught_risk' : (Math.random() < 0.5 ? 6 : 4)) : (Math.random() < 0.48 ? 4 : (Math.random() < 0.7 ? 2 : 1));
-          if (r === 'caught_risk') launchHitBall('W', true);
-          else launchHitBall(r, false);
+          SFX.bat(0.8); spawnParticles(0, 0.9, 0.08, '#38bdf8', 10); G.shake = 5;
+          if (G.activeBuff === 'laser') { G.activeBuff = null; launchHitBall(4, true); return; }
+          if (G.activeBuff === 'pull') { G.activeBuff = null; launchHitBall(4, true); return; }
+          const r = G.loft ? (Math.random() < (G.freeHit?0:0.32) ? 'W' : (Math.random()<0.55?6:4)) : (Math.random()<0.5?4:(Math.random()<0.75?2:1));
+          launchHitBall(r, r === 6);
         } else if (edge) {
           SFX.bat(0.35);
-          if (Math.random() < 0.45) {
+          if (!G.freeHit && Math.random() < 0.45) {
             if (maybeKalesh('W', 'bat')) return;
             launchHitBall('W', false);
           } else launchHitBall(1, false);
         } else {
-          SFX.dot();
-          setComm(COMM.dot());
+          SFX.dot(); setComm(T('Beat ho gaya! <em>Bal bal bache!</em>', 'Missed! Close call!'));
         }
-      } else if (G.phase === 'ready') {
-        G.swingAnim = 0.25; SFX.dot();
-      }
+      } else if (G.phase === 'ready') { G.swingAnim = 0.24; SFX.dot(); }
     }
 
     function triggerBowl() {
       if (G.playerRole !== 'bowl') return;
       if (G.phase === 'ready' && !G.meterActive) {
-        G.meterActive = true; G.meterPos = 0.05; G.meterDir = 1;
-        renderControls();
+        G.meterActive = true; G.meterPos = 0.05; G.meterDir = 1; renderControls();
       } else if (G.phase === 'ready' && G.meterActive) {
         G.meterActive = false;
-        // Calculate accuracy from sweet spot around 0.5
-        const err = Math.abs(G.meterPos - 0.5);
+        let err = Math.abs(G.meterPos - 0.5);
+        if (G.activeBuff === 'yorker') { err *= 0.45; G.activeBuff = null; }
         const wide = err > 0.42;
         G.phase = 'bowling_run'; G.bowlerProg = 0;
-        const speedMap = { fast: 0.88, york: 0.94, spin: 0.58, bounce: 0.78 };
+        const spd = ({ fast: 0.88, york: 0.94, spin: 0.58, bounce: 0.78 })[G.bowlType];
         G.ball = {
-          x: 0, y: 1.9, z: 0.05,
-          vx: (G.aimX + (wide ? 0.5 : 0)) * 1.1,
-          vy: -2.6, vz: speedMap[G.bowlType],
-          bounced: false, active: false, trail: [],
-          spin: G.bowlType === 'spin' ? (G.aimX < 0 ? 0.35 : -0.35) : 0,
-          speed: speedMap[G.bowlType], isWide: wide, bowlErr: err
+          x: 0, y: 1.25, z: 0.06, vx: (G.aimX + (wide?0.5:0))*1.08,
+          vy: -1.9, vz: spd, bounced: false, active: false, trail: [],
+          spin: G.bowlType==='spin'?(G.aimX<0?0.35:-0.35):0,
+          speed: spd, isWide: wide, bowlErr: err
         };
-        setComm(wide ? COMM.wide() : T(`Shaandar <em>${G.bowlType.toUpperCase()}</em> daali!`, `Great <em>${G.bowlType.toUpperCase()}</em> released!`));
         renderControls();
       }
     }
 
     function launchHitBall(outcome, celeb) {
-      G.hitOutcome = outcome;
-      G.phase = 'hit_flight';
-      const dirX = G.shotDir * 0.75 + (Math.random() - 0.5) * 0.35;
-      G.ball.vx = dirX;
-      G.ball.vz = outcome === 6 ? 1.15 : (outcome === 4 ? 1.0 : (outcome === 'W' ? 0.65 : 0.75));
-      G.ball.vy = outcome === 6 ? 2.5 : (outcome === 'W' ? 2.2 : (G.loft ? 1.8 : 0.75));
-      G.ball.bounced = false; G.ball.active = true;
-      G.ball.trail = [];
-      G.celebFlag = celeb;
+      G.hitOutcome = outcome; G.phase = 'hit_flight';
+      G.ball.vx = G.shotDir * 0.72 + (Math.random()-0.5)*0.32;
+      G.ball.vz = outcome===6?1.12:(outcome===4?0.98:0.74);
+      G.ball.vy = outcome===6?2.4:(outcome==='W'?2.1:(G.loft?1.75:0.75));
+      G.ball.bounced = false; G.ball.active = true; G.ball.trail = [];
     }
 
-    function resolveOutcome(outcome, isCpuBat = false) {
+    function resolveOutcome(outcome, isCpuBat=false) {
       const battingPlayer = G.playerRole === 'bat';
       if (outcome === 'wide') {
         if (battingPlayer) { G.scores.player++; G.stats.pRuns++; } else G.scores.opp++;
-        G.overLog.push('wd'); SFX.dot(); setComm(COMM.wide());
+        G.freeHit = true; G.overLog.push('wd'); SFX.dot();
+        setComm(T('<em>WIDE + FREE HIT!</em> Extra run &amp; bonus ball!', '<em>WIDE + FREE HIT!</em> Extra run &amp; re-bowl!'));
         updateHUD(); setTimeout(() => beginNextBall(700), 900); return;
       }
       G.balls++;
+      const wasFree = G.freeHit; G.freeHit = false;
+      if (outcome === 'W' && wasFree) outcome = 1; // Cannot be out on Free Hit
+
       if (outcome === 'W') {
         if (battingPlayer) G.scores.pW++; else { G.scores.oW++; G.stats.wkts++; }
-        G.overLog.push('W');
-        G.umpirePose = 'out'; G.shake = 12; G.flash = 0.5;
+        G.overLog.push('W'); G.umpirePose = 'out'; G.shake = 12; G.flash = 0.45;
         showBanner('OUT!', '#fb7185'); SFX.wkt();
         G.danceMode = !battingPlayer; G.celebTimer = G.danceMode ? 1.9 : 1.0;
-        setComm(isCpuBat ? COMM.caught() : (Math.random() < 0.5 ? COMM.bowled() : COMM.caught()));
+        const speaker = battingPlayer ? pChar() : rChar();
+        speak(speaker.lines.out, speaker, battingPlayer ? 'you' : 'opp');
+        setComm(T('<em>OUT!</em> Dandiya ud gaya ya seedha catch!', '<em>WICKET!</em> Under the lights!'));
       } else {
-        const r = Number(outcome);
-        if (battingPlayer) { G.scores.player += r; G.stats.pRuns += r; if (r===6) G.stats.sixes++; if (r===4) G.stats.fours++; }
+        let r = Number(outcome);
+        if (battingPlayer && r > 0 && G.activeBuff === 'mass') { r += 2; G.activeBuff = null; }
+        if (battingPlayer) { G.scores.player += r; G.stats.pRuns += r; if (r>=6) G.stats.sixes++; else if (r===4) G.stats.fours++; }
         else G.scores.opp += r;
         G.overLog.push(String(r));
-        if (r === 6) {
-          G.umpirePose = 'six'; G.shake = 14; G.flash = 0.7;
-          showBanner('CHHAKKA! 6', '#facc15'); SFX.six();
-          G.danceMode = true; G.celebTimer = 2.0; setComm(COMM.six());
-          spawnParticles(0, 1.5, 0.7, '#facc15', 34);
+        if (r >= 6) {
+          G.umpirePose = 'six'; G.shake = 14; G.flash = 0.65;
+          showBanner(r>6?`MASS ${r}!`:'CHHAKKA! 6', '#facc15'); SFX.six();
+          G.danceMode = true; G.celebTimer = 2.0;
+          const sp = battingPlayer ? pChar() : rChar();
+          speak(sp.lines.six, sp, battingPlayer ? 'you' : 'opp');
+          setComm(T('<em>CHHAKKA!</em> Uncle ki balcony tak gaya! Dhol bajao!', '<em>SIX!</em> Smashed onto the society roof!'));
+          spawnParticles(0, 1.4, 0.72, '#facc15', 36);
         } else if (r === 4) {
-          G.umpirePose = 'four'; G.shake = 8; G.flash = 0.35;
-          showBanner('CHAUKA! 4', '#34d399'); SFX.four(); setComm(COMM.four());
-          spawnParticles(0, 1.0, 0.85, '#34d399', 20);
+          G.umpirePose = 'four'; G.shake = 8; G.flash = 0.3;
+          showBanner('CHAUKA! 4', '#34d399'); SFX.four();
+          setComm(T('<em>CHAUKA!</em> Deewar pe seedha dhamaka!', '<em>FOUR!</em> Wall crunch!'));
+          spawnParticles(0, 0.9, 0.85, '#34d399', 20);
         } else if (r > 0) {
-          showBanner(`${r} RUN${r>1?'S':''}`, '#38bdf8'); setComm(r===2 ? COMM.two() : COMM.one());
+          showBanner(`${r} RUN${r>1?'S':''}`, '#38bdf8'); setComm(T(`Tez bhaage! <em>${r} run</em>.`, `Quick running for <em>${r}</em>.`));
         } else {
-          showBanner('DOT!', '#94a3b8'); SFX.dot(); setComm(COMM.dot());
+          showBanner('DOT!', '#94a3b8'); SFX.dot(); setComm(T('Beat ho gaya! <em>Bal bal bache!</em>', 'Dot ball — close call!'));
         }
       }
       updateHUD();
-      setTimeout(() => { G.danceMode = false; beginNextBall(650); }, outcome === 6 || outcome === 'W' ? 1850 : 950);
+      setTimeout(() => { G.danceMode = false; beginNextBall(650); }, (outcome >= 6 || outcome === 'W') ? 1900 : 950);
     }
 
-    // ---------- Viral "KALESH" Dispute System ----------
+    // ---------- Viral Kalesh Dispute System ----------
     function maybeKalesh(pendingOutcome, side) {
-      if (G.kaleshResult) { G.kaleshResult = null; return false; }
       if (Math.random() > 0.42) return false;
-      const ev = KALESH_EVENTS[Math.floor(Math.random() * KALESH_EVENTS.length)];
+      const evs = [
+        { t:`${side==='bat'?pChar().name:rChar().name} nahi ja raha!`, d:side==='bat'?pChar().lines.kalesh:rChar().lines.kalesh },
+        { t:'Height No-Ball Drama!', d:'"Bouncer sar ke upar tha! Dead ball hai!"' },
+        { t:'Net Touch Claim!', d:'"Fielder ne jaali pakad ke catch liya — NOT OUT!"' }
+      ];
+      const ev = evs[Math.floor(Math.random()*evs.length)];
       G.kaleshData = { ev, pendingOutcome, side };
-      G.phase = 'kalesh';
-      SFX.kalesh(); setComm(COMM.kalesh());
-      $('kaleshTitle').textContent = ev.title;
-      $('kaleshDesc').textContent = ev.desc;
-      $('kaleshVotes').classList.add('hidden');
-      $('kaleshChoices').classList.remove('hidden');
+      G.phase = 'kalesh'; SFX.kalesh();
+      speak(ev.d.replace(/"/g,''), side==='bat'?pChar():rChar(), side==='bat'?'you':'opp');
+      $('kaleshTitle').textContent = ev.t; $('kaleshDesc').textContent = ev.d;
+      $('kaleshVotes').classList.add('hidden'); $('kaleshChoices').classList.remove('hidden');
+      const hasVeto = G.activeBuff === 'veto';
       $('kaleshChoices').innerHTML = `
-        <button type="button" class="btn-k" id="kMom"><span>🙏 Maa Kasam Khal</span><small>50/50 bluff check</small></button>
-        <button type="button" class="btn-k" id="kVote"><span>🗳️ Pura Squad Vote</span><small>Community verdict</small></button>
-        <button type="button" class="btn-k" id="kDobara"><span>🤝 Theek Hai, Dobara!</span><small>Sportsman re-bowl</small></button>
+        <button type="button" class="btn-k" id="kMom"><span>🙏 Maa Kasam Khal</span><small>${hasVeto?'VIP Veto = 100%':'50/50 bluff check'}</small></button>
+        <button type="button" class="btn-k" id="kVote"><span>🗳️ Pura Squad Vote</span><small>Live turf verdict</small></button>
+        <button type="button" class="btn-k" id="kDobara"><span>🤝 Theek Hai, Dobara!</span><small>Fair-play re-bowl</small></button>
       `;
-      $('kMom').onclick = () => finishKalesh('mom');
-      $('kVote').onclick = () => finishKalesh('vote');
-      $('kDobara').onclick = () => finishKalesh('dobara');
-      showOverlay('ovKalesh'); renderControls();
-      return true;
+      $('kMom').onclick = () => finishKalesh('mom', hasVeto);
+      $('kVote').onclick = () => finishKalesh('vote', hasVeto);
+      $('kDobara').onclick = () => finishKalesh('dobara', hasVeto);
+      showOverlay('ovKalesh'); renderControls(); return true;
     }
 
-    function finishKalesh(choice) {
+    function finishKalesh(choice, hasVeto) {
       const { pendingOutcome, side } = G.kaleshData;
+      if (hasVeto) G.activeBuff = null;
       if (choice === 'dobara') {
-        showOverlay(null);
-        showBanner('DOBARA!', '#38bdf8');
-        setComm(T('Dil bada rakho! <em>Re-bowl!</em>', 'Fair play! <em>Bowl it again!</em>'));
-        G.stats.kaleshWon++;
-        setTimeout(() => beginNextBall(650), 900);
-        return;
+        showOverlay(null); showBanner('DOBARA!', '#38bdf8');
+        speak(T('Theek hai, dobara daalo!', 'Fair play, bowl again!'), null, 'ump');
+        G.stats.kaleshWon++; setTimeout(() => beginNextBall(650), 900); return;
       }
       if (choice === 'vote') {
-        const outPct = 35 + Math.floor(Math.random() * 48);
+        const outPct = hasVeto ? (side==='bowl'?82:18) : (32 + Math.floor(Math.random()*50));
         const notPct = 100 - outPct;
-        $('kaleshChoices').classList.add('hidden');
-        $('kaleshVotes').classList.remove('hidden');
+        $('kaleshChoices').classList.add('hidden'); $('kaleshVotes').classList.remove('hidden');
         $('kaleshVotes').innerHTML = `
           <div class="vote-bar-wrap"><div style="display:flex;justify-content:space-between;"><strong>OUT! (Walk karo)</strong><span>${outPct}%</span></div><div class="vote-bar"><span style="width:${outPct}%"></span></div></div>
           <div class="vote-bar-wrap"><div style="display:flex;justify-content:space-between;"><strong>NOT OUT! (Dobara)</strong><span>${notPct}%</span></div><div class="vote-bar"><span style="width:${notPct}%;background:linear-gradient(90deg,#38bdf8,#6366f1)"></span></div></div>
-          <p style="margin:10px 0 0;font-weight:800;color:var(--gold);">${outPct >= 50 ? 'Squad Verdict: OUT HAI BHAI!' : 'Squad Verdict: DOBARA DALO!'}</p>
-        `;
+          <p style="margin:10px 0 0;font-weight:800;color:var(--gold);">${outPct>=50?'Verdict: OUT HAI BHAI!':'Verdict: DOBARA DALO!'}</p>`;
         setTimeout(() => {
           showOverlay(null);
-          if (outPct >= 50) { if (side==='bowl') G.stats.kaleshWon++; resolveOutcome(pendingOutcome, side==='bowl'); }
-          else { if (side==='bat') G.stats.kaleshWon++; beginNextBall(700); }
-        }, 1450);
-        return;
+          if (outPct>=50) { if(side==='bowl')G.stats.kaleshWon++; resolveOutcome(pendingOutcome, side==='bowl'); }
+          else { if(side==='bat')G.stats.kaleshWon++; beginNextBall(700); }
+        }, 1450); return;
       }
-      // Maa Kasam 50/50
-      const staysOut = Math.random() < 0.5;
+      const winSide = hasVeto ? true : Math.random() < 0.5;
       showOverlay(null);
-      if (staysOut) {
-        if (side==='bowl') G.stats.kaleshWon++;
-        showBanner('OUT CONFIRMED!', '#fb7185');
-        setComm(T('Maa kasam mein phas gaya — <em>OUT!</em>', 'Swear failed — <em>Decision stands: OUT!</em>'));
-        resolveOutcome(pendingOutcome, side==='bowl');
+      if ((side==='bat' && winSide) || (side==='bowl' && !winSide)) {
+        G.stats.kaleshWon++; showBanner('RE-BOWL!', '#34d399'); setTimeout(() => beginNextBall(650), 850);
       } else {
-        if (side==='bat') G.stats.kaleshWon++;
-        showBanner('RE-BOWL!', '#34d399');
-        setComm(T('Umpire pighal gaya — <em>Dobara!</em>', 'Umpire bought it — <em>Free re-bowl!</em>'));
-        setTimeout(() => beginNextBall(650), 900);
+        if (side==='bowl') G.stats.kaleshWon++;
+        showBanner('OUT CONFIRMED!', '#fb7185'); resolveOutcome(pendingOutcome, side==='bowl');
       }
     }
 
     function triggerCatch() {
       if (G.phase !== 'catch_qte') return;
-      const err = Math.abs(G.catchR - G.catchTarget);
-      if (err < 0.22) {
+      const win = G.activeBuff === 'dive' ? 0.36 : 0.22;
+      if (G.activeBuff === 'dive') G.activeBuff = null;
+      if (Math.abs(G.catchR - G.catchTarget) < win) {
         if (maybeKalesh('W', 'bowl')) return;
         resolveOutcome('W', true);
       } else {
         showBanner('DROPPED!', '#fbbf24');
-        setComm(T('<em>HAATH SE CHHOOT GAYA!</em> 2 runs free!', '<em>DROPPED!</em> Slipped right out — 2 runs!'));
+        speak(T('Haath se chhoot gaya!', 'Dropped it!'), null, 'ump');
         resolveOutcome(2, true);
       }
     }
 
     function checkInningsOver() {
-      const battingPlayer = G.playerRole === 'bat';
-      const sc = battingPlayer ? G.scores.player : G.scores.opp;
-      const wk = battingPlayer ? G.scores.pW : G.scores.oW;
-      const chaseDone = G.target !== null && sc >= G.target;
-      const allOut = wk >= 3; // 3 wickets per turf squad
-      const ballsDone = G.balls >= G.maxBalls;
-      if (!chaseDone && !allOut && !ballsDone) return false;
-
-      if (G.mode === 'chase' || G.innings === 2) {
-        endMatch(); return true;
-      }
-      G.target = sc + 1;
-      G.innings = 2; G.balls = 0; G.overLog = [];
-      G.playerRole = battingPlayer ? 'bowl' : 'bat';
-      G.phase = 'break';
+      const bp = G.playerRole === 'bat';
+      const sc = bp ? G.scores.player : G.scores.opp;
+      const wk = bp ? G.scores.pW : G.scores.oW;
+      if (!(G.target !== null && sc >= G.target) && wk < 3 && G.balls < G.maxBalls) return false;
+      if (G.mode === 'chase' || G.innings === 2) { endMatch(); return true; }
+      G.target = sc + 1; G.innings = 2; G.balls = 0; G.overLog = []; G.freeHit = false; G.powerUsed = false; G.activeBuff = null;
+      G.playerRole = bp ? 'bowl' : 'bat'; G.phase = 'break';
       $('breakTitle').textContent = `Target: ${G.target} Runs`;
-      $('breakDesc').textContent = G.playerRole === 'bowl'
-        ? `Now defend ${G.target} runs in ${G.maxBalls} balls! Aim smart and nail your catch rings.`
-        : `Royal Heights scored ${sc}/${wk}. Chase ${G.target} runs in ${G.maxBalls} balls!`;
-      showOverlay('ovBreak'); renderControls();
-      return true;
+      $('breakDesc').textContent = G.playerRole==='bowl'
+        ? `Defend ${G.target} runs in ${G.maxBalls} balls vs ${rChar().name}!`
+        : `Chase ${G.target} runs in ${G.maxBalls} balls! Power recharged!`;
+      showOverlay('ovBreak'); renderControls(); return true;
     }
 
     function endMatch() {
       G.phase = 'result';
-      const pSc = G.scores.player, oSc = G.mode === 'chase' ? 23 : G.scores.opp;
-      const won = G.mode === 'chase' ? pSc >= 24 : pSc > oSc;
-      const tie = G.mode !== 'chase' && pSc === oSc;
+      const pSc = G.scores.player, oSc = G.mode==='chase' ? 23 : G.scores.opp;
+      const won = G.mode==='chase' ? pSc >= 24 : pSc > oSc;
+      const tie = G.mode!=='chase' && pSc === oSc;
       if (won) { best.wins++; SFX.dhol(); }
       if (G.stats.pRuns > best.high) best.high = G.stats.pRuns;
-      saveBest(); updateBestUI();
 
-      const rank = won ? (G.stats.sixes >= 2 ? 'Gali Ka Sikandar 👑' : 'Night Turf Legend') : (tie ? 'Super Tie Boss' : 'Chai Pilane Wala');
-      $('resRank').textContent = rank;
-      $('resTitle').textContent = won ? 'Shanti Nagar Won! 🎉' : (tie ? 'Match Tied!' : 'Royal Heights Won!');
-      $('resDesc').textContent = G.mode === 'chase'
-        ? `You scored ${pSc}/${G.scores.pW} chasing 24.`
-        : `Final: Shanti Nagar ${pSc}/${G.scores.pW} vs Royal Heights ${oSc}/${G.scores.oW}.`;
-      $('stRuns').textContent = G.stats.pRuns;
-      $('stSix').textContent = G.stats.sixes;
-      $('stWkts').textContent = G.stats.wkts;
+      let showNext = false;
+      if (G.cup.active && (won || tie)) {
+        if (G.cup.round < 2) {
+          showNext = true;
+          $('resRank').textContent = `${['Quarter-Final','Semi-Final'][G.cup.round]} Winner!`;
+          $('resTitle').textContent = `Advancing to ${['Semi-Final','Grand Final'][G.cup.round]}!`;
+          speak(T('Jeet gaye! Agle round ki taiyari karo!', 'On to the next knockout round!'), pChar(), 'you');
+        } else {
+          best.cups++;
+          $('resRank').textContent = '🏆 GALI CUP CHAMPION 👑';
+          $('resTitle').textContent = `${pChar().name} Lifts the Cup!`;
+          speak(T('Gali Cup humara hua! Dhol bajao!', 'Gali Cup Champions! Cue the dhol!'), pChar(), 'you');
+        }
+      } else {
+        const rank = won ? (G.stats.sixes>=2?'Gali Ka Sikandar 👑':'Night Turf Legend') : (tie?'Super Tie Boss':'Chai Pilane Wala');
+        $('resRank').textContent = G.cup.active ? 'Knocked Out of Gali Cup' : rank;
+        $('resTitle').textContent = won ? `${pChar().name} Won!` : (tie?'Match Tied!':`${rChar().name} Won!`);
+      }
+      saveBest(); updateBestUI();
+      $('resDesc').textContent = G.mode==='chase'
+        ? `Scored ${pSc}/${G.scores.pW} chasing 24.`
+        : `${pChar().name} ${pSc}/${G.scores.pW} vs ${rChar().name} ${oSc}/${G.scores.oW}.`;
+      $('stRuns').textContent = G.stats.pRuns; $('stSix').textContent = G.stats.sixes;
+      $('stWkts').textContent = G.stats.wkts; $('stKal').textContent = G.stats.kaleshWon;
+      $('btnNextRound').classList.toggle('hidden', !showNext);
       showOverlay('ovResult'); renderControls();
-      if (typeof gtag === 'function') gtag('event', 'gali_cricket_finish', { won, runs: G.stats.pRuns, mode: G.mode });
+      if (typeof gtag === 'function') gtag('event', 'gali_cricket_finish', { won, runs: G.stats.pRuns, mode: G.mode, char: G.playerCharId });
     }
 
-    // ---------- Particles & Banner ----------
+    // ---------- Rendering Helpers ----------
     function spawnParticles(x, y, z, color, count) {
-      for (let i = 0; i < count; i++) {
-        G.particles.push({
-          x, y, z,
-          vx: (Math.random()-0.5)*2.4, vy: 1 + Math.random()*2.2, vz: (Math.random()-0.5)*1.4,
-          life: 0.55 + Math.random()*0.5, max: 1, color, size: 3 + Math.random()*4
-        });
-      }
+      for (let i = 0; i < count; i++) G.particles.push({ x, y, z, vx:(Math.random()-0.5)*2.4, vy:1+Math.random()*2.2, vz:(Math.random()-0.5)*1.4, life:0.55+Math.random()*0.45, color, size:3+Math.random()*4 });
     }
     function showBanner(text, color) { G.banner = text; G.bannerColor = color; G.bannerTimer = 1.25; }
 
-    // ---------- Perspective 3D Projection Helper ----------
     function proj(x, y, z) {
-      // Broadcast camera slightly elevated behind crease so full turf, bowler & hoardings stay unobstructed
       const depth = 0.78 + z * 1.48;
       const scale = Math.min(W * 0.92, H * 1.38) * 0.56 / depth;
-      const cx = W * 0.5;
-      const horizonY = H * 0.34;
-      return { x: cx + x * scale * 1.55, y: horizonY + (0.86 - y) * scale, s: scale };
+      return { x: W*0.5 + x*scale*1.55, y: H*0.34 + (0.86 - y)*scale, s: scale };
     }
-
-    // ---------- Physics Update ----------
-    let lastT = performance.now();
-    function update(dt) {
-      if (G.shake > 0) G.shake = Math.max(0, G.shake - dt * 28);
-      if (G.flash > 0) G.flash = Math.max(0, G.flash - dt * 1.8);
-      if (G.bannerTimer > 0) G.bannerTimer = Math.max(0, G.bannerTimer - dt);
-      if (G.swingAnim > 0) G.swingAnim = Math.max(0, G.swingAnim - dt);
-      if (G.celebTimer > 0) G.celebTimer = Math.max(0, G.celebTimer - dt);
-
-      if (G.meterActive) {
-        const sp = G.diff === 'pro' ? 1.85 : (G.diff === 'easy' ? 1.0 : 1.35);
-        G.meterPos += G.meterDir * dt * sp;
-        if (G.meterPos >= 1) { G.meterPos = 1; G.meterDir = -1; }
-        if (G.meterPos <= 0) { G.meterPos = 0; G.meterDir = 1; }
-      }
-
-      if (G.phase === 'bowling_run') {
-        G.bowlerProg += dt * 1.65;
-        if (G.bowlerProg >= 1) {
-          G.bowlerProg = 1;
-          G.phase = 'ball_flight';
-          G.ball.active = true;
-        }
-      } else if (G.phase === 'ball_flight') {
-        const b = G.ball;
-        b.trail.push({ x: b.x, y: b.y, z: b.z });
-        if (b.trail.length > 14) b.trail.shift();
-        b.x += b.vx * dt + (b.bounced ? b.spin * dt * 0.65 : 0);
-        b.z += b.vz * dt;
-        b.vy -= 5.2 * dt;
-        b.y += b.vy * dt;
-        if (b.y <= 0.06) {
-          b.y = 0.06; b.vy = Math.abs(b.vy) * (G.bowlType==='bounce' ? 0.85 : 0.66);
-          b.bounced = true;
-        }
-        // Batting ball reached batter
-        if (G.playerRole === 'bat' && b.z <= -0.05) {
-          b.active = false;
-          const onStumps = Math.abs(b.x) < 0.16 && b.y < 0.85;
-          if (onStumps && Math.random() < 0.58) {
-            if (maybeKalesh('W', 'bat')) return;
-            resolveOutcome('W', false);
-          } else {
-            resolveOutcome(0, false);
-          }
-        }
-        // Bowling ball reached CPU batter
-        if (G.playerRole === 'bowl' && b.z >= 0.94) {
-          b.active = false;
-          if (b.isWide) { resolveOutcome('wide', true); return; }
-          const sweet = b.bowlErr < 0.14;
-          const rRoll = Math.random();
-          if (sweet && rRoll < 0.34) {
-            if (maybeKalesh('W', 'bowl')) return;
-            resolveOutcome('W', true);
-          } else if (rRoll < (sweet ? 0.55 : 0.25)) {
-            resolveOutcome(0, true);
-          } else if (rRoll < (sweet ? 0.72 : 0.48)) {
-            G.phase = 'catch_qte'; G.catchR = 1.0; G.catchTimer = 1.3;
-            setComm(T('Hawa mein maara! <em>PAKAD PAKAD!</em> Ring pe tap karo!', 'Skied it! <em>CATCH QTE!</em> Tap on the golden ring!'));
-            renderControls();
-          } else if (b.bowlErr > 0.28) {
-            launchHitBall(Math.random() < 0.5 ? 6 : 4, true);
-          } else {
-            resolveOutcome(Math.random() < 0.5 ? 1 : 2, true);
-          }
-        }
-      } else if (G.phase === 'hit_flight') {
-        const b = G.ball;
-        b.trail.push({ x: b.x, y: b.y, z: b.z });
-        if (b.trail.length > 18) b.trail.shift();
-        b.x += b.vx * dt; b.z += b.vz * dt; b.vy -= 4.2 * dt; b.y += b.vy * dt;
-        if (b.y < 0.06) { b.y = 0.06; b.vy = Math.abs(b.vy) * 0.52; }
-        if (b.z > 1.05 || b.z < -0.1 || Math.abs(b.x) > 1.15) {
-          b.active = false;
-          const out = G.hitOutcome; G.hitOutcome = null;
-          resolveOutcome(out, G.playerRole === 'bowl');
-        }
-      } else if (G.phase === 'catch_qte') {
-        G.catchR -= dt * (G.diff === 'pro' ? 0.95 : 0.72);
-        if (G.catchR <= 0.14) {
-          showBanner('DROPPED!', '#fbbf24');
-          resolveOutcome(2, true);
-        }
-      }
-
-      for (let i = G.particles.length - 1; i >= 0; i--) {
-        const p = G.particles[i];
-        p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; p.vy -= 4.5 * dt; p.life -= dt;
-        if (p.life <= 0) G.particles.splice(i, 1);
-      }
-    }
-
-    // ---------- Rendering Scene ----------
     function drawPoly(pts, fill, stroke=null, lw=1) {
       ctx.beginPath(); pts.forEach((p,i)=> i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)); ctx.closePath();
       if (fill) { ctx.fillStyle = fill; ctx.fill(); }
       if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
     }
 
-    function drawPlayerRig(x, z, color, pose, t, label='', jerseyNum='', alpha=1) {
+    function drawPlayerRig(x, z, charObj, pose, t, label='', alpha=1) {
       const p = proj(x, 0, z);
       const sc = p.s * 0.62;
-      const bounce = G.danceMode ? Math.abs(Math.sin(t * 10 + x * 4)) * sc * 0.16 : 0;
+      const color = charObj ? charObj.color : '#2563eb';
+      const style = charObj ? charObj.style : 'jersey';
+      const bounce = G.danceMode ? Math.abs(Math.sin(t*10 + x*4)) * sc * 0.16 : 0;
       const yBase = p.y - bounce;
-      ctx.save();
-      ctx.globalAlpha = alpha;
-      // Ground shadow
-      ctx.fillStyle = 'rgba(0,0,0,0.45)';
-      ctx.beginPath(); ctx.ellipse(p.x, p.y + 1, sc*0.22, sc*0.06, 0, 0, Math.PI*2); ctx.fill();
-      // Track pants + sneakers
-      ctx.strokeStyle = pose === 'ump' ? '#1e293b' : '#0f172a';
+      ctx.save(); ctx.globalAlpha = alpha;
+      ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.beginPath(); ctx.ellipse(p.x, p.y+1, sc*0.22, sc*0.06, 0, 0, Math.PI*2); ctx.fill();
+      // Legs / Pajama for neta
+      ctx.strokeStyle = style==='neta'?'#e2e8f0':(pose==='ump'?'#1e293b':'#0f172a');
       ctx.lineWidth = Math.max(2.5, sc*0.095); ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(p.x - sc*0.08, yBase - sc*0.4); ctx.lineTo(p.x - sc*0.1, yBase - sc*0.04); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(p.x + sc*0.08, yBase - sc*0.4); ctx.lineTo(p.x + sc*0.1, yBase - sc*0.04); ctx.stroke();
-      ctx.fillStyle = '#e2e8f0';
-      ctx.fillRect(p.x - sc*0.14, yBase - sc*0.05, sc*0.11, Math.max(2, sc*0.05));
-      ctx.fillRect(p.x + sc*0.04, yBase - sc*0.05, sc*0.11, Math.max(2, sc*0.05));
-      // Shoulders / Jersey
-      ctx.fillStyle = color;
-      ctx.beginPath(); ctx.roundRect(p.x - sc*0.17, yBase - sc*0.82, sc*0.34, sc*0.45, Math.max(3, sc*0.07)); ctx.fill();
-      // Collar / chest stripe
-      ctx.fillStyle = 'rgba(255,255,255,0.22)';
-      ctx.fillRect(p.x - sc*0.17, yBase - sc*0.64, sc*0.34, Math.max(2, sc*0.06));
-      if (jerseyNum && sc > 22) {
-        ctx.fillStyle = '#ffffff';
-        ctx.font = `900 ${Math.max(8, Math.round(sc*0.15))}px system-ui,sans-serif`;
-        ctx.textAlign = 'center';
-        ctx.fillText(jerseyNum, p.x, yBase - sc*0.52);
-        ctx.textAlign = 'left';
+      ctx.beginPath(); ctx.moveTo(p.x-sc*0.08, yBase-sc*0.4); ctx.lineTo(p.x-sc*0.1, yBase-sc*0.04); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(p.x+sc*0.08, yBase-sc*0.4); ctx.lineTo(p.x+sc*0.1, yBase-sc*0.04); ctx.stroke();
+      ctx.fillStyle = '#e2e8f0'; ctx.fillRect(p.x-sc*0.14, yBase-sc*0.05, sc*0.11, Math.max(2,sc*0.05)); ctx.fillRect(p.x+sc*0.04, yBase-sc*0.05, sc*0.11, Math.max(2,sc*0.05));
+      // Outfit torso
+      ctx.fillStyle = color; ctx.beginPath(); ctx.roundRect(p.x-sc*0.17, yBase-sc*0.82, sc*0.34, sc*0.45, Math.max(3, sc*0.07)); ctx.fill();
+      if (style === 'neta') {
+        // Nehru waistcoat overlay
+        ctx.fillStyle = charObj.hat; ctx.fillRect(p.x-sc*0.16, yBase-sc*0.79, sc*0.32, sc*0.34);
+        ctx.fillStyle = color; ctx.fillRect(p.x-sc*0.03, yBase-sc*0.79, sc*0.06, sc*0.34);
+      } else if (style === 'filmy') {
+        // Open jacket lapel stripe
+        ctx.fillStyle = 'rgba(255,255,255,0.22)'; ctx.fillRect(p.x-sc*0.04, yBase-sc*0.82, sc*0.08, sc*0.44);
+      } else {
+        ctx.fillStyle = 'rgba(255,255,255,0.2)'; ctx.fillRect(p.x-sc*0.17, yBase-sc*0.64, sc*0.34, Math.max(2, sc*0.06));
       }
-      // Head + dark hair/cap
-      ctx.fillStyle = '#d69e72';
-      ctx.beginPath(); ctx.arc(p.x, yBase - sc*0.97, Math.max(4, sc*0.125), 0, Math.PI*2); ctx.fill();
-      ctx.fillStyle = pose === 'bat' ? '#facc15' : '#18181b';
-      ctx.beginPath(); ctx.arc(p.x, yBase - sc*1.0, Math.max(4, sc*0.125), Math.PI, Math.PI*2); ctx.fill();
+      if (charObj?.num && sc > 22 && style === 'jersey') {
+        ctx.fillStyle = '#fff'; ctx.font = `900 ${Math.max(8, Math.round(sc*0.15))}px system-ui,sans-serif`; ctx.textAlign='center';
+        ctx.fillText(charObj.num, p.x, yBase-sc*0.52); ctx.textAlign='left';
+      }
+      // Head, hair/helmet, sunglasses for filmy/VIP
+      ctx.fillStyle = '#d69e72'; ctx.beginPath(); ctx.arc(p.x, yBase-sc*0.97, Math.max(4, sc*0.125), 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = pose==='bat' && style==='jersey' ? '#facc15' : '#18181b';
+      ctx.beginPath(); ctx.arc(p.x, yBase-sc*1.0, Math.max(4, sc*0.125), Math.PI, Math.PI*2); ctx.fill();
+      if (style === 'filmy' && sc > 24 && z > 0.3) {
+        ctx.fillStyle = '#09090b'; ctx.fillRect(p.x-sc*0.09, yBase-sc*0.99, sc*0.18, Math.max(2, sc*0.045));
+      }
       // Arms
-      const armWave = G.danceMode ? -sc*0.34 - Math.sin(t*14+x)*sc*0.09 : (pose==='six' ? -sc*0.4 : (pose==='out' ? -sc*0.32 : 0));
+      const armWave = G.danceMode ? -sc*0.34 - Math.sin(t*14+x)*sc*0.09 : (pose==='six'?-sc*0.4:(pose==='out'?-sc*0.32:0));
       ctx.strokeStyle = color; ctx.lineWidth = Math.max(2, sc*0.075);
-      ctx.beginPath(); ctx.moveTo(p.x - sc*0.16, yBase - sc*0.74); ctx.lineTo(p.x - sc*0.26, yBase - sc*0.52 + armWave); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(p.x + sc*0.16, yBase - sc*0.74); ctx.lineTo(p.x + sc*0.26, yBase - sc*0.52 + (pose==='out'?-sc*0.36:armWave)); ctx.stroke();
-      // Bat for striker
+      ctx.beginPath(); ctx.moveTo(p.x-sc*0.16, yBase-sc*0.74); ctx.lineTo(p.x-sc*0.26, yBase-sc*0.52+armWave); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(p.x+sc*0.16, yBase-sc*0.74); ctx.lineTo(p.x+sc*0.26, yBase-sc*0.52+(pose==='out'?-sc*0.36:armWave)); ctx.stroke();
       if (pose === 'bat') {
-        const sw = G.swingAnim > 0 ? Math.sin((G.swingAnim/0.36)*Math.PI) * 1.55 * (G.shotDir || 1) : 0;
-        ctx.save(); ctx.translate(p.x + sc*0.2, yBase - sc*0.54); ctx.rotate(0.45 - sw);
-        ctx.fillStyle = '#0f172a'; ctx.fillRect(-sc*0.025, -sc*0.06, sc*0.05, sc*0.14);
-        ctx.fillStyle = '#f3d098'; ctx.fillRect(-sc*0.04, sc*0.08, sc*0.08, sc*0.44);
-        ctx.strokeStyle = '#92400e'; ctx.lineWidth = 1; ctx.strokeRect(-sc*0.04, sc*0.08, sc*0.08, sc*0.44);
-        if (G.swingAnim > 0) {
-          ctx.strokeStyle = 'rgba(250,204,21,0.85)'; ctx.lineWidth = 5;
-          ctx.beginPath(); ctx.arc(0, sc*0.1, sc*0.48, -0.5, 0.7); ctx.stroke();
-        }
+        const sw = G.swingAnim>0 ? Math.sin((G.swingAnim/0.36)*Math.PI)*1.55*(G.shotDir||1) : 0;
+        ctx.save(); ctx.translate(p.x+sc*0.2, yBase-sc*0.54); ctx.rotate(0.45-sw);
+        ctx.fillStyle='#0f172a'; ctx.fillRect(-sc*0.025,-sc*0.06,sc*0.05,sc*0.14);
+        ctx.fillStyle='#f3d098'; ctx.fillRect(-sc*0.04,sc*0.08,sc*0.08,sc*0.44);
+        ctx.strokeStyle='#92400e'; ctx.lineWidth=1; ctx.strokeRect(-sc*0.04,sc*0.08,sc*0.08,sc*0.44);
+        if (G.swingAnim>0) { ctx.strokeStyle='rgba(250,204,21,0.85)'; ctx.lineWidth=5; ctx.beginPath(); ctx.arc(0,sc*0.1,sc*0.48,-0.5,0.7); ctx.stroke(); }
         ctx.restore();
       }
       ctx.restore();
-      // Crisp pill label above head
       if (label && sc > 18) {
-        const fs = Math.max(9, Math.min(12, Math.round(sc * 0.14)));
+        const fs = Math.max(9, Math.min(12, Math.round(sc*0.13)));
         ctx.font = `800 ${fs}px system-ui,sans-serif`;
         const tw = ctx.measureText(label).width;
-        const py = yBase - sc * 1.24;
-        ctx.fillStyle = 'rgba(6, 9, 22, 0.86)';
-        ctx.beginPath(); ctx.roundRect(p.x - tw/2 - 6, py - fs, tw + 12, fs + 6, 6); ctx.fill();
+        const py = yBase - sc*1.25;
+        ctx.fillStyle = 'rgba(6,9,22,0.86)'; ctx.beginPath(); ctx.roundRect(p.x-tw/2-6, py-fs, tw+12, fs+6, 6); ctx.fill();
         ctx.strokeStyle = color; ctx.lineWidth = 1; ctx.stroke();
-        ctx.fillStyle = '#f8fafc';
-        ctx.textAlign = 'center';
-        ctx.fillText(label, p.x, py + 2);
-        ctx.textAlign = 'left';
+        ctx.fillStyle = '#f8fafc'; ctx.textAlign='center'; ctx.fillText(label, p.x, py+2); ctx.textAlign='left';
       }
     }
 
     function drawStumps(z, scattered=false) {
-      const s = proj(0, 0, z).s;
-      [-0.075, 0, 0.075].forEach((ox, i) => {
-        const px = proj(ox, 0, z);
-        const top = proj(ox + (scattered ? (i-1)*0.12 : 0), scattered ? 0.34 : 0.42, z);
-        ctx.strokeStyle = '#fde047'; ctx.lineWidth = Math.max(2, s*0.022);
-        ctx.beginPath(); ctx.moveTo(px.x, px.y); ctx.lineTo(top.x, top.y); ctx.stroke();
+      const s = proj(0,0,z).s;
+      [-0.075,0,0.075].forEach((ox,i)=>{
+        const px=proj(ox,0,z), top=proj(ox+(scattered?(i-1)*0.12:0), scattered?0.34:0.42, z);
+        ctx.strokeStyle='#fde047'; ctx.lineWidth=Math.max(2,s*0.022);
+        ctx.beginPath(); ctx.moveTo(px.x,px.y); ctx.lineTo(top.x,top.y); ctx.stroke();
       });
-      if (!scattered) {
-        const bl = proj(-0.075, 0.42, z), br = proj(0.075, 0.42, z);
-        ctx.strokeStyle = '#fb923c'; ctx.lineWidth = Math.max(2, s*0.018);
-        ctx.beginPath(); ctx.moveTo(bl.x, bl.y); ctx.lineTo(br.x, br.y); ctx.stroke();
+      if(!scattered){ const bl=proj(-0.075,0.42,z), br=proj(0.075,0.42,z); ctx.strokeStyle='#fb923c'; ctx.lineWidth=Math.max(2,s*0.018); ctx.beginPath(); ctx.moveTo(bl.x,bl.y); ctx.lineTo(br.x,br.y); ctx.stroke(); }
+    }
+
+    let lastT = performance.now();
+    function update(dt) {
+      if (G.shake>0) G.shake=Math.max(0,G.shake-dt*28);
+      if (G.flash>0) G.flash=Math.max(0,G.flash-dt*1.8);
+      if (G.bannerTimer>0) G.bannerTimer=Math.max(0,G.bannerTimer-dt);
+      if (G.swingAnim>0) G.swingAnim=Math.max(0,G.swingAnim-dt);
+      if (G.celebTimer>0) G.celebTimer=Math.max(0,G.celebTimer-dt);
+      if (G.speechBubble.timer>0) G.speechBubble.timer=Math.max(0,G.speechBubble.timer-dt);
+
+      if (G.meterActive) {
+        const sp = (G.diff==='pro'?1.8:(G.diff==='easy'?1.0:1.32)) * (G.activeBuff==='calm'?0.58:1);
+        G.meterPos += G.meterDir * dt * sp;
+        if (G.meterPos>=1) { G.meterPos=1; G.meterDir=-1; }
+        if (G.meterPos<=0) { G.meterPos=0; G.meterDir=1; }
       }
+      if (G.phase==='bowling_run') { G.bowlerProg+=dt*1.65; if (G.bowlerProg>=1){ G.bowlerProg=1; G.phase='ball_flight'; G.ball.active=true; } }
+      else if (G.phase==='ball_flight') {
+        const b=G.ball; b.trail.push({x:b.x,y:b.y,z:b.z}); if(b.trail.length>14)b.trail.shift();
+        b.x+=b.vx*dt+(b.bounced?b.spin*dt*0.65:0); b.z+=b.vz*dt; b.vy-=5.2*dt; b.y+=b.vy*dt;
+        if(b.y<=0.06){ b.y=0.06; b.vy=Math.abs(b.vy)*(G.bowlType==='bounce'?0.85:0.66); b.bounced=true; }
+        if(G.playerRole==='bat'&&b.z<=-0.05){
+          b.active=false;
+          if(!G.freeHit && Math.abs(b.x)<0.16 && b.y<0.85 && Math.random()<0.55){ if(maybeKalesh('W','bat'))return; resolveOutcome('W',false); }
+          else resolveOutcome(0,false);
+        }
+        if(G.playerRole==='bowl'&&b.z>=0.94){
+          b.active=false; if(b.isWide){ resolveOutcome('wide',true); return; }
+          const sweet=b.bowlErr<0.15, rr=Math.random();
+          if(sweet&&rr<0.35){ if(maybeKalesh('W','bowl'))return; resolveOutcome('W',true); }
+          else if(rr<(sweet?0.55:0.25)) resolveOutcome(0,true);
+          else if(rr<(sweet?0.74:0.48)){ G.phase='catch_qte'; G.catchR=1.0; setComm(T('Hawa mein maara! <em>PAKAD PAKAD!</em>','Skied it! <em>CATCH QTE!</em>')); renderControls(); }
+          else if(b.bowlErr>0.28) launchHitBall(Math.random()<0.5?6:4,true);
+          else resolveOutcome(Math.random()<0.5?1:2,true);
+        }
+      } else if (G.phase==='hit_flight') {
+        const b=G.ball; b.trail.push({x:b.x,y:b.y,z:b.z}); if(b.trail.length>18)b.trail.shift();
+        b.x+=b.vx*dt; b.z+=b.vz*dt; b.vy-=4.2*dt; b.y+=b.vy*dt;
+        if(b.y<0.06){ b.y=0.06; b.vy=Math.abs(b.vy)*0.52; }
+        if(b.z>1.05||b.z<-0.1||Math.abs(b.x)>1.15){ b.active=false; const out=G.hitOutcome; G.hitOutcome=null; resolveOutcome(out, G.playerRole==='bowl'); }
+      } else if (G.phase==='catch_qte') {
+        G.catchR-=dt*(G.diff==='pro'?0.92:0.7);
+        if(G.catchR<=0.14){ showBanner('DROPPED!','#fbbf24'); resolveOutcome(2,true); }
+      }
+      for(let i=G.particles.length-1;i>=0;i--){ const p=G.particles[i]; p.x+=p.vx*dt; p.y+=p.vy*dt; p.z+=p.vz*dt; p.vy-=4.5*dt; p.life-=dt; if(p.life<=0)G.particles.splice(i,1); }
     }
 
     function render(now) {
-      const t = now * 0.001;
+      const t = now*0.001;
       ctx.save();
-      if (G.shake > 0) ctx.translate((Math.random()-0.5)*G.shake, (Math.random()-0.5)*G.shake);
-
-      // 1. Night Sky
-      const sky = ctx.createLinearGradient(0, 0, 0, H * 0.44);
-      sky.addColorStop(0, '#040711'); sky.addColorStop(1, '#182047');
-      ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
-
-      // Apartment society skyline silhouette + lit windows
-      for (let i = 0; i < 12; i++) {
-        const bx = (i / 12) * W - 8;
-        const bw = W / 11 + 8;
-        const bh = 80 + ((i * 47) % 90);
-        const by = H * 0.39 - bh;
-        ctx.fillStyle = i % 2 === 0 ? '#0b1024' : '#0f1630';
-        ctx.fillRect(bx, by, bw, bh + 40);
-        for (let wy = by + 10; wy < H * 0.37; wy += 14) {
-          for (let wx = bx + 9; wx < bx + bw - 12; wx += 16) {
-            if (((Math.floor(wx)*7 + Math.floor(wy)*3) % 5) === 0) {
-              ctx.fillStyle = (wx + wy) % 3 === 0 ? 'rgba(250,204,21,0.52)' : 'rgba(125,211,252,0.34)';
-              ctx.fillRect(wx, wy, 6, 7);
-            }
-          }
+      if(G.shake>0) ctx.translate((Math.random()-0.5)*G.shake,(Math.random()-0.5)*G.shake);
+      const sky = ctx.createLinearGradient(0,0,0,H*0.44);
+      sky.addColorStop(0,'#040711'); sky.addColorStop(1, G.cup.active&&G.cup.round===2?'#2c1646':'#182047');
+      ctx.fillStyle=sky; ctx.fillRect(0,0,W,H);
+      for(let i=0;i<12;i++){
+        const bx=(i/12)*W-8, bw=W/11+8, bh=78+((i*47)%88), by=H*0.39-bh;
+        ctx.fillStyle=i%2===0?'#0b1024':'#0f1630'; ctx.fillRect(bx,by,bw,bh+40);
+        for(let wy=by+10;wy<H*0.37;wy+=14) for(let wx=bx+9;wx<bx+bw-12;wx+=16) if(((Math.floor(wx)*7+Math.floor(wy)*3)%5)===0){
+          ctx.fillStyle=(wx+wy)%3===0?'rgba(250,204,21,0.5)':'rgba(125,211,252,0.34)'; ctx.fillRect(wx,wy,6,7);
         }
       }
-
-      // Floodlight glow cones
-      [W * 0.14, W * 0.86].forEach(lx => {
-        const lg = ctx.createRadialGradient(lx, H*0.12, 8, lx, H*0.12, W*0.44);
-        lg.addColorStop(0, 'rgba(255,250,220,0.6)'); lg.addColorStop(0.28, 'rgba(250,204,21,0.14)'); lg.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = lg; ctx.fillRect(0, 0, W, H);
-        ctx.fillStyle = '#fffde7'; ctx.fillRect(lx - 15, H*0.1, 30, 8);
+      [W*0.14, W*0.86].forEach(lx=>{
+        const lg=ctx.createRadialGradient(lx,H*0.12,8,lx,H*0.12,W*0.44);
+        lg.addColorStop(0,'rgba(255,250,220,0.6)'); lg.addColorStop(0.28,'rgba(250,204,21,0.14)'); lg.addColorStop(1,'rgba(0,0,0,0)');
+        ctx.fillStyle=lg; ctx.fillRect(0,0,W,H); ctx.fillStyle='#fffde7'; ctx.fillRect(lx-15,H*0.1,30,8);
       });
+      const fl=proj(-1.14,0,1.0), fr=proj(1.14,0,1.0), nr=proj(1.14,0,0.0), nl=proj(-1.14,0,0.0);
+      const tg=ctx.createLinearGradient(0,fl.y,0,H); tg.addColorStop(0,'#0f5132'); tg.addColorStop(0.55,'#15803d'); tg.addColorStop(1,'#0d4a26');
+      drawPoly([nl,fl,fr,nr], tg);
+      for(let i=0;i<6;i++) if(i%2===0) drawPoly([proj(-1.14,0,i/6),proj(-1.14,0,(i+1)/6),proj(1.14,0,(i+1)/6),proj(1.14,0,i/6)],'rgba(255,255,255,0.045)');
+      drawPoly([proj(-0.24,0,0.02),proj(-0.24,0,0.98),proj(0.24,0,0.98),proj(0.24,0,0.02)],'#b91c1c','rgba(255,255,255,0.6)',1.5);
+      [0.14,0.86].forEach(cz=>{ const a=proj(-0.36,0,cz),b=proj(0.36,0,cz); ctx.strokeStyle='rgba(255,255,255,0.9)'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); });
 
-      // 2. Green Box Turf Ground
-      const fl = proj(-1.14, 0, 1.0), fr = proj(1.14, 0, 1.0), nr = proj(1.14, 0, 0.0), nl = proj(-1.14, 0, 0.0);
-      const turfG = ctx.createLinearGradient(0, fl.y, 0, H);
-      turfG.addColorStop(0, '#0f5132'); turfG.addColorStop(0.55, '#15803d'); turfG.addColorStop(1, '#0d4a26');
-      drawPoly([nl, fl, fr, nr], turfG);
-
-      for (let i = 0; i < 6; i++) {
-        const z0 = i / 6, z1 = (i + 1) / 6;
-        if (i % 2 === 0) drawPoly([proj(-1.14,0,z0), proj(-1.14,0,z1), proj(1.14,0,z1), proj(1.14,0,z0)], 'rgba(255,255,255,0.045)');
-      }
-
-      // Red Carpet Pitch
-      drawPoly([proj(-0.24,0,0.02), proj(-0.24,0,0.98), proj(0.24,0,0.98), proj(0.24,0,0.02)], '#b91c1c', 'rgba(255,255,255,0.6)', 1.5);
-      [0.14, 0.86].forEach(cz => {
-        const a = proj(-0.36,0,cz), b = proj(0.36,0,cz);
-        ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+      HOARDINGS.forEach((hd,i)=>{
+        const x0=-1.14+i*0.456, x1=x0+0.44;
+        const p1=proj(x0,0.52,1.0), p2=proj(x1,0.52,1.0), p3=proj(x1,0.02,1.0), p4=proj(x0,0.02,1.0);
+        const pw=Math.max(20,p2.x-p1.x-8);
+        drawPoly([p1,p2,p3,p4],hd.bg,'rgba(255,255,255,0.28)',1.2);
+        ctx.fillStyle=hd.fg; ctx.font=`900 ${Math.max(8,Math.round(pw*0.14))}px system-ui,sans-serif`; ctx.textAlign='center';
+        ctx.fillText(hd.txt,(p1.x+p2.x)/2,(p1.y+p4.y)/2+1,pw);
+        ctx.fillStyle='rgba(255,255,255,0.72)'; ctx.font=`700 ${Math.max(6,Math.round(pw*0.095))}px system-ui,sans-serif`;
+        ctx.fillText(hd.sub,(p1.x+p2.x)/2,(p1.y+p4.y)/2+Math.max(9,pw*0.14),pw); ctx.textAlign='left';
       });
+      ctx.strokeStyle='rgba(52,211,153,0.2)'; ctx.lineWidth=1;
+      for(let i=0;i<=8;i++){ const z=i/8; const l0=proj(-1.14,0,z),l1=proj(-1.14,2,z),r1=proj(1.14,2,z),r0=proj(1.14,0,z); ctx.beginPath(); ctx.moveTo(l0.x,l0.y); ctx.lineTo(l1.x,l1.y); ctx.lineTo(r1.x,r1.y); ctx.lineTo(r0.x,r0.y); ctx.stroke(); }
 
-      // 3. Parody Society Hoardings (clipped cleanly to panel width!)
-      HOARDINGS.forEach((hd, i) => {
-        const x0 = -1.14 + i * 0.456, x1 = x0 + 0.44;
-        const p1 = proj(x0, 0.52, 1.0), p2 = proj(x1, 0.52, 1.0), p3 = proj(x1, 0.02, 1.0), p4 = proj(x0, 0.02, 1.0);
-        const panelW = Math.max(20, p2.x - p1.x - 8);
-        drawPoly([p1, p2, p3, p4], hd.bg, 'rgba(255,255,255,0.28)', 1.2);
-        ctx.fillStyle = hd.fg;
-        ctx.font = `900 ${Math.max(8, Math.round(panelW * 0.14))}px system-ui,sans-serif`;
-        ctx.textAlign = 'center';
-        ctx.fillText(hd.txt, (p1.x+p2.x)/2, (p1.y+p4.y)/2 + 1, panelW);
-        ctx.fillStyle = 'rgba(255,255,255,0.72)';
-        ctx.font = `700 ${Math.max(6, Math.round(panelW * 0.095))}px system-ui,sans-serif`;
-        ctx.fillText(hd.sub, (p1.x+p2.x)/2, (p1.y+p4.y)/2 + Math.max(9, panelW*0.14), panelW);
-        ctx.textAlign = 'left';
-      });
-
-      // 4. Net Cage Side & Roof Lines
-      ctx.strokeStyle = 'rgba(52, 211, 153, 0.2)'; ctx.lineWidth = 1;
-      for (let i = 0; i <= 8; i++) {
-        const z = i / 8;
-        const l0 = proj(-1.14, 0, z), l1 = proj(-1.14, 2.0, z), r1 = proj(1.14, 2.0, z), r0 = proj(1.14, 0, z);
-        ctx.beginPath(); ctx.moveTo(l0.x,l0.y); ctx.lineTo(l1.x,l1.y); ctx.lineTo(r1.x,r1.y); ctx.lineTo(r0.x,r0.y); ctx.stroke();
-      }
-      for (let x = -1.14; x <= 1.15; x += 0.456) {
-        const a = proj(x, 2.0, 0.02), b = proj(x, 2.0, 1.0);
-        ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+      if(G.playerRole==='bowl'&&G.phase==='ready'){
+        const m=proj(G.aimX,0.01,G.aimZ+0.45);
+        ctx.strokeStyle='#facc15'; ctx.lineWidth=3; ctx.beginPath(); ctx.ellipse(m.x,m.y,m.s*0.13,m.s*0.045,0,0,Math.PI*2); ctx.stroke();
       }
 
-      // 5. Bowling Aim Marker
-      if (G.playerRole === 'bowl' && G.phase === 'ready') {
-        const m = proj(G.aimX, 0.01, G.aimZ + 0.45);
-        ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.ellipse(m.x, m.y, m.s*0.13, m.s*0.045, 0, 0, Math.PI*2); ctx.stroke();
-      }
+      const oppC = rChar(), meC = pChar();
+      drawPlayerRig(-0.76,0.80,{color:'#2563eb',style:'jersey',num:'07'},'field',t,'');
+      drawPlayerRig(0.76,0.76,{color:'#2563eb',style:'jersey',num:'45'},'field',t,'');
+      drawPlayerRig(0.32,0.90,{color:'#e2e8f0',style:'jersey',num:''},G.umpirePose==='idle'?'ump':G.umpirePose,t,'UMP');
+      drawStumps(0.92, G.umpirePose==='out'&&G.playerRole==='bowl');
 
-      // 6. Far -> Near Depth-Sorted Actors
-      drawPlayerRig(-0.76, 0.80, '#2563eb', 'field', t, '', '07');
-      drawPlayerRig(0.76, 0.76, '#2563eb', 'field', t, '', '45');
-      drawPlayerRig(0.32, 0.90, '#e2e8f0', G.umpirePose === 'idle' ? 'ump' : G.umpirePose, t, 'UMP', '');
-
-      const scattered = G.umpirePose === 'out' && G.playerRole === 'bat';
-      drawStumps(0.92, G.umpirePose === 'out' && G.playerRole === 'bowl');
-
-      if (G.playerRole === 'bat') {
-        const bz = 0.92 - G.bowlerProg * 0.16;
-        drawPlayerRig(-0.04, bz, '#2563eb', 'field', t, 'BUNTY', '99');
-        drawPlayerRig(-0.62, 0.44, '#2563eb', 'field', t, '', '11');
-        drawPlayerRig(0.66, 0.42, '#2563eb', 'field', t, '', '03');
-        drawStumps(0.10, scattered);
-        // Near batter slightly off-center & subtly translucent so pitch & incoming ball stay crystal clear!
-        drawPlayerRig(-0.22 + G.shotDir*0.12, 0.06, '#f97316', 'bat', t, 'YOU', '18', 0.88);
+      if(G.playerRole==='bat'){
+        drawPlayerRig(-0.04, 0.92-G.bowlerProg*0.16, oppC, 'field', t, oppC.name.split(' ')[0].toUpperCase());
+        drawPlayerRig(-0.62,0.44,{color:'#2563eb',style:'jersey',num:'11'},'field',t,'');
+        drawPlayerRig(0.66,0.42,{color:'#2563eb',style:'jersey',num:'03'},'field',t,'');
+        drawStumps(0.10, G.umpirePose==='out');
+        drawPlayerRig(-0.22+G.shotDir*0.12, 0.06, meC, 'bat', t, meC.name.split(' ')[0].toUpperCase(), 0.9);
       } else {
-        drawPlayerRig(0.0, 0.88, '#2563eb', 'bat', t, 'VICKY', '10');
-        drawPlayerRig(-0.62, 0.44, '#2563eb', 'field', t, '', '11');
-        drawPlayerRig(0.66, 0.42, '#2563eb', 'field', t, '', '03');
-        drawStumps(0.10, false);
-        drawPlayerRig(-0.20, 0.06 + G.bowlerProg * 0.12, '#f97316', 'field', t, 'YOU', '18', 0.88);
+        drawPlayerRig(0.0,0.88,oppC,'bat',t,oppC.name.split(' ')[0].toUpperCase());
+        drawPlayerRig(-0.62,0.44,{color:'#2563eb',style:'jersey',num:'11'},'field',t,'');
+        drawPlayerRig(0.66,0.42,{color:'#2563eb',style:'jersey',num:'03'},'field',t,'');
+        drawStumps(0.10,false);
+        drawPlayerRig(-0.20,0.06+G.bowlerProg*0.12,meC,'field',t,meC.name.split(' ')[0].toUpperCase(),0.9);
       }
 
-      // 7. Ball Trail & Ball + Sweet-Spot Timing Ring
-      if (G.ball.active || G.phase === 'ball_flight' || G.phase === 'hit_flight') {
-        const tr = G.ball.trail;
-        for (let i = 1; i < tr.length; i++) {
-          const p0 = proj(tr[i-1].x, tr[i-1].y, tr[i-1].z);
-          const p1 = proj(tr[i].x, tr[i].y, tr[i].z);
-          ctx.strokeStyle = `rgba(250,204,21,${i/tr.length * 0.85})`;
-          ctx.lineWidth = Math.max(1.5, p1.s * 0.032 * (i/tr.length));
+      if(G.ball.active||G.phase==='ball_flight'||G.phase==='hit_flight'){
+        const tr=G.ball.trail;
+        for(let i=1;i<tr.length;i++){
+          const p0=proj(tr[i-1].x,tr[i-1].y,tr[i-1].z), p1=proj(tr[i].x,tr[i].y,tr[i].z);
+          ctx.strokeStyle=`rgba(250,204,21,${i/tr.length*0.85})`; ctx.lineWidth=Math.max(1.5,p1.s*0.032*(i/tr.length));
           ctx.beginPath(); ctx.moveTo(p0.x,p0.y); ctx.lineTo(p1.x,p1.y); ctx.stroke();
         }
-        const sh = proj(G.ball.x, 0.01, G.ball.z);
-        ctx.fillStyle = 'rgba(0,0,0,0.48)';
-        ctx.beginPath(); ctx.ellipse(sh.x, sh.y, Math.max(3, sh.s*0.055), Math.max(1.5, sh.s*0.02), 0, 0, Math.PI*2); ctx.fill();
-
-        const bp = proj(G.ball.x, G.ball.y, G.ball.z);
-        ctx.fillStyle = '#fde047';
-        ctx.beginPath(); ctx.arc(bp.x, bp.y, Math.max(4, bp.s * 0.048), 0, Math.PI*2); ctx.fill();
-        ctx.strokeStyle = '#713f12'; ctx.lineWidth = 1; ctx.stroke();
-
-        // Sweet-spot ring drawn right over the pitch crease zone
-        if (G.playerRole === 'bat' && G.phase === 'ball_flight' && G.ball.swingable) {
-          const targetP = proj(G.ball.x, 0.16, G.ball.sweetZ);
-          const dist = Math.abs(G.ball.z - G.ball.sweetZ);
-          const r = Math.max(12, Math.min(48, dist * W * 0.095));
-          ctx.strokeStyle = dist < 0.09 ? '#34d399' : '#facc15';
-          ctx.lineWidth = 3;
-          ctx.beginPath(); ctx.arc(targetP.x, targetP.y, r, 0, Math.PI*2); ctx.stroke();
+        const sh=proj(G.ball.x,0.01,G.ball.z); ctx.fillStyle='rgba(0,0,0,0.48)'; ctx.beginPath(); ctx.ellipse(sh.x,sh.y,Math.max(3,sh.s*0.055),Math.max(1.5,sh.s*0.02),0,0,Math.PI*2); ctx.fill();
+        const bp=proj(G.ball.x,G.ball.y,G.ball.z); ctx.fillStyle='#fde047'; ctx.beginPath(); ctx.arc(bp.x,bp.y,Math.max(4,bp.s*0.048),0,Math.PI*2); ctx.fill();
+        if(G.playerRole==='bat'&&G.phase==='ball_flight'&&G.ball.swingable){
+          const tp=proj(G.ball.x,0.16,G.ball.sweetZ), dist=Math.abs(G.ball.z-G.ball.sweetZ);
+          ctx.strokeStyle=dist<0.09?'#34d399':'#facc15'; ctx.lineWidth=3;
+          ctx.beginPath(); ctx.arc(tp.x,tp.y,Math.max(12,Math.min(48,dist*W*0.095)),0,Math.PI*2); ctx.stroke();
         }
       }
 
-      // 8. Bowling Timing Meter
-      if (G.meterActive) {
-        const bw = Math.min(280, W * 0.65), bh = 16, bx = (W - bw)/2, by = H - 36;
-        ctx.fillStyle = 'rgba(9,13,26,0.85)'; ctx.beginPath(); ctx.roundRect(bx-4, by-4, bw+8, bh+8, 10); ctx.fill();
-        const g = ctx.createLinearGradient(bx, 0, bx+bw, 0);
-        g.addColorStop(0,'#ef4444'); g.addColorStop(0.38,'#eab308'); g.addColorStop(0.5,'#22c55e'); g.addColorStop(0.62,'#eab308'); g.addColorStop(1,'#ef4444');
-        ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 7); ctx.fill();
-        ctx.fillStyle = '#fff'; ctx.fillRect(bx + G.meterPos * bw - 3, by - 5, 6, bh + 10);
+      if(G.meterActive){
+        const bw=Math.min(280,W*0.65), bh=16, bx=(W-bw)/2, by=H-36;
+        ctx.fillStyle='rgba(9,13,26,0.88)'; ctx.beginPath(); ctx.roundRect(bx-4,by-4,bw+8,bh+8,10); ctx.fill();
+        const g=ctx.createLinearGradient(bx,0,bx+bw,0);
+        g.addColorStop(0,'#ef4444'); g.addColorStop(0.36,'#eab308'); g.addColorStop(0.5,'#22c55e'); g.addColorStop(0.64,'#eab308'); g.addColorStop(1,'#ef4444');
+        ctx.fillStyle=g; ctx.beginPath(); ctx.roundRect(bx,by,bw,bh,7); ctx.fill();
+        ctx.fillStyle='#fff'; ctx.fillRect(bx+G.meterPos*bw-3,by-5,6,bh+10);
       }
 
-      // 9. Catch QTE Ring
-      if (G.phase === 'catch_qte') {
-        const cx = W/2, cy = H*0.44, baseR = Math.min(W,H)*0.22;
-        ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.fillRect(0,0,W,H);
-        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 5;
-        ctx.beginPath(); ctx.arc(cx, cy, baseR * G.catchTarget, 0, Math.PI*2); ctx.stroke();
-        ctx.strokeStyle = '#facc15'; ctx.lineWidth = 6;
-        ctx.beginPath(); ctx.arc(cx, cy, Math.max(10, baseR * G.catchR), 0, Math.PI*2); ctx.stroke();
-        ctx.fillStyle = '#fff'; ctx.font = '900 18px system-ui,sans-serif'; ctx.textAlign='center';
-        ctx.fillText('TAP / SPACE!', cx, cy + 6); ctx.textAlign='left';
+      if(G.phase==='catch_qte'){
+        const cx=W/2, cy=H*0.44, br=Math.min(W,H)*0.22;
+        ctx.fillStyle='rgba(0,0,0,0.28)'; ctx.fillRect(0,0,W,H);
+        ctx.strokeStyle='#34d399'; ctx.lineWidth=5; ctx.beginPath(); ctx.arc(cx,cy,br*G.catchTarget,0,Math.PI*2); ctx.stroke();
+        ctx.strokeStyle='#facc15'; ctx.lineWidth=6; ctx.beginPath(); ctx.arc(cx,cy,Math.max(10,br*G.catchR),0,Math.PI*2); ctx.stroke();
+        ctx.fillStyle='#fff'; ctx.font='900 18px system-ui,sans-serif'; ctx.textAlign='center'; ctx.fillText('TAP / SPACE!',cx,cy+6); ctx.textAlign='left';
       }
 
-      // 10. Particles
-      G.particles.forEach(pt => {
-        const pp = proj(pt.x, pt.y, pt.z);
-        ctx.globalAlpha = Math.max(0, pt.life);
-        ctx.fillStyle = pt.color;
-        ctx.beginPath(); ctx.arc(pp.x, pp.y, pt.size, 0, Math.PI*2); ctx.fill();
-      });
-      ctx.globalAlpha = 1;
-
-      if (G.flash > 0) { ctx.fillStyle = `rgba(255,255,255,${G.flash*0.28})`; ctx.fillRect(0,0,W,H); }
-
-      // 11. Comic Slam Banner
-      if (G.bannerTimer > 0) {
-        const scl = 1 + (G.bannerTimer > 1.05 ? (G.bannerTimer - 1.05) * 1.4 : 0);
-        ctx.save(); ctx.translate(W/2, H*0.28); ctx.scale(scl, scl);
-        ctx.font = `900 ${Math.round(Math.min(62, W*0.095))}px system-ui,sans-serif`;
-        ctx.textAlign = 'center'; ctx.lineWidth = 8; ctx.strokeStyle = '#040711';
-        ctx.strokeText(G.banner, 0, 0); ctx.fillStyle = G.bannerColor; ctx.fillText(G.banner, 0, 0);
-        ctx.restore();
+      // Live Comic Speech Bubble on Canvas
+      if(G.speechBubble.timer>0 && !['title'].includes(G.phase)){
+        const msg=G.speechBubble.text;
+        const fs=Math.max(11,Math.min(14,Math.round(W*0.015)));
+        ctx.font=`800 ${fs}px system-ui,sans-serif`;
+        const maxW=Math.min(W*0.62, 340);
+        const tw=Math.min(maxW, ctx.measureText(msg).width + 24);
+        const bx=G.speechBubble.who==='opp'?Math.max(12,W*0.58-tw/2):(G.speechBubble.who==='ump'?W/2-tw/2:Math.min(W-tw-12,Math.max(12,W*0.26-tw/2)));
+        const by=14;
+        ctx.fillStyle='#f8fafc'; ctx.beginPath(); ctx.roundRect(bx,by,tw,32,16); ctx.fill();
+        ctx.strokeStyle='#0f172a'; ctx.lineWidth=2; ctx.stroke();
+        ctx.fillStyle='#0f172a'; ctx.textAlign='center'; ctx.fillText(msg,bx+tw/2,by+20,tw-18); ctx.textAlign='left';
       }
 
+      G.particles.forEach(pt=>{ const pp=proj(pt.x,pt.y,pt.z); ctx.globalAlpha=Math.max(0,pt.life); ctx.fillStyle=pt.color; ctx.beginPath(); ctx.arc(pp.x,pp.y,pt.size,0,Math.PI*2); ctx.fill(); });
+      ctx.globalAlpha=1;
+      if(G.flash>0){ ctx.fillStyle=`rgba(255,255,255,${G.flash*0.26})`; ctx.fillRect(0,0,W,H); }
+      if(G.bannerTimer>0){
+        const scl=1+(G.bannerTimer>1.05?(G.bannerTimer-1.05)*1.4:0);
+        ctx.save(); ctx.translate(W/2,H*0.28); ctx.scale(scl,scl);
+        ctx.font=`900 ${Math.round(Math.min(60,W*0.09))}px system-ui,sans-serif`;
+        ctx.textAlign='center'; ctx.lineWidth=8; ctx.strokeStyle='#040711'; ctx.strokeText(G.banner,0,0); ctx.fillStyle=G.bannerColor; ctx.fillText(G.banner,0,0); ctx.restore();
+      }
       ctx.restore();
     }
 
-    function loop(now) {
-      const dt = Math.min(0.05, Math.max(0.001, (now - lastT) / 1000));
-      lastT = now;
-      update(dt);
-      render(now);
-      requestAnimationFrame(loop);
-    }
+    function loop(now){ const dt=Math.min(0.05,Math.max(0.001,(now-lastT)/1000)); lastT=now; update(dt); render(now); requestAnimationFrame(loop); }
 
-    // ---------- Shareable Scorecard PNG Export ----------
     async function exportScorecard(fmt) {
-      const isStory = fmt === 'story';
-      const cw = isStory ? 1080 : 1200, ch = isStory ? 1350 : 630;
-      const cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
-      const c = cv.getContext('2d');
-      const bg = c.createLinearGradient(0,0,cw,ch);
-      bg.addColorStop(0,'#060916'); bg.addColorStop(0.55,'#141936'); bg.addColorStop(1,'#2d102a');
-      c.fillStyle = bg; c.fillRect(0,0,cw,ch);
-
-      const gl = c.createRadialGradient(cw*0.5, ch*0.22, 10, cw*0.5, ch*0.22, 420);
-      gl.addColorStop(0,'rgba(250,204,21,0.28)'); gl.addColorStop(1,'rgba(0,0,0,0)');
-      c.fillStyle = gl; c.fillRect(0,0,cw,ch);
-
-      c.textAlign = 'center';
-      c.fillStyle = '#facc15'; c.font = `900 ${isStory?30:22}px system-ui,sans-serif`;
-      c.fillText('GALI CRICKET · NIGHT TURF SCORECARD', cw/2, isStory?130:78);
-
-      c.fillStyle = '#fff'; c.font = `900 ${isStory?86:58}px system-ui,sans-serif`;
-      c.fillText($('resTitle').textContent, cw/2, isStory?245:158);
-
-      c.fillStyle = '#fb923c'; c.font = `800 ${isStory?40:28}px system-ui,sans-serif`;
-      c.fillText($('resRank').textContent, cw/2, isStory?320:215);
-
-      const stats = [
-        ['YOUR RUNS', String(G.stats.pRuns)],
-        ['SIXES', String(G.stats.sixes)],
-        ['WICKETS', String(G.stats.wkts)]
-      ];
-      const boxW = isStory ? 280 : 300, gap = 28, sx = (cw - (boxW*3 + gap*2))/2, sy = isStory ? 460 : 280;
-      stats.forEach(([lbl, val], i) => {
-        const bx = sx + i*(boxW+gap);
-        c.fillStyle = 'rgba(15,23,42,0.85)';
-        c.beginPath(); c.roundRect(bx, sy, boxW, isStory?220:170, 24); c.fill();
-        c.strokeStyle = 'rgba(250,204,21,0.4)'; c.lineWidth = 3; c.stroke();
-        c.fillStyle = '#facc15'; c.font = `900 ${isStory?92:72}px system-ui,sans-serif`;
-        c.fillText(val, bx + boxW/2, sy + (isStory?125:98));
-        c.fillStyle = '#cbd5e1'; c.font = `800 ${isStory?24:18}px system-ui,sans-serif`;
-        c.fillText(lbl, bx + boxW/2, sy + (isStory?180:140));
+      const isStory=fmt==='story', cw=isStory?1080:1200, ch=isStory?1350:630;
+      const cv=document.createElement('canvas'); cv.width=cw; cv.height=ch; const c=cv.getContext('2d');
+      const bg=c.createLinearGradient(0,0,cw,ch); bg.addColorStop(0,'#060916'); bg.addColorStop(0.55,'#141936'); bg.addColorStop(1,'#2d102a');
+      c.fillStyle=bg; c.fillRect(0,0,cw,ch);
+      c.textAlign='center';
+      c.fillStyle='#facc15'; c.font=`900 ${isStory?28:20}px system-ui,sans-serif`;
+      c.fillText(`GALI CRICKET · ${G.cup.active?'GALI CUP':'NIGHT TURF'} SCORECARD`,cw/2,isStory?120:68);
+      c.fillStyle='#fff'; c.font=`900 ${isStory?78:54}px system-ui,sans-serif`;
+      c.fillText($('resTitle').textContent,cw/2,isStory?225:142);
+      c.fillStyle='#fb923c'; c.font=`800 ${isStory?36:26}px system-ui,sans-serif`;
+      c.fillText(`${pChar().name} (${pChar().tag}) · ${$('resRank').textContent}`,cw/2,isStory?295:198);
+      const stats=[['RUNS',String(G.stats.pRuns)],['SIXES',String(G.stats.sixes)],['WKTS',String(G.stats.wkts)],['KALESH',String(G.stats.kaleshWon)]];
+      const bw=isStory?210:220, gap=20, sx=(cw-(bw*4+gap*3))/2, sy=isStory?440:260;
+      stats.forEach(([lbl,val],i)=>{
+        const bx=sx+i*(bw+gap); c.fillStyle='rgba(15,23,42,0.88)'; c.beginPath(); c.roundRect(bx,sy,bw,isStory?200:165,22); c.fill();
+        c.strokeStyle='rgba(250,204,21,0.4)'; c.lineWidth=3; c.stroke();
+        c.fillStyle='#facc15'; c.font=`900 ${isStory?78:62}px system-ui,sans-serif`; c.fillText(val,bx+bw/2,sy+(isStory?115:96));
+        c.fillStyle='#cbd5e1'; c.font=`800 ${isStory?22:17}px system-ui,sans-serif`; c.fillText(lbl,bx+bw/2,sy+(isStory?168:138));
       });
-
-      c.fillStyle = '#e2e8f0'; c.font = `700 ${isStory?34:24}px system-ui,sans-serif`;
-      c.fillText(`Kalesh Won: ${G.stats.kaleshWon} · Can you beat my score?`, cw/2, isStory?860:520);
-
-      c.fillStyle = '#a5b4fc'; c.font = `800 ${isStory?28:20}px system-ui,sans-serif`;
-      c.fillText('Play free at ktoolshq.com/gali-cricket', cw/2, ch - (isStory?90:42));
-
-      cv.toBlob(async blob => {
-        if (!blob) return;
-        const fn = `gali-cricket-${fmt}.png`;
-        const f = new File([blob], fn, { type: 'image/png' });
-        if (navigator.canShare && navigator.canShare({ files: [f] }) && /Mobi|Android|iPhone/i.test(navigator.userAgent)) {
-          try { await navigator.share({ files: [f], title: 'Gali Cricket: Night Turf Scorecard' }); return; } catch (_) {}
-        }
-        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fn; a.click();
-        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-        toast(`Saved ${fn}`);
-      }, 'image/png');
+      c.fillStyle='#a5b4fc'; c.font=`800 ${isStory?28:20}px system-ui,sans-serif`;
+      c.fillText('Play free at ktoolshq.com/gali-cricket',cw/2,ch-(isStory?90:42));
+      cv.toBlob(async blob=>{
+        if(!blob)return;
+        const fn=`gali-cricket-${fmt}.png`, f=new File([blob],fn,{type:'image/png'});
+        if(navigator.canShare&&navigator.canShare({files:[f]})&&/Mobi|Android|iPhone/i.test(navigator.userAgent)){ try{await navigator.share({files:[f],title:'Gali Cricket Scorecard'});return;}catch(_){} }
+        const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=fn; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1500); toast(`Saved ${fn}`);
+      },'image/png');
     }
 
-    // ---------- UI Event Wiring ----------
-    $('modePick').querySelectorAll('button').forEach(b => b.onclick = () => {
+    // ---------- Event Wiring ----------
+    $('modePick').querySelectorAll('button').forEach(b=>b.onclick=()=>{
       $('modePick').querySelectorAll('button').forEach(x=>x.classList.remove('active'));
-      b.classList.add('active'); G.mode = b.dataset.mode;
+      b.classList.add('active'); G.mode=b.dataset.mode; $('fmtHint').textContent=FORMAT_META[G.mode].hint;
     });
-    $('diffPick').querySelectorAll('button').forEach(b => b.onclick = () => {
-      $('diffPick').querySelectorAll('button').forEach(x=>x.classList.remove('active'));
-      b.classList.add('active'); G.diff = b.dataset.diff;
+    $('diffPick').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+      $('diffPick').querySelectorAll('button').forEach(x=>x.classList.remove('active')); b.classList.add('active'); G.diff=b.dataset.diff;
     });
-    $('btnPlay').onclick = startMatch;
+    $('charTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+      $('charTabs').querySelectorAll('button').forEach(x=>x.classList.remove('active')); b.classList.add('active'); G.catTab=b.dataset.cat; renderCharPicker();
+    });
+    $('btnPlay').onclick = startNewEntry;
     $('btnGeela').onclick = () => resolveToss('geela');
     $('btnSookha').onclick = () => resolveToss('sookha');
-    $('btnPickBat').onclick = () => { G.playerRole = 'bat'; showOverlay(null); setComm(T('Aap <em>BATTING</em> kar rahe ho! Chhakke maaro!', 'You chose to <em>BAT</em> first!')); beginNextBall(850); };
-    $('btnPickBowl').onclick = () => { G.playerRole = 'bowl'; showOverlay(null); setComm(T('Aap <em>BOWLING</em> kar rahe ho! Target set karo!', 'You chose to <em>BOWL</em> first!')); beginNextBall(600); };
-    $('btnNextInnings').onclick = () => { showOverlay(null); beginNextBall(750); };
-    $('btnPlayAgain').onclick = startMatch;
-    $('btnRestartTop').onclick = () => { G.phase = 'title'; showOverlay('ovTitle'); renderControls(); updateHUD(); };
-    $('btnMute').onclick = () => { muted = !muted; $('btnMute').textContent = muted ? '🔇 Muted' : '🔊 Sound'; };
-    $('btnLang').onclick = () => { hinglish = !hinglish; $('btnLang').textContent = hinglish ? 'Hinglish' : 'English'; toast(`Commentary: ${hinglish?'Hinglish':'English'}`); };
+    $('btnPickBat').onclick = () => { G.playerRole='bat'; showOverlay(null); speak(pChar().lines.intro,pChar(),'you'); beginNextBall(850); };
+    $('btnPickBowl').onclick = () => { G.playerRole='bowl'; showOverlay(null); speak(rChar().lines.intro,rChar(),'opp'); beginNextBall(600); };
+    $('btnNextInnings').onclick = () => { showOverlay(null); beginNextBall(700); };
+    $('btnNextRound').onclick = () => {
+      G.cup.round++; G.rivalCharId = G.cup.rivals[G.cup.round]; G.maxBalls = 12;
+      startSingleMatch();
+    };
+    $('btnPlayAgain').onclick = () => { G.phase='title'; showOverlay('ovTitle'); renderControls(); updateHUD(); };
+    $('btnRestartTop').onclick = () => { G.phase='title'; G.cup.active=false; showOverlay('ovTitle'); renderControls(); updateHUD(); };
+    $('btnMute').onclick = () => { muted=!muted; $('btnMute').classList.toggle('on',!muted); $('btnMute').textContent=muted?'🔇 SFX':'🔊 SFX'; };
+    $('btnVoice').onclick = () => { voiceOn=!voiceOn; $('btnVoice').classList.toggle('on',voiceOn); $('btnVoice').textContent=voiceOn?'🗣️ Voice':'🤫 Voice'; if(!voiceOn&&'speechSynthesis'in window)speechSynthesis.cancel(); };
+    $('btnLang').onclick = () => { hinglish=!hinglish; $('btnLang').textContent=hinglish?'Hinglish':'English'; toast(`Commentary: ${hinglish?'Hinglish':'English'}`); };
     $('btnShareWide').onclick = () => exportScorecard('wide');
     $('btnShareStory').onclick = () => exportScorecard('story');
     $('btnCopyRes').onclick = async () => {
-      const txt = `I scored ${G.stats.pRuns} runs (${G.stats.sixes} sixes, ${G.stats.wkts} wkts) in Gali Cricket: Night Turf! Rank: ${$('resRank').textContent}. Beat me at https://www.ktoolshq.com/gali-cricket`;
-      try { await navigator.clipboard.writeText(txt); toast('Challenge text copied!'); } catch (_) { toast('Clipboard blocked'); }
+      const txt=`Played as ${pChar().name} in Gali Cricket: Night Turf! Runs: ${G.stats.pRuns}, Sixes: ${G.stats.sixes}, Wkts: ${G.stats.wkts}, Kalesh Won: ${G.stats.kaleshWon}. Beat me at https://www.ktoolshq.com/gali-cricket`;
+      try{await navigator.clipboard.writeText(txt);toast('Challenge copied!');}catch(_){toast('Clipboard blocked');}
     };
-
-    // Tap/Drag aim on canvas when bowling
     canvas.addEventListener('pointerdown', e => {
-      if (G.phase === 'catch_qte') { triggerCatch(); return; }
-      if (G.playerRole === 'bowl' && G.phase === 'ready') {
-        const r = canvas.getBoundingClientRect();
-        const nx = ((e.clientX - r.left) / r.width - 0.5) * 2.2;
-        G.aimX = Math.max(-0.55, Math.min(0.55, nx));
-      }
+      if(G.phase==='catch_qte'){ triggerCatch(); return; }
+      if(G.playerRole==='bowl'&&G.phase==='ready'){ const r=canvas.getBoundingClientRect(); G.aimX=Math.max(-0.55,Math.min(0.55,((e.clientX-r.left)/r.width-0.5)*2.2)); }
     });
-
-    // Keyboard controls
     document.addEventListener('keydown', e => {
-      const k = e.key.toLowerCase();
-      if (k === ' ') {
-        e.preventDefault();
-        if (G.phase === 'catch_qte') triggerCatch();
-        else if (G.playerRole === 'bat' && (G.phase === 'ball_flight' || G.phase === 'ready')) triggerSwing();
-        else if (G.playerRole === 'bowl' && G.phase === 'ready') triggerBowl();
-      } else if (k === 'a' || k === 'arrowleft') {
-        if (G.playerRole === 'bat') { G.shotDir = -1; renderControls(); } else G.aimX = Math.max(-0.55, G.aimX - 0.14);
-      } else if (k === 'w' || k === 'arrowup') {
-        if (G.playerRole === 'bat') { G.shotDir = 0; renderControls(); }
-      } else if (k === 'd' || k === 'arrowright') {
-        if (G.playerRole === 'bat') { G.shotDir = 1; renderControls(); } else G.aimX = Math.min(0.55, G.aimX + 0.14);
-      } else if (k === 'shift' && G.playerRole === 'bat') {
-        G.loft = !G.loft; renderControls();
-      }
+      const k=e.key.toLowerCase();
+      if(k===' '){ e.preventDefault(); if(G.phase==='catch_qte')triggerCatch(); else if(G.playerRole==='bat'&&(G.phase==='ball_flight'||G.phase==='ready'))triggerSwing(); else if(G.playerRole==='bowl'&&G.phase==='ready')triggerBowl(); }
+      else if(k==='e'&&!G.powerUsed&&['ready','ball_flight'].includes(G.phase)) triggerPower();
+      else if(k==='a'||k==='arrowleft'){ if(G.playerRole==='bat'){G.shotDir=-1;renderControls();}else G.aimX=Math.max(-0.55,G.aimX-0.14); }
+      else if(k==='w'||k==='arrowup'){ if(G.playerRole==='bat'){G.shotDir=0;renderControls();} }
+      else if(k==='d'||k==='arrowright'){ if(G.playerRole==='bat'){G.shotDir=1;renderControls();}else G.aimX=Math.min(0.55,G.aimX+0.14); }
+      else if(k==='shift'&&G.playerRole==='bat'){ G.loft=!G.loft; renderControls(); }
     });
 
+    renderCharPicker();
     updateBestUI();
     updateHUD();
     renderControls();
