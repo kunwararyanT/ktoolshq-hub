@@ -1435,3 +1435,290 @@ export function createCpuDecision(
     useFinisher: defaultBowl.useFinisher
   };
 }
+
+// =====================================================================
+// Viral v2.5: Daily Gali Rules, Shot Distance, Verdicts, Chyron & Unlocks
+// 100% original fictional parody — zero real names, zero raw profanity.
+// =====================================================================
+
+const DAILY_GALI_RULES = Object.freeze([
+  Object.freeze({
+    id: 'boundaries_only',
+    title: 'Boundaries Only',
+    badge: '4s & 6s NIGHT',
+    desc: 'Dots feel illegal tonight — hunt gaps & clear the fence!',
+    mods: Object.freeze({ boundaryBonus: 1, maxBouncersPerOver: 2, doubleHype: false, glassBoost: false, freeHitFiesta: false })
+  }),
+  Object.freeze({
+    id: 'bouncer_night',
+    title: 'Bouncer Night',
+    badge: 'SHORT-BALL SPECIAL',
+    desc: 'Extra bouncers allowed — duck smart or pull hard to leg!',
+    mods: Object.freeze({ boundaryBonus: 0, maxBouncersPerOver: 4, doubleHype: false, glassBoost: false, freeHitFiesta: false })
+  }),
+  Object.freeze({
+    id: 'glass_alley',
+    title: 'Glass Alley',
+    badge: 'WINDOW DANGER',
+    desc: 'Corner lofted sixes risk shattering a balcony window!',
+    mods: Object.freeze({ boundaryBonus: 0, maxBouncersPerOver: 2, doubleHype: false, glassBoost: true, freeHitFiesta: false })
+  }),
+  Object.freeze({
+    id: 'turbo_death',
+    title: 'Turbo Death Over',
+    badge: 'HIGH STAKES',
+    desc: 'Non-stop death-over energy with fast swings and huge finishes.',
+    mods: Object.freeze({ boundaryBonus: 0, maxBouncersPerOver: 2, doubleHype: true, glassBoost: false, freeHitFiesta: false })
+  }),
+  Object.freeze({
+    id: 'freehit_fiesta',
+    title: 'Free Hit Fiesta',
+    badge: 'NO FEAR MODE',
+    desc: 'Any overstep or high toss turns into a roaring free hit!',
+    mods: Object.freeze({ boundaryBonus: 0, maxBouncersPerOver: 2, doubleHype: false, glassBoost: false, freeHitFiesta: true })
+  }),
+  Object.freeze({
+    id: 'double_hype',
+    title: 'Double Hype Turf',
+    badge: '2× FINISHER',
+    desc: 'Hype meters charge twice as fast — unleash finishers early!',
+    mods: Object.freeze({ boundaryBonus: 0, maxBouncersPerOver: 2, doubleHype: true, glassBoost: false, freeHitFiesta: false })
+  })
+]);
+
+export function getDailyGaliRule(dateInput = Date.now()) {
+  const d = dateInput instanceof Date ? dateInput : new Date(dateInput);
+  const valid = Number.isFinite(d.getTime()) ? d : new Date();
+  const y = valid.getFullYear();
+  const m = String(valid.getMonth() + 1).padStart(2, '0');
+  const day = String(valid.getDate()).padStart(2, '0');
+  const key = `${y}-${m}-${day}`;
+  let hash = 2166136261;
+  for (let i = 0; i < key.length; i++) {
+    hash ^= key.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  const idx = Math.abs(hash) % DAILY_GALI_RULES.length;
+  const rule = DAILY_GALI_RULES[idx];
+  return {
+    dateKey: key,
+    id: rule.id,
+    title: rule.title,
+    badge: rule.badge,
+    desc: rule.desc,
+    mods: { ...rule.mods }
+  };
+}
+
+export function estimateShotMeters(power = 0.8, loft = false, runs = 0) {
+  const r = Number(runs) || 0;
+  if (r <= 0) return 0;
+  const p = clamp(Number.isFinite(power) ? power : 0.8, 0.1, 1.5);
+  const loftBoost = loft ? 1.0 : 0.0;
+  if (r >= 6) {
+    return Math.round(clamp(78 + (p - 0.5) * 34 + loftBoost * 8, 78, 114));
+  }
+  if (r === 4) {
+    return Math.round(clamp(58 + (p - 0.3) * 16 + loftBoost * 4, 58, 74));
+  }
+  if (r >= 2) {
+    return Math.round(clamp(24 + p * 14 + loftBoost * 3, 24, 42));
+  }
+  return Math.round(clamp(12 + p * 12, 12, 26));
+}
+
+export function computeMatchVerdict(snap = {}, outcome = 'win', extra = {}) {
+  const runs = Number(snap?.runs) || 0;
+  const wkts = Number(snap?.wickets) || 0;
+  const crr = Number(snap?.crr) || 0;
+  const maxSixDist = Number(extra?.maxSixDist) || 0;
+  const kaleshCount = Number(extra?.kaleshCount) || 0;
+  const glassBroken = Number(extra?.glassBroken) || 0;
+  const sixes = Array.isArray(snap?.batters)
+    ? snap.batters.reduce((sum, b) => sum + (Number(b?.sixes) || 0), 0)
+    : (Number(extra?.sixes) || 0);
+  const noBalls = Number(snap?.extras?.nb) || 0;
+  const outKey = String(outcome || '').toLowerCase();
+  const won = outKey === 'win' || outKey === 'won';
+  const tie = outKey === 'tie' || outKey === 'tied';
+
+  if (glassBroken > 0) {
+    return {
+      title: 'GLASS-BREAKER #1',
+      badge: 'WINDOW HAZARD',
+      chyron: `BREAKING: ${glassBroken} balcony window${glassBroken > 1 ? 's' : ''} sacrificed to pure batting violence!`,
+      roast: 'Society uncle already drafted a WhatsApp invoice.',
+      tone: 'chaos'
+    };
+  }
+  if (kaleshCount >= 2) {
+    return {
+      title: 'KALESH PRESIDENT',
+      badge: 'DRAMA CERTIFIED',
+      chyron: 'LIVE DEBATE: Match lasted 2 overs, argument lasted 45 minutes!',
+      roast: 'Even the umpire needed cutting chai after that [BEEP] appeal.',
+      tone: 'chaos'
+    };
+  }
+  if (runs === 0) {
+    return {
+      title: 'DUCK MERCHANT',
+      badge: 'GOLDEN ZERO',
+      chyron: 'ALERT: Zero runs scored — bat stayed purely decorative tonight!',
+      roast: 'You owe the entire squad samosas and cutting chai.',
+      tone: 'roast'
+    };
+  }
+  if (won && (sixes >= 3 || maxSixDist >= 92 || crr >= 18)) {
+    return {
+      title: 'CERTIFIED GALI DON',
+      badge: 'NIGHT TURF KING',
+      chyron: `UNSTOPPABLE: ${runs} runs at ${crr.toFixed(1)} CRR — neighborhood in total shock!`,
+      roast: maxSixDist >= 90 ? `That ${maxSixDist}m rocket left the pin code.` : 'Bowlers quietly packed their bags.',
+      tone: 'hype'
+    };
+  }
+  if (won && wkts === 0) {
+    return {
+      title: 'YORKER SURVIVOR',
+      badge: 'UNBEATEN KNOCK',
+      chyron: `CLINICAL: Unbeaten ${runs}/${wkts} — not a single stump rattled!`,
+      roast: 'Cooler than the night breeze on the terrace.',
+      tone: 'hype'
+    };
+  }
+  if (noBalls >= 2) {
+    return {
+      title: 'NO-BALL BENEFICIARY',
+      badge: 'FREE-HIT LUCK',
+      chyron: 'EXCLUSIVE: Extras did half the heavy lifting in this chase!',
+      roast: 'We take those free runs and say thank you politely.',
+      tone: 'funny'
+    };
+  }
+  if (tie) {
+    return {
+      title: 'CHAI-SPONSORED TIE',
+      badge: 'PHOTO FINISH',
+      chyron: 'HEARTSTOPPER: Dead heat under floodlights — rematch demanded!',
+      roast: 'Both captains blaming the wet turf patch simultaneously.',
+      tone: 'hype'
+    };
+  }
+  if (won) {
+    return {
+      title: 'ROOFTOP MENACE',
+      badge: 'MATCH WINNER',
+      chyron: `VICTORY: ${runs}/${wkts} sealed the bragging rights till tomorrow!`,
+      roast: 'Drop the challenge link before your friend starts making excuses.',
+      tone: 'hype'
+    };
+  }
+  if (wkts >= 3) {
+    return {
+      title: 'STUMP COLLECTOR TARGET',
+      badge: 'COLLAPSE SPECIAL',
+      chyron: `COOKED: Wickets fell like dominoes — ${runs}/${wkts} final card!`,
+      roast: 'Time to switch off pro ego and warm up with one more game.',
+      tone: 'roast'
+    };
+  }
+  return {
+    title: 'CHAI-SPONSORED OPENER',
+    badge: 'ALMOST CLUTCH',
+    chyron: `CLOSE CALL: ${runs}/${wkts} came up just shy under pressure!`,
+    roast: 'One better swing and this scorecard belongs in a museum.',
+    tone: 'funny'
+  };
+}
+
+export function getChyronLine(eventType, ctx = {}) {
+  const type = String(eventType || '').toLowerCase();
+  const dist = Number(ctx?.distM) || 0;
+  const player = String(ctx?.player || 'Batter').trim().slice(0, 22);
+  const lines = {
+    six: `${player} launched one clean into the night sky!`,
+    monster_six: dist > 0 ? `MASSIVE ${dist}m MONSTER! Call NASA for ball recovery!` : 'MONSTER SIX! Ball exited the society orbit!',
+    duck: `DUCK ALERT: ${player} walked back with a shiny zero!`,
+    wicket: `COOKED! Huge wicket sends the whole terrace roaring!`,
+    kalesh: 'BREAKING [BEEP]: Full gully kalesh erupts over that call!',
+    glass_break: 'WINDOW BROKEN! Society uncle spotted grabbing a megaphone!',
+    scooter_pass: 'SCOOTER CROSSING! Quick pause before the gully honk squad passes!',
+    finisher: 'FINISHER ARMED! Floodlights flaring for a massive ball!',
+    win: 'CHUTNEY TV EXCLUSIVE: Undisputed bragging rights secured!',
+    loss: 'HEARTBREAK: So close! Demand a rematch over cutting chai!'
+  };
+  return lines[type] || 'CHUTNEY TV LIVE: Wild night turf action underway!';
+}
+
+export function rollGullyEvent(ctx = {}) {
+  const rng = typeof ctx.rng === 'function' ? ctx.rng : Math.random;
+  const phase = String(ctx.phase || '');
+  const cooldown = Number.isFinite(ctx.ballsSinceEvent) ? ctx.ballsSinceEvent : 99;
+  const dailyId = String(ctx.dailyRuleId || '');
+  const isCornerSix = Boolean(ctx.isSix && ctx.loft && (ctx.shotZone === 'leg' || ctx.shotZone === 'off'));
+
+  if (phase === 'hit' && isCornerSix && cooldown >= 2) {
+    const breakChance = dailyId === 'glass_alley' ? 0.52 : 0.24;
+    if (rng() < breakChance) {
+      return {
+        id: 'glass_break',
+        label: 'WINDOW BROKEN!',
+        chyron: getChyronLine('glass_break', ctx),
+        side: ctx.shotZone === 'leg' ? -1 : 1
+      };
+    }
+    if (rng() < 0.22) {
+      return {
+        id: 'window_warn',
+        label: 'WINDOW CLOSE!',
+        chyron: 'CLOSE SHAVE: Ball rattled the 2nd-floor balcony grill!',
+        side: ctx.shotZone === 'leg' ? -1 : 1
+      };
+    }
+  }
+
+  if (phase === 'between_balls' && cooldown >= 3 && rng() < 0.06) {
+    return {
+      id: 'scooter_pass',
+      label: 'SCOOTER CROSSING!',
+      chyron: getChyronLine('scooter_pass', ctx),
+      side: rng() < 0.5 ? -1 : 1
+    };
+  }
+  return null;
+}
+
+export const UNLOCK_DEFS = Object.freeze([
+  Object.freeze({ id: 'roof_breaker', title: 'Roof Breaker', desc: 'Hit a 90m+ monster six or break a balcony window.', icon: '💥' }),
+  Object.freeze({ id: 'zero_duck', title: 'Zero Duck', desc: 'Win a match without losing a wicket for 0 runs.', icon: '🛡️' }),
+  Object.freeze({ id: 'kalesh_king', title: 'Kalesh King', desc: 'Survive or trigger 3+ gully disputes.', icon: '📢' }),
+  Object.freeze({ id: 'six_machine', title: 'Six Machine', desc: 'Smash 5+ total sixes across matches.', icon: '🔥' }),
+  Object.freeze({ id: 'daily_3', title: 'Daily Grinder', desc: 'Reach a 3-day Night Turf streak.', icon: '📅' }),
+  Object.freeze({ id: 'chai_champion', title: 'Chai Champion', desc: 'Win 3+ matches under the lights.', icon: '🏆' })
+]);
+
+export function evaluateUnlocks(stats = {}, unlockedIds = []) {
+  const owned = new Set(Array.isArray(unlockedIds) ? unlockedIds : (unlockedIds instanceof Set ? unlockedIds : []));
+  const s = stats || {};
+  const checks = [
+    ['roof_breaker', (Number(s.maxSixDist) || 0) >= 90 || (Number(s.glassBroken) || 0) >= 1],
+    ['zero_duck', Boolean(s.wonZeroDuck)],
+    ['kalesh_king', (Number(s.totalKalesh) || 0) >= 3],
+    ['six_machine', (Number(s.totalSixes) || 0) >= 5],
+    ['daily_3', (Number(s.dailyStreak) || 0) >= 3],
+    ['chai_champion', (Number(s.wins) || 0) >= 3]
+  ];
+  const newlyUnlocked = [];
+  for (const [id, ok] of checks) {
+    if (ok && !owned.has(id)) {
+      owned.add(id);
+      const def = UNLOCK_DEFS.find((u) => u.id === id);
+      if (def) newlyUnlocked.push(def);
+    }
+  }
+  return {
+    unlockedIds: Array.from(owned),
+    newlyUnlocked
+  };
+}

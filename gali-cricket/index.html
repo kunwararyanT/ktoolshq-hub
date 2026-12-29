@@ -849,6 +849,86 @@
     .next-stop a { color: var(--gold); font-weight: 800; text-decoration: underline; white-space: nowrap; }
     .next-stop button { color: #e9d5ff; font-weight: 800; font-size: 0.76rem; min-height: 40px; padding: 0 8px; white-space: nowrap; }
 
+    /* Viral v2.5: Meme Soundboard, Chutney TV Chyron, Daily Rule, Challenge & Unlocks */
+    .chyron-ticker {
+      position: absolute; left: 10px; right: 10px; bottom: 56px; z-index: 16;
+      display: flex; align-items: center; gap: 8px; padding: 7px 11px;
+      border-radius: 10px; background: rgba(6, 9, 22, 0.92);
+      border: 1.5px solid #ef4444; box-shadow: 0 8px 26px rgba(0,0,0,0.62);
+      pointer-events: none; opacity: 0; transform: translateY(10px);
+      transition: opacity 200ms ease, transform 200ms ease;
+    }
+    .chyron-ticker.show { opacity: 1; transform: translateY(0); }
+    .chyron-badge {
+      flex-shrink: 0; padding: 2px 7px; border-radius: 5px;
+      background: #dc2626; color: #fff; font-size: 0.7rem; font-weight: 900;
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .chyron-text {
+      font-size: 0.78rem; font-weight: 800; color: #f8fafc; line-height: 1.25;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    @media (max-width: 520px) {
+      .chyron-ticker { bottom: 132px; left: 8px; right: 8px; padding: 6px 9px; }
+      .chyron-text { font-size: 0.74rem; white-space: normal; }
+    }
+
+    .meme-strip {
+      display: flex; align-items: center; gap: 6px; padding: 6px 12px;
+      background: #080d1d; border-top: 1px solid rgba(148,163,184,0.18);
+      overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .meme-strip::-webkit-scrollbar { display: none; }
+    .meme-strip.collapsed .meme-btns { display: none; }
+    .meme-toggle {
+      flex-shrink: 0; min-height: 36px; padding: 5px 9px; border-radius: 8px;
+      background: rgba(250,204,21,0.14); border: 1px solid rgba(250,204,21,0.42);
+      color: var(--gold); font-size: 0.72rem; font-weight: 900; white-space: nowrap;
+    }
+    .meme-btns { display: flex; align-items: center; gap: 5px; flex: 1 1 auto; }
+    .meme-btn {
+      flex: 1 0 auto; min-height: 36px; min-width: 54px; padding: 5px 9px;
+      border-radius: 9px; background: var(--panel-2); border: 1px solid var(--border);
+      color: #f8fafc; font-size: 0.73rem; font-weight: 900; letter-spacing: 0.02em;
+      white-space: nowrap; transition: transform 90ms ease, border-color 140ms ease, background 140ms ease;
+    }
+    .meme-btn:hover { border-color: var(--gold); }
+    .meme-btn:active, .meme-btn.pop { transform: scale(0.92); background: rgba(250,204,21,0.24); border-color: var(--gold); }
+    @media (max-width: 639px) {
+      .meme-toggle, .meme-btn { min-height: 44px; }
+    }
+    .game-shell.is-fullscreen .meme-strip,
+    .game-shell:fullscreen .meme-strip,
+    .game-shell:-webkit-full-screen .meme-strip { flex-shrink: 0; padding: 4px 10px; }
+
+    .daily-card, .chal-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px;
+      margin: 6px 0; padding: 8px 11px; border-radius: 11px; text-align: left; font-size: 0.77rem;
+      background: rgba(250,204,21,0.10); border: 1px solid rgba(250,204,21,0.42); color: #f8fafc;
+    }
+    .chal-banner { background: rgba(244,63,94,0.14); border-color: rgba(251,113,133,0.62); }
+    .daily-meta { display: flex; flex-direction: column; gap: 1px; min-width: 140px; flex: 1; }
+    .daily-meta strong { color: var(--gold); font-size: 0.78rem; }
+    .chal-banner strong { color: #fda4af; }
+    .daily-meta small { color: #cbd5e1; font-size: 0.73rem; }
+    .streak-pill {
+      padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 900;
+      background: rgba(249,115,22,0.22); border: 1px solid rgba(249,115,22,0.55); color: #ffedd5; white-space: nowrap;
+    }
+    .unlock-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; justify-content: flex-start; }
+    .u-chip {
+      padding: 2px 8px; border-radius: 999px; font-size: 0.71rem; font-weight: 800;
+      background: rgba(52,211,153,0.15); border: 1px solid rgba(52,211,153,0.48); color: #a7f3d0;
+    }
+    .verdict-box {
+      margin: 8px 0 4px; padding: 10px 12px; border-radius: 12px; text-align: left;
+      background: #0a0f1f; border: 1px solid rgba(250,204,21,0.42);
+    }
+    .verdict-box .v-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .verdict-box strong { color: var(--gold); font-size: 0.88rem; }
+    .verdict-box .v-chyron { font-size: 0.76rem; font-weight: 800; color: #fca5a5; margin-bottom: 2px; }
+    .verdict-box .v-roast { font-size: 0.78rem; color: #cbd5e1; margin: 0; }
+
     /* Respect OS Reduced Motion preference */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -930,12 +1010,36 @@
         <div class="touch-hud hidden" id="touchHud" aria-label="Touch gameplay controls"></div>
         <div class="swipe-hint hidden" id="swipeHint">Swipe pitch to bat · Drag to aim</div>
 
+        <!-- Chutney TV Breaking News Chyron Ticker (non-blocking) -->
+        <div class="chyron-ticker" id="chyronTicker" role="status" aria-live="polite" aria-atomic="true">
+          <span class="chyron-badge" id="chyronBadge">CHUTNEY TV</span>
+          <span class="chyron-text" id="chyronText"></span>
+        </div>
+
         <!-- 1. Setup / Start Overlay -->
         <div class="overlay" id="ovTitle" role="dialog" aria-modal="true" aria-labelledby="titleHeading" style="background:rgba(5,8,20,0.52);backdrop-filter:blur(4px);">
           <div class="modal modal-has-footer">
             <div class="modal-scroll">
-              <span class="modal-badge">v2.0 · 5 City Maps · 16 Captains · 2P &amp; Online</span>
+              <span class="modal-badge">v2.5 · 5 City Maps · 16 Captains · Viral Mode</span>
               <h1 id="titleHeading">Gali Cricket: <span style="color:var(--gold)">Night Turf</span></h1>
+
+              <div class="chal-banner hidden" id="chalBanner">
+                <div class="daily-meta">
+                  <strong id="chalBannerTitle">⚔️ Friend Challenge Active</strong>
+                  <small id="chalBannerDesc">Beat the target score to earn bragging rights!</small>
+                </div>
+                <button type="button" class="vp-btn" id="btnClearChal" aria-label="Cancel friend challenge">Clear</button>
+              </div>
+
+              <div class="daily-card" id="dailyRuleCard">
+                <div class="daily-meta">
+                  <strong id="dailyTitle">Daily Rule: Loading…</strong>
+                  <small id="dailyDesc">Deterministic rule rotates every midnight.</small>
+                </div>
+                <span class="streak-pill" id="streakPill">🔥 0 Streak</span>
+                <button type="button" class="s-tog on" id="togDailyRule" aria-pressed="true" style="min-height:38px;padding:4px 9px;"><span>Daily</span><span class="dot"></span></button>
+              </div>
+              <div class="unlock-row" id="titleUnlocks"></div>
 
               <div class="sec-lbl"><span>1. City Map (Live 3D Preview)</span><span id="mapCoords" style="color:var(--gold)">19.0178°N, 72.8478°E</span></div>
               <div class="mode-grid cols-5" id="mapPick"></div>
@@ -1104,7 +1208,11 @@
               </div>
 
               <div class="sec-lbl"><span>Custom Meme Voice Pack (Local Only)</span><span>Max 5s mic / 2.5 MB</span></div>
-              <p style="font-size:0.78rem;color:var(--muted);margin:0 0 6px;">Record your own reaction shout or upload <strong>your own non-copyrighted</strong> <code>.mp3</code>, <code>.wav</code>, or <code>.ogg</code> soundbites (avoid copyrighted songs or broadcast commentary). Clips are saved strictly inside your browser (IndexedDB) and never uploaded to any server. Browser TTS is optional — leave Voice Mode on <strong>Off</strong> for pure Web Audio SFX.</p>
+              <p style="font-size:0.78rem;color:var(--muted);margin:0 0 6px;">Record your own reaction shout or upload <strong>your own non-copyrighted</strong> <code>.mp3</code>, <code>.wav</code>, or <code>.ogg</code> soundbites. Share your squad's own recorded jokes on WhatsApp via <code>.gcvp.json</code> — 100% local in your browser, never uploaded to any server.</p>
+              <div class="btn-row" style="margin:4px 0 8px;">
+                <button type="button" class="btn-alt" id="btnExportPack">⬇ Export .gcvp.json</button>
+                <label class="btn-alt" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer;" aria-label="Import squad voice pack JSON">⬆ Import .gcvp.json<input type="file" id="inpImportPack" accept=".json,application/json" class="sr-only"></label>
+              </div>
               <div class="vp-list" id="voicePackList"></div>
             </div>
 
@@ -1259,6 +1367,12 @@
             <span class="modal-badge" id="resRank">Gali Ka Sikandar</span>
             <h2 id="resTitle">Match Won!</h2>
             <p id="resDesc">Floodlights buzzing, chai on the house!</p>
+            <div class="verdict-box" id="verdictBox">
+              <div class="v-top"><strong id="verdictTitle">Night Turf Legend</strong><span class="streak-pill" id="resHitPill">Best Hit: 0m</span></div>
+              <div class="v-chyron" id="verdictChyron">CHUTNEY TV: Floodlights witnessed history!</div>
+              <p class="v-roast" id="verdictRoast">Chai on the winner tonight.</p>
+              <div class="unlock-row" id="resUnlocks"></div>
+            </div>
             <div class="stats-grid">
               <div class="st-box"><strong id="stRuns">0</strong><span>Your Runs</span></div>
               <div class="st-box"><strong id="stSix">0</strong><span>Sixes</span></div>
@@ -1271,12 +1385,15 @@
               <button type="button" class="btn-alt" id="btnResultStats">📊 Full Stats</button>
             </div>
             <div class="btn-row" style="margin-top:8px;">
-              <button type="button" class="btn-alt" id="btnShareWide">Share Card (1200×630)</button>
-              <button type="button" class="btn-alt" id="btnShareStory">Story Card (1080×1350)</button>
+              <button type="button" class="btn-big" id="btnShareStory" style="margin-top:0;background:linear-gradient(135deg,#ec4899,#f97316);color:#fff;">📸 Share Card (1080×1350)</button>
+              <button type="button" class="btn-alt" id="btnShareChallenge" style="border-color:rgba(251,113,133,0.65);color:#fecdd3;">⚔️ Challenge Friend</button>
             </div>
             <div class="btn-row" style="margin-top:8px;">
-              <button type="button" class="btn-alt" id="btnCopyRes">Copy Challenge Text</button>
+              <button type="button" class="btn-alt" id="btnShareWide">Wide Card (1200×630)</button>
               <button type="button" class="btn-alt" id="btnResRematch">Rematch</button>
+            </div>
+            <div class="btn-row" style="margin-top:8px;">
+              <button type="button" class="btn-alt" id="btnCopyRes" style="grid-column:span 2;">Copy Challenge Text</button>
             </div>
             <div class="next-stop" id="nextStopBox"></div>
           </div>
@@ -1286,6 +1403,19 @@
       <div class="commentary">
         <div class="comm-text" id="commText"><em>Welcome!</em> Pick a city map, rulebook, and captain above.</div>
         <div class="ball-track" id="ballTrack" aria-label="Current over balls"></div>
+      </div>
+
+      <!-- Compact Viral Meme Soundboard Strip (100% Synthesized Web Audio) -->
+      <div class="meme-strip" id="memeStrip" aria-label="Live meme soundboard">
+        <button type="button" class="meme-toggle" id="btnMemeToggle" aria-expanded="true" aria-label="Toggle meme soundboard">🎛️ SFX</button>
+        <div class="meme-btns">
+          <button type="button" class="meme-btn" data-meme="bleep" aria-label="Play comic censor beep">🔇 BEEP</button>
+          <button type="button" class="meme-btn" data-meme="airhorn" aria-label="Play airhorn">📢 HORN</button>
+          <button type="button" class="meme-btn" data-meme="violin" aria-label="Play sad violin">🎻 SAD</button>
+          <button type="button" class="meme-btn" data-meme="dhol" aria-label="Play desi dhol">🥁 DHOL</button>
+          <button type="button" class="meme-btn" data-meme="laugh" aria-label="Play crowd ooh chuckle">😂 OOH</button>
+          <button type="button" class="meme-btn" data-meme="boom" aria-label="Play cinematic boom">💥 BOOM</button>
+        </div>
       </div>
 
       <div class="control-deck" id="controlDeck">
@@ -1466,7 +1596,14 @@
     getSnapshot,
     addHype,
     consumeFinisher,
-    createCpuDecision
+    createCpuDecision,
+    getDailyGaliRule,
+    estimateShotMeters,
+    computeMatchVerdict,
+    getChyronLine,
+    rollGullyEvent,
+    UNLOCK_DEFS,
+    evaluateUnlocks
   } from '/gali-cricket/physics.js';
   import { createMultiplayerController } from '/gali-cricket/multiplayer.js';
 
@@ -1629,10 +1766,144 @@
 
     // ---------- Game State ----------
     const BEST_KEY = 'ktools_gali_cricket_v2';
+    const VIRAL_KEY = 'ktools_gali_viral_v25';
     let best = { high: 0, wins: 0, cups: 0 };
     try { const raw = JSON.parse(localStorage.getItem(BEST_KEY) || '{}'); if (raw.high !== undefined) best = { ...best, ...raw }; } catch (_) {}
     const saveBest = () => { try { localStorage.setItem(BEST_KEY, JSON.stringify(best)); } catch (_) {} };
     const updateBestUI = () => { $('bestLine').textContent = `Best: ${best.high} · Wins: ${best.wins} · Cups: ${best.cups}`; };
+
+    function localDayKey(ts = Date.now()) {
+      const d = new Date(ts);
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      return `${d.getFullYear()}-${mm}-${dd}`;
+    }
+    let viralState = {
+      streak: 0,
+      lastDailyKey: '',
+      dailyCount: 0,
+      unlockedIds: [],
+      totalSixes: 0,
+      totalGlassBreaks: 0,
+      totalKaleshWon: 0,
+      maxHitMeters: 0,
+      soundboardOpen: true
+    };
+    try {
+      const rawV = JSON.parse(localStorage.getItem(VIRAL_KEY) || '{}');
+      if (rawV && typeof rawV === 'object') {
+        if (Number.isFinite(rawV.streak)) viralState.streak = Math.max(0, Math.floor(rawV.streak));
+        if (typeof rawV.lastDailyKey === 'string') viralState.lastDailyKey = rawV.lastDailyKey;
+        if (Number.isFinite(rawV.dailyCount)) viralState.dailyCount = Math.max(0, Math.floor(rawV.dailyCount));
+        if (Array.isArray(rawV.unlockedIds)) viralState.unlockedIds = rawV.unlockedIds.filter(x => typeof x === 'string').slice(0, 24);
+        if (Number.isFinite(rawV.totalSixes)) viralState.totalSixes = Math.max(0, Math.floor(rawV.totalSixes));
+        if (Number.isFinite(rawV.totalGlassBreaks)) viralState.totalGlassBreaks = Math.max(0, Math.floor(rawV.totalGlassBreaks));
+        if (Number.isFinite(rawV.totalKaleshWon)) viralState.totalKaleshWon = Math.max(0, Math.floor(rawV.totalKaleshWon));
+        if (Number.isFinite(rawV.maxHitMeters)) viralState.maxHitMeters = Math.max(0, Math.floor(rawV.maxHitMeters));
+        if (typeof rawV.soundboardOpen === 'boolean') viralState.soundboardOpen = rawV.soundboardOpen;
+      }
+    } catch (_) {}
+    const saveViral = () => { try { localStorage.setItem(VIRAL_KEY, JSON.stringify(viralState)); } catch (_) {} };
+
+    const TODAY_DAILY_RULE = (typeof getDailyGaliRule === 'function')
+      ? getDailyGaliRule(Date.now())
+      : { id: 'standard', title: 'Night Turf Classic', badge: 'DAILY', desc: 'Standard floodlight rules', mods: {} };
+    let dailyRuleEnabled = true;
+    let friendChallenge = null; // { runs, overs, mapId, charId, rb }
+    let lastMatchVerdict = null;
+    let chyronTimer = null;
+    let lastGullyEventBall = -10;
+    let matchMaxHitMeters = 0;
+
+    function showChyron(eventType, ctx = {}, durationMs = 3200) {
+      const el = $('chyronTicker');
+      const txtEl = $('chyronText');
+      if (!el || !txtEl) return;
+      let line = '';
+      try {
+        if (typeof getChyronLine === 'function') {
+          const res = getChyronLine(eventType, ctx);
+          line = typeof res === 'string' ? res : (res && res.text ? res.text : '');
+        }
+      } catch (_) {}
+      if (!line) line = String(ctx.fallback || '').trim();
+      if (!line) return;
+      txtEl.textContent = line;
+      el.classList.add('show');
+      if (chyronTimer) clearTimeout(chyronTimer);
+      chyronTimer = setTimeout(() => el.classList.remove('show'), durationMs);
+    }
+
+    function renderUnlockChips(containerId, ids) {
+      const el = $(containerId);
+      if (!el) return;
+      const list = Array.isArray(ids) ? ids : [];
+      if (!list.length) { el.innerHTML = ''; return; }
+      const defMap = Object.fromEntries((Array.isArray(UNLOCK_DEFS) ? UNLOCK_DEFS : []).map(d => [d.id, d]));
+      el.innerHTML = list.map(id => {
+        const d = defMap[id];
+        const title = d ? `${d.badge || '🏅'} ${d.title || id}` : id;
+        return `<span class="u-chip"></span>`;
+      }).join('');
+      const spans = el.querySelectorAll('.u-chip');
+      list.forEach((id, i) => {
+        const d = defMap[id];
+        if (spans[i]) spans[i].textContent = d ? `${d.icon || d.badge || '🏅'} ${d.title || id}` : String(id).replace(/_/g, ' ');
+      });
+    }
+
+    function syncDailyAndChallengeUI() {
+      const titleEl = $('dailyTitle');
+      const descEl = $('dailyDesc');
+      const streakEl = $('streakPill');
+      const tog = $('togDailyRule');
+      if (titleEl) titleEl.textContent = `${TODAY_DAILY_RULE.badge || 'DAILY'} · ${TODAY_DAILY_RULE.title || 'Night Turf'}`;
+      if (descEl) descEl.textContent = TODAY_DAILY_RULE.desc || '';
+      if (streakEl) streakEl.textContent = `🔥 ${viralState.streak} Streak`;
+      if (tog) {
+        tog.classList.toggle('on', dailyRuleEnabled);
+        tog.setAttribute('aria-pressed', String(dailyRuleEnabled));
+      }
+      renderUnlockChips('titleUnlocks', viralState.unlockedIds);
+      const cb = $('chalBanner');
+      if (cb) {
+        cb.classList.toggle('hidden', !friendChallenge);
+        if (friendChallenge) {
+          $('chalBannerTitle').textContent = `⚔️ FRIEND CHALLENGE: Beat ${friendChallenge.runs} in ${friendChallenge.overs} Ov!`;
+          $('chalBannerDesc').textContent = `Target locked at ${friendChallenge.runs + 1} runs · Map: ${getMapConfig(friendChallenge.mapId).city} · ${RULEBOOKS[friendChallenge.rb]?.label || 'Gully Rules'}`;
+        }
+      }
+    }
+
+    function buildChallengeUrl() {
+      const overs = Math.max(1, Math.min(5, Math.round(G.maxBalls / 6)));
+      const runs = Math.max(1, Math.min(180, G.scores.player || G.stats.pRuns || 1));
+      const p = new URLSearchParams({
+        chal: String(runs),
+        ov: String(overs),
+        map: settings.mapId,
+        char: G.playerCharId,
+        rb: settings.rulebookId
+      });
+      return `${location.origin}${location.pathname}?${p.toString()}`;
+    }
+
+    async function shareChallengeLink() {
+      audio.ensureAudio(); audio.playUiTick();
+      const overs = Math.max(1, Math.min(5, Math.round(G.maxBalls / 6)));
+      const runs = Math.max(1, Math.min(180, G.scores.player || G.stats.pRuns || 1));
+      const url = buildChallengeUrl();
+      const text = `Beat my ${runs} runs in ${overs} over${overs > 1 ? 's' : ''} in Gali Cricket — or buy chai!`;
+      if (navigator.share && /Mobi|Android|iPhone/i.test(navigator.userAgent)) {
+        try { await navigator.share({ title: 'Gali Cricket Challenge', text, url }); return; } catch (_) {}
+      }
+      try {
+        await navigator.clipboard.writeText(`${text} ${url}`);
+        toast('Challenge link copied — send on WhatsApp!');
+      } catch (_) {
+        toast(`Share URL: ${url}`);
+      }
+    }
 
     const FORMAT_META = {
       super:   { label:'Super Over', balls:6,  hint:'Bat + Bowl · 1 Over' },
@@ -2811,6 +3082,7 @@
       const sp = team === 'o' ? rChar() : pChar();
       playCueVoice('finisher', sp.lines.finisher || 'FINISHER!', sp, team === 'o' ? 'opp' : 'you');
       showBanner(side === 'bat' ? 'SKY-RIP FINISHER!' : 'THUNDER FINISHER!', side === 'bat' ? '#facc15' : '#38bdf8');
+      showChyron('finisher', { player: sp.name, fallback: `${sp.name} unlocked the finisher!` });
       announce(`${sp.name} activated ${side === 'bat' ? 'batting' : 'bowling'} Finisher!`);
     }
 
@@ -2869,6 +3141,10 @@
         G.cup.rivals = [r1, r2, r3];
         G.rivalCharId = r1;
         G.maxBalls = 6;
+      } else if (friendChallenge) {
+        G.cup.active = false;
+        G.maxBalls = friendChallenge.overs * 6;
+        if (G.playMode === 'solo') G.rivalCharId = friendChallenge.charId || pickRandomRival();
       } else {
         G.cup.active = false;
         if (G.playMode === 'solo') G.rivalCharId = pickRandomRival();
@@ -2899,8 +3175,11 @@
       G.strikerIdx = { p: 0, o: 0 };
       G.scores = { player: 0, opp: 0, pW: 0, oW: 0 };
       G.stats = { sixes: 0, fours: 0, wkts: 0, kaleshWon: 0, pRuns: 0, bowledWkts: 0 };
-      G.target = G.mode === 'chase' ? 24 : null;
+      G.target = friendChallenge ? (friendChallenge.runs + 1) : (G.mode === 'chase' ? 24 : null);
       G.danceMode = false; G.celebTimer = 0; G.bannerTimer = 0; G.lastSpeedKph = 0;
+      matchMaxHitMeters = 0;
+      lastGullyEventBall = -10;
+      lastMatchVerdict = null;
       lastPHypeReady = false; lastOHypeReady = false;
       matchStats = createMatchStats({
         pName: pChar().name,
@@ -2912,6 +3191,13 @@
         powerplayOvers: rb.powerplayOvers
       });
       if (engine3D && engine3D.setBallVfx) engine3D.setBallVfx('normal');
+      if (friendChallenge) {
+        G.playerRole = 'bat'; G.activeTeam = 'p'; showOverlay(null);
+        playCueVoice('intro', pChar().lines.intro, pChar(), 'you');
+        showChyron('finisher', { fallback: `CHALLENGE LIVE: Beat ${friendChallenge.runs} in ${friendChallenge.overs} over${friendChallenge.overs > 1 ? 's' : ''}!` });
+        setComm(T(`⚔️ <em>Friend Challenge!</em> Target <em>${G.target}</em> in ${G.maxBalls} balls!`, `⚔️ <em>Challenge!</em> Chase <em>${G.target}</em> off ${G.maxBalls} balls!`));
+        beginNextBall(850); return;
+      }
       if (G.mode === 'chase') {
         G.playerRole = 'bat'; showOverlay(null);
         playCueVoice('intro', pChar().lines.intro, pChar(), 'you');
@@ -2978,6 +3264,31 @@
       if (engine3D) {
         engine3D.resetStumps();
         if (engine3D.setBallVfx) engine3D.setBallVfx(G.finisherArmed ? (G.playerRole === 'bat' ? 'fire' : 'ice') : 'normal');
+      }
+      // Rare mid-match gully drama (cooldown-guarded, zero impact on ballResolved invariants)
+      if (!G.isTrialBall && G.balls > 0 && (G.balls - lastGullyEventBall) >= 3 && typeof rollGullyEvent === 'function') {
+        try {
+          const gEv = rollGullyEvent({
+            phase: 'between_balls',
+            isSix: false,
+            loft: false,
+            shotZone: G.hitZone || 'str',
+            ballsSinceEvent: G.balls - lastGullyEventBall,
+            dailyRuleId: dailyRuleEnabled ? TODAY_DAILY_RULE.id : ''
+          });
+          if (gEv && gEv.id === 'scooter_pass') {
+            lastGullyEventBall = G.balls;
+            if (audio.playMemeSfx) audio.playMemeSfx('scooter');
+            showChyron('scooter_pass', { fallback: gEv.chyron || 'CHUTNEY TV: Scooter passed mid-pitch — hold play!' });
+          } else if (gEv && gEv.id === 'window_warn') {
+            lastGullyEventBall = G.balls;
+            showChyron('glass_break', { fallback: gEv.chyron || 'CHUTNEY TV: Uncle watching the window closely!' });
+          }
+        } catch (_) {}
+      }
+      // Daily Rule: Free Hit Fiesta
+      if (dailyRuleEnabled && (TODAY_DAILY_RULE.id === 'freehit_fiesta' || TODAY_DAILY_RULE.mods?.freeHitFiesta)) {
+        G.freeHit = true;
       }
       updateHUD(); renderControls(); syncAmbience();
       const myMatchGen = G.matchGen;
@@ -3321,19 +3632,31 @@
         audio.playWkt();
         G.danceMode = !battingPlayer; G.celebTimer = G.danceMode ? 1.9 : 1.0;
         const speaker = battingPlayer ? pChar() : rChar();
+        const batRunsSoFar = battingPlayer ? G.scores.player : G.scores.opp;
+        if (batRunsSoFar === 0) {
+          if (audio.playMemeSfx) audio.playMemeSfx('violin');
+          showChyron('duck', { player: speaker.name, fallback: `DUCK ALERT: ${speaker.name} walks back for 0!` });
+        } else {
+          showChyron('wicket', { player: speaker.name, dismissal: dLabel, fallback: `COOKED! ${speaker.name} departs — ${dLabel}` });
+        }
         playCueVoice('out', speaker.lines.out, speaker, battingPlayer ? 'you' : 'opp');
         setComm(T(`<em>${dLabel}</em> Dandiya ud gaya ya sharp catch!`, `<em>${dLabel}</em> Big wicket under the lights!`));
         announce(`Wicket! ${dLabel} Score ${battingPlayer ? G.scores.player : G.scores.opp} for ${battingPlayer ? G.scores.pW : G.scores.oW}`);
       } else {
         let r = Math.max(0, Math.min(6, Number(outcome) || 0));
+        if (dailyRuleEnabled && (TODAY_DAILY_RULE.id === 'boundaries_only' || TODAY_DAILY_RULE.mods?.boundariesOnly) && r > 0 && r < 4) r = 0;
         if (battingPlayer && r > 0 && G.activeBuff === 'mass') { r += 2; G.activeBuff = null; }
         const totalRuns = r + (wasNoBall ? 1 : 0);
         if (battingPlayer) {
           G.scores.player += totalRuns; G.stats.pRuns += totalRuns;
-          if (r >= 6) G.stats.sixes++; else if (r === 4) G.stats.fours++;
+          if (r >= 6) { G.stats.sixes++; viralState.totalSixes++; }
+          else if (r === 4) G.stats.fours++;
         } else G.scores.opp += totalRuns;
         G.overLog.push(wasNoBall ? `${totalRuns}nb` : String(r));
         recordBall(matchStats, { ballId, side: batSide, batterName, bowlerName, runs: totalRuns, batRuns: r, extraType: wasNoBall ? 'nb' : null, shotZone, isLegal: !wasNoBall, isDot: !wasNoBall && r === 0, speedKph });
+        if (dailyRuleEnabled && (TODAY_DAILY_RULE.id === 'double_hype' || TODAY_DAILY_RULE.mods?.doubleHype)) {
+          addHype(matchStats, r > 0 ? batSide : bowlSide, 12);
+        }
         if (!wasNoBall && G.balls > 0 && G.balls % 6 === 0) G.bouncersThisOver = 0;
 
         // Official Mini-Cricket striker rotation
@@ -3345,22 +3668,56 @@
         }
 
         if (r >= 6) {
+          const hitPower = Math.max(0.2, Math.min(1, (G.lastSpeedKph || 105) / 120));
+          const hitMeters = (typeof estimateShotMeters === 'function')
+            ? estimateShotMeters(hitPower, true, r)
+            : 86;
+          if (hitMeters > matchMaxHitMeters) matchMaxHitMeters = hitMeters;
+          if (battingPlayer && hitMeters > viralState.maxHitMeters) viralState.maxHitMeters = hitMeters;
           G.umpirePose = 'six';
           G.shake = settings.reduceFlashes ? 4 : 14;
           G.flash = settings.reduceFlashes ? 0 : 0.65;
           if (engine3D) {
             engine3D.triggerHitstop(65);
             engine3D.burstConfetti(0, 2.2, battingPlayer ? 6 : -6, 65);
+            if (hitMeters >= 85 && engine3D.triggerMonsterSixFX) engine3D.triggerMonsterSixFX(hitMeters);
           }
           fireCelebrationVolley(false);
           haptic([20, 30, 40]);
-          showBanner(r > 6 ? `MASS ${r}!` : 'CHHAKKA! 6', '#facc15');
+          const isMonster = hitMeters >= 85;
+          showBanner(isMonster ? `${hitMeters}m MONSTER!` : (r > 6 ? `MASS ${r}!` : 'CHHAKKA! 6'), '#facc15');
           audio.playSix();
+          if (isMonster && audio.playMemeSfx) audio.playMemeSfx('boom');
+          // Rare glass smash drama via rollGullyEvent on lofted corner sixes
+          const hitEv = (typeof rollGullyEvent === 'function')
+            ? rollGullyEvent({
+                phase: 'hit',
+                isSix: true,
+                loft: true,
+                shotZone: shotZone || 'off',
+                ballsSinceEvent: G.balls - lastGullyEventBall,
+                dailyRuleId: dailyRuleEnabled ? TODAY_DAILY_RULE.id : ''
+              })
+            : null;
+          if (hitEv && hitEv.id === 'glass_break') {
+            lastGullyEventBall = G.balls;
+            viralState.totalGlassBreaks++;
+            if (engine3D && engine3D.triggerGlassSmashFX) engine3D.triggerGlassSmashFX(hitEv.side === 'left' || shotZone === 'leg' ? -6.5 : 6.5, 4.2, -10.5);
+            if (audio.playMemeSfx) audio.playMemeSfx('glass');
+            showChyron('glass_break', { distM: hitMeters, player: battingPlayer ? pChar().name : rChar().name, fallback: hitEv.chyron });
+          } else {
+            showChyron(isMonster ? 'monster_six' : 'six', { distM: hitMeters, player: battingPlayer ? pChar().name : rChar().name, fallback: `${hitMeters}m MONSTER SIX!` });
+          }
           G.danceMode = true; G.celebTimer = 2.0;
           const sp = battingPlayer ? pChar() : rChar();
           playCueVoice('six', sp.lines.six, sp, battingPlayer ? 'you' : 'opp');
-          setComm(T(`<em>CHHAKKA!</em> ${G.lastSpeedKph.toFixed(0)} km/h rocket roof pe!`, `<em>SIX!</em> ${G.lastSpeedKph.toFixed(0)} km/h off the bat!`));
+          setComm(T(`<em>${hitMeters}m CHHAKKA!</em> ${G.lastSpeedKph.toFixed(0)} km/h rocket roof pe!`, `<em>${hitMeters}m SIX!</em> ${G.lastSpeedKph.toFixed(0)} km/h off the bat!`));
         } else if (r === 4) {
+          const hitPower4 = Math.max(0.2, Math.min(1, (G.lastSpeedKph || 92) / 120));
+          const hitMeters = (typeof estimateShotMeters === 'function')
+            ? estimateShotMeters(hitPower4, false, r)
+            : 64;
+          if (hitMeters > matchMaxHitMeters) matchMaxHitMeters = hitMeters;
           G.umpirePose = 'four';
           G.shake = settings.reduceFlashes ? 2 : 8;
           G.flash = settings.reduceFlashes ? 0 : 0.30;
@@ -3417,6 +3774,8 @@
       G.kaleshData = { ev, pendingOutcome, side, dismissal };
       G.phase = 'kalesh';
       audio.playKalesh();
+      if (audio.playMemeSfx) audio.playMemeSfx('bleep');
+      showChyron('kalesh', { player: side === 'bat' ? pChar().name : rChar().name, fallback: 'KALESH ALERT: Heated [BEEP] dispute at the crease!' });
       pushScoreboard('KALESH!');
       playCueVoice('kalesh', ev.d.replace(/"/g, ''), side === 'bat' ? pChar() : rChar(), side === 'bat' ? 'you' : 'opp');
       $('kaleshTitle').textContent = ev.t; $('kaleshDesc').textContent = ev.d;
@@ -3514,7 +3873,7 @@
       const sc = bp ? G.scores.player : G.scores.opp;
       const wk = bp ? G.scores.pW : G.scores.oW;
       if (!(G.target !== null && sc >= G.target) && wk < (rb.maxWickets || 3) && G.balls < G.maxBalls) return false;
-      if (G.mode === 'chase' || G.innings === 2) { endMatch(); return true; }
+      if (G.mode === 'chase' || friendChallenge || G.innings === 2) { endMatch(); return true; }
       clearScheduled();
       G.matchGen++;
       G.ballGen++;
@@ -3556,11 +3915,67 @@
       G.ball.active = false;
       G.ball.swingable = false;
       G.phase = 'result';
-      const pSc = G.scores.player, oSc = G.mode === 'chase' ? 23 : G.scores.opp;
-      const won = G.mode === 'chase' ? pSc >= 24 : pSc > oSc;
-      const tie = G.mode !== 'chase' && pSc === oSc;
+      const pSc = G.scores.player;
+      const targetBeat = friendChallenge ? friendChallenge.runs : (G.mode === 'chase' ? 23 : G.scores.opp);
+      const oSc = targetBeat;
+      const won = friendChallenge ? (pSc > friendChallenge.runs) : (G.mode === 'chase' ? pSc >= 24 : pSc > oSc);
+      const tie = !friendChallenge && G.mode !== 'chase' && pSc === oSc;
       if (won) { best.wins++; audio.playDhol(); }
       if (G.stats.pRuns > best.high) best.high = G.stats.pRuns;
+
+      // Daily streak & viral unlockables update
+      const todayKey = localDayKey();
+      if (dailyRuleEnabled && viralState.lastDailyKey !== todayKey) {
+        const yestKey = localDayKey(Date.now() - 86400000);
+        viralState.streak = (viralState.lastDailyKey === yestKey) ? (viralState.streak + 1) : 1;
+        viralState.lastDailyKey = todayKey;
+        viralState.dailyCount++;
+      }
+      viralState.totalKaleshWon += G.stats.kaleshWon || 0;
+      const snapRes = getSnapshot(matchStats, 'p', G.balls, G.target);
+      try {
+        if (typeof evaluateUnlocks === 'function') {
+          const unlRes = evaluateUnlocks({
+            runs: G.stats.pRuns,
+            sixes: viralState.totalSixes,
+            matchSixes: G.stats.sixes,
+            glassBreaks: viralState.totalGlassBreaks,
+            kaleshWon: viralState.totalKaleshWon,
+            dailyCount: viralState.dailyCount,
+            streak: viralState.streak,
+            wicketsLost: G.scores.pW,
+            won,
+            cups: best.cups
+          }, viralState.unlockedIds);
+          if (unlRes && Array.isArray(unlRes.unlockedIds)) {
+            viralState.unlockedIds = unlRes.unlockedIds;
+          }
+          if (unlRes && Array.isArray(unlRes.newlyUnlocked) && unlRes.newlyUnlocked.length) {
+            toast(`Unlocked title: ${String(unlRes.newlyUnlocked[0]).replace(/_/g, ' ')}!`);
+          }
+        }
+      } catch (_) {}
+      saveViral();
+
+      try {
+        if (typeof computeMatchVerdict === 'function') {
+          lastMatchVerdict = computeMatchVerdict(snapRes, won ? 'win' : (tie ? 'tie' : 'loss'), {
+            maxSixDist: matchMaxHitMeters,
+            kaleshCount: G.stats.kaleshWon,
+            glassBroken: viralState.totalGlassBreaks > 0,
+            sixes: G.stats.sixes
+          });
+        }
+      } catch (_) { lastMatchVerdict = null; }
+      const vTitle = lastMatchVerdict?.title || (won ? 'Gali Ka Sikandar' : (tie ? 'Super Tie Boss' : 'Chai Pilane Wala'));
+      const vChyron = lastMatchVerdict?.chyron || getChyronLine?.(won ? 'win' : 'loss', { player: pChar().name, runs: pSc }) || '';
+      const vRoast = lastMatchVerdict?.roast || (won ? 'Floodlights saluting — chai is on your rival!' : 'Good try — rematch or buy the team cutting chai.');
+      $('verdictTitle').textContent = vTitle;
+      $('verdictChyron').textContent = vChyron;
+      $('verdictRoast').textContent = vRoast;
+      $('resHitPill').textContent = `Best Hit: ${matchMaxHitMeters}m · 🔥 ${viralState.streak}`;
+      renderUnlockChips('resUnlocks', viralState.unlockedIds);
+      if (vChyron) showChyron(won ? 'win' : 'loss', { fallback: vChyron }, 4200);
 
       let showNext = false;
       if (G.cup.active && (won || tie)) {
@@ -3938,37 +4353,55 @@
       c.fillText(modeBadge, cw / 2, bpY + (isStory ? 31 : 24));
 
       c.fillStyle = '#facc15'; c.font = `900 ${isStory ? 30 : 20}px system-ui,sans-serif`;
-      c.fillText('GALI CRICKET v2 · NIGHT TURF SCORECARD', cw / 2, isStory ? 176 : 114);
+      c.fillText('GALI CRICKET v2.5 · CHUTNEY TV SCORECARD', cw / 2, isStory ? 176 : 114);
 
       c.fillStyle = '#fff'; c.font = `900 ${isStory ? 74 : 52}px system-ui,sans-serif`;
       c.fillText($('resTitle').textContent, cw / 2, isStory ? 268 : 174);
 
+      const vTitle = (lastMatchVerdict && lastMatchVerdict.title) ? lastMatchVerdict.title : $('resRank').textContent;
       c.fillStyle = ch.color === '#f8fafc' ? '#facc15' : ch.color;
-      c.font = `800 ${isStory ? 34 : 24}px system-ui,sans-serif`;
-      c.fillText(`${ch.name} #${ch.num} · ${$('resRank').textContent}`, cw / 2, isStory ? 332 : 218);
+      c.font = `800 ${isStory ? 36 : 24}px system-ui,sans-serif`;
+      c.fillText(`${ch.name} #${ch.num} · ${vTitle}`, cw / 2, isStory ? 332 : 218);
 
       const stats = [
         ['RUNS', String(G.stats.pRuns)],
+        ['BEST HIT', `${matchMaxHitMeters}m`],
         ['SIXES', String(G.stats.sixes)],
-        ['BOWLED', String(G.stats.bowledWkts)],
         ['CRR / SR', `${snap.crr.toFixed(1)}/${Math.round(leadBat.sr || 0)}`]
       ];
-      const bw = isStory ? 215 : 225, gap = 18, sx = (cw - (bw * 4 + gap * 3)) / 2, sy = isStory ? 460 : 268;
+      const bw = isStory ? 215 : 225, gap = 18, sx = (cw - (bw * 4 + gap * 3)) / 2, sy = isStory ? 440 : 268;
       stats.forEach(([lbl, val], i) => {
         const bx = sx + i * (bw + gap);
         c.fillStyle = 'rgba(15,23,42,0.9)'; c.beginPath(); c.roundRect(bx, sy, bw, isStory ? 196 : 158, 22); c.fill();
         c.strokeStyle = ch.color + '88'; c.lineWidth = 3; c.stroke();
-        c.fillStyle = '#facc15'; c.font = `900 ${isStory ? (i===3?48:74) : (i===3?38:58)}px system-ui,sans-serif`;
+        c.fillStyle = '#facc15'; c.font = `900 ${isStory ? (i===3?46:70) : (i===3?38:56)}px system-ui,sans-serif`;
         c.fillText(val, bx + bw / 2, sy + (isStory ? 112 : 92));
         c.fillStyle = '#e2e8f0'; c.font = `800 ${isStory ? 22 : 17}px system-ui,sans-serif`;
         c.fillText(lbl, bx + bw / 2, sy + (isStory ? 166 : 134));
       });
 
-      c.fillStyle = '#cbd5e1'; c.font = `700 ${isStory ? 28 : 20}px system-ui,sans-serif`;
-      c.fillText(`${mapCfg.name} · Wkts: ${G.stats.wkts} · Kalesh Won: ${G.stats.kaleshWon}`, cw / 2, isStory ? 748 : 488);
+      // Breaking news chyron ribbon & roast line on viral card
+      const chyTxt = (lastMatchVerdict && lastMatchVerdict.chyron) ? String(lastMatchVerdict.chyron).slice(0, 72) : 'BREAKING: Floodlights witnessed pure chaos!';
+      const roastTxt = (lastMatchVerdict && lastMatchVerdict.roast) ? String(lastMatchVerdict.roast).slice(0, 80) : '';
+      const stripY = isStory ? 720 : 458;
+      c.fillStyle = '#dc2626';
+      c.beginPath(); c.roundRect(64, stripY, cw - 128, isStory ? 66 : 44, 12); c.fill();
+      c.fillStyle = '#fff';
+      c.font = `900 ${isStory ? 26 : 18}px system-ui,sans-serif`;
+      c.fillText(chyTxt, cw / 2, stripY + (isStory ? 42 : 29), cw - 156);
+
+      if (roastTxt && isStory) {
+        c.fillStyle = '#e2e8f0';
+        c.font = `700 30px system-ui,sans-serif`;
+        c.fillText(roastTxt, cw / 2, 862, cw - 140);
+      }
+
+      c.fillStyle = '#cbd5e1'; c.font = `700 ${isStory ? 28 : 19}px system-ui,sans-serif`;
+      c.fillText(`${mapCfg.city} · ${G.balls ? `${Math.floor(G.balls/6)}.${G.balls%6} Ov` : `${Math.round(G.maxBalls/6)} Ov`} · 🔥 ${viralState.streak} Daily Streak · Wkts: ${G.stats.wkts}`, cw / 2, isStory ? 968 : 532);
 
       c.fillStyle = '#a5b4fc'; c.font = `800 ${isStory ? 28 : 20}px system-ui,sans-serif`;
-      c.fillText('Play free at ktoolshq.com/gali-cricket', cw / 2, chH - (isStory ? 90 : 48));
+      const shareShortUrl = friendChallenge ? `ktoolshq.com/gali-cricket?chal=${G.scores.player}` : `ktoolshq.com/gali-cricket?chal=${Math.max(1, G.scores.player || G.stats.pRuns)}`;
+      c.fillText(`Beat this score at ${shareShortUrl}`, cw / 2, chH - (isStory ? 96 : 38));
 
       cv.toBlob(async blob => {
         if (!blob) return;
@@ -4271,12 +4704,102 @@
     // Share buttons
     $('btnShareWide').onclick = () => exportScorecard('wide');
     $('btnShareStory').onclick = () => exportScorecard('story');
+    $('btnShareChallenge').onclick = shareChallengeLink;
     $('btnCopyRes').onclick = async () => {
       audio.ensureAudio(); audio.playUiTick();
       const mapCfg = activeMap();
       const snap = getSnapshot(matchStats, 'p', null, G.target);
-      const txt = `Played as ${pChar().name} on ${mapCfg.city} (${activeRulebook().label}) in Gali Cricket v2! Runs: ${G.stats.pRuns}, Sixes: ${G.stats.sixes}, Bowled: ${G.stats.bowledWkts}, CRR: ${snap.crr.toFixed(2)}. Play free: https://www.ktoolshq.com/gali-cricket`;
+      const url = buildChallengeUrl();
+      const txt = `Played as ${pChar().name} on ${mapCfg.city} (${activeRulebook().label})! Runs: ${G.stats.pRuns}, Best Hit: ${matchMaxHitMeters}m, Sixes: ${G.stats.sixes}, CRR: ${snap.crr.toFixed(2)}. Beat me: ${url}`;
       try { await navigator.clipboard.writeText(txt); toast('Challenge copied!'); } catch (_) { toast('Clipboard blocked'); }
+    };
+
+    // Viral Meme Soundboard wiring (100% copyright-free Web Audio)
+    const memeStripEl = $('memeStrip');
+    const memeToggleBtn = $('btnMemeToggle');
+    const syncMemeStripUI = () => {
+      if (!memeStripEl || !memeToggleBtn) return;
+      memeStripEl.classList.toggle('collapsed', !viralState.soundboardOpen);
+      memeToggleBtn.setAttribute('aria-expanded', String(viralState.soundboardOpen));
+    };
+    if (memeToggleBtn) memeToggleBtn.onclick = () => {
+      viralState.soundboardOpen = !viralState.soundboardOpen;
+      saveViral();
+      syncMemeStripUI();
+    };
+    document.querySelectorAll('[data-meme]').forEach(b => b.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      audio.ensureAudio();
+      const id = b.dataset.meme;
+      b.classList.remove('pop');
+      void b.offsetWidth;
+      b.classList.add('pop');
+      setTimeout(() => b.classList.remove('pop'), 180);
+      if (id === 'dhol') audio.playDhol();
+      else if (audio.playMemeSfx) audio.playMemeSfx(id);
+      if (id === 'bleep') showChyron('kalesh', { fallback: 'CHUTNEY TV: [BEEP] comment muted by society committee!' }, 2200);
+    }));
+
+    // Daily rule & friend challenge controls
+    const togDaily = $('togDailyRule');
+    if (togDaily) togDaily.onclick = () => {
+      dailyRuleEnabled = !dailyRuleEnabled;
+      audio.ensureAudio(); audio.playUiTick();
+      syncDailyAndChallengeUI();
+    };
+    const clrChal = $('btnClearChal');
+    if (clrChal) clrChal.onclick = () => {
+      friendChallenge = null;
+      audio.ensureAudio(); audio.playUiTick();
+      syncDailyAndChallengeUI();
+      toast('Friend challenge cleared');
+    };
+
+    // Shareable .gcvp.json Voice Pack Export / Import (strict client-side local storage)
+    const expBtn = $('btnExportPack');
+    if (expBtn) expBtn.onclick = async () => {
+      audio.ensureAudio(); audio.playUiTick();
+      if (!audio.exportVoicePackJson) { toast('Voice pack export unavailable'); return; }
+      try {
+        const json = await audio.exportVoicePackJson();
+        const parsed = json ? JSON.parse(json) : null;
+        if (!parsed || !parsed.slots || Object.keys(parsed.slots).length === 0) {
+          toast('Record or upload at least one clip first!');
+          return;
+        }
+        const blob = new Blob([json], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'gali-cricket-squad.gcvp.json';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        toast('Exported gali-cricket-squad.gcvp.json!');
+      } catch (err) {
+        toast((err && err.message) || 'Could not export voice pack');
+      }
+    };
+    const impInp = $('inpImportPack');
+    if (impInp) impInp.onchange = async () => {
+      const file = impInp.files && impInp.files[0];
+      impInp.value = '';
+      if (!file) return;
+      if (file.size > 4.2 * 1024 * 1024) { toast('Pack file too large (max 4 MB)'); return; }
+      audio.ensureAudio();
+      if (!audio.importVoicePackJson) { toast('Voice pack import unavailable'); return; }
+      try {
+        const text = await file.text();
+        const res = await audio.importVoicePackJson(text);
+        if (res && (res.ok || res.imported > 0)) {
+          updateSetting('voiceMode', 'custom');
+          renderVoicePackUI();
+          toast(`Imported ${res.imported ?? res.count ?? ''} custom clips!`);
+        } else {
+          toast((res && res.error) || 'Invalid .gcvp.json voice pack');
+        }
+      } catch (_) {
+        toast('Could not read voice pack JSON');
+      }
     };
 
     // Visibility auto-pause
@@ -4368,6 +4891,7 @@
 
     window.addEventListener('beforeunload', () => {
       clearScheduled();
+      if (chyronTimer) clearTimeout(chyronTimer);
       if (rafId) cancelAnimationFrame(rafId);
       clearInterval(fpsTimer);
       if (resizeObs) resizeObs.disconnect();
@@ -4385,6 +4909,25 @@
         $('roomCodeInput').value = roomPrefill;
         toast(`Room ${roomPrefill} ready — open Room to join!`);
       }
+      // Safe ?chal=<runs>&ov=<overs>&map=<mapId>&char=<charId>&rb=<rulebookId> friend challenge parser
+      const chalRaw = qp.get('chal');
+      if (chalRaw !== null && /^\d{1,3}$/.test(chalRaw.trim())) {
+        const chalRuns = Math.max(1, Math.min(180, parseInt(chalRaw.trim(), 10)));
+        const ovRaw = parseInt(qp.get('ov') || '2', 10);
+        const chalOvers = Number.isFinite(ovRaw) ? Math.max(1, Math.min(5, ovRaw)) : 2;
+        const mapRaw = String(qp.get('map') || '').trim().toLowerCase();
+        const chalMap = MAPS_CATALOG.some(m => m.id === mapRaw) ? mapRaw : settings.mapId;
+        const charRaw = String(qp.get('char') || '').trim().toLowerCase();
+        const chalChar = CHAR_MAP[charRaw] ? charRaw : G.rivalCharId;
+        const rbRaw = String(qp.get('rb') || '').trim().toLowerCase();
+        const chalRb = (rbRaw === 'gully' || rbRaw === 'official') ? rbRaw : settings.rulebookId;
+        friendChallenge = { runs: chalRuns, overs: chalOvers, mapId: chalMap, charId: chalChar, rb: chalRb };
+        settings.mapId = chalMap;
+        settings.rulebookId = chalRb;
+        G.rivalCharId = chalChar;
+        G.maxBalls = chalOvers * 6;
+        toast(`Challenge loaded: Beat ${chalRuns} in ${chalOvers} Ov!`);
+      }
     } catch (_) {}
 
     try {
@@ -4401,6 +4944,8 @@
     resize();
     renderMapPicker();
     syncSetupUI();
+    syncDailyAndChallengeUI();
+    syncMemeStripUI();
     renderCharPicker();
     updateBestUI();
     updateHUD();

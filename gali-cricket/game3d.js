@@ -627,6 +627,22 @@ export function createCricket3D(container, opts = {}) {
     fovPunch = Math.max(fovPunch, reducedFlash ? 1.5 : 3.2);
   }
 
+  function triggerGlassSmashFX(x = 6.5, y = 4.2, z = -10.5) {
+    if (disposed) return;
+    world.triggerGlassSmashFX?.(x, y, z);
+    internalShake = Math.max(internalShake, reducedFlash ? 3.5 : 8.5);
+    bloomPulse = Math.max(bloomPulse, reducedFlash ? 0.08 : 0.32);
+    fovPunch = Math.max(fovPunch, reducedFlash ? 1.2 : 2.8);
+  }
+
+  function triggerMonsterSixFX(meters = 90) {
+    if (disposed) return;
+    const boost = THREE.MathUtils.clamp((Number(meters) - 75) / 35, 0.3, 1.0);
+    internalShake = Math.max(internalShake, reducedFlash ? 4.0 : 9.0 + boost * 4.0);
+    bloomPulse = Math.max(bloomPulse, reducedFlash ? 0.08 : 0.28 + boost * 0.16);
+    fovPunch = Math.max(fovPunch, reducedFlash ? 1.5 : 3.2 + boost * 1.8);
+  }
+
   function setBallVfx(mode = 'normal') {
     if (disposed) return;
     const next = mode === 'fire' || mode === 'ice' || mode === 'gold' ? mode : 'normal';
@@ -1016,7 +1032,7 @@ export function createCricket3D(container, opts = {}) {
         } else {
           // Other fielders pivot to watch the ball (and track skyward on sixes!)
           root.lookAt(bx, 0, bz);
-          poseRig(f.rig, isSix ? 'idle' : 'idle', t + i * 0.35, simDt, {});
+          poseRig(f.rig, 'idle', t + i * 0.35, simDt, {});
         }
       } else {
         f.diveDustFired = false;
@@ -1396,6 +1412,8 @@ export function createCricket3D(container, opts = {}) {
     setMap,
     spawnDustPuff,
     triggerFielderThrow,
+    triggerGlassSmashFX,
+    triggerMonsterSixFX,
     shatterStumps,
     resetStumps,
     setSkyMood,

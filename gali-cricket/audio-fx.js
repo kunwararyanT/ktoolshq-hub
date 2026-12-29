@@ -68,9 +68,53 @@ export const VOICE_CLIP_SLOTS = Object.freeze(['intro', 'six', 'four', 'out', 'k
 const VOICE_DB_NAME = 'ktools_gali_voiceclips_v1';
 const VOICE_STORE_NAME = 'clips';
 const MAX_CLIP_BYTES = Math.floor(2.5 * 1024 * 1024); // 2.5 MB max import size
+const MAX_PACK_BYTES = 4 * 1024 * 1024; // 4 MB max shared .gcvp.json voice pack
 const MAX_RECORD_MS = 5000; // 5s auto-stop cap for mic recordings
 const AUDIO_EXT_RE = /\.(mp3|wav|wave|ogg|oga|opus|webm|m4a|aac|flac|mp4)$/i;
 const VALID_VOICE_MODES = new Set(['off', 'browser', 'custom']);
+const ALLOWED_PACK_MIMES = new Set(['audio/webm', 'audio/mp4', 'audio/mpeg', 'audio/wav', 'audio/ogg']);
+
+function normalizeBaseMime(mime) {
+  const base = String(mime || '').toLowerCase().split(';')[0].trim();
+  if (base === 'audio/mp3' || base === 'audio/x-mpeg') return 'audio/mpeg';
+  if (base === 'audio/wave' || base === 'audio/x-wav') return 'audio/wav';
+  if (base === 'audio/oga') return 'audio/ogg';
+  if (base === 'audio/m4a' || base === 'audio/x-m4a') return 'audio/mp4';
+  return base;
+}
+
+function arrayBufferToBase64(buf) {
+  const bytes = new Uint8Array(buf);
+  let binary = '';
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  }
+  return typeof btoa === 'function' ? btoa(binary) : '';
+}
+
+function base64ToArrayBuffer(b64) {
+  if (typeof b64 !== 'string' || !b64 || b64.length % 4 === 1) return null;
+  if (!/^[A-Za-z0-9+/]+={0,2}$/.test(b64)) return null;
+  if (typeof atob !== 'function') return null;
+  try {
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out.buffer;
+  } catch (_) {
+    return null;
+  }
+}
+
+function sanitizeClipLabel(name, fallback) {
+  const clean = String(name || '')
+    .replace(/<[^>]*>/g, '')
+    .replace(/[\u0000-\u001F\u007F]/g, '')
+    .trim()
+    .slice(0, 48);
+  return clean || fallback;
+}
 
 const ROBOTIC_VOICE_RE = /\b(espeak|festival|mbrola|compact|novelty|zarvox|trinoids|boing|albert|whisper|fred|ralph|kathy|pipe organ|cellos|bells|bubbles|bad news|good news|deranged|hysterical|jester|superstar|wobble|organ|bahh)\b/i;
 const NATURAL_VOICE_RE = /\b(natural|neural|online|enhanced|premium|google|microsoft|aria|jenny|sonia|neerja|prabhat|rishi|heera|samantha|daniel|karen|moira|tessa|serena|oliver)\b/i;
@@ -240,6 +284,7 @@ export function createAudioEngine() {
   let lastWallAt = 0;
   let lastFinisherAt = 0;
   let lastTrialBellAt = 0;
+  let lastMemeAt = 0;
 
   // Web Speech state.
   let cachedVoice = null;
@@ -1697,6 +1742,219 @@ export function createAudioEngine() {
     ring(1318.51, 0.115, 0.065, 0.68);
   }
 
+  function playMemeSfx(id) {
+    const ctx = getReadyCtx();
+    if (!ctx) return false;
+    const now = ctx.currentTime;
+    if (now - lastMemeAt < 0.08) return false;
+    lastMemeAt = now;
+    const key = String(id || '').toLowerCase().trim();
+
+    if (key === 'airhorn') {
+      // Triple-detuned wedding/DJ stadium airhorn blast (100% synthesized).
+      const blast = (delay, dur, vol) => {
+        for (const [f, det] of [[415, -9], [415, 0], [415, 11], [523.25, -4]]) {
+          tone({
+            freq: f,
+            endFreq: f * 0.992,
+            dur,
+            vol,
+            type: 'sawtooth',
+            delay,
+            attack: 0.008,
+            detune: det,
+            filterType: 'bandpass',
+            filterFreq: 1320,
+            filterQ: 0.9,
+          });
+        }
+      };
+      blast(0.00, 0.16, 0.062);
+      blast(0.18, 0.15, 0.060);
+      blast(0.35, 0.34, 0.072);
+      return true;
+    }
+
+    if (key === 'violin') {
+      // Dramatic slow-mo soap-opera sad violin slide.
+      const cry = (f0, f1, delay, dur, vol) => {
+        tone({
+          freq: f0,
+          midFreq: (f0 + f1) * 0.52,
+          midRatio: 0.45,
+          endFreq: f1,
+          dur,
+          vol,
+          type: 'triangle',
+          delay,
+          attack: 0.06,
+          filterType: 'bandpass',
+          filterFreq: f0 * 1.6,
+          filterQ: 1.5,
+        });
+        tone({
+          freq: f0 * 1.008,
+          endFreq: f1 * 0.992,
+          dur,
+          vol: vol * 0.38,
+          type: 'sawtooth',
+          delay: delay + 0.015,
+          attack: 0.07,
+          filterType: 'lowpass',
+          filterFreq: 1450,
+          filterQ: 1.1,
+        });
+      };
+      cry(587.33, 523.25, 0.00, 0.38, 0.10);
+      cry(523.25, 440.00, 0.36, 0.42, 0.105);
+      cry(440.00, 349.23, 0.76, 0.62, 0.115);
+      return true;
+    }
+
+    if (key === 'bleep') {
+      // Crisp 1000Hz comic TV censor beep.
+      tone({ freq: 1000, endFreq: 1000, dur: 0.28, vol: 0.135, type: 'sine', attack: 0.008 });
+      return true;
+    }
+
+    if (key === 'glass') {
+      // Layered high-frequency sparkling window shatter crash.
+      noiseBurst({ buf: 'white', dur: 0.16, vol: 0.24, freq: 3800, type: 'highpass', q: 0.8, attack: 0.002 });
+      noiseBurst({ buf: 'crackle', dur: 0.55, vol: 0.19, freq: 3100, type: 'highpass', q: 0.7, delay: 0.02, attack: 0.004, hold: 0.12 });
+      const shards = [2480, 3120, 3890, 4420, 5180, 6050];
+      shards.forEach((f, idx) => {
+        const d = 0.015 + idx * 0.048 + Math.random() * 0.028;
+        tone({ freq: f, endFreq: f * 0.86, dur: 0.09 + Math.random() * 0.06, vol: 0.048 * (1 - idx * 0.08), type: 'triangle', delay: d, attack: 0.002 });
+      });
+      return true;
+    }
+
+    if (key === 'scooter') {
+      playHorn();
+      return true;
+    }
+
+    if (key === 'laugh') {
+      // Rhythmic comic crowd ooh / chuckle pulses.
+      [0.00, 0.14, 0.27, 0.40].forEach((d, idx) => {
+        noiseBurst({
+          buf: 'pink',
+          dur: 0.115,
+          vol: 0.115 - idx * 0.012,
+          freq: 460 + (idx % 2) * 140,
+          midFreq: 980 - idx * 70,
+          midRatio: 0.45,
+          endFreq: 420,
+          q: 2.2,
+          delay: d,
+          attack: 0.012,
+        });
+      });
+      playCheer(0.55, 0.45, 0.05);
+      return true;
+    }
+
+    if (key === 'boom') {
+      // Deep cinematic bass-drop thud for monster 90m+ sixes.
+      tone({ freq: 148, midFreq: 56, midRatio: 0.25, endFreq: 28, dur: 0.62, vol: 0.34, type: 'sine', attack: 0.004 });
+      tone({ freq: 220, endFreq: 48, dur: 0.30, vol: 0.14, type: 'triangle', attack: 0.004, filterType: 'lowpass', filterFreq: 460 });
+      noiseBurst({ buf: 'pink', dur: 0.36, vol: 0.18, freq: 260, endFreq: 85, type: 'lowpass', q: 0.8, attack: 0.006 });
+      return true;
+    }
+
+    return false;
+  }
+
+  async function exportVoicePackJson() {
+    if (disposed) return '';
+    const slots = {};
+    let totalBytes = 0;
+    for (const slot of VOICE_CLIP_SLOTS) {
+      const entry = customClips.get(slot);
+      if (!entry || !entry.rawBuffer || entry.rawBuffer.byteLength <= 0) continue;
+      const baseMime = normalizeBaseMime(entry.mime);
+      if (!ALLOWED_PACK_MIMES.has(baseMime)) continue;
+      if (entry.rawBuffer.byteLength > MAX_CLIP_BYTES) continue;
+      if (totalBytes + entry.rawBuffer.byteLength > MAX_PACK_BYTES) break;
+      const data = arrayBufferToBase64(entry.rawBuffer);
+      if (!data) continue;
+      totalBytes += entry.rawBuffer.byteLength;
+      slots[slot] = {
+        name: sanitizeClipLabel(entry.name, slot),
+        mime: baseMime,
+        dur: Math.max(0, safeNum(entry.dur, 0)),
+        data,
+      };
+    }
+    return JSON.stringify({
+      version: 1,
+      app: 'gali-cricket',
+      exportedAt: Date.now(),
+      slots,
+    });
+  }
+
+  async function importVoicePackJson(jsonText) {
+    if (disposed) return { ok: false, imported: 0, skipped: 0, error: 'Audio engine disposed' };
+    if (typeof jsonText !== 'string' || jsonText.length === 0) {
+      return { ok: false, imported: 0, skipped: 0, error: 'Empty voice pack file' };
+    }
+    if (jsonText.length > Math.ceil(MAX_PACK_BYTES * 1.45)) {
+      return { ok: false, imported: 0, skipped: 0, error: 'Voice pack exceeds 4 MB limit' };
+    }
+    let parsed;
+    try {
+      parsed = JSON.parse(jsonText);
+    } catch (_) {
+      return { ok: false, imported: 0, skipped: 0, error: 'Invalid JSON voice pack' };
+    }
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return { ok: false, imported: 0, skipped: 0, error: 'Invalid voice pack structure' };
+    }
+    const slotObj = parsed.slots;
+    if (!slotObj || typeof slotObj !== 'object' || Array.isArray(slotObj)) {
+      return { ok: false, imported: 0, skipped: 0, error: 'Missing slots map in voice pack' };
+    }
+
+    let imported = 0;
+    let skipped = 0;
+    let totalBytes = 0;
+    for (const slot of Object.keys(slotObj)) {
+      if (slot === '__proto__' || slot === 'constructor' || slot === 'prototype' || !isValidSlot(slot)) {
+        skipped++;
+        continue;
+      }
+      const item = slotObj[slot];
+      if (!item || typeof item !== 'object' || Array.isArray(item)) {
+        skipped++;
+        continue;
+      }
+      const baseMime = normalizeBaseMime(item.mime);
+      if (!ALLOWED_PACK_MIMES.has(baseMime)) {
+        skipped++;
+        continue;
+      }
+      const rawBuf = base64ToArrayBuffer(item.data);
+      if (!rawBuf || rawBuf.byteLength === 0 || rawBuf.byteLength > MAX_CLIP_BYTES) {
+        skipped++;
+        continue;
+      }
+      if (totalBytes + rawBuf.byteLength > MAX_PACK_BYTES) {
+        skipped++;
+        continue;
+      }
+      const cleanName = sanitizeClipLabel(item.name, slot);
+      const res = await saveClipBuffer(slot, rawBuf, cleanName, baseMime);
+      if (res && res.ok) {
+        imported++;
+        totalBytes += rawBuf.byteLength;
+      } else {
+        skipped++;
+      }
+    }
+    return { ok: imported > 0, imported, skipped, error: imported > 0 ? null : 'No valid audio clips found in pack' };
+  }
+
   // ---------- IndexedDB Custom Voice Clip Persistence ----------
 
   function openVoiceDb() {
@@ -2591,6 +2849,7 @@ export function createAudioEngine() {
     playDhol,
     playCheer,
     playCrowdGasp,
+    playMemeSfx,
     playUiTick,
     updateAmbience,
     speak,
@@ -2600,6 +2859,8 @@ export function createAudioEngine() {
     stopRecordingClip,
     clearCustomClip,
     listCustomClips,
+    exportVoicePackJson,
+    importVoicePackJson,
     cancelSpeech,
     dispose,
   };

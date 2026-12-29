@@ -2064,6 +2064,37 @@ export function createWorld3D(scene, renderer, options = {}) {
     fxSparkGeo.attributes.color.needsUpdate = true;
   }
 
+  function triggerGlassSmashFX(x = 6.5, y = 4.2, z = -10.5) {
+    if (disposed) return;
+    // Reuse existing spark pool, confetti pool, and floodlight flare — zero new GPU allocations!
+    finisherFlareColor.setHex(0xe0f2fe);
+    finisherFlareTimer = Math.max(finisherFlareTimer, 0.38);
+
+    let spawned = 0;
+    for (let i = 0; i < MAX_FX_SPARKS && spawned < 38; i++) {
+      const s = fxSparkData[i];
+      if (s.life <= 0) {
+        const ang = (Math.random() - 0.5) * Math.PI * 1.4;
+        const spd = 2.6 + Math.random() * 6.4;
+        fxSparkPos[i * 3] = x + (Math.random() - 0.5) * 0.55;
+        fxSparkPos[i * 3 + 1] = y + (Math.random() - 0.5) * 0.55;
+        fxSparkPos[i * 3 + 2] = z + (Math.random() - 0.5) * 0.35;
+        s.vel.set(-Math.sign(x || 1) * (1.5 + Math.random() * 3.8), 1.4 + Math.random() * 3.6, Math.sin(ang) * spd);
+        s.maxLife = 0.45 + Math.random() * 0.42;
+        s.life = s.maxLife;
+        if (Math.random() < 0.55) s.baseCol.setRGB(1.85, 2.05, 2.25); // crisp icy glass glint
+        else s.baseCol.setRGB(0.85, 1.55, 2.15);
+        fxSparkCol[i * 3] = s.baseCol.r;
+        fxSparkCol[i * 3 + 1] = s.baseCol.g;
+        fxSparkCol[i * 3 + 2] = s.baseCol.b;
+        spawned++;
+      }
+    }
+    fxSparkGeo.attributes.position.needsUpdate = true;
+    fxSparkGeo.attributes.color.needsUpdate = true;
+    burstConfetti(x, y, z, 18);
+  }
+
   // 17. Confetti Pool
   const confettiPool = [];
   const confGeo = trackGeo(new THREE.BoxGeometry(0.19, 0.14, 0.03));
@@ -2860,6 +2891,7 @@ export function createWorld3D(scene, renderer, options = {}) {
     triggerFirework,
     spawnDustPuff,
     triggerFinisherFX,
+    triggerGlassSmashFX,
     setBallVfx,
     getResourceStats,
     dispose,
