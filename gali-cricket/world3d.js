@@ -1341,9 +1341,9 @@ export function createWorld3D(scene, renderer, options = {}) {
     ['RAJU CHAI', 'CUTTING ₹10 • OPEN 2AM', '#451a03', '#92400e', '#fde047', 'HOT'],
     ['GUPTA CATERERS', 'PURE VEG • SHAADI KING', '#052e16', '#166534', '#86efac', 'CATERING'],
     ['SURESH DJ', 'FULL BASS • TURF SLOT', '#2e1065', '#6b21a8', '#e879f9', 'LIVE DJ'],
-    ['LUCKY PROPERTY', '1 & 2 BHK • NO BROKER', '#172554', '#1e40af', '#7dd3fc', 'REALTY'],
+    ['K-THUMB LAB', 'TEST YT THUMBNAILS • KTOOLSHQ', '#172554', '#1e40af', '#7dd3fc', 'TOOL'],
     ['SKYLINE GYM', 'LEG DAY? KAL PAKKA!', '#450a0a', '#991b1b', '#fca5a5', 'FITNESS'],
-    ['VERMA ELECTRONICS', 'LED TV • MIXER • EMI 0%', '#0c4a6e', '#0369a1', '#bae6fd', 'GADGETS'],
+    ['DOMSCROOL + ARCADE', 'PRESS [K] • SECRET NIGHT PASS', '#0c4a6e', '#0369a1', '#facc15', 'HIDDEN'],
     ['SHANTI NAGAR CUP', 'NIGHT TURF • SEASON 4', '#312e81', '#6d28d9', '#facc15', 'CUP'],
     ['ROYAL HEIGHTS', 'ROOFTOP BOX ARENA', '#1e1b4b', '#334155', '#34d399', 'VENUE']
   ];

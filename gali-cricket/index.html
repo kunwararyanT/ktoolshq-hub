@@ -612,6 +612,40 @@
       max-width: calc(100vw - 24px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .toast.show { opacity: 1; }
+    .pill-live { cursor: pointer; transition: transform 140ms ease, box-shadow 180ms ease; }
+    .pill-live:hover { transform: translateY(-1px); box-shadow: 0 0 14px rgba(250,204,21,0.35); }
+    .vault-stamps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 8px 0 10px; }
+    @media (max-width: 480px) { .vault-stamps { grid-template-columns: repeat(2, 1fr); } }
+    .v-stamp {
+      padding: 7px 6px; border-radius: 10px; background: #0a0f1f; border: 1px dashed var(--border);
+      font-size: 0.66rem; font-weight: 700; color: #64748b; text-align: center;
+    }
+    .v-stamp.got { border-style: solid; border-color: var(--emerald); background: rgba(52,211,153,0.12); color: #ecfdf5; }
+    .v-stamp b { display: block; font-size: 0.85rem; margin-bottom: 2px; }
+    .vault-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; text-align: left; }
+    @media (max-width: 440px) { .vault-grid { grid-template-columns: 1fr; } }
+    .v-link {
+      display: block; padding: 9px 10px; border-radius: 10px; background: #0a0f1f; border: 1px solid var(--border);
+      transition: border-color 140ms ease, transform 140ms ease;
+    }
+    .v-link:hover { border-color: var(--gold); transform: translateY(-1px); }
+    .v-link.feat { border-color: rgba(250,204,21,0.65); background: rgba(250,204,21,0.08); }
+    .v-link strong { display: block; font-size: 0.74rem; color: #f8fafc; }
+    .v-link small { font-size: 0.64rem; color: var(--muted); }
+    .v-vote {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%;
+      padding: 8px 10px; border-radius: 10px; background: #0a0f1f; border: 1px solid var(--border);
+      text-align: left; font-size: 0.72rem; font-weight: 700; color: #cbd5e1;
+    }
+    .v-vote.picked { border-color: var(--indigo); background: rgba(99,102,241,0.18); color: #fff; }
+    .v-vote span.tag { font-size: 0.6rem; padding: 2px 6px; border-radius: 99px; background: rgba(168,85,247,0.2); color: #e9d5ff; white-space: nowrap; }
+    .next-stop {
+      margin-top: 9px; padding: 8px 10px; border-radius: 11px; border: 1px solid rgba(99,102,241,0.45);
+      background: rgba(99,102,241,0.12); display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; font-size: 0.72rem; text-align: left;
+    }
+    .next-stop a { color: var(--gold); font-weight: 800; text-decoration: underline; white-space: nowrap; }
+    .next-stop button { color: #c4b5fd; font-weight: 800; font-size: 0.68rem; white-space: nowrap; }
   </style>
 </head>
 <body>
@@ -624,7 +658,7 @@
         <a href="/dom-scroll">Domscrool</a>
         <a href="/guides">Guides</a>
       </nav>
-      <div class="pill-live" id="slotBadge">11:00 PM TURF SLOT</div>
+      <button type="button" class="pill-live" id="slotBadge" title="Tap for K Tools HQ Night Pass (Key: K)" aria-label="Open K Tools HQ Night Pass">11:00 PM TURF SLOT</button>
     </div>
   </header>
 
@@ -753,6 +787,7 @@
               <button type="button" class="btn-alt" id="btnPauseRestart">↺ Restart Match</button>
               <button type="button" class="btn-alt" id="btnPauseSetup">⌂ Setup Screen</button>
             </div>
+            <button type="button" class="btn-alt" id="btnPauseVault" style="width:100%;margin-top:8px;border-color:rgba(99,102,241,0.45);color:#c4b5fd;">🎟️ Secret Turf Pass (K)</button>
           </div>
         </div>
 
@@ -810,6 +845,31 @@
           </div>
         </div>
 
+        <!-- Secret Night Pass / K Tools HQ Discovery Locker -->
+        <div class="overlay hidden top-z" id="ovVault">
+          <div class="modal modal-settings modal-has-footer" style="max-width:500px;border-color:rgba(99,102,241,0.55);">
+            <div class="modal-head">
+              <div>
+                <span class="modal-badge" style="background:rgba(99,102,241,0.2);color:#c4b5fd;margin-bottom:2px;">Hidden Unlocked · K Tools HQ</span>
+                <h2>Night Turf Pass</h2>
+              </div>
+              <button type="button" class="close-x" id="btnCloseVault" aria-label="Close Night Pass">✕</button>
+            </div>
+            <div class="modal-scroll">
+              <p style="text-align:left;margin-bottom:6px;font-size:0.74rem;">You spotted the secret pass! Earn stamps as you play and explore more free tools &amp; arcades (opens in a new tab so your match stays safe).</p>
+              <div class="sec-lbl"><span>Your Turf Stamps</span><span id="vaultStampCount" style="color:var(--emerald)">1/4</span></div>
+              <div class="vault-stamps" id="vaultStamps"></div>
+              <div class="sec-lbl"><span>Other Live Tools &amp; Games</span><span>New tab</span></div>
+              <div class="vault-grid" id="vaultTools"></div>
+              <div class="sec-lbl"><span>Future Game Lab (Vote Next Drop)</span><span>Local vote</span></div>
+              <div class="btn-col" id="vaultVotes" style="margin-top:4px;gap:5px;"></div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn-big" id="btnDoneVault" style="margin-top:0;">Back to the Pitch</button>
+            </div>
+          </div>
+        </div>
+
         <!-- Result / Tournament Advance Overlay -->
         <div class="overlay hidden" id="ovResult">
           <div class="modal" style="max-width:520px;">
@@ -831,6 +891,7 @@
               <button type="button" class="btn-alt" id="btnShareStory">Story Card (1080×1350)</button>
               <button type="button" class="btn-alt" id="btnCopyRes">Copy Challenge Text</button>
             </div>
+            <div class="next-stop" id="nextStopBox"></div>
           </div>
         </div>
       </div>
@@ -1091,7 +1152,7 @@
 
     function showOverlay(id) {
       currentOverlay = id || null;
-      ['ovTitle', 'ovToss', 'ovKalesh', 'ovBreak', 'ovResult', 'ovPause', 'ovSettings'].forEach(k => {
+      ['ovTitle', 'ovToss', 'ovKalesh', 'ovBreak', 'ovResult', 'ovPause', 'ovSettings', 'ovVault'].forEach(k => {
         $(k).classList.toggle('hidden', k !== id);
       });
     }
@@ -1192,6 +1253,91 @@
       }
       syncAmbience();
       renderControls();
+    }
+
+    // ---------- Hidden-in-Plain-Sight K Tools HQ Night Pass ----------
+    const PASS_KEY = 'ktools_gali_pass_v1';
+    const PASS_TOOLS = [
+      { href: '/thumbnail-preview', name: 'Thumbnail A/B Tester', sub: 'Preview YouTube feeds live' },
+      { href: '/dom-scroll', name: 'Domscrool', sub: 'Endless mini-game feed' },
+      { href: '/retro-gaming', name: 'Retro Arcade', sub: 'Classic browser games' },
+      { href: '/sens-matcher', name: 'Sens Matcher', sub: 'FPS aim converter' },
+      { href: '/ai-auto-captions', name: 'AI Auto Captions', sub: 'Creator subtitle tool' },
+      { href: '/pdf-unlocker', name: 'PDF Unlocker', sub: 'Open protected PDFs fast' }
+    ];
+    const FUTURE_GAMES = [
+      { id: 'meter-rush', name: 'Meter Rush: Night Auto', sub: 'Neon city auto-rickshaw arcade racer' },
+      { id: 'bazaar-drift', name: 'Bazaar Drift: Gali Dash', sub: 'Market scooter endless dodger' },
+      { id: 'kalesh-court', name: 'Kalesh Courtroom', sub: 'Comedy petty-fight verdict game' }
+    ];
+    let passState = { found: false, six: false, kalesh: false, win: false, vote: '' };
+    try { passState = { ...passState, ...JSON.parse(localStorage.getItem(PASS_KEY) || '{}') }; } catch (_) {}
+    const savePass = () => { try { localStorage.setItem(PASS_KEY, JSON.stringify(passState)); } catch (_) {} };
+    let vaultReturnOverlay = null, pausedByVault = false;
+
+    function syncPassStamps() {
+      let changed = false;
+      if (G.stats.sixes > 0 && !passState.six) { passState.six = true; changed = true; }
+      if (G.stats.kaleshWon > 0 && !passState.kalesh) { passState.kalesh = true; changed = true; }
+      if (best.wins > 0 && !passState.win) { passState.win = true; changed = true; }
+      if (changed) savePass();
+    }
+
+    function renderVault() {
+      syncPassStamps();
+      const stamps = [
+        ['found', '🔑', 'Secret Pass'],
+        ['six', '💥', 'First Six'],
+        ['kalesh', '🗣️', 'Kalesh Boss'],
+        ['win', '🏆', 'Match Win']
+      ];
+      const count = stamps.filter(([k]) => passState[k]).length;
+      $('vaultStampCount').textContent = `${count}/4`;
+      $('vaultStamps').innerHTML = stamps.map(([k, ic, lbl]) =>
+        `<div class="v-stamp ${passState[k] ? 'got' : ''}"><b>${passState[k] ? ic : '🔒'}</b>${lbl}</div>`
+      ).join('');
+      const featIdx = (G.stats.kaleshWon > 0 ? 1 : (G.stats.sixes > 0 ? 0 : 2));
+      $('vaultTools').innerHTML = PASS_TOOLS.map((t, i) =>
+        `<a class="v-link ${i === featIdx ? 'feat' : ''}" href="${t.href}" target="_blank" rel="noopener"><strong>${t.name}</strong><small>${t.sub}</small></a>`
+      ).join('');
+      $('vaultVotes').innerHTML = FUTURE_GAMES.map(g =>
+        `<button type="button" class="v-vote ${passState.vote === g.id ? 'picked' : ''}" data-gvote="${g.id}"><span><strong>${g.name}</strong> · <small style="color:var(--muted)">${g.sub}</small></span><span class="tag">${passState.vote === g.id ? '✓ VOTED' : 'SOON'}</span></button>`
+      ).join('');
+      $('vaultVotes').querySelectorAll('[data-gvote]').forEach(b => b.onclick = () => {
+        audio.ensureAudio(); audio.playUiTick();
+        passState.vote = b.dataset.gvote; savePass(); renderVault();
+        toast('Vote saved for the next game lab drop!');
+      });
+    }
+
+    function renderNextStop() {
+      syncPassStamps();
+      const pick = PASS_TOOLS[(best.wins + G.stats.sixes + G.stats.kaleshWon) % PASS_TOOLS.length];
+      $('nextStopBox').innerHTML = `<span>🎟️ <strong>Next Stop:</strong> Try <a href="${pick.href}" target="_blank" rel="noopener">${pick.name}</a></span><button type="button" id="btnResultVault">Pass [K] →</button>`;
+      const vb = $('btnResultVault');
+      if (vb) vb.onclick = openVault;
+    }
+
+    function openVault() {
+      audio.ensureAudio(); audio.playUiTick();
+      if (currentOverlay === 'ovVault') { closeVault(); return; }
+      if (!passState.found) { passState.found = true; savePass(); toast('Secret Night Turf Pass unlocked!'); }
+      vaultReturnOverlay = currentOverlay;
+      if (!paused && PAUSABLE_PHASES.includes(G.phase)) {
+        paused = true; pausedByVault = true; syncAmbience(); renderControls();
+      }
+      renderVault();
+      showOverlay('ovVault');
+    }
+
+    function closeVault() {
+      audio.playUiTick();
+      const ret = vaultReturnOverlay;
+      vaultReturnOverlay = null;
+      if (pausedByVault) {
+        paused = false; pausedByVault = false; lastT = performance.now();
+      }
+      showOverlay(ret); syncAmbience(); renderControls();
     }
 
     // ---------- Pause Menu ----------
@@ -1966,6 +2112,7 @@
       $('stWkts').textContent = G.stats.wkts; $('stKal').textContent = G.stats.kaleshWon;
       $('btnNextRound').classList.toggle('hidden', !showNext);
       pushScoreboard(won ? 'VICTORY!' : (tie ? 'TIED!' : 'MATCH OVER'));
+      renderNextStop();
       showOverlay('ovResult'); renderControls(); syncAmbience();
       if (typeof gtag === 'function') gtag('event', 'gali_cricket_finish', { won, runs: G.stats.pRuns, mode: G.mode, char: G.playerCharId });
     }
@@ -2358,13 +2505,19 @@
     };
     $('btnSettings').onclick = openSettings;
     $('btnFull').onclick = toggleFullscreen;
+    $('slotBadge').onclick = openVault;
 
     // Pause menu buttons
     $('btnResume').onclick = () => { audio.playUiTick(); setPaused(false); };
     $('btnPauseFull').onclick = toggleFullscreen;
     $('btnPauseSettings').onclick = openSettings;
+    $('btnPauseVault').onclick = openVault;
     $('btnPauseRestart').onclick = () => { audio.playUiTick(); startSingleMatch(); };
     $('btnPauseSetup').onclick = goToSetup;
+
+    // Secret Night Pass buttons
+    $('btnCloseVault').onclick = closeVault;
+    $('btnDoneVault').onclick = closeVault;
 
     // Settings drawer buttons
     $('btnCloseSettings').onclick = closeSettings;
@@ -2409,7 +2562,9 @@
       const k = e.key.toLowerCase();
 
       if (k === 'f') { e.preventDefault(); toggleFullscreen(); return; }
+      if (k === 'k') { e.preventDefault(); openVault(); return; }
       if (k === 'escape') {
+        if (currentOverlay === 'ovVault') { e.preventDefault(); closeVault(); return; }
         if (currentOverlay === 'ovSettings') { e.preventDefault(); closeSettings(); return; }
         if (paused && currentOverlay === 'ovPause') { e.preventDefault(); setPaused(false); return; }
         if (theaterActive) { e.preventDefault(); toggleFullscreen(); return; }
@@ -2417,12 +2572,13 @@
       }
       if (k === 'p') {
         e.preventDefault();
+        if (currentOverlay === 'ovVault') { closeVault(); return; }
         if (currentOverlay === 'ovSettings') { closeSettings(); return; }
         if (paused) setPaused(false);
         else if (PAUSABLE_PHASES.includes(G.phase)) setPaused(true, 'user');
         return;
       }
-      if (paused || currentOverlay === 'ovSettings') return;
+      if (paused || currentOverlay === 'ovSettings' || currentOverlay === 'ovVault') return;
 
       audio.ensureAudio();
       if (k === ' ') {
