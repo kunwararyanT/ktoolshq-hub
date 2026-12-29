@@ -55,11 +55,21 @@
     '/terms',
     '/disclaimer',
     '/thumbnail-preview',
+    '/gali-cricket',
     '/contact'
   ]);
 
   // Complete K Tools HQ Tool Catalog (Single Source of Truth)
   const TOOLS = [
+    {
+      path: '/gali-cricket',
+      name: 'Gali Cricket: Night Turf',
+      category: 'Gaming & Arcade',
+      keywords: ['cricket', 'gali', 'box cricket', 'game', 'turf', 'kalesh', 'toss', 'geela', 'sookha', 'chhakka', 'scorecard'],
+      summary: 'Free browser-based 11 PM Indian night box cricket game with Geela ya Sookha toss, timing-ring batting and bowling, Catch QTE, hilarious Kalesh dispute arguments, synthesized dhol beats, and shareable PNG scorecards.',
+      steps: 'Pick 2-Over Match, Chase 24, or Super Over, call Geela ya Sookha, use A/W/D + Space (or mobile buttons) to bat, bowl, and catch, and share your scorecard PNG.',
+      tips: 'Toggle Hinglish / English commentary and Sound in the top HUD bar anytime.'
+    },
     {
       path: '/thumbnail-preview',
       name: 'YouTube Thumbnail A/B Feed Preview Tester',
