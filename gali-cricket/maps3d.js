@@ -1325,6 +1325,7 @@ function buildChandniChowk(ctx) {
   });
 
   // Dramatic -Z Vista: Red Sandstone Mughal Fort Gatehouse + 3 Ivory Onion Domes + Minarets!
+  makeDistantRidge(ctx, -62, 11.5, 0x2a1822, 140, 29);
   const fortWall = new THREE.Mesh(new THREE.BoxGeometry(36, 9.6, 4.2), sandMat);
   fortWall.position.set(0, 4.7, -40.5);
   group.add(fortWall);
@@ -1442,6 +1443,12 @@ function buildMumbaiChawl(ctx) {
   });
 
   // Dramatic -Z Vista: Arabian Sea Plane + Curved Amber "Queen's Necklace" Coastal Arc!
+  const seawallCurb = new THREE.Mesh(
+    new THREE.BoxGeometry(58, 0.92, 0.95),
+    ctx.stdMat({ color: 0x334155, roughness: 0.78, metalness: 0.16 })
+  );
+  seawallCurb.position.set(0, 0.40, -19.35);
+  group.add(seawallCurb);
   const waterTex = createWaterTex(ctx, '#06142e', '#0e2956', '#38bdf8', 555);
   const seaMat = ctx.stdMat({
     map: waterTex.albedo,
@@ -1644,6 +1651,18 @@ function buildJaipurPink(ctx) {
   [[-12.2, -16.8], [12.2, -16.8], [-12.2, 16.6], [12.2, 16.6], [-12.8, 0], [12.8, 0]].forEach(([px, pz]) => {
     makePlanter(ctx, px, -0.05, pz, 0xc8645c, 0x15803d, 1.05);
   });
+  // Warm flanking courtyard diya pedestal lamps outside cage corners
+  const pedMat = ctx.stdMat({ color: 0xc8645c, roughness: 0.72, metalness: 0.06 });
+  const flameMat = ctx.basicMat({ color: new THREE.Color(2.0, 1.35, 0.35), toneMapped: false });
+  [[-11.2, -15.4], [11.2, -15.4]].forEach(([dx, dz]) => {
+    const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.36, 1.05, 8), pedMat);
+    ped.position.set(dx, 0.48, dz);
+    const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.18, 0.22, 8), whiteMat);
+    bowl.position.set(dx, 1.08, dz);
+    const glow = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), flameMat);
+    glow.position.set(dx, 1.24, dz);
+    group.add(ped, bowl, glow);
+  });
 }
 
 // =====================================================================
@@ -1708,11 +1727,11 @@ function buildBengaluruTurf(ctx) {
   for (let c = 0; c < 4; c++) {
     const carX = (c - 1.5) * 6.4;
     const car = new THREE.Mesh(new THREE.BoxGeometry(5.9, 2.1, 2.1), bodyMat);
-    car.position.set(carX, 9.45, -42.2);
+    car.position.set(carX, 9.38, -42.2);
     const band = new THREE.Mesh(new THREE.BoxGeometry(5.94, 0.36, 2.14), accentMat);
-    band.position.set(carX, 8.75, -42.2);
+    band.position.set(carX, 8.68, -42.2);
     const win = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.72, 2.16), winMat);
-    win.position.set(carX, 9.68, -42.2);
+    win.position.set(carX, 9.61, -42.2);
     trainGrp.add(car, band, win);
   }
   group.add(trainGrp);
@@ -1810,6 +1829,12 @@ function buildKolkataPara(ctx) {
   });
 
   // Dramatic -Z Vista: River Reflection + Iconic Steel Cantilever Truss Bridge Silhouette!
+  const ghatRail = new THREE.Mesh(
+    new THREE.BoxGeometry(56, 0.88, 0.85),
+    ctx.stdMat({ color: 0x4b5563, roughness: 0.84, metalness: 0.12 })
+  );
+  ghatRail.position.set(0, 0.38, -19.8);
+  group.add(ghatRail);
   const waterTex = createWaterTex(ctx, '#0b1624', '#162c42', '#eab308', 909);
   const riverMat = ctx.stdMat({
     map: waterTex.albedo,
@@ -1883,7 +1908,7 @@ function buildKolkataPara(ctx) {
   [[-15.4, -13.5], [15.4, -13.5], [-15.4, 11.5], [15.4, 11.5]].forEach(([px, pz]) => {
     const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.14, 9.6, 7), darkSteelMat);
     pole.position.set(px, 4.75, pz);
-    const arm = new THREE.Mesh(new THREE.BoxGeometry(px < 0 ? 2.4 : -2.4, 0.12, 0.12), darkSteelMat);
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.12, 0.12), darkSteelMat);
     arm.position.set(px + (px < 0 ? 1.1 : -1.1), 9.2, pz);
     group.add(pole, arm);
   });

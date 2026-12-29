@@ -11,6 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://www.googletagmanager.com">
   <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
@@ -56,6 +57,9 @@
         "gamePlatform": "Web Browser",
         "operatingSystem": "Any",
         "applicationCategory": "Game",
+        "isAccessibleForFree": true,
+        "inLanguage": ["en", "hi"],
+        "author": { "@type": "Organization", "name": "K Tools HQ", "url": "https://www.ktoolshq.com/" },
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "description": "Free 3D browser box cricket game featuring 5 real-world inspired procedural city maps, 16 fictional comedy captains, Gully vs Official mini-cricket rules, Solo vs CPU, 2P Local pass-and-play, optional WebRTC room multiplayer, dual hype Finishers, live wagon wheel stats, custom browser-stored voice clips, fullscreen mode, touch/swipe controls, and shareable PNG scorecards."
       },
@@ -241,7 +245,7 @@
 
     /* Twin Hype Meter Bar */
     .hype-strip {
-      display: flex; align-items: center; gap: 10px; padding: 4px 10px;
+      display: flex; align-items: center; gap: 10px; padding: 4px 10px; min-height: 28px;
       background: rgba(8, 12, 24, 0.96); border-bottom: 1px solid rgba(148, 163, 184, 0.18);
       font-size: 0.75rem; font-weight: 800; font-variant-numeric: tabular-nums;
     }
@@ -249,7 +253,15 @@
     .hype-lbl { color: #e2e8f0; white-space: nowrap; font-size: 0.75rem; }
     .hype-track {
       flex: 1 1 auto; height: 9px; border-radius: 99px; background: #1e293b; overflow: hidden;
-      border: 1px solid rgba(148, 163, 184, 0.25);
+      border: 1px solid rgba(148, 163, 184, 0.25); transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+    .hype-track.ready {
+      border-color: var(--gold);
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.55);
+    }
+    .hype-track.opp.ready {
+      border-color: var(--cyan);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.55);
     }
     .hype-fill {
       display: block; height: 100%; width: 0%;
@@ -261,7 +273,13 @@
       background: linear-gradient(90deg, #f43f5e, #f97316, #facc15);
       box-shadow: 0 0 10px rgba(250, 204, 21, 0.8);
     }
-    .hype-val { min-width: 34px; text-align: right; color: var(--gold); font-size: 0.75rem; }
+    .hype-fill.opp.full {
+      background: linear-gradient(90deg, #06b6d4, #38bdf8, #a855f7);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+    }
+    .hype-val { min-width: 38px; text-align: right; color: var(--gold); font-size: 0.75rem; white-space: nowrap; }
+    .hype-val.ready { color: #fef08a; text-shadow: 0 0 8px rgba(250, 204, 21, 0.75); }
+    .hype-val.opp.ready { color: #bae6fd; text-shadow: 0 0 8px rgba(56, 189, 248, 0.75); }
     .hype-map {
       color: var(--muted); white-space: nowrap; font-size: 0.75rem; font-weight: 700;
       display: none;
@@ -293,7 +311,9 @@
       .lbl-hide-sm { display: none; }
       .hud-top { padding: 6px 8px; gap: 5px 6px; }
       .hud-btns { gap: 4px; width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .icon-btn { min-height: 44px; min-width: 44px; padding: 6px; }
+      .icon-btn { min-height: 48px; min-width: 48px; padding: 6px; }
+      .close-x, .m-opt, .s-tog, .ctab, .p2-slot-btn, .taunt-btn, .btn-alt, .btn-k, .vp-btn, .pill-live { min-height: 48px; }
+      .close-x { min-width: 48px; width: 48px; height: 48px; }
     }
 
     .canvas-box {
@@ -367,12 +387,12 @@
     .touch-cluster.right { align-items: flex-end; max-width: 112px; }
     .touch-cluster.left { align-items: flex-start; }
     .touch-row { display: flex; gap: 5px; pointer-events: auto; align-items: center; flex-wrap: wrap; }
-    .touch-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(56px, 1fr)); gap: 5px; pointer-events: auto; }
+    .touch-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(60px, 1fr)); gap: 5px; pointer-events: auto; }
     @media (max-width: 480px) {
-      .touch-cluster { gap: 4px; max-width: calc(100% - 98px); }
-      .touch-grid-2 { display: flex; flex-wrap: wrap; gap: 4px; }
-      .tbtn.bowl-pill { min-width: 48px; padding: 4px 7px; font-size: 0.72rem; }
-      .tbtn.aim-nudge { min-width: 48px; padding: 4px 8px; }
+      .touch-cluster { gap: 4px; max-width: calc(100% - 96px); }
+      .touch-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(60px, 1fr)); gap: 4px; }
+      .tbtn.bowl-pill { min-width: 60px; min-height: 48px; padding: 4px 6px; font-size: 0.72rem; white-space: nowrap; }
+      .tbtn.aim-nudge { min-width: 48px; min-height: 48px; padding: 4px 8px; }
     }
     .tbtn {
       pointer-events: auto; touch-action: none; user-select: none; -webkit-user-select: none;
@@ -541,7 +561,7 @@
     .close-x:hover { border-color: var(--gold); color: #fff; }
     .modal-badge {
       display: inline-block; padding: 3px 11px; border-radius: 999px; font-size: 0.75rem; font-weight: 800;
-      letter-spacing: 0.05em; text-transform: uppercase; background: rgba(250,204,21,0.16); color: var(--gold); margin-bottom: 6px;
+      letter-spacing: 0.05em; text-transform: uppercase; background: rgba(250,204,21,0.16); color: var(--gold); margin: -4px 0 5px;
     }
     .modal-kalesh .modal-badge { background: rgba(251,113,133,0.22); color: #fecdd3; }
     .modal h1, .modal h2 { margin: 0 0 6px; font-size: clamp(1.25rem, 3.4vw, 1.82rem); font-weight: 900; line-height: 1.12; }
@@ -622,7 +642,7 @@
       padding: 6px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 800;
       min-height: 40px; min-width: 44px; background: var(--panel-2); border: 1px solid var(--border); color: #f8fafc;
     }
-    @media (max-width: 639px) { .vp-btn { min-height: 44px; } }
+    @media (max-width: 639px) { .vp-btn { min-height: 48px; } }
     .vp-btn:hover { border-color: var(--gold); }
     .vp-btn.rec { border-color: rgba(251, 113, 133, 0.65); color: #fecdd3; background: rgba(159, 18, 57, 0.25); }
     .vp-btn.rec.live { background: #e11d48; color: #fff; animation: pulseFH 0.6s ease-in-out infinite alternate; }
@@ -744,6 +764,7 @@
     .guide-wrap { margin-top: 26px; display: flex; flex-direction: column; gap: 18px; }
     .guide-card {
       background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px;
+      content-visibility: auto; contain-intrinsic-size: 0 320px;
     }
     .guide-card h2 { margin: 0 0 10px; font-size: 1.08rem; color: #fff; }
     .guide-card h3 { margin: 14px 0 6px; font-size: 0.94rem; color: var(--gold); }
@@ -890,8 +911,8 @@
         <span class="hype-map" id="hudMapLabel">Mumbai · Wet Skiddy Turf</span>
         <div class="hype-side">
           <span class="hype-lbl" id="hypeOLbl">OPP</span>
-          <div class="hype-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="hypeOLbl" id="hypeOTrack"><span class="hype-fill opp" id="hypeOFill"></span></div>
-          <span class="hype-val" id="hypeOVal">0%</span>
+          <div class="hype-track opp" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="hypeOLbl" id="hypeOTrack"><span class="hype-fill opp" id="hypeOFill"></span></div>
+          <span class="hype-val opp" id="hypeOVal">0%</span>
         </div>
       </div>
 
@@ -1083,7 +1104,7 @@
               </div>
 
               <div class="sec-lbl"><span>Custom Meme Voice Pack (Local Only)</span><span>Max 5s mic / 2.5 MB</span></div>
-              <p style="font-size:0.78rem;color:var(--muted);margin:0 0 6px;">Record your own shout or upload <code>.mp3</code>, <code>.wav</code>, or <code>.ogg</code> clips for each moment. Audio is saved strictly inside your browser (IndexedDB) and never uploaded to any server.</p>
+              <p style="font-size:0.78rem;color:var(--muted);margin:0 0 6px;">Record your own reaction shout or upload <strong>your own non-copyrighted</strong> <code>.mp3</code>, <code>.wav</code>, or <code>.ogg</code> soundbites (avoid copyrighted songs or broadcast commentary). Clips are saved strictly inside your browser (IndexedDB) and never uploaded to any server. Browser TTS is optional — leave Voice Mode on <strong>Off</strong> for pure Web Audio SFX.</p>
               <div class="vp-list" id="voicePackList"></div>
             </div>
 
@@ -1378,12 +1399,27 @@
         </section>
 
         <section class="guide-card">
+          <h2>Controls &amp; Scoring Guide</h2>
+          <h3>Desktop Keyboard &amp; Mouse</h3>
+          <ul>
+            <li><strong>Aim / Shot Direction:</strong> <code>A</code> / <code>W</code> / <code>D</code> (or Arrow keys) choose Leg, Straight, or Off while batting; move the pitch landing target while bowling (<code>S</code> adjusts length during live bowling).</li>
+            <li><strong>Action &amp; Loft:</strong> <code>Space</code> swings the bat, starts/stops the bowling release meter, or triggers the Catch QTE. Press <code>Shift</code> to toggle Loft for high six attempts.</li>
+            <li><strong>Finishers &amp; Perks:</strong> <code>E</code> triggers your captain's one-time match perk. When your Hype bar reaches <strong>100%</strong> (symmetric for both teams via boundaries, dots, and wickets), press <code>Q</code> to unleash a Sky-Rip Batting or Thunder Bowling Finisher.</li>
+            <li><strong>Utilities:</strong> <code>S</code> opens Match Center &amp; Wagon Wheel stats (outside live bowling aim), <code>F</code> toggles Fullscreen/Theater mode, <code>P</code> pauses, and <code>Esc</code> closes any open dialog.</li>
+          </ul>
+          <h3>Mobile &amp; Tablet Touch</h3>
+          <p>Ergonomic thumb-zone controls (<code>&ge;48px</code> targets) appear automatically on touch devices: tap <strong>LEG / STR / OFF</strong> + <strong>LOFT</strong> or swipe directly across the pitch to bat; use the 2&times;2 delivery pad (<strong>FAST / YORK / SPIN / BNCE</strong>) and drag the pitch to aim while bowling.</p>
+          <h3>Scoring &amp; Match Metrics</h3>
+          <p>Live HUD and the Match Center track <strong>CRR</strong> (Current Run Rate), <strong>RRR</strong> (Required Run Rate), <strong>Projected Score</strong>, <strong>Extras</strong> (<code>wd</code>, <code>nb</code>, <code>lb</code>, <code>b</code>), <strong>Bowled Wickets</strong>, batting Strike Rate, bowling Economy, over summaries, and a sector-scaled SVG Wagon Wheel.</p>
+        </section>
+
+        <section class="guide-card">
           <h2>Original Fiction, Audio &amp; Privacy Disclaimer</h2>
           <ul>
-            <li><strong>100% Fictional Archetypes:</strong> All 16 captains — across Sports, Filmy, Local Neta, and Gully Heroes — along with jersey numbers, names, hoardings, and dialogues are original comedy archetypes. They do not depict real living athletes, actors, politicians, brands, or political parties.</li>
-            <li><strong>Original Synthesized Audio:</strong> Crowd beds, bat cracks, dhol hits, finisher drops, wall thuds, and chimes are generated live via the Web Audio API. No copyrighted songs or TV commentary clips are bundled.</li>
-            <li><strong>Photosensitivity &amp; Controls:</strong> Sixes, wickets, and finishers use flashes and camera shake. Toggle <strong>Reduce Flash</strong> in Settings (also automatically softened when your OS enables Reduced Motion). Fullscreen (<strong>F</strong>), Pause (<strong>P</strong>), and touch/swipe controls work across desktop, tablet, and phone.</li>
-            <li><strong>Privacy:</strong> Match best scores, preferences, Night Pass stamps, and optional custom voice clips are stored locally in your browser.</li>
+            <li><strong>100% Fictional Parody:</strong> All 16 captains — across Sports, Filmy, Local Neta, and Gully Heroes — plus jersey numbers, names, hoardings, and dialogues are original comedy archetypes. They do not depict real living athletes, actors, politicians, brands, or political parties.</li>
+            <li><strong>Zero Scraped Imagery:</strong> All 5 city venues are stylized procedural 3D environments inspired by public Indian urban heritage — no Google Street View imagery or copyrighted photos are used.</li>
+            <li><strong>Original Audio &amp; User Voice Clips:</strong> Crowd ambience, bat cracks, dhol hits, finisher drops, wall thuds, and chimes are synthesized live with the Web Audio API. No copyrighted songs or TV commentary clips are bundled; optional custom voice packs use only clips you record or upload locally.</li>
+            <li><strong>Photosensitivity &amp; Privacy:</strong> Toggle <strong>Reduce Flash</strong> in Settings (auto-enabled with OS Reduced Motion). Best scores, preferences, Night Pass stamps, and optional custom clips stay strictly inside your browser storage.</li>
           </ul>
         </section>
       </div>
@@ -1425,6 +1461,7 @@
     computeBowlDelivery,
     computeSwingOutcome,
     createMatchStats,
+    computeTarget,
     recordBall,
     getSnapshot,
     addHype,
@@ -1545,7 +1582,8 @@
       renderControls();
     }
     window.addEventListener('resize', resize);
-    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvasBox);
+    const resizeObs = ('ResizeObserver' in window) ? new ResizeObserver(resize) : null;
+    if (resizeObs) resizeObs.observe(canvasBox);
 
     // ---------- 16 Original Fictional Archetype Characters (Zero Real Names) ----------
     const CHARACTERS = [
@@ -1652,6 +1690,16 @@
       hitBatRuns: 0,
       hitIsNoBall: false,
       hitIsFreeHit: false,
+      ballResolved: false,
+      matchGen: 0,
+      ballGen: 0,
+      cpuDecided: false,
+      cpuSwingAnim: 0,
+      cpuShotDir: 0,
+      cpuLoft: false,
+      lastCpuBowlType: '',
+      lastCpuAimX: 0,
+      bouncersThisOver: 0,
       lastSpeedKph: 0,
       strikerIdx: { p: 0, o: 0 },
       catchR: 1.0, catchTarget: 0.42,
@@ -1685,6 +1733,10 @@
     const overlayStack = [];
     const focusReturnStack = [];
     let scheduled = [];
+    let fxTimers = [];
+    let rafId = 0;
+    let lastPHypeReady = false;
+    let lastOHypeReady = false;
     let lastT = performance.now();
     let lastDt = 0.016;
     let toastTimer = null;
@@ -1693,11 +1745,27 @@
       return paused || BLOCKING_OVERLAYS.has(currentOverlay);
     }
 
-    function scheduleAction(fn, delayMs) {
-      scheduled.push({ rem: Math.max(0, delayMs) / 1000, fn });
+    function scheduleAction(fn, delayMs, opts = {}) {
+      scheduled.push({
+        rem: Math.max(0, delayMs) / 1000,
+        fn,
+        matchGen: opts.matchGen !== undefined ? opts.matchGen : G.matchGen,
+        ballGen: opts.ballGen !== undefined ? opts.ballGen : G.ballGen,
+        allowInOverlay: Boolean(opts.allowInOverlay)
+      });
     }
     function clearScheduled() {
       scheduled.length = 0;
+      for (let i = 0; i < fxTimers.length; i++) clearTimeout(fxTimers[i]);
+      fxTimers.length = 0;
+    }
+    function advancePostBallNow() {
+      if (G.phase !== 'post_ball' || currentOverlay || isSimFrozen()) return false;
+      clearScheduled();
+      G.danceMode = false;
+      G.bannerTimer = 0;
+      beginNextBall(320);
+      return true;
     }
 
     const setComm = html => { $('commText').innerHTML = html; };
@@ -2072,12 +2140,23 @@
     }
 
     // ---------- Maps Picker & Rulebook UI ----------
+    const MAP_VIBES = {
+      'chandni-chowk': 'Old Delhi havelis, Mughal domes & blue doors',
+      'mumbai-chawl': 'Art Deco terrace, Arabian Sea arc & palms',
+      'jaipur-pink': 'Pink terracotta jharokhas & scalloped parapets',
+      'bengaluru-turf': 'Brick jali cafés, rain trees & metro viaduct',
+      'kolkata-para': 'Ochre verandas, teal shutters & truss bridge'
+    };
+
     function renderMapPicker() {
-      $('mapPick').innerHTML = MAPS_CATALOG.map(m => `
-        <button type="button" class="m-opt ${settings.mapId === m.id ? 'active' : ''}" data-map="${m.id}">
+      $('mapPick').innerHTML = MAPS_CATALOG.map(m => {
+        const vibe = MAP_VIBES[m.id] || m.pitchProfile.surfaceLabel;
+        const lbl = `${m.name} — ${m.pitchProfile.surfaceLabel}. ${vibe}`;
+        return `
+        <button type="button" class="m-opt ${settings.mapId === m.id ? 'active' : ''}" data-map="${m.id}" title="${lbl}" aria-label="${lbl}" aria-pressed="${settings.mapId === m.id}">
           ${m.city}<small>${m.pitchProfile.surfaceLabel.split(' ')[0]}</small>
-        </button>
-      `).join('');
+        </button>`;
+      }).join('');
       $('mapPick').querySelectorAll('[data-map]').forEach(b => b.onclick = () => {
         audio.ensureAudio();
         audio.playUiTick();
@@ -2090,14 +2169,19 @@
     function syncMapMetaUI() {
       const m = activeMap();
       const pp = m.pitchProfile;
+      const vibe = MAP_VIBES[m.id] ? ` · ${MAP_VIBES[m.id]}` : '';
       $('mapCoords').textContent = m.coords;
-      $('mapPitchLabel').innerHTML = `<strong>${m.city}:</strong> ${pp.surfaceLabel}`;
+      $('mapPitchLabel').innerHTML = `<strong>${m.city}:</strong> ${pp.surfaceLabel}<span style="color:var(--muted);">${vibe}</span>`;
       $('mapPitchChips').innerHTML = `
         <span class="p-chip spin">Spin ${pp.spinTurn.toFixed(2)}×</span>
         <span class="p-chip bounce">Bounce ${pp.bounceRestitution.toFixed(2)}</span>
         <span class="p-chip">Swing ${pp.swingFactor.toFixed(2)}×</span>`;
       $('hudMapLabel').textContent = `${m.city} · ${pp.surfaceLabel}`;
-      $('mapPick').querySelectorAll('[data-map]').forEach(x => x.classList.toggle('active', x.dataset.map === m.id));
+      $('mapPick').querySelectorAll('[data-map]').forEach(x => {
+        const active = x.dataset.map === m.id;
+        x.classList.toggle('active', active);
+        x.setAttribute('aria-pressed', String(active));
+      });
     }
 
     function selectMap(mapId, broadcast = false) {
@@ -2206,12 +2290,14 @@
       const rb = activeRulebook();
       const mapCfg = activeMap();
 
+      const totalBowled = [...snap.bowlers, ...otherSnap.bowlers].reduce((s, bw) => s + (bw.bowled || 0), 0);
       $('statsSubBadge').textContent = `${mapCfg.city} · ${rb.label} · ${FORMAT_META[G.mode].label}`;
       $('statsHeaderPills').innerHTML = `
         <span class="stat-pill stage">${snap.stage}</span>
         <span class="stat-pill">Score: ${snap.runs}/${snap.wickets} (${snap.oversText})</span>
         <span class="stat-pill">CRR: ${snap.crr.toFixed(2)}</span>
         ${snap.rrr !== null ? `<span class="stat-pill">RRR: ${snap.rrr.toFixed(2)}</span>` : `<span class="stat-pill">Projected: ${snap.projected}</span>`}
+        <span class="stat-pill">Bowled: ${totalBowled}</span>
         <span class="stat-pill">Hype P1 ${Math.round(snap.pHype)}% · Opp ${Math.round(snap.oHype)}%</span>
       `;
 
@@ -2365,8 +2451,8 @@
     });
 
     // ---------- FPS Pill Update ----------
-    setInterval(() => {
-      if (!settings.showFps || !engine3D || !engine3D.getPerfStats) return;
+    const fpsTimer = setInterval(() => {
+      if (document.hidden || !settings.showFps || !engine3D || !engine3D.getPerfStats) return;
       const st = engine3D.getPerfStats();
       if (!st) return;
       const q = String(st.quality || settings.quality).toUpperCase();
@@ -2466,25 +2552,48 @@
       const wk = battingPlayer ? G.scores.pW : G.scores.oW;
       $('hudScore').textContent = `${sc}/${wk}`;
       $('hudOvers').textContent = `(${Math.floor(G.balls / 6)}.${G.balls % 6}/${Math.floor(G.maxBalls / 6)})`;
+      const crrVal = G.balls > 0 ? (sc / (G.balls / 6)) : 0;
+      const remBalls = Math.max(0, G.maxBalls - G.balls);
+      const rrrTxt = G.target !== null && remBalls > 0
+        ? ` · RRR ${(Math.max(0, G.target - sc) / (remBalls / 6)).toFixed(1)}`
+        : (G.balls > 0 ? ` · CRR ${crrVal.toFixed(1)}` : '');
       $('hudTarget').textContent = G.target !== null
-        ? (battingPlayer ? `Need ${Math.max(0, G.target - sc)} off ${Math.max(0, G.maxBalls - G.balls)}` : `Defend ${Math.max(0, G.target - sc)} (${Math.max(0, G.maxBalls - G.balls)}b)`)
-        : (G.mode === 'chase' ? 'Target 24' : activeRulebook().label);
+        ? (battingPlayer
+            ? `Need ${Math.max(0, G.target - sc)} off ${remBalls}${rrrTxt}`
+            : `Defend ${Math.max(0, G.target - sc)} (${remBalls}b)${rrrTxt}`)
+        : (G.mode === 'chase' ? `Target 24${rrrTxt}` : `${activeRulebook().label}${rrrTxt}`);
       $('freeHitPill').classList.toggle('hidden', !G.freeHit);
       $('trialPill').classList.toggle('hidden', !G.isTrialBall);
 
-      // Twin Hype bars
+      // Twin Balanced Hype bars (clear readiness visual + accessible announcement)
       const pH = Math.round(matchStats.pHype || 0);
       const oH = Math.round(matchStats.oHype || 0);
+      const pReady = pH >= HYPE_RULES.MAX;
+      const oReady = oH >= HYPE_RULES.MAX;
       $('hypePLbl').textContent = youTag;
       $('hypeOLbl').textContent = oppTag;
       $('hypePFill').style.width = `${pH}%`;
       $('hypeOFill').style.width = `${oH}%`;
-      $('hypePFill').classList.toggle('full', pH >= HYPE_RULES.MAX);
-      $('hypeOFill').classList.toggle('full', oH >= HYPE_RULES.MAX);
-      $('hypePVal').textContent = `${pH}%`;
-      $('hypeOVal').textContent = `${oH}%`;
+      $('hypePFill').classList.toggle('full', pReady);
+      $('hypeOFill').classList.toggle('full', oReady);
+      $('hypePTrack').classList.toggle('ready', pReady);
+      $('hypeOTrack').classList.toggle('ready', oReady);
+      $('hypePVal').classList.toggle('ready', pReady);
+      $('hypeOVal').classList.toggle('ready', oReady);
+      $('hypePVal').textContent = pReady ? 'MAX·Q' : `${pH}%`;
+      $('hypeOVal').textContent = oReady ? 'MAX!' : `${oH}%`;
       $('hypePTrack').setAttribute('aria-valuenow', String(pH));
       $('hypeOTrack').setAttribute('aria-valuenow', String(oH));
+      $('hypePTrack').setAttribute('aria-valuetext', pReady ? '100 percent — Finisher ready, press Q' : `${pH} percent`);
+      $('hypeOTrack').setAttribute('aria-valuetext', oReady ? '100 percent — Opponent finisher ready' : `${oH} percent`);
+      if (pReady && !lastPHypeReady && LIVE_PHASES.includes(G.phase)) {
+        announce(`${youTag} finisher ready! Press Q or tap Finisher.`);
+      }
+      if (oReady && !lastOHypeReady && LIVE_PHASES.includes(G.phase)) {
+        announce(`${oppTag} finisher meter is full!`);
+      }
+      lastPHypeReady = pReady;
+      lastOHypeReady = oReady;
 
       // Speed pill
       if (G.lastSpeedKph > 0 && LIVE_PHASES.includes(G.phase)) {
@@ -2507,16 +2616,26 @@
     function renderControls(force = false) {
       const deck = $('controlDeck');
       const liveNow = LIVE_PHASES.includes(G.phase) && !isSimFrozen();
+      const postBallNow = G.phase === 'post_ball' && !currentOverlay && !isSimFrozen();
       const touchMode = useTouchControls();
       const userSide = activeTurnOwner();
       const finReady = isHypeReady(userSide) || G.finisherArmed;
-      const sig = `${liveNow}|${touchMode}|${G.phase}|${G.playerRole}|${G.shotDir}|${G.loft}|${G.bowlType}|${G.meterActive}|${G.powerUsed}|${finReady}|${G.finisherArmed}|${G.playerCharId}`;
+      const sig = `${liveNow}|${postBallNow}|${touchMode}|${G.phase}|${G.playerRole}|${G.shotDir}|${G.loft}|${G.bowlType}|${G.meterActive}|${G.powerUsed}|${finReady}|${G.finisherArmed}|${G.playerCharId}`;
       if (!force && sig === lastCtrlSig) return;
       lastCtrlSig = sig;
       shell.classList.toggle('touch-playing', liveNow && touchMode);
       swipeHint.classList.toggle('hidden', !(liveNow && (G.phase === 'ball_flight' || G.phase === 'ready') && touchMode));
       if (liveNow && touchMode) {
         swipeHint.textContent = G.playerRole === 'bat' ? 'Swipe L / Up / R on pitch to bat!' : 'Drag pitch to aim target';
+      }
+
+      if (postBallNow) {
+        touchHud.classList.add('hidden');
+        touchHud.innerHTML = '';
+        deck.innerHTML = `<button type="button" class="cbtn swing" id="btnNextBallNow">NEXT BALL → (SPACE)</button>`;
+        const nb = $('btnNextBallNow');
+        if (nb) nb.addEventListener('pointerdown', e => { e.preventDefault(); audio.ensureAudio(); advancePostBallNow(); });
+        return;
       }
 
       if (!liveNow) {
@@ -2721,6 +2840,8 @@
     }
 
     function startNewEntry(fromRemote = false) {
+      G.matchGen++;
+      G.ballGen++;
       clearScheduled();
       paused = false;
       pausedByOverlay = null;
@@ -2748,6 +2869,8 @@
     }
 
     function startSingleMatch(fromRemote = false) {
+      G.matchGen++;
+      G.ballGen++;
       clearScheduled();
       paused = false;
       pausedByOverlay = null;
@@ -2755,6 +2878,9 @@
       const rb = activeRulebook();
       G.innings = 1; G.balls = 0; G.overLog = []; G.freeHit = false; G.powerUsed = false; G.activeBuff = null;
       G.finisherArmed = false; G.finisherPose = null; G.finisherProg = 0;
+      G.ballResolved = false; G.cpuDecided = false; G.cpuSwingAnim = 0; G.cpuShotDir = 0; G.cpuLoft = false;
+      G.hitOutcome = null; G.hitDismissal = null; G.hitIsNoBall = false; G.hitIsFreeHit = false; G.kaleshData = null;
+      G.lastCpuBowlType = ''; G.lastCpuAimX = 0; G.bouncersThisOver = 0;
       G.trialPending = Boolean(rb.trialBall);
       G.isTrialBall = false;
       G.activeTeam = 'p';
@@ -2763,6 +2889,7 @@
       G.stats = { sixes: 0, fours: 0, wkts: 0, kaleshWon: 0, pRuns: 0, bowledWkts: 0 };
       G.target = G.mode === 'chase' ? 24 : null;
       G.danceMode = false; G.celebTimer = 0; G.bannerTimer = 0; G.lastSpeedKph = 0;
+      lastPHypeReady = false; lastOHypeReady = false;
       matchStats = createMatchStats({
         pName: pChar().name,
         rName: rChar().name,
@@ -2812,8 +2939,20 @@
     }
 
     function beginNextBall(delay = 1000) {
+      clearScheduled();
+      G.ballGen++;
       if (checkInningsOver()) return;
       G.phase = 'ready';
+      G.ballResolved = false;
+      G.cpuDecided = false;
+      G.cpuSwingAnim = 0;
+      G.cpuShotDir = 0;
+      G.cpuLoft = false;
+      G.hitOutcome = null;
+      G.hitDismissal = null;
+      G.hitIsNoBall = false;
+      G.hitIsFreeHit = false;
+      G.kaleshData = null;
       G.isTrialBall = G.trialPending;
       if (G.isTrialBall) {
         audio.playTrialBell();
@@ -2829,11 +2968,15 @@
         if (engine3D.setBallVfx) engine3D.setBallVfx(G.finisherArmed ? (G.playerRole === 'bat' ? 'fire' : 'ice') : 'normal');
       }
       updateHUD(); renderControls(); syncAmbience();
+      const myMatchGen = G.matchGen;
+      const myBallGen = G.ballGen;
       if (G.playerRole === 'bat') {
         if (mp.getState().connected) {
           setComm(T(`${rChar().name} ball daalne wala hai… ready raho!`, `Waiting for ${rChar().name} to bowl…`));
         } else {
-          scheduleAction(() => { if (G.phase === 'ready') launchCpuBowl(); }, delay);
+          scheduleAction(() => {
+            if (G.phase === 'ready' && !currentOverlay && !G.ballResolved) launchCpuBowl();
+          }, delay, { matchGen: myMatchGen, ballGen: myBallGen });
         }
       } else {
         setComm(T('Pitch target set karo &amp; <em>BOWL</em> dabao!', 'Aim pitch target &amp; press <em>BOWL</em>!'));
@@ -2859,18 +3002,41 @@
     }
 
     function launchCpuBowl() {
+      if (G.phase !== 'ready' || G.ballResolved || currentOverlay) return;
       const pp = activeMap().pitchProfile;
       const rb = activeRulebook();
       const cpuDiff = G.diff === 'gali' ? 'normal' : G.diff;
+      const remBalls = Math.max(1, G.maxBalls - G.balls);
+      const runsNeeded = G.target !== null ? Math.max(0, G.target - G.scores.player) : null;
       const dec = createCpuDecision(cpuDiff, null, pp, rb).chooseBowl({
         hype: matchStats.oHype,
-        remBalls: Math.max(1, G.maxBalls - G.balls)
+        remBalls,
+        ballsLeft: remBalls,
+        runsNeeded,
+        rrr: runsNeeded !== null ? (runsNeeded / (remBalls / 6)) : 8,
+        lastBowlType: G.lastCpuBowlType || G.bowlType,
+        bouncersThisOver: G.bouncersThisOver,
+        isFreeHit: G.freeHit
       });
+      // Ensure lively CPU bowling variety (don't repeat exact same delivery + line twice in a row)
+      let bowlType = dec.bowlType;
+      let aimX = dec.aimX;
+      let aimZ = dec.aimZ;
+      if (bowlType === G.lastCpuBowlType && Math.abs(aimX - G.lastCpuAimX) < 0.09) {
+        const alts = ['fast', 'york', 'spin', 'bounce'].filter(t => t !== bowlType);
+        bowlType = alts[Math.floor(Math.random() * alts.length)];
+        aimX = Number((((Math.random() - 0.5) * 0.56)).toFixed(2));
+        aimZ = bowlType === 'york' ? 0.12 : (bowlType === 'bounce' ? 0.78 : 0.36);
+      }
+      if (bowlType === 'bounce') G.bouncersThisOver++;
+      G.lastCpuBowlType = bowlType;
+      G.lastCpuAimX = aimX;
       if (dec.useFinisher && consumeFinisher(matchStats, 'o')) {
         activateFinisherVisuals('bowl', 'o');
       }
-      const b = computeBowlDelivery(dec.aimX, dec.aimZ, dec.meterErr, dec.bowlType, pp, rb, {
+      const b = computeBowlDelivery(aimX, aimZ, dec.meterErr, bowlType, pp, rb, {
         direction: 'to_near',
+        diff: cpuDiff,
         isFreeHit: G.freeHit,
         isFinisher: G.finisherPose === 'bowl'
       });
@@ -2940,6 +3106,7 @@
         audio.playDot();
         audio.playCrowdGasp();
         if (res.outcome === 'W' && !G.isTrialBall) {
+          G.ball.active = false;
           if (rb.kaleshEnabled && maybeKalesh('W', G.playerRole === 'bat' ? 'bat' : 'bowl', res.dismissal)) return;
           resolveOutcome('W', { dismissal: res.dismissal, shotZone: res.shotZone });
         } else {
@@ -2950,7 +3117,7 @@
     }
 
     function triggerSwing() {
-      if (isSimFrozen() || G.playerRole !== 'bat') return;
+      if (isSimFrozen() || currentOverlay || G.ballResolved || G.playerRole !== 'bat') return;
       if (G.phase === 'ball_flight' && G.ball.swingable && !G.swingAnim) {
         G.swingAnim = 0.36; G.ball.swingable = false;
         const timingErr = Math.abs(G.ball.z - G.ball.sweetZ);
@@ -2966,7 +3133,7 @@
     }
 
     function triggerBowl() {
-      if (isSimFrozen() || G.playerRole !== 'bowl') return;
+      if (isSimFrozen() || currentOverlay || G.ballResolved || G.playerRole !== 'bowl') return;
       if (G.phase === 'ready' && !G.meterActive) {
         G.meterActive = true; G.meterPos = 0.05; G.meterDir = 1; renderControls();
       } else if (G.phase === 'ready' && G.meterActive) {
@@ -2986,6 +3153,8 @@
         });
         G.lastSpeedKph = b.deliverySpeedKph;
         G.ball = b;
+        G.cpuDecided = false;
+        G.cpuSwingAnim = 0;
         G.phase = 'bowling_run'; G.bowlerProg = 0;
         if (mp.getState().connected) {
           mp.send('delivery', { aimX: G.aimX, aimZ: G.aimZ, meterErr: err, bowlType: G.bowlType, isFinisher: useFin, seed });
@@ -3030,11 +3199,24 @@
           if (!settings.reduceFlashes || i === 0) audio.playFirework();
         };
         if (delay === 0) fire();
-        else setTimeout(fire, delay);
+        else fxTimers.push(setTimeout(fire, delay));
       }
     }
 
     function resolveOutcome(outcome, meta = {}) {
+      // Strict single-resolution guard: prevents 60Hz double-counting, phantom overs, & 144-run runaway targets!
+      if (G.ballResolved || G.phase === 'post_ball' || G.phase === 'break' || G.phase === 'result' || G.phase === 'title') return;
+      G.ballResolved = true;
+      G.phase = 'post_ball';
+      G.ball.active = false;
+      G.ball.swingable = false;
+      G.ball.resolved = true;
+      G.hitOutcome = null;
+      clearScheduled();
+      const myMatchGen = G.matchGen;
+      const myBallGen = G.ballGen;
+      const ballId = `${myMatchGen}_${G.innings}_${myBallGen}`;
+
       const rb = activeRulebook();
       const battingPlayer = G.playerRole === 'bat';
       const batSide = G.activeTeam;
@@ -3048,12 +3230,13 @@
       if (G.isTrialBall) {
         G.trialPending = false;
         G.isTrialBall = false;
-        recordBall(matchStats, { side: batSide, batterName, bowlerName, runs: 0, isTrial: true, speedKph });
+        recordBall(matchStats, { ballId, side: batSide, batterName, bowlerName, runs: 0, isTrial: true, speedKph });
         G.overLog.push('T');
         showBanner('TRIAL BALL DONE', '#38bdf8');
         setComm(T('Trial ball khatam! <em>Ab asli match shuru!</em>', 'Trial ball complete — <em>live balls start now!</em>'));
         updateHUD();
-        scheduleAction(() => beginNextBall(650), 950);
+        renderControls(true);
+        scheduleAction(() => { if (!currentOverlay) beginNextBall(650); }, 950, { matchGen: myMatchGen, ballGen: myBallGen });
         return;
       }
 
@@ -3063,7 +3246,7 @@
         if (battingPlayer) { G.scores.player++; G.stats.pRuns++; } else G.scores.opp++;
         if (isNb ? rb.freeHitOnNoBall : rb.freeHitOnWide) G.freeHit = true;
         G.overLog.push(extraType);
-        recordBall(matchStats, { side: batSide, batterName, bowlerName, runs: 1, extraType, isLegal: false, speedKph });
+        recordBall(matchStats, { ballId, side: batSide, batterName, bowlerName, runs: 1, extraType, isLegal: false, speedKph });
         audio.playDot(); audio.playCrowdGasp();
         showBanner(isNb ? 'NO-BALL + FH!' : (rb.freeHitOnWide ? 'WIDE + FH!' : 'WIDE!'), '#eab308');
         setComm(isNb
@@ -3071,7 +3254,8 @@
           : T('<em>WIDE BALL!</em> Extra run &amp; re-bowl!', '<em>WIDE!</em> Extra run &amp; re-bowl!'));
         announce(`${isNb ? 'No-ball' : 'Wide'}. Score ${battingPlayer ? G.scores.player : G.scores.opp}`);
         updateHUD();
-        scheduleAction(() => beginNextBall(650), 900);
+        renderControls(true);
+        scheduleAction(() => { if (!currentOverlay) beginNextBall(650); }, 900, { matchGen: myMatchGen, ballGen: myBallGen });
         return;
       }
 
@@ -3097,7 +3281,7 @@
         G.umpirePose = 'out';
         G.shake = settings.reduceFlashes ? 3 : 12;
         G.flash = settings.reduceFlashes ? 0 : 0.45;
-        recordBall(matchStats, { side: batSide, batterName, bowlerName, runs: 0, dismissal, shotZone, isLegal: true, speedKph });
+        recordBall(matchStats, { ballId, side: batSide, batterName, bowlerName, runs: 0, dismissal, shotZone, isLegal: true, speedKph });
         if (engine3D) {
           engine3D.triggerHitstop(65);
           if (dismissal === 'bowled') engine3D.shatterStumps(battingPlayer ? 'near' : 'far');
@@ -3119,7 +3303,7 @@
         setComm(T(`<em>${dLabel}</em> Dandiya ud gaya ya sharp catch!`, `<em>${dLabel}</em> Big wicket under the lights!`));
         announce(`Wicket! ${dLabel} Score ${battingPlayer ? G.scores.player : G.scores.opp} for ${battingPlayer ? G.scores.pW : G.scores.oW}`);
       } else {
-        let r = Number(outcome) || 0;
+        let r = Math.max(0, Math.min(6, Number(outcome) || 0));
         if (battingPlayer && r > 0 && G.activeBuff === 'mass') { r += 2; G.activeBuff = null; }
         const totalRuns = r + (wasNoBall ? 1 : 0);
         if (battingPlayer) {
@@ -3127,7 +3311,8 @@
           if (r >= 6) G.stats.sixes++; else if (r === 4) G.stats.fours++;
         } else G.scores.opp += totalRuns;
         G.overLog.push(wasNoBall ? `${totalRuns}nb` : String(r));
-        recordBall(matchStats, { side: batSide, batterName, bowlerName, runs: totalRuns, batRuns: r, extraType: wasNoBall ? 'nb' : null, shotZone, isLegal: !wasNoBall, isDot: !wasNoBall && r === 0, speedKph });
+        recordBall(matchStats, { ballId, side: batSide, batterName, bowlerName, runs: totalRuns, batRuns: r, extraType: wasNoBall ? 'nb' : null, shotZone, isLegal: !wasNoBall, isDot: !wasNoBall && r === 0, speedKph });
+        if (!wasNoBall && G.balls > 0 && G.balls % 6 === 0) G.bouncersThisOver = 0;
 
         // Official Mini-Cricket striker rotation
         if (rb.strikerRotation && r % 2 === 1) {
@@ -3167,10 +3352,10 @@
           showBanner(`${r} RUN${r > 1 ? 'S' : ''}`, '#38bdf8');
           setComm(T(`Tez bhaage! <em>${r} run</em>.`, `Quick running for <em>${r}</em>.`));
         } else {
-          showBanner('DOT!', '#cbd5e1');
+          showBanner(meta.callout || 'DOT!', '#cbd5e1');
           audio.playDot();
           audio.playCrowdGasp();
-          setComm(T('Beat ho gaya! <em>Bal bal bache!</em>', 'Dot ball — tight line!'));
+          setComm(meta.comm || T('Beat ho gaya! <em>Bal bal bache!</em>', 'Dot ball — tight line!'));
         }
         announce(`${r} run${r === 1 ? '' : 's'}. Score ${battingPlayer ? G.scores.player : G.scores.opp} for ${battingPlayer ? G.scores.pW : G.scores.oW}, ${Math.floor(G.balls/6)}.${G.balls%6} overs.`);
       }
@@ -3178,13 +3363,23 @@
       if (engine3D && engine3D.setBallVfx) engine3D.setBallVfx('normal');
       G.finisherPose = null;
       updateHUD();
+      renderControls(true);
       syncAmbience();
-      scheduleAction(() => { G.danceMode = false; beginNextBall(650); }, (outcome >= 6 || outcome === 'W') ? 1900 : 950);
+      const delayMs = (outcome >= 6 || outcome === 'W') ? 1550 : 950;
+      scheduleAction(() => {
+        if (currentOverlay) return;
+        G.danceMode = false;
+        beginNextBall(550);
+      }, delayMs, { matchGen: myMatchGen, ballGen: myBallGen });
     }
 
     // ---------- Viral Kalesh Dispute System (Only under Gully Rules) ----------
     function maybeKalesh(pendingOutcome, side, dismissal = 'bowled') {
-      if (!activeRulebook().kaleshEnabled || Math.random() > 0.36) return false;
+      if (!activeRulebook().kaleshEnabled || G.ballResolved || G.phase === 'kalesh' || Math.random() > 0.36) return false;
+      clearScheduled();
+      G.ball.active = false;
+      G.ball.swingable = false;
+      G.ball.resolved = true;
       const evs = [
         { t:`${side === 'bat' ? pChar().name : rChar().name} nahi ja raha!`, d: side === 'bat' ? pChar().lines.kalesh : rChar().lines.kalesh },
         { t:'Height No-Ball Drama!', d:'"Bouncer sar ke upar tha! Dead ball hai!"' },
@@ -3214,13 +3409,20 @@
     function finishKalesh(choice, hasVeto, fromRemote = false) {
       if (!G.kaleshData) return;
       const { pendingOutcome, side, dismissal } = G.kaleshData;
+      G.kaleshData = null; // Consume immediately so double-clicks never re-trigger!
+      clearScheduled();
+      const myMatchGen = G.matchGen;
+      const myBallGen = G.ballGen;
       if (!fromRemote && mp.getState().connected) mp.send('kalesh_vote', { choice });
       if (hasVeto) G.activeBuff = null;
       if (choice === 'dobara') {
+        G.phase = 'post_ball';
+        G.ballResolved = true;
         showOverlay(null); showBanner('DOBARA!', '#38bdf8');
         playCueVoice('kalesh', T('Theek hai, dobara daalo!', 'Fair play, bowl again!'), null, 'ump');
         G.stats.kaleshWon++;
-        scheduleAction(() => beginNextBall(650), 900);
+        renderControls(true);
+        scheduleAction(() => { if (!currentOverlay) beginNextBall(600); }, 850, { matchGen: myMatchGen, ballGen: myBallGen });
         return;
       }
       if (choice === 'vote') {
@@ -3233,24 +3435,37 @@
           <p style="margin:10px 0 0;font-weight:800;color:var(--gold);">${outPct >= 50 ? 'Verdict: OUT HAI BHAI!' : 'Verdict: DOBARA DALO!'}</p>`;
         scheduleAction(() => {
           showOverlay(null);
-          if (outPct >= 50) { if (side === 'bowl') G.stats.kaleshWon++; resolveOutcome(pendingOutcome, { dismissal }); }
-          else { if (side === 'bat') G.stats.kaleshWon++; beginNextBall(700); }
-        }, 1450);
+          if (outPct >= 50) {
+            if (side === 'bowl') G.stats.kaleshWon++;
+            G.phase = 'ready'; G.ballResolved = false;
+            resolveOutcome(pendingOutcome, { dismissal });
+          } else {
+            if (side === 'bat') G.stats.kaleshWon++;
+            G.phase = 'post_ball'; G.ballResolved = true;
+            renderControls(true);
+            beginNextBall(650);
+          }
+        }, 1250, { matchGen: myMatchGen, ballGen: myBallGen, allowInOverlay: true });
         return;
       }
       const winSide = hasVeto ? true : Math.random() < 0.5;
       showOverlay(null);
       if ((side === 'bat' && winSide) || (side === 'bowl' && !winSide)) {
-        G.stats.kaleshWon++; showBanner('RE-BOWL!', '#34d399');
-        scheduleAction(() => beginNextBall(650), 850);
+        G.stats.kaleshWon++;
+        G.phase = 'post_ball'; G.ballResolved = true;
+        showBanner('RE-BOWL!', '#34d399');
+        renderControls(true);
+        scheduleAction(() => { if (!currentOverlay) beginNextBall(600); }, 800, { matchGen: myMatchGen, ballGen: myBallGen });
       } else {
         if (side === 'bowl') G.stats.kaleshWon++;
-        showBanner('OUT CONFIRMED!', '#fb7185'); resolveOutcome(pendingOutcome, { dismissal });
+        G.phase = 'ready'; G.ballResolved = false;
+        showBanner('OUT CONFIRMED!', '#fb7185');
+        resolveOutcome(pendingOutcome, { dismissal });
       }
     }
 
     function triggerCatch() {
-      if (isSimFrozen() || G.phase !== 'catch_qte') return;
+      if (isSimFrozen() || currentOverlay || G.ballResolved || G.phase !== 'catch_qte') return;
       const win = G.activeBuff === 'dive' ? 0.36 : 0.22;
       if (G.activeBuff === 'dive') G.activeBuff = null;
       if (Math.abs(G.catchR - G.catchTarget) < win) {
@@ -3271,7 +3486,15 @@
       const wk = bp ? G.scores.pW : G.scores.oW;
       if (!(G.target !== null && sc >= G.target) && wk < (rb.maxWickets || 3) && G.balls < G.maxBalls) return false;
       if (G.mode === 'chase' || G.innings === 2) { endMatch(); return true; }
-      G.target = sc + 1; G.innings = 2; G.balls = 0; G.overLog = []; G.freeHit = false; G.powerUsed = false; G.activeBuff = null;
+      clearScheduled();
+      G.matchGen++;
+      G.ballGen++;
+      G.ballResolved = true;
+      G.ball.active = false;
+      G.ball.swingable = false;
+      G.target = computeTarget(sc, Math.max(1, Math.round(G.maxBalls / 6)));
+      G.bouncersThisOver = 0;
+      G.innings = 2; G.balls = 0; G.overLog = []; G.freeHit = false; G.powerUsed = false; G.activeBuff = null;
       G.finisherArmed = false; G.finisherPose = null;
       G.trialPending = Boolean(rb.trialBall);
       G.isTrialBall = false;
@@ -3298,6 +3521,11 @@
 
     function endMatch() {
       clearScheduled();
+      G.matchGen++;
+      G.ballGen++;
+      G.ballResolved = true;
+      G.ball.active = false;
+      G.ball.swingable = false;
       G.phase = 'result';
       const pSc = G.scores.player, oSc = G.mode === 'chase' ? 23 : G.scores.opp;
       const won = G.mode === 'chase' ? pSc >= 24 : pSc > oSc;
@@ -3346,9 +3574,15 @@
       if (isSimFrozen()) return;
 
       for (let i = scheduled.length - 1; i >= 0; i--) {
-        scheduled[i].rem -= dt;
-        if (scheduled[i].rem <= 0) {
-          const item = scheduled.splice(i, 1)[0];
+        const item = scheduled[i];
+        if (item.matchGen !== G.matchGen || (item.ballGen !== null && item.ballGen !== G.ballGen)) {
+          scheduled.splice(i, 1);
+          continue;
+        }
+        if (currentOverlay && !item.allowInOverlay) continue;
+        item.rem -= dt;
+        if (item.rem <= 0) {
+          scheduled.splice(i, 1);
           item.fn();
         }
       }
@@ -3357,10 +3591,14 @@
       if (G.flash > 0) G.flash = Math.max(0, G.flash - dt * 1.8);
       if (G.bannerTimer > 0) G.bannerTimer = Math.max(0, G.bannerTimer - dt);
       if (G.swingAnim > 0) G.swingAnim = Math.max(0, G.swingAnim - dt);
+      if (G.cpuSwingAnim > 0) G.cpuSwingAnim = Math.max(0, G.cpuSwingAnim - dt);
       if (G.celebTimer > 0) G.celebTimer = Math.max(0, G.celebTimer - dt);
       if (G.speechBubble.timer > 0) G.speechBubble.timer = Math.max(0, G.speechBubble.timer - dt);
       if (G.swipeViz.timer > 0) G.swipeViz.timer = Math.max(0, G.swipeViz.timer - dt);
       if (G.finisherPose) G.finisherProg = Math.min(1, G.finisherProg + dt * 1.45);
+
+      // Strict overlay guard: never advance meter or ball physics in the background behind any modal!
+      if (currentOverlay || G.ballResolved) return;
 
       if (G.meterActive) {
         const sp = (G.diff === 'pro' ? 1.8 : (G.diff === 'easy' ? 1.0 : 1.32)) * ((G.activeBuff === 'calm' || G.activeBuff === 'chai') ? 0.58 : 1);
@@ -3398,40 +3636,125 @@
             if (activeRulebook().kaleshEnabled && maybeKalesh('W', 'bat', 'bowled')) return;
             resolveOutcome('W', { dismissal: 'bowled' });
           } else resolveOutcome(0);
+          return;
         }
 
-        if (G.playerRole === 'bowl' && (ev.hitFarStumps || ev.crossedEnd || b.z >= 0.96)) {
-          b.active = false;
-          if (b.isNoBall) { resolveOutcome('noball'); return; }
-          if (b.isWide) { resolveOutcome('wide'); return; }
+        if (G.playerRole === 'bowl' && !G.cpuDecided && (b.z >= 0.84 || ev.hitFarStumps || ev.crossedEnd)) {
           if (mp.getState().connected) {
-            setComm(T('Ball crossed batter crease — syncing!', 'Ball reached crease…'));
+            if (ev.hitFarStumps || ev.crossedEnd || b.z >= 0.96) {
+              b.active = false;
+              setComm(T('Ball crossed batter crease — syncing!', 'Ball reached crease…'));
+            }
             return;
           }
+          if (b.isWide && (ev.crossedEnd || b.z >= 0.94)) {
+            resolveOutcome('wide');
+            return;
+          }
+          if (b.isNoBall && (ev.crossedEnd || b.z >= 0.94)) {
+            resolveOutcome('noball');
+            return;
+          }
+          G.cpuDecided = true;
+          const rb = activeRulebook();
           const cpuDiff = G.diff === 'gali' ? 'normal' : G.diff;
-          const cpuDec = createCpuDecision(cpuDiff, b, pp, activeRulebook()).chooseShot(b, { hype: matchStats.oHype });
+          const remBalls = Math.max(1, G.maxBalls - G.balls);
+          const runsNeeded = G.target !== null ? Math.max(0, G.target - G.scores.opp) : null;
+          const rrr = runsNeeded !== null ? (runsNeeded / (remBalls / 6)) : 8;
+          const cpuCtx = {
+            hype: matchStats.oHype,
+            batterEnd: 'far',
+            runsNeeded,
+            ballsLeft: remBalls,
+            remBalls,
+            rrr,
+            isFreeHit: G.freeHit || Boolean(b.isNoBall),
+            isTrialBall: G.isTrialBall,
+            isPowerplay: Math.floor(G.balls / 6) < (rb.powerplayOvers || 1),
+            stage: G.target !== null ? 'Chase' : (Math.floor(G.balls / 6) < (rb.powerplayOvers || 1) ? 'Powerplay' : 'Middle'),
+            deliveryType: b.bowlType,
+            aimX: b.aimX,
+            bounceZ: b.pitchBounceZ,
+            speedKph: b.deliverySpeedKph
+          };
+          const cpuDec = createCpuDecision(cpuDiff, b, pp, rb).chooseShot(b, cpuCtx);
+
+          // Leave wide balls smartly (no goofy swings at unreachable wides)
+          if (b.isWide && (!cpuDec.action || cpuDec.action === 'leave' || cpuDec.action === 'dodge')) {
+            G.cpuShotDir = 0; G.cpuLoft = false; G.cpuSwingAnim = 0;
+            resolveOutcome('wide');
+            return;
+          }
+
+          const action = cpuDec.action || (cpuDec.loft ? 'loft' : 'attack');
+          const shotDirLabel = cpuDec.shotDir < 0 ? 'PULL TO LEG' : (cpuDec.shotDir > 0 ? 'COVER DRIVE' : 'STRAIGHT DRIVE');
+          const aiLabel = cpuDec.label || (action === 'leave' ? 'AI: LEFT ALONE' : (action === 'dodge' ? 'AI: DUCKED BOUNCER' : (action === 'defend' ? 'AI: DEFENDED!' : `AI: ${shotDirLabel}`)));
+
+          if (action === 'leave' || action === 'dodge') {
+            G.cpuShotDir = 0; G.cpuLoft = false; G.cpuSwingAnim = 0;
+            if (b.isWide) {
+              resolveOutcome('wide');
+              return;
+            }
+            if (ev.hitFarStumps && !G.freeHit && !G.isTrialBall) {
+              if (rb.kaleshEnabled && maybeKalesh('W', 'bowl', 'bowled')) return;
+              resolveOutcome('W', { dismissal: 'bowled' });
+            } else {
+              resolveOutcome(0, {
+                callout: aiLabel,
+                comm: T(`<em>${aiLabel}!</em> ${rChar().name} ne ball samajh kar chhod di.`, `<em>${aiLabel}!</em> Smart judgment by ${rChar().name}.`)
+              });
+            }
+            return;
+          }
+
           if (cpuDec.useFinisher && consumeFinisher(matchStats, 'o')) activateFinisherVisuals('bat', 'o');
-          const res = computeSwingOutcome(b, cpuDec.shotDir, cpuDec.loft, cpuDec.timingErr, {
-            rulebook: activeRulebook(), roofOut: settings.roofOut,
-            isFreeHit: G.freeHit || G.isTrialBall, isFinisher: G.finisherPose === 'bat',
+          G.cpuShotDir = cpuDec.shotDir;
+          G.cpuLoft = Boolean(cpuDec.loft);
+          G.cpuSwingAnim = action === 'defend' ? 0.28 : 0.36;
+          const res = computeSwingOutcome(b, cpuDec.shotDir, Boolean(cpuDec.loft), cpuDec.timingErr, {
+            rulebook: rb, roofOut: settings.roofOut,
+            action,
+            isFreeHit: G.freeHit || G.isTrialBall || Boolean(b.isNoBall),
+            isFinisher: G.finisherPose === 'bat',
             batterEnd: 'far'
           });
           G.hitZone = res.shotZone;
+          G.hitIsNoBall = Boolean(b.isNoBall);
           G.lastSpeedKph = res.exitSpeedKph || b.deliverySpeedKph;
-          if (ev.hitFarStumps && res.contact === 'miss' && !G.freeHit && !G.isTrialBall) {
-            if (activeRulebook().kaleshEnabled && maybeKalesh('W', 'bowl', 'bowled')) return;
-            resolveOutcome('W', { dismissal: 'bowled', shotZone: res.shotZone });
+          if (res.contact === 'miss') {
+            audio.playDot();
+            if ((ev.hitFarStumps || res.outcome === 'W') && !G.freeHit && !G.isTrialBall) {
+              if (rb.kaleshEnabled && maybeKalesh('W', 'bowl', res.dismissal || 'bowled')) return;
+              resolveOutcome('W', { dismissal: res.dismissal || 'bowled', shotZone: res.shotZone });
+            } else {
+              resolveOutcome(0, {
+                shotZone: res.shotZone,
+                callout: 'AI: SWING & MISS!',
+                comm: T(`<em>AI: BEAT!</em> ${rChar().name} ne bat ghumaya aur miss!`, `<em>AI: SWING &amp; MISS!</em> Great bowling!`)
+              });
+            }
+          } else if (action === 'defend' && res.outcome === 0) {
+            audio.playBat(0.5);
+            resolveOutcome(0, {
+              shotZone: res.shotZone,
+              callout: aiLabel,
+              comm: T(`<em>${aiLabel}</em> ${rChar().name} ne solid block kiya.`, `<em>${aiLabel}</em> ${rChar().name} blocks it cleanly.`)
+            });
           } else if (res.outcome === 'W' && (res.dismissal === 'caught' || res.dismissal === 'caught_1tip')) {
+            audio.playBat(res.contact === 'edge' ? 0.38 : 0.72);
             if (res.dismissal === 'caught_1tip') audio.playWallThud();
             G.phase = 'catch_qte'; G.catchR = 1.0;
             audio.playCrowdGasp();
             setComm(res.dismissal === 'caught_1tip'
-              ? T('1-Tip chance! <em>PAKAD PAKAD!</em>', 'One-tip chance! <em>CATCH QTE!</em>')
-              : T('Hawa mein maara! <em>PAKAD PAKAD!</em>', 'Skied it! <em>CATCH QTE!</em>'));
+              ? T('<em>AI: EDGED!</em> 1-Tip chance — PAKAD!', `<em>AI: EDGED!</em> One-tip Catch QTE!`)
+              : T(`<em>${aiLabel}!</em> Hawa mein — PAKAD!`, `<em>${aiLabel}!</em> Catch QTE!`));
             renderControls(); syncAmbience();
-          } else if (res.contact === 'miss') {
-            resolveOutcome(0, { shotZone: res.shotZone });
           } else {
+            audio.playBat(res.contact === 'perfect' ? 1.15 : (res.contact === 'good' ? 0.85 : 0.36));
+            const aiMsg = res.contact === 'edge' ? 'AI: EDGED!' : aiLabel;
+            showBanner(aiMsg, res.contact === 'edge' ? '#fbbf24' : '#38bdf8');
+            setComm(T(`<em>${aiMsg}</em> ${rChar().name} ka shot!`, `<em>${aiMsg}</em> by ${rChar().name}!`));
             launchHitBall(res.outcome, res.launchVel, res.dismissal);
           }
         }
@@ -3548,7 +3871,7 @@
       lastT = now;
       update(lastDt);
       render(now);
-      requestAnimationFrame(loop);
+      rafId = requestAnimationFrame(loop);
     }
 
     // ---------- Shareable Scorecard PNG Export (v2: Map, Rulebook, CRR/SR, Bowled Wkts) ----------
@@ -3633,8 +3956,9 @@
     // ---------- Direct Gesture Layer (Swipe-to-Bat & Drag-to-Aim) ----------
     let swipeState = null;
     gestureLayer.addEventListener('pointerdown', e => {
-      if (isSimFrozen()) return;
+      if (isSimFrozen() || currentOverlay) return;
       audio.ensureAudio();
+      if (G.phase === 'post_ball') { advancePostBallNow(); return; }
       if (G.phase === 'catch_qte') { haptic(20); triggerCatch(); return; }
       const r = gestureLayer.getBoundingClientRect();
       swipeState = { id: e.pointerId, x: e.clientX, y: e.clientY, rect: r, fired: false };
@@ -3732,15 +4056,27 @@
       $('diffPick').querySelectorAll('button').forEach(x => x.classList.remove('active'));
       b.classList.add('active'); G.diff = b.dataset.diff;
     });
-    $('charTabs').querySelectorAll('button').forEach(b => b.onclick = () => {
-      audio.ensureAudio(); audio.playUiTick();
-      $('charTabs').querySelectorAll('button').forEach(x => {
-        const active = x === b;
-        x.classList.toggle('active', active);
-        x.setAttribute('aria-selected', String(active));
+    const tabBtns = Array.from($('charTabs').querySelectorAll('button'));
+    tabBtns.forEach((b, idx) => {
+      b.onclick = () => {
+        audio.ensureAudio(); audio.playUiTick();
+        tabBtns.forEach(x => {
+          const active = x === b;
+          x.classList.toggle('active', active);
+          x.setAttribute('aria-selected', String(active));
+        });
+        G.catTab = b.dataset.cat;
+        renderCharPicker();
+      };
+      b.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'Home' && e.key !== 'End') return;
+        e.preventDefault();
+        const nextIdx = e.key === 'Home' ? 0
+          : (e.key === 'End' ? tabBtns.length - 1
+          : (idx + (e.key === 'ArrowRight' ? 1 : -1) + tabBtns.length) % tabBtns.length);
+        tabBtns[nextIdx].focus();
+        tabBtns[nextIdx].click();
       });
-      G.catTab = b.dataset.cat;
-      renderCharPicker();
     });
 
     $('btnPlay').onclick = () => {
@@ -3767,9 +4103,13 @@
     };
 
     const goToSetup = () => {
+      G.matchGen++;
+      G.ballGen++;
       clearScheduled(); paused = false; pausedByOverlay = null; overlayStack.length = 0;
       audio.cancelSpeech(); audio.playUiTick();
       G.phase = 'title'; G.cup.active = false; G.danceMode = false; G.finisherPose = null;
+      G.ballResolved = false; G.kaleshData = null; G.ball.active = false; G.ball.swingable = false;
+      G.cpuDecided = false; G.cpuSwingAnim = 0; G.meterActive = false;
       if (engine3D && engine3D.setBallVfx) engine3D.setBallVfx('normal');
       showOverlay('ovTitle'); syncSetupUI(); renderCharPicker(); renderControls(); updateHUD(); syncAmbience();
     };
@@ -3918,8 +4258,26 @@
       syncAmbience();
     });
 
-    // Global Keyboard Controls
+    // Global Keyboard Controls + Modal Focus Trap
+    const FOCUS_TRAP_MODALS = new Set(['ovToss', 'ovKalesh', 'ovBreak', 'ovResult', 'ovPause', 'ovSettings', 'ovVault', 'ovStats', 'ovOnline']);
     document.addEventListener('keydown', e => {
+      if (e.key === 'Tab' && currentOverlay && FOCUS_TRAP_MODALS.has(currentOverlay)) {
+        const ovEl = $(currentOverlay);
+        if (ovEl) {
+          const focusables = Array.from(ovEl.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+            .filter(el => el.offsetParent !== null || getComputedStyle(el).position === 'fixed');
+          if (focusables.length > 0) {
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (e.shiftKey && (document.activeElement === first || !ovEl.contains(document.activeElement))) {
+              e.preventDefault(); last.focus(); return;
+            }
+            if (!e.shiftKey && (document.activeElement === last || !ovEl.contains(document.activeElement))) {
+              e.preventDefault(); first.focus(); return;
+            }
+          }
+        }
+      }
       if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const k = e.key.toLowerCase();
@@ -3952,9 +4310,13 @@
       audio.ensureAudio();
       if (k === ' ') {
         e.preventDefault();
+        if (G.phase === 'post_ball') { advancePostBallNow(); return; }
         if (G.phase === 'catch_qte') triggerCatch();
         else if (G.playerRole === 'bat' && (G.phase === 'ball_flight' || G.phase === 'ready')) triggerSwing();
         else if (G.playerRole === 'bowl' && G.phase === 'ready') triggerBowl();
+      } else if (k === 'enter' && G.phase === 'post_ball' && !currentOverlay) {
+        e.preventDefault();
+        advancePostBallNow();
       } else if (k === 'q' && isHypeReady(activeTurnOwner()) && !G.finisherArmed && ['ready', 'ball_flight'].includes(G.phase)) {
         triggerFinisher();
       } else if (k === 'e' && !G.powerUsed && ['ready', 'ball_flight'].includes(G.phase)) {
@@ -3976,6 +4338,11 @@
     });
 
     window.addEventListener('beforeunload', () => {
+      clearScheduled();
+      if (rafId) cancelAnimationFrame(rafId);
+      clearInterval(fpsTimer);
+      if (resizeObs) resizeObs.disconnect();
+      window.removeEventListener('resize', resize);
       try { mp.dispose(); } catch (_) {}
       try { audio.dispose(); } catch (_) {}
       try { engine3D && engine3D.dispose && engine3D.dispose(); } catch (_) {}
@@ -4009,7 +4376,7 @@
     updateBestUI();
     updateHUD();
     renderControls();
-    requestAnimationFrame(loop);
+    rafId = requestAnimationFrame(loop);
   })();
   </script>
   <script defer src="/tools-widget.js"></script>

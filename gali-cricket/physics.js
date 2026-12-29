@@ -229,6 +229,8 @@ export function createBallSim(opts = {}) {
     hitWall: Boolean(opts.hitWall),
     hitRoof: Boolean(opts.hitRoof),
     hitBounced: Boolean(opts.hitBounced),
+    stumpsHit: Boolean(opts.stumpsHit),
+    resolved: Boolean(opts.resolved),
     active: opts.active !== undefined ? Boolean(opts.active) : true,
     swingable: opts.swingable !== undefined ? Boolean(opts.swingable) : true,
     sweetZ: Number.isFinite(opts.sweetZ) ? opts.sweetZ : (direction === 'to_far' ? 0.90 : 0.10),
@@ -265,7 +267,7 @@ export function stepDeliveryPhysics(ball, dt, pitchProfile = DEFAULT_PITCH_PROFI
     crossedEnd: false,
     speedKph: ball ? round1(Math.hypot(ball.vx || 0, ball.vy || 0, ball.vz || 0) * 3.6) : 0
   };
-  if (!ball || !Number.isFinite(dt) || dt <= 0) return events;
+  if (!ball || ball.resolved || !Number.isFinite(dt) || dt <= 0) return events;
 
   const pitch = resolvePitch(pitchProfile);
   const g = Number.isFinite(opts.gravity) ? opts.gravity : WORLD_CONST.GRAVITY;
@@ -317,13 +319,14 @@ export function stepDeliveryPhysics(ball, dt, pitchProfile = DEFAULT_PITCH_PROFI
     ball.worldY += ball.vy * h;
     ball.worldZ += ball.vz * h;
 
-    // Swept stump collision check before ground/wall clamps
-    if (checkStumps) {
+    // Swept stump collision check before ground/wall clamps (at most once per delivery)
+    if (checkStumps && !ball.stumpsHit) {
       if (checkSegmentStumpPlane(prevX, prevY, prevZ, ball.worldX, ball.worldY, ball.worldZ, WORLD_CONST.NEAR_STUMP_Z, 1)) {
         events.hitNearStumps = true;
-      }
-      if (checkSegmentStumpPlane(prevX, prevY, prevZ, ball.worldX, ball.worldY, ball.worldZ, WORLD_CONST.FAR_STUMP_Z, -1)) {
+        ball.stumpsHit = true;
+      } else if (checkSegmentStumpPlane(prevX, prevY, prevZ, ball.worldX, ball.worldY, ball.worldZ, WORLD_CONST.FAR_STUMP_Z, -1)) {
         events.hitFarStumps = true;
+        ball.stumpsHit = true;
       }
     }
 
@@ -540,9 +543,10 @@ export function computeBowlDelivery(
     spinX = 6;
   }
 
-  // Lateral velocity aimed to hit targetWX near batter crease accounting for pre-bounce swing drift
+  // Lateral velocity aimed to hit targetWX near batter crease accounting for pre-bounce swing & gentle Magnus drift
   const tCrease = Math.max(0.25, Math.abs((targetStumpZ - zSign * 0.7) - startWZ) / (vzMag * 0.94));
-  const expectedDriftX = 0.5 * swingAccel * pitch.swingFactor * tCrease * tCrease * 0.7;
+  const estMagnusLat = spinZ * WORLD_CONST.MAGNUS_SCALE * pitch.swingFactor * 0.65 * zSign;
+  const expectedDriftX = 0.5 * (swingAccel * pitch.swingFactor * 0.7 + estMagnusLat * 0.35) * tCrease * tCrease;
   const vx0 = ((targetWX - startWX) - expectedDriftX) / tCrease;
 
   const isNoBall = Boolean(overstepTriggered || (rules.extrasEnabled && rules.noBallHeight && isBeamer));
@@ -674,16 +678,27 @@ export function computeSwingOutcome(ball, shotDir = 0, loft = false, timingErr =
   const batterEnd = opts.batterEnd || (ball?.direction === 'to_far' ? 'far' : 'near');
   const hitZSign = batterEnd === 'far' ? 1 : -1;
 
+  const action = typeof opts.action === 'string' ? opts.action : null;
+  const isLeaveOrDodge = action === 'leave' || action === 'dodge';
+  const isDefend = action === 'defend';
+
   const absErr = Math.abs(Number.isFinite(timingErr) ? timingErr : (ball ? Math.abs(ball.z - (ball.sweetZ ?? 0.10)) : 0.25));
   const finWin = isFinisher ? 0.048 : 0;
   const perfThresh = Math.max(0.045, 0.082 + bonusWin + finWin + diffForgive);
-  const goodThresh = Math.max(0.105, 0.155 + bonusWin + finWin + diffForgive);
-  const edgeThresh = Math.max(0.165, 0.22 + bonusWin + diffForgive);
+  const goodThresh = Math.max(0.105, 0.155 + bonusWin + finWin + diffForgive + (isDefend ? 0.065 : 0));
+  const edgeThresh = Math.max(0.165, 0.22 + bonusWin + diffForgive + (isDefend ? 0.08 : 0));
 
   let contact = 'miss';
-  if (absErr <= perfThresh) contact = 'perfect';
-  else if (absErr <= goodThresh) contact = 'good';
-  else if (absErr <= edgeThresh) contact = 'edge';
+  if (!isLeaveOrDodge) {
+    if (isDefend) {
+      if (absErr <= goodThresh) contact = 'good';
+      else if (absErr <= edgeThresh) contact = 'edge';
+    } else {
+      if (absErr <= perfThresh) contact = 'perfect';
+      else if (absErr <= goodThresh) contact = 'good';
+      else if (absErr <= edgeThresh) contact = 'edge';
+    }
+  }
 
   const vIn = ball ? Math.hypot(ball.vx || 0, ball.vy || 0, ball.vz || 0) : 22;
   const bx = ball ? (Number.isFinite(ball.worldX) ? ball.worldX : (ball.x || 0) * WORLD_CONST.NORM_X_SCALE) : 0;
@@ -714,7 +729,7 @@ export function computeSwingOutcome(ball, shotDir = 0, loft = false, timingErr =
           dismissal = 'bowled';
         }
         outcome = 'W';
-      } else if (rules.lbwEnabled && checkLbwHeuristic(ball, rules)) {
+      } else if (opts.padHit !== false && rules.lbwEnabled && checkLbwHeuristic(ball, rules)) {
         dismissal = 'lbw';
         outcome = 'W';
       }
@@ -722,6 +737,7 @@ export function computeSwingOutcome(ball, shotDir = 0, loft = false, timingErr =
 
     return {
       contact: 'miss',
+      action: action || 'miss',
       outcome,
       dismissal,
       launchVel: keepVel,
@@ -735,9 +751,11 @@ export function computeSwingOutcome(ball, shotDir = 0, loft = false, timingErr =
   }
 
   // Bat-ball restitution & launch kinematics
-  const batRest = contact === 'perfect' ? 0.86 : (contact === 'good' ? 0.65 : 0.36);
-  const swingAdd = (contact === 'perfect' ? 14.5 : (contact === 'good' ? 9.5 : 3.2)) + (isFinisher ? 6.0 : 0) + batPowerBonus;
-  const exitMs = clamp((vIn * batRest * 0.52) + swingAdd + (rng() - 0.5) * 1.8, 7.5, 36.5);
+  const batRest = isDefend ? 0.28 : (contact === 'perfect' ? 0.86 : (contact === 'good' ? 0.65 : 0.36));
+  const swingAdd = isDefend
+    ? (3.2 + batPowerBonus * 0.25)
+    : ((contact === 'perfect' ? 14.5 : (contact === 'good' ? 9.5 : 3.2)) + (isFinisher ? 6.0 : 0) + batPowerBonus);
+  const exitMs = clamp((vIn * batRest * 0.52) + swingAdd + (rng() - 0.5) * 1.8, isDefend ? 5.5 : 7.5, isDefend ? 12.2 : 36.5);
 
   // Deflection azimuth angle (matches LEG = -1, STR = 0, OFF = +1)
   let azimuthRad;
@@ -750,7 +768,9 @@ export function computeSwingOutcome(ball, shotDir = 0, loft = false, timingErr =
 
   // Elevation angle (radians) — tuned to 7.4m box-cricket cage roof geometry
   let elevDeg;
-  if (contact === 'edge') {
+  if (isDefend) {
+    elevDeg = 3 + rng() * 6;
+  } else if (contact === 'edge') {
     elevDeg = loft ? (52 + rng() * 14) : (26 + rng() * 22);
   } else if (loft) {
     if (contact === 'perfect') {
@@ -778,7 +798,9 @@ export function computeSwingOutcome(ball, shotDir = 0, loft = false, timingErr =
   let outcome = 0;
   let dismissal = null;
 
-  if (contact === 'edge') {
+  if (isDefend && contact !== 'edge') {
+    outcome = estDistanceM >= 5.2 && rng() < 0.35 ? 1 : 0;
+  } else if (contact === 'edge') {
     const r = rng();
     if (!isFreeHit && rules.oneTipOneHand && r < 0.28) {
       outcome = 'W';
@@ -835,6 +857,7 @@ export function computeSwingOutcome(ball, shotDir = 0, loft = false, timingErr =
 
   return {
     contact,
+    action: action || (loft ? 'loft' : 'drive'),
     outcome,
     dismissal,
     launchVel: { vx: round2(vx), vy: round2(vy), vz: round2(vz) },
@@ -951,6 +974,14 @@ export function recordBall(stats, ev = {}) {
   const dismissal = ev.dismissal || null;
   const isTrial = Boolean(ev.isTrial);
 
+  // Optional idempotency guard when caller passes a unique ballId
+  if (!isTrial && ev.ballId !== undefined && ev.ballId !== null && s._lastBallId === ev.ballId) {
+    return s;
+  }
+  if (!isTrial && ev.ballId !== undefined && ev.ballId !== null) {
+    s._lastBallId = ev.ballId;
+  }
+
   if (isTrial) {
     s.trialBalls++;
     s.lastSix.push('T');
@@ -964,22 +995,23 @@ export function recordBall(stats, ev = {}) {
   s.lastBowlerName = bowler.name;
 
   // Score, extras, batter & bowler accounting
-  s.runs += runs;
-  s.currentOver.runs += runs;
+  const effectiveRuns = (extraType === 'wd' || extraType === 'nb') ? Math.max(1, runs) : runs;
+  s.runs += effectiveRuns;
+  s.currentOver.runs += effectiveRuns;
 
   let batRuns = 0;
   if (extraType === 'wd') {
-    s.extras.wd += runs || 1;
-    s.extras.total += runs || 1;
+    s.extras.wd += effectiveRuns;
+    s.extras.total += effectiveRuns;
     bowler.wides++;
-    bowler.runs += runs;
+    bowler.runs += effectiveRuns;
   } else if (extraType === 'nb') {
-    const nbPenalty = Number.isFinite(ev.batRuns) ? Math.max(0, runs - ev.batRuns) : Math.min(1, runs || 1);
-    batRuns = Math.max(0, runs - nbPenalty);
+    const nbPenalty = Number.isFinite(ev.batRuns) ? Math.max(0, effectiveRuns - ev.batRuns) : Math.min(1, effectiveRuns);
+    batRuns = Math.max(0, effectiveRuns - nbPenalty);
     s.extras.nb += nbPenalty;
     s.extras.total += nbPenalty;
     bowler.noBalls++;
-    bowler.runs += runs;
+    bowler.runs += effectiveRuns;
     if (batRuns > 0) {
       batter.runs += batRuns;
       if (batRuns === 4) batter.fours++;
@@ -987,19 +1019,19 @@ export function recordBall(stats, ev = {}) {
     }
     batter.balls++;
   } else if (extraType === 'lb' || extraType === 'b') {
-    s.extras[extraType] += runs;
-    s.extras.total += runs;
+    s.extras[extraType] += effectiveRuns;
+    s.extras.total += effectiveRuns;
     batter.balls++;
   } else {
-    batRuns = runs;
+    batRuns = effectiveRuns;
     batter.runs += batRuns;
     batter.balls++;
-    bowler.runs += runs;
+    bowler.runs += effectiveRuns;
     if (batRuns === 4) batter.fours++;
     if (batRuns >= 6) batter.sixes++;
   }
 
-  const isDot = Boolean(ev.isDot || (isLegal && runs === 0 && !extraType && !dismissal));
+  const isDot = Boolean(ev.isDot || (isLegal && effectiveRuns === 0 && !extraType && !dismissal));
   if (isDot) {
     s.dots++;
     bowler.dots++;
@@ -1023,10 +1055,10 @@ export function recordBall(stats, ev = {}) {
   // Token label for lastSix & over summary
   const token = dismissal
     ? 'W'
-    : (extraType === 'wd' ? (runs > 1 ? `${runs}wd` : 'wd')
-      : (extraType === 'nb' ? (runs > 1 ? `${runs}nb` : 'nb')
-        : (extraType === 'lb' ? `${runs}lb`
-          : (extraType === 'b' ? `${runs}b` : String(runs)))));
+    : (extraType === 'wd' ? (effectiveRuns > 1 ? `${effectiveRuns}wd` : 'wd')
+      : (extraType === 'nb' ? (effectiveRuns > 1 ? `${effectiveRuns}nb` : 'nb')
+        : (extraType === 'lb' ? `${effectiveRuns}lb`
+          : (extraType === 'b' ? `${effectiveRuns}b` : String(effectiveRuns)))));
 
   s.lastSix.push(token);
   if (s.lastSix.length > 6) s.lastSix.shift();
@@ -1064,6 +1096,14 @@ export function recordBall(stats, ev = {}) {
   return s;
 }
 
+export function computeTarget(firstInningsRuns = 0, maxOvers = 2) {
+  const safeRuns = Math.max(0, Number.isFinite(Number(firstInningsRuns)) ? Math.round(Number(firstInningsRuns)) : 0);
+  const overs = Math.max(1, Number.isFinite(Number(maxOvers)) ? Number(maxOvers) : 2);
+  // Sanity ceiling allows extras above 36/over while rejecting runaway corrupt values
+  const maxSane = Math.round(overs * 48) + 1;
+  return clamp(safeRuns + 1, 1, maxSane);
+}
+
 export function getSnapshot(stats, activeSide = 'p', ballsBowled = null, target = null) {
   const sideKey = activeSide === 'o' ? 'o' : 'p';
   const s = stats?.sides?.[sideKey] || makeEmptySideState();
@@ -1079,7 +1119,15 @@ export function getSnapshot(stats, activeSide = 'p', ballsBowled = null, target 
     const needed = Math.max(0, target - s.runs);
     rrr = remBalls > 0 ? round2((needed / remBalls) * 6) : (needed > 0 ? 99.99 : 0);
   }
-  const projected = legalBalls > 0 ? Math.round((s.runs / legalBalls) * maxBalls) : 0;
+  // Smooth early-sample projection (prior of ~8.5 RPO) so 1 lucky boundary ball never projects 144.
+  const parRunsPerBall = 8.5 / 6;
+  const priorBalls = Math.min(6, Math.max(3, maxBalls * 0.5));
+  const rawProjected = legalBalls > 0
+    ? (legalBalls >= 6
+        ? Math.round((s.runs / legalBalls) * maxBalls)
+        : Math.round(((s.runs + parRunsPerBall * priorBalls) / (legalBalls + priorBalls)) * maxBalls))
+    : 0;
+  const projected = legalBalls > 0 ? clamp(rawProjected, s.runs, maxBalls * 6) : 0;
 
   let stage;
   if (stats?.format === 'super' || stats?.format === 'super_over') {
@@ -1143,7 +1191,8 @@ export function getSnapshot(stats, activeSide = 'p', ballsBowled = null, target 
 }
 
 /**
- * Balanced CPU batting/bowling decision helper that respects the SAME physics & hype rules.
+ * Balanced CPU batting/bowling decision helper that reads the real delivery & match state
+ * while respecting the exact same physics, rulebook, and hype rules as human players.
  */
 export function createCpuDecision(
   diff = 'normal',
@@ -1159,18 +1208,43 @@ export function createCpuDecision(
     const rng = typeof ctx.rng === 'function' ? ctx.rng : Math.random;
     const hype = Number(ctx.hype) || 0;
     const remBalls = Number.isFinite(ctx.remBalls) ? ctx.remBalls : 6;
-    const useFinisher = hype >= HYPE_RULES.MAX && (lvl === 'pro' ? true : (lvl === 'normal' ? rng() < 0.72 : rng() < 0.4));
+    const rrr = Number.isFinite(ctx.rrr) ? ctx.rrr : 9;
+    const bouncersThisOver = Number.isFinite(ctx.bouncersThisOver) ? ctx.bouncersThisOver : 0;
+    const lastBowlType = typeof ctx.lastBowlType === 'string' ? ctx.lastBowlType : '';
+    const isFreeHit = Boolean(ctx.isFreeHit);
+    const useFinisher = !isFreeHit && hype >= HYPE_RULES.MAX && (lvl === 'pro' ? true : (lvl === 'normal' ? rng() < 0.72 : rng() < 0.4));
 
-    // Exploit pitch characteristics naturally
+    // Exploit pitch characteristics, death overs, and bouncer cap naturally
     let pool = ['fast', 'york', 'spin', 'bounce'];
-    if (pitch.spinTurn >= 1.2) pool = ['spin', 'spin', 'york', 'fast'];
-    else if (pitch.swingFactor >= 1.15) pool = ['fast', 'fast', 'york', 'spin'];
+    if (pitch.spinTurn >= 1.2) pool = ['spin', 'spin', 'york', 'fast', 'bounce'];
+    else if (pitch.swingFactor >= 1.15) pool = ['fast', 'fast', 'york', 'spin', 'bounce'];
     else if (pitch.bounceRestitution >= 0.74) pool = ['bounce', 'fast', 'york', 'spin'];
-    if (remBalls <= 2) pool.push('york', 'york');
+    if (remBalls <= 2 || rrr >= 13) pool.push('york', 'york');
+    if (isFreeHit) pool = pool.filter((t) => t !== 'bounce');
+    if (bouncersThisOver >= (rules.maxBouncersPerOver ?? 2)) {
+      pool = pool.filter((t) => t !== 'bounce');
+    }
+    if (pool.length === 0) pool = ['fast', 'york', 'spin'];
 
-    const bowlType = pool[Math.floor(rng() * pool.length)];
-    const aimX = round2((rng() - 0.5) * (bowlType === 'spin' ? 0.55 : 0.42));
-    const aimZ = round2(bowlType === 'york' ? 0.08 + rng() * 0.14 : (bowlType === 'bounce' ? 0.72 + rng() * 0.22 : 0.25 + rng() * 0.4));
+    // Avoid bowling the exact same delivery back-to-back unless forced
+    const variedPool = lastBowlType && pool.some((t) => t !== lastBowlType)
+      ? pool.filter((t) => t !== lastBowlType)
+      : pool;
+    const bowlType = variedPool[Math.floor(rng() * variedPool.length)];
+
+    // Smart line variation (off channel, stumps, occasional leg-stump cramp)
+    const lineChoices = bowlType === 'york'
+      ? [-0.14, 0, 0.14]
+      : (bowlType === 'spin' ? [-0.36, -0.22, 0.16, 0.34] : [-0.32, -0.08, 0.12, 0.28]);
+    const baseLine = lineChoices[Math.floor(rng() * lineChoices.length)];
+    const jitter = (rng() - 0.5) * (lvl === 'easy' ? 0.32 : (lvl === 'pro' ? 0.10 : 0.18));
+    const aimX = round2(clamp(baseLine + jitter, -0.58, 0.58));
+
+    const aimZ = round2(
+      bowlType === 'york'
+        ? 0.08 + rng() * 0.14
+        : (bowlType === 'bounce' ? 0.72 + rng() * 0.22 : 0.26 + rng() * 0.38)
+    );
 
     const errRange = lvl === 'easy' ? [0.14, 0.34] : (lvl === 'pro' ? [0.02, 0.11] : [0.06, 0.19]);
     const meterErr = round2(errRange[0] + rng() * (errRange[1] - errRange[0]));
@@ -1178,30 +1252,154 @@ export function createCpuDecision(
     return { aimX, aimZ, meterErr, bowlType, useFinisher };
   }
 
+  function classifyLength(b, batterEnd) {
+    if (!b) return 'good';
+    if (b.isFullToss) return 'full_toss';
+    const targetZ = batterEnd === 'far' ? WORLD_CONST.FAR_STUMP_Z : WORLD_CONST.NEAR_STUMP_Z;
+    if (Number.isFinite(b.pitchBounceZ)) {
+      const dist = Math.abs(targetZ - b.pitchBounceZ);
+      if (dist < 2.2) return 'yorker';
+      if (dist > 6.6) return 'short';
+      return 'good';
+    }
+    if (b.bowlType === 'york') return 'yorker';
+    if (b.bowlType === 'bounce') return 'short';
+    if (Number.isFinite(b.aimZ)) {
+      if (b.aimZ <= 0.2) return 'yorker';
+      if (b.aimZ >= 0.7) return 'short';
+    }
+    return 'good';
+  }
+
   function chooseShot(ballState, ctx = {}) {
     const rng = typeof ctx.rng === 'function' ? ctx.rng : Math.random;
     const hype = Number(ctx.hype) || 0;
     const b = ballState || ball;
-    const rrr = Number.isFinite(ctx.rrr) ? ctx.rrr : 8;
-    const useFinisher = hype >= HYPE_RULES.MAX && (lvl === 'pro' ? true : (lvl === 'normal' ? rng() < 0.68 : rng() < 0.35));
+    const dir = b?.direction || (ctx.batterEnd === 'far' ? 'to_far' : 'to_near');
+    const batterEnd = ctx.batterEnd || (dir === 'to_far' ? 'far' : 'near');
+    // Right-hand batter: near end (+Z facing -Z) has +X = leg, -X = off; far end (-Z facing +Z) flips X.
+    const offSign = batterEnd === 'far' ? 1 : -1;
 
-    // Pick gap smartly relative to ball line
-    const wx = b && Number.isFinite(b.worldX) ? b.worldX : 0;
+    const rrr = Number.isFinite(ctx.rrr) ? ctx.rrr : 8.5;
+    const remBalls = Number.isFinite(ctx.remBalls) ? ctx.remBalls : (Number.isFinite(ctx.ballsLeft) ? ctx.ballsLeft : 6);
+    const isFreeHit = Boolean(ctx.isFreeHit ?? b?.isFreeHit ?? b?.isNoBall);
+    const isPowerplay = Boolean(ctx.isPowerplay || ctx.stage === 'Powerplay');
+    const isDeath = remBalls <= 3 || ctx.stage === 'Death Over';
+    const isWide = Boolean(b?.isWide);
+    const bowlType = b?.bowlType || 'fast';
+    const speedKph = Number.isFinite(b?.deliverySpeedKph) ? b.deliverySpeedKph : (Number.isFinite(b?.speedKph) ? b.speedKph : 88);
+    const lengthZone = classifyLength(b, batterEnd);
+
+    const wx = b && Number.isFinite(b.worldX) ? b.worldX : ((b?.x || 0) * WORLD_CONST.NORM_X_SCALE);
+    const offOffset = wx * offSign; // >0 outside off, <0 on leg
+
+    const roofPenalty = rules.roofOut ? 0.16 : 0;
+    const aggression = clamp(
+      (lvl === 'pro' ? 0.56 : (lvl === 'easy' ? 0.30 : 0.44))
+      + (rrr >= 12 ? 0.22 : (rrr <= 6 ? -0.14 : 0))
+      + (isPowerplay ? 0.10 : 0)
+      + (isDeath ? 0.16 : 0)
+      + (isFreeHit ? 0.40 : 0)
+      - roofPenalty,
+      0.10,
+      0.95
+    );
+
+    const useFinisher = hype >= HYPE_RULES.MAX && (lvl === 'pro' ? true : (lvl === 'normal' ? rng() < 0.72 : rng() < 0.35));
+
+    // 1. Wide ball: smart batter leaves wides instead of chasing recklessly
+    if (isWide && !isFreeHit) {
+      const leaveChance = lvl === 'pro' ? 0.88 : (lvl === 'normal' ? 0.68 : 0.32);
+      if (rng() < leaveChance) {
+        return { shotDir: 0, loft: false, timingErr: 0.30, useFinisher: false, action: 'leave', label: 'AI: LEFT WIDE' };
+      }
+    }
+
+    // 2. Pick smart shot direction matching real line at batter's end
     let shotDir = 0;
-    if (wx > 0.25) shotDir = -1; // ball on leg -> whip to leg
-    else if (wx < -0.25) shotDir = 1; // ball on off -> drive/cut off
+    if (offOffset > 0.20) shotDir = 1; // outside off -> drive/cut off
+    else if (offOffset < -0.20) shotDir = -1; // on leg -> flick/pull/sweep leg
     else shotDir = [-1, 0, 1][Math.floor(rng() * 3)];
 
-    // Respect rulebook roofOut & ball type when deciding whether to loft
-    const roofPenalty = rules.roofOut ? 0.18 : 0;
-    const baseLoftProb = (lvl === 'pro' ? 0.48 : (lvl === 'easy' ? 0.25 : 0.38)) + (rrr >= 12 ? 0.2 : 0) - roofPenalty + (useFinisher ? 0.35 : 0);
-    const loft = rng() < clamp(baseLoftProb, 0.12, 0.88);
+    let action = 'drive';
+    let label = 'AI: COVER DRIVE';
+    let loft = false;
 
-    const tRange = lvl === 'easy' ? [0.08, 0.23] : (lvl === 'pro' ? [0.015, 0.10] : [0.04, 0.155]);
-    const spinDifficulty = (b && b.bowlType === 'spin' ? (pitch.spinTurn - 1) * 0.025 : 0);
-    const timingErr = round2(clamp(tRange[0] + rng() * (tRange[1] - tRange[0]) + spinDifficulty, 0.01, 0.26));
+    if (useFinisher || isFreeHit || lengthZone === 'full_toss') {
+      action = 'slogger';
+      loft = rng() < clamp(aggression + 0.32, 0.55, 0.94);
+      label = isFreeHit ? 'AI: FREE HIT SMASH' : (lengthZone === 'full_toss' ? 'AI: FULL TOSS PUNISH' : 'AI: FINISHER SLOG');
+      if (lengthZone === 'short') shotDir = -1;
+    } else if (lengthZone === 'short') {
+      const dodgeChance = (lvl === 'pro' ? 0.22 : (lvl === 'normal' ? 0.16 : 0.12)) + (rrr < 8 ? 0.12 : -0.10);
+      if (Math.abs(offOffset) < 0.32 && speedKph >= 82 && rng() < clamp(dodgeChance, 0.05, 0.42)) {
+        return { shotDir: 0, loft: false, timingErr: 0.30, useFinisher: false, action: 'dodge', label: 'AI: DUCKED BOUNCER' };
+      }
+      shotDir = -1;
+      action = 'pull';
+      loft = rng() < clamp(aggression + 0.12, 0.20, 0.85);
+      label = loft ? 'AI: PULL SIX BID' : 'AI: PULL SHOT';
+    } else if (lengthZone === 'yorker') {
+      const defendChance = (lvl === 'pro' ? 0.44 : (lvl === 'normal' ? 0.34 : 0.20)) + (rrr >= 14 ? -0.24 : 0.08);
+      if (rng() < clamp(defendChance, 0.08, 0.62)) {
+        action = 'defend';
+        shotDir = 0;
+        loft = false;
+        label = 'AI: DUG OUT YORKER';
+      } else {
+        action = 'yorker_dig';
+        shotDir = offOffset > 0.12 ? 1 : 0;
+        loft = rng() < clamp(aggression - 0.12, 0.10, 0.55);
+        label = 'AI: YORKER FLICK';
+      }
+    } else if (bowlType === 'spin') {
+      const surviveChance = pitch.spinTurn >= 1.25 && rrr < 10 ? 0.24 : 0.10;
+      if (rng() < surviveChance) {
+        action = 'defend';
+        loft = false;
+        label = 'AI: BLOCKED SPIN';
+      } else if (offOffset > 0.16) {
+        shotDir = 1;
+        action = 'cut';
+        loft = rng() < clamp(aggression, 0.18, 0.78);
+        label = loft ? 'AI: LOFTED OVER COVER' : 'AI: LATE CUT';
+      } else {
+        shotDir = -1;
+        action = 'sweep';
+        loft = rng() < clamp(aggression + 0.08, 0.22, 0.82);
+        label = loft ? 'AI: SLOG SWEEP' : 'AI: SWEEP SHOT';
+      }
+    } else {
+      // Good length fast/medium delivery
+      const defendChance = (!isDeath && rrr < 7.5 && Math.abs(offOffset) < 0.18) ? 0.22 : 0.08;
+      if (rng() < defendChance) {
+        action = 'defend';
+        shotDir = 0;
+        loft = false;
+        label = 'AI: DEFENDED';
+      } else {
+        loft = rng() < clamp(aggression, 0.14, 0.82);
+        if (shotDir === 1) {
+          action = 'drive';
+          label = loft ? 'AI: LOFTED DRIVE' : 'AI: COVER DRIVE';
+        } else if (shotDir === -1) {
+          action = 'flick';
+          label = loft ? 'AI: WHIPPED LEG' : 'AI: LEG FLICK';
+        } else {
+          action = 'straight_drive';
+          label = loft ? 'AI: STRAIGHT LOFT' : 'AI: STRAIGHT DRIVE';
+        }
+      }
+    }
 
-    return { shotDir, loft, timingErr, useFinisher };
+    const tRange = lvl === 'easy' ? [0.09, 0.23] : (lvl === 'pro' ? [0.02, 0.135] : [0.045, 0.165]);
+    const spinDifficulty = bowlType === 'spin' ? Math.max(0, (pitch.spinTurn - 1) * 0.025) : 0;
+    const paceDifficulty = speedKph > 98 ? 0.015 : 0;
+    const yorkerDifficulty = lengthZone === 'yorker' && action !== 'defend' ? 0.022 : 0;
+    const rawTiming = tRange[0] + rng() * (tRange[1] - tRange[0]) + spinDifficulty + paceDifficulty + yorkerDifficulty;
+    const timingErr = round2(clamp(rawTiming - (useFinisher ? 0.03 : 0), 0.01, 0.26));
+
+    return { shotDir, loft, timingErr, useFinisher, action, label };
   }
 
   const defaultBowl = chooseBowl({});
@@ -1218,6 +1416,8 @@ export function createCpuDecision(
     shotDir: defaultShot.shotDir,
     loft: defaultShot.loft,
     timingErr: defaultShot.timingErr,
+    action: defaultShot.action,
+    label: defaultShot.label,
     useFinisher: defaultBowl.useFinisher
   };
 }

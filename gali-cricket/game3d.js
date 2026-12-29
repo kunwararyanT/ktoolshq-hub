@@ -4,7 +4,45 @@ import { RenderPass } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/
 import { UnrealBloomPass } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/OutputPass.js';
 import { createWorld3D } from '/gali-cricket/world3d.js';
-import { buildCharacterRig, poseRig, disposeRig } from '/gali-cricket/characters3d.js';
+import { buildCharacterRig, poseRig, disposeRig, tryLoadCustomGlbRig } from '/gali-cricket/characters3d.js';
+
+// Fallback Wave 1 Blender GLB models (used if /gali-cricket/models/manifest.json is unavailable)
+const FALLBACK_GLB_IDS = new Set(['chase', 'king', 'mantri', 'chaiwala', 'umpire']);
+const GLB_MANIFEST_URL = '/gali-cricket/models/manifest.json';
+let cachedGlbIdsPromise = null;
+let cachedGlbIds = null;
+
+function sanitizeGlbId(raw) {
+  const id = String(raw || '').trim().toLowerCase();
+  return /^[a-z0-9_-]+$/.test(id) ? id : '';
+}
+
+function getAvailableGlbIds() {
+  if (cachedGlbIds) return Promise.resolve(cachedGlbIds);
+  if (cachedGlbIdsPromise) return cachedGlbIdsPromise;
+  cachedGlbIdsPromise = (async () => {
+    try {
+      const res = await fetch(GLB_MANIFEST_URL, { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const list = Array.isArray(data?.models) ? data.models : [];
+      const parsed = new Set();
+      for (const item of list) {
+        const clean = sanitizeGlbId(item);
+        if (clean) parsed.add(clean);
+      }
+      if (parsed.size > 0) {
+        cachedGlbIds = parsed;
+        return cachedGlbIds;
+      }
+    } catch (_) {
+      // Offline, missing manifest, or parse error -> fall back cleanly to Wave 1 set
+    }
+    cachedGlbIds = new Set(FALLBACK_GLB_IDS);
+    return cachedGlbIds;
+  })();
+  return cachedGlbIdsPromise;
+}
 
 const QUALITY_PROFILES = {
   eco: { maxDpr: 1.0, shadows: false, bloom: false, bloomStrength: 0.0, bloomRadius: 0.3, bloomThreshold: 0.94 },
@@ -285,6 +323,28 @@ export function createCricket3D(container, opts = {}) {
   umpRig.root.position.set(2.55, 0, farStumpZ + 0.15);
   umpRig.root.rotation.y = 0;
 
+  const activeAbortControllers = new Set();
+  function createFetchAbort() {
+    if (typeof AbortController === 'undefined') return null;
+    const ctrl = new AbortController();
+    activeAbortControllers.add(ctrl);
+    return ctrl;
+  }
+  function releaseFetchAbort(ctrl) {
+    if (ctrl) activeAbortControllers.delete(ctrl);
+  }
+  function abortAllGlbFetches() {
+    for (const ctrl of activeAbortControllers) {
+      try { ctrl.abort(); } catch (_) {}
+    }
+    activeAbortControllers.clear();
+  }
+
+  let castSwapToken = 0;
+  let castAbortCtrl = null;
+  let umpireGlbUpgraded = false;
+  let fieldersGlbUpgraded = false;
+
   const fielders = FIELDER_HOMES.map(info => {
     const f = buildCharacterRig(
       { id: `fielder_${info.num}`, cat: 'sports', name: 'Fielder', num: info.num, color: '#2563eb', hat: '#1e293b', style: 'jersey' },
@@ -300,6 +360,100 @@ export function createCricket3D(container, opts = {}) {
   scene.add(heroRig.root);
   scene.add(rivalRig.root);
 
+  function upgradeUmpireGlb(ids) {
+    if (disposed || umpireGlbUpgraded || !ids.has('umpire')) return;
+    umpireGlbUpgraded = true;
+    const ctrl = createFetchAbort();
+    tryLoadCustomGlbRig('umpire', {
+      enabled: true,
+      hasBat: false,
+      label: 'UMP',
+      borderColor: '#e2e8f0',
+      shadow: true,
+      signal: ctrl?.signal
+    }).then(glb => {
+      releaseFetchAbort(ctrl);
+      if (!glb || disposed || !umpRig) { if (glb) disposeRig(glb); return; }
+      if (glb.tagSprite) glb.tagSprite.scale.set(1.05, 0.26, 1);
+      glb.root.position.copy(umpRig.root.position);
+      glb.root.rotation.copy(umpRig.root.rotation);
+      const old = umpRig;
+      umpRig = glb;
+      scene.add(umpRig.root);
+      scene.remove(old.root);
+      disposeRig(old);
+    }).catch(() => { releaseFetchAbort(ctrl); });
+  }
+
+  function upgradeFieldersGlb(ids) {
+    if (disposed || fieldersGlbUpgraded || !ids.has('fielder')) return;
+    fieldersGlbUpgraded = true;
+    fielders.forEach(f => {
+      if (disposed || !f || !f.rig) return;
+      const ctrl = createFetchAbort();
+      tryLoadCustomGlbRig('fielder', {
+        enabled: true,
+        hasBat: false,
+        label: '',
+        shadow: true,
+        signal: ctrl?.signal
+      }).then(glb => {
+        releaseFetchAbort(ctrl);
+        if (!glb || disposed || !f.rig) { if (glb) disposeRig(glb); return; }
+        glb.root.position.copy(f.rig.root.position);
+        glb.root.rotation.copy(f.rig.root.rotation);
+        const old = f.rig;
+        f.rig = glb;
+        scene.add(f.rig.root);
+        scene.remove(old.root);
+        disposeRig(old);
+      }).catch(() => { releaseFetchAbort(ctrl); });
+    });
+  }
+
+  function upgradeActiveCastGlbs(ids, token, meta, signal) {
+    const { pId, rId, isBat, rLabel, rColor } = meta;
+    if (pId && ids.has(pId) && !heroRig?.isCustomGlb) {
+      tryLoadCustomGlbRig(pId, { enabled: true, hasBat: isBat, label: '', shadow: true, signal }).then(glb => {
+        if (!glb || disposed || token !== castSwapToken || !heroRig) { if (glb) disposeRig(glb); return; }
+        glb.root.position.copy(heroRig.root.position);
+        glb.root.rotation.copy(heroRig.root.rotation);
+        const old = heroRig;
+        heroRig = glb;
+        scene.add(heroRig.root);
+        scene.remove(old.root);
+        disposeRig(old);
+      }).catch(() => {});
+    }
+    if (rId && ids.has(rId) && !rivalRig?.isCustomGlb) {
+      tryLoadCustomGlbRig(rId, {
+        enabled: true,
+        hasBat: !isBat,
+        label: rLabel,
+        borderColor: rColor,
+        shadow: true,
+        signal
+      }).then(glb => {
+        if (!glb || disposed || token !== castSwapToken || !rivalRig) { if (glb) disposeRig(glb); return; }
+        if (glb.tagSprite) glb.tagSprite.scale.set(1.25, 0.30, 1);
+        glb.root.position.copy(rivalRig.root.position);
+        glb.root.rotation.copy(rivalRig.root.rotation);
+        const old = rivalRig;
+        rivalRig = glb;
+        scene.add(rivalRig.root);
+        scene.remove(old.root);
+        disposeRig(old);
+      }).catch(() => {});
+    }
+  }
+
+  // Lazy single manifest fetch (non-blocking, zero 404s!)
+  getAvailableGlbIds().then(ids => {
+    if (disposed) return;
+    upgradeUmpireGlb(ids);
+    upgradeFieldersGlb(ids);
+  });
+
   function rebuildCast(playerChar, rivalChar, playerRole) {
     const oldHero = heroRig;
     const oldRival = rivalRig;
@@ -313,6 +467,8 @@ export function createCricket3D(container, opts = {}) {
     }
 
     const isBat = playerRole === 'bat';
+    const rLabel = safeFirstName(rivalChar);
+    const rColor = rivalChar?.color || '#facc15';
     // Keep heroRig label empty so the near camera sightline stays 100% unobstructed
     heroRig = buildCharacterRig(playerChar || null, {
       hasBat: isBat,
@@ -325,13 +481,33 @@ export function createCricket3D(container, opts = {}) {
       hasBat: !isBat,
       hasHelmet: !isBat,
       ump: false,
-      label: safeFirstName(rivalChar),
+      label: rLabel,
       shadow: true
     });
     if (rivalRig.tagSprite) rivalRig.tagSprite.scale.set(1.25, 0.30, 1);
 
     scene.add(heroRig.root);
     scene.add(rivalRig.root);
+
+    // Abort any in-flight GLB upgrades from prior cast swaps & fetch manifest-verified models only
+    if (castAbortCtrl) {
+      try { castAbortCtrl.abort(); } catch (_) {}
+      releaseFetchAbort(castAbortCtrl);
+    }
+    castAbortCtrl = createFetchAbort();
+    const token = ++castSwapToken;
+    const meta = {
+      pId: sanitizeGlbId(playerChar?.id),
+      rId: sanitizeGlbId(rivalChar?.id),
+      isBat,
+      rLabel,
+      rColor
+    };
+    const localAbort = castAbortCtrl;
+    getAvailableGlbIds().then(ids => {
+      if (disposed || token !== castSwapToken) return;
+      upgradeActiveCastGlbs(ids, token, meta, localAbort?.signal);
+    });
   }
 
   // Ball trail ring buffer (reused Vector3 instances to avoid per-frame GC)
@@ -851,12 +1027,13 @@ export function createCricket3D(container, opts = {}) {
         ? 'finisher_bowl'
         : (G.phase === 'bowling_run' ? 'bowl_run' : (G.phase === 'ball_flight' ? 'bowl_release' : 'idle'));
       poseRig(heroRig, bowlPose, time, simDt, finisherPose === 'bowl' ? finisherBowlOpts : {});
-      const isCpuSwing = G.phase === 'hit_flight' || G.phase === 'catch_qte';
+      const cpuSwingActive = (G.cpuSwingAnim || 0) > 0;
+      const isCpuSwing = cpuSwingActive || G.phase === 'hit_flight' || G.phase === 'catch_qte';
       const cpuBatPose = finisherPose === 'bat' ? 'finisher_bat' : (isCpuSwing ? 'swing' : 'idle_bat');
       poseRig(rivalRig, cpuBatPose, time, simDt, finisherPose === 'bat' ? finisherBatOpts : {
-        swingAnim: isCpuSwing ? Math.max(0.08, prevBatSwing) : 0,
-        shotDir: 0,
-        loft: G.hitOutcome === 6 || G.phase === 'catch_qte'
+        swingAnim: cpuSwingActive ? G.cpuSwingAnim : (isCpuSwing ? Math.max(0.08, prevBatSwing) : 0),
+        shotDir: Number.isFinite(G.cpuShotDir) ? G.cpuShotDir : 0,
+        loft: Boolean(G.cpuLoft || G.hitOutcome === 6 || G.phase === 'catch_qte')
       });
     }
     prevBatSwing = (G.phase === 'hit_flight' || G.phase === 'catch_qte')
@@ -1002,6 +1179,8 @@ export function createCricket3D(container, opts = {}) {
   function dispose() {
     if (disposed) return;
     disposed = true;
+    abortAllGlbFetches();
+    castAbortCtrl = null;
     window.removeEventListener('resize', resize);
     dom.removeEventListener('webglcontextlost', onContextLost);
     dom.removeEventListener('webglcontextrestored', onContextRestored);

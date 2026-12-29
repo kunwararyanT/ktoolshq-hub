@@ -2345,13 +2345,127 @@ function ensurePoseState(rig) {
 }
 
 // ---------- Export 2: poseRig ----------
+function computeSlashParams(pose, t, opts = {}) {
+  let slashOp = 0, slashCoreOp = 0;
+  let slashPX = 0, slashPY = 1.02, slashPZ = 0.50;
+  let slashRX = 0.18, slashRY = 0, slashRZ = 0, slashScale = 1.0, slashCoreScale = 0.94;
+  let slashOutR = 2.2, slashOutG = 1.38, slashOutB = 0.48;
+  let slashCorR = 4.0, slashCorG = 2.95, slashCorB = 1.5;
+
+  if (pose === 'swing') {
+    const swingAnim = opts.swingAnim ?? 0;
+    const p = Math.max(0, Math.min(1, 1 - swingAnim / 0.36));
+    const dir = opts.shotDir || 0;
+    const loft = !!opts.loft;
+    const flare = p > 0.14 && p < 0.92 ? Math.pow(Math.sin(((p - 0.14) / 0.78) * Math.PI), 0.68) : 0;
+    slashOp = flare * (loft ? 1.0 : 0.88);
+    slashCoreOp = flare * (loft ? 0.75 : 0.55);
+    slashRX = loft ? -0.42 : 0.16;
+    slashRY = dir * 0.58 - (p - 0.45) * 1.95;
+    slashRZ = (dir === -1 ? 0.38 : (dir === 1 ? -0.28 : 0.08)) + (loft ? -0.32 : 0);
+    slashScale = loft ? 1.16 : 1.0;
+    slashCoreScale = loft ? 1.0 : 0.88;
+  } else if (pose === 'finisher_bat') {
+    const p = typeof opts.finisherProg === 'number'
+      ? Math.max(0, Math.min(1, opts.finisherProg))
+      : (opts.swingAnim != null && opts.swingAnim > 0
+        ? Math.max(0, Math.min(1, 1 - opts.swingAnim / (opts.swingDur || 0.42)))
+        : (t * 1.35) % 1);
+    const dir = opts.shotDir || 0;
+    const flare = p > 0.18 && p < 0.90 ? Math.pow(Math.sin(((p - 0.18) / 0.72) * Math.PI), 0.56) : 0;
+    slashOp = flare * 1.0;
+    slashCoreOp = flare * 1.0;
+    slashPX = 0; slashPY = 1.18 + Math.sin(Math.min(1, Math.max(0, (p - 0.2) / 0.5)) * Math.PI) * 0.28; slashPZ = 0.48;
+    slashRX = -0.36 + (p - 0.5) * 0.42;
+    slashRY = dir * 0.55 - (p - 0.48) * 3.15;
+    slashRZ = -0.44 + (p - 0.3) * 0.65;
+    slashScale = 1.36;
+    slashCoreScale = 1.12;
+    if (opts.finisherColor != null) {
+      const fc = new THREE.Color(opts.finisherColor);
+      slashOutR = fc.r * 2.6 + 0.35; slashOutG = fc.g * 2.4 + 0.2; slashOutB = fc.b * 2.6 + 0.15;
+      slashCorR = fc.r * 2.0 + 2.1;  slashCorG = fc.g * 2.0 + 1.8; slashCorB = fc.b * 1.8 + 1.3;
+    } else {
+      slashOutR = 2.95; slashOutG = 1.18; slashOutB = 0.24;
+      slashCorR = 4.35; slashCorG = 3.25; slashCorB = 1.65;
+    }
+  } else if (pose === 'finisher_bowl') {
+    const p = typeof opts.finisherProg === 'number'
+      ? Math.max(0, Math.min(1, opts.finisherProg))
+      : (t * 2.55) % 1;
+    const flare = p > 0.28 && p < 0.78 ? Math.pow(Math.sin(((p - 0.28) / 0.50) * Math.PI), 0.62) : 0;
+    slashOp = flare * 0.96;
+    slashCoreOp = flare * 0.96;
+    slashPX = 0.36; slashPY = 1.48; slashPZ = 0.24;
+    slashRX = 0.08 - (p - 0.5) * 0.95;
+    slashRY = 0.18;
+    slashRZ = Math.PI * 0.5;
+    slashScale = 1.18;
+    slashCoreScale = 0.96;
+    if (opts.finisherColor != null) {
+      const fc = new THREE.Color(opts.finisherColor);
+      slashOutR = fc.r * 2.6 + 0.2; slashOutG = fc.g * 2.6 + 0.25; slashOutB = fc.b * 2.8 + 0.35;
+      slashCorR = fc.r * 1.9 + 1.8; slashCorG = fc.g * 2.0 + 2.0;  slashCorB = fc.b * 2.0 + 2.2;
+    } else {
+      slashOutR = 0.65; slashOutG = 2.25; slashOutB = 3.45;
+      slashCorR = 2.40; slashCorG = 3.70; slashCorB = 4.45;
+    }
+  }
+
+  return {
+    slashOp, slashCoreOp, slashPX, slashPY, slashPZ,
+    slashRX, slashRY, slashRZ, slashScale, slashCoreScale,
+    slashOutR, slashOutG, slashOutB, slashCorR, slashCorG, slashCorB
+  };
+}
+
+function applySlashRibbons(rig, s, sp, safeDt) {
+  const slashLambda = sp.slashOp > s.slashOp ? 42 : 24;
+  s.slashOp = dampVal(s.slashOp, sp.slashOp, slashLambda, safeDt);
+  const coreLambda = sp.slashCoreOp > s.slashCoreOp ? 46 : 26;
+  s.slashCoreOp = dampVal(s.slashCoreOp, sp.slashCoreOp, coreLambda, safeDt);
+  if (sp.slashOp > 0.01) {
+    s.slashPos[0] = sp.slashPX;
+    s.slashPos[1] = sp.slashPY;
+    s.slashPos[2] = sp.slashPZ;
+    s.slashRot[0] = sp.slashRX;
+    s.slashRot[1] = sp.slashRY;
+    s.slashRot[2] = sp.slashRZ;
+    s.slashScale = sp.slashScale;
+    s.slashCoreScale = sp.slashCoreScale;
+    s.slashOuterCol[0] = sp.slashOutR; s.slashOuterCol[1] = sp.slashOutG; s.slashOuterCol[2] = sp.slashOutB;
+    s.slashCoreCol[0] = sp.slashCorR;  s.slashCoreCol[1] = sp.slashCorG;  s.slashCoreCol[2] = sp.slashCorB;
+  }
+
+  if (rig.slashMat && rig.slashMesh) {
+    rig.slashMat.opacity = s.slashOp;
+    rig.slashMat.color.setRGB(s.slashOuterCol[0], s.slashOuterCol[1], s.slashOuterCol[2]);
+    rig.slashMesh.visible = s.slashOp > 0.015;
+    if (rig.slashMesh.visible) {
+      rig.slashMesh.position.set(s.slashPos[0], s.slashPos[1], s.slashPos[2]);
+      rig.slashMesh.rotation.set(s.slashRot[0], s.slashRot[1], s.slashRot[2]);
+      rig.slashMesh.scale.setScalar(s.slashScale);
+    }
+  }
+  if (rig.slashCoreMat && rig.slashCoreMesh) {
+    rig.slashCoreMat.opacity = s.slashCoreOp;
+    rig.slashCoreMat.color.setRGB(s.slashCoreCol[0], s.slashCoreCol[1], s.slashCoreCol[2]);
+    rig.slashCoreMesh.visible = s.slashCoreOp > 0.015;
+    if (rig.slashCoreMesh.visible) {
+      rig.slashCoreMesh.position.set(s.slashPos[0], s.slashPos[1], s.slashPos[2]);
+      rig.slashCoreMesh.rotation.set(s.slashRot[0], s.slashRot[1], s.slashRot[2]);
+      rig.slashCoreMesh.scale.setScalar(s.slashCoreScale);
+    }
+  }
+}
+
 export function poseRig(rig, pose, t, dt = 0.016, opts = {}) {
   if (!rig) return;
   const s = ensurePoseState(rig);
   const safeDt = dt === 0 ? 0 : Math.min(0.05, Math.max(0.001, dt || 0.016));
   const phOff = s.beatOffset * Math.PI * 2;
 
-  // Optional Blender .glb AnimationMixer support
+  // Optional Blender .glb AnimationMixer support (keeps HDR crescent slash ribbon alive!)
   if (rig.isCustomGlb && rig.mixer && rig.actions) {
     const clipKey = String(pose || 'idle').toLowerCase();
     const nextAction = rig.actions[clipKey] || rig.actions.idle || null;
@@ -2361,7 +2475,12 @@ export function poseRig(rig, pose, t, dt = 0.016, opts = {}) {
       s.activeAction = nextAction;
     }
     if (safeDt > 0) rig.mixer.update(safeDt);
-    if (!rig._hasMatchedBones && opts.driveBones !== true) {
+    // Let Blender AnimationMixer clips drive matched bones cleanly unless caller forces procedural override
+    if ((nextAction || !rig._hasMatchedBones) && opts.driveBones !== true) {
+      const slashPose = (pose === 'swing' || pose === 'finisher_bat' || pose === 'finisher_bowl' || (opts.swingAnim != null && opts.swingAnim > 0))
+        ? (pose === 'finisher_bat' || pose === 'finisher_bowl' ? pose : 'swing')
+        : '';
+      applySlashRibbons(rig, s, computeSlashParams(slashPose, t, opts), safeDt);
       s.lastPose = pose;
       return;
     }
@@ -2992,6 +3111,8 @@ export function disposeRig(rig) {
     } catch (_) {}
     rig.mixer = null;
   }
+  rig.actions = null;
+  if (rig.poseState) rig.poseState.activeAction = null;
 
   const geos = new Set();
   const mats = new Set();
@@ -3100,10 +3221,22 @@ export async function tryLoadCustomGlbRig(charId, opts = {}) {
     if (scale !== 1) model.scale.setScalar(scale);
 
     const castShadow = opts.shadow !== false;
+    const hideBat = opts.hasBat === false;
+    const tintColor = opts.tintHex ? new THREE.Color(opts.tintHex) : null;
+    let glbBatMesh = null;
     model.traverse(obj => {
       if (obj.isMesh) {
         obj.castShadow = castShadow;
         obj.receiveShadow = true;
+        const n = (obj.name || '').toLowerCase();
+        if (n === 'cricketbat' || n.endsWith('_bathandle') || n.endsWith('_batknob')) {
+          obj.visible = !hideBat;
+          if (n === 'cricketbat') glbBatMesh = obj;
+        } else if (tintColor && obj.material && /(jersey|shirt|torso|sleeve|chest|collar)/i.test(n)) {
+          const cloneMat = obj.material.clone();
+          if (cloneMat.color) cloneMat.color.lerp(tintColor, 0.32);
+          obj.material = cloneMat;
+        }
       }
     });
     root.add(model);
@@ -3190,7 +3323,7 @@ export async function tryLoadCustomGlbRig(charId, opts = {}) {
       legL: { hip: lLegNode || dummy(), shin: lShinNode || dummy(), foot: lFootNode || dummy() },
       legR: { hip: rLegNode || dummy(), shin: rShinNode || dummy(), foot: rFootNode || dummy() },
       batPivot: dummy(),
-      batMesh: null,
+      batMesh: glbBatMesh,
       slashMesh,
       slashMat,
       slashCoreMesh,

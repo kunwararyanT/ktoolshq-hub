@@ -882,6 +882,88 @@ function createVolumetricBeamMat(hexColor, trackMat) {
   }));
 }
 
+// ---------- Optional Zero-404 Blender Wave 3 Hero Landmark Props ----------
+const GLTF_LOADER_URL = 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js';
+const MODELS_MANIFEST_URL = '/gali-cricket/models/manifest.json';
+const HERO_PROP_ID_RE = /^[a-z0-9_-]+$/i;
+const HERO_PROP_TEX_KEYS = ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'bumpMap', 'alphaMap', 'aoMap', 'lightMap'];
+
+// Every landmark sits strictly outside the box-cricket cage (|x| > 9.4 or |z| > 14.5).
+const MAP_HERO_PROPS = Object.freeze({
+  'chandni-chowk': Object.freeze({ id: 'chandni_arch', x: -13.6, y: -0.05, z: 0.2, rotY: Math.PI / 2, scale: 1.0 }),
+  'mumbai-chawl': Object.freeze({ id: 'mumbai_cab', x: -14.0, y: -0.05, z: 0.8, rotY: 0.24, scale: 1.0 }),
+  'jaipur-pink': Object.freeze({ id: 'jaipur_chhatri', x: 14.8, y: -0.05, z: 0.4, rotY: 0, scale: 1.0 }),
+  'bengaluru-turf': Object.freeze({ id: 'bengaluru_tree', x: -11.8, y: -0.05, z: -21.8, rotY: 0.4, scale: 1.0 }),
+  'kolkata-para': Object.freeze({ id: 'kolkata_taxi', x: 14.2, y: -0.05, z: 0.6, rotY: -0.22, scale: 1.0 })
+});
+
+let cachedPropsManifestPromise = null;
+let cachedGltfLoaderPromise = null;
+
+function fetchPropsManifestOnce() {
+  if (cachedPropsManifestPromise) return cachedPropsManifestPromise;
+  if (typeof fetch !== 'function') {
+    cachedPropsManifestPromise = Promise.resolve(new Set());
+    return cachedPropsManifestPromise;
+  }
+  cachedPropsManifestPromise = fetch(MODELS_MANIFEST_URL, { cache: 'default' })
+    .then((res) => (res && res.ok ? res.json() : null))
+    .then((data) => {
+      const out = new Set();
+      if (data && Array.isArray(data.props)) {
+        for (const id of data.props) {
+          if (typeof id === 'string' && HERO_PROP_ID_RE.test(id)) {
+            out.add(id);
+          }
+        }
+      }
+      return out;
+    })
+    .catch(() => new Set());
+  return cachedPropsManifestPromise;
+}
+
+function getSharedGltfLoader() {
+  if (cachedGltfLoaderPromise) return cachedGltfLoaderPromise;
+  cachedGltfLoaderPromise = import(GLTF_LOADER_URL)
+    .then((mod) => new mod.GLTFLoader())
+    .catch(() => {
+      cachedGltfLoaderPromise = null;
+      return null;
+    });
+  return cachedGltfLoaderPromise;
+}
+
+function disposeObjectTree(root) {
+  if (!root) return;
+  const geos = new Set();
+  const mats = new Set();
+  const texs = new Set();
+  root.traverse((obj) => {
+    if (obj.geometry) geos.add(obj.geometry);
+    if (obj.material) {
+      const list = Array.isArray(obj.material) ? obj.material : [obj.material];
+      for (const m of list) {
+        if (!m) continue;
+        mats.add(m);
+        for (const k of HERO_PROP_TEX_KEYS) {
+          if (m[k] && m[k].isTexture) texs.add(m[k]);
+        }
+      }
+    }
+  });
+  texs.forEach((tx) => {
+    try {
+      if (tx.source && tx.source.data && typeof tx.source.data.close === 'function') {
+        tx.source.data.close();
+      }
+    } catch (_) {}
+    try { tx.dispose(); } catch (_) {}
+  });
+  mats.forEach((m) => { try { m.dispose(); } catch (_) {} });
+  geos.forEach((g) => { try { g.dispose(); } catch (_) {} });
+}
+
 // ---------- Main Exported World Factory ----------
 export function createWorld3D(scene, renderer, options = {}) {
   let activeQuality = options.quality || 'high';
@@ -891,6 +973,11 @@ export function createWorld3D(scene, renderer, options = {}) {
   let activeBallVfx = 'normal';
   let currentTheme = null;
   let currentMapLabel = 'SHANTI NAGAR CUP • NIGHT TURF';
+  let heroPropsEnabled = options.heroProps !== false;
+  let heroPropOverrideSet = null;
+  let heroPropGroup = null;
+  let heroPropLoadedId = null;
+  let heroPropGen = 0;
   let disposed = false;
 
   // Resource tracking Sets for leak-free dispose()
@@ -2213,6 +2300,113 @@ export function createWorld3D(scene, renderer, options = {}) {
     applyAtmosphere(key, cfg && cfg.skyMood === key ? cfg : null);
   }
 
+  function clearHeroProp() {
+    heroPropGen++;
+    if (heroPropGroup) {
+      worldRoot.remove(heroPropGroup);
+      disposeObjectTree(heroPropGroup);
+      heroPropGroup = null;
+    }
+    heroPropLoadedId = null;
+  }
+
+  function normalizePropIds(propIds) {
+    if (propIds == null) return null;
+    const next = new Set();
+    if (propIds instanceof Set || Array.isArray(propIds)) {
+      for (const id of propIds) {
+        if (typeof id === 'string' && HERO_PROP_ID_RE.test(id)) next.add(id);
+      }
+    }
+    return next;
+  }
+
+  async function syncHeroPropForMap(mapId) {
+    if (disposed || !heroPropsEnabled) {
+      clearHeroProp();
+      return null;
+    }
+    const spec = MAP_HERO_PROPS[mapId];
+    if (!spec || !HERO_PROP_ID_RE.test(spec.id)) {
+      clearHeroProp();
+      return null;
+    }
+    if (heroPropLoadedId === spec.id && heroPropGroup) {
+      return spec.id;
+    }
+
+    clearHeroProp();
+    const myGen = heroPropGen;
+    const available = heroPropOverrideSet ? heroPropOverrideSet : await fetchPropsManifestOnce();
+    if (disposed || myGen !== heroPropGen || !heroPropsEnabled) return null;
+    if (!available || !available.has(spec.id)) return null;
+
+    const loader = await getSharedGltfLoader();
+    if (disposed || myGen !== heroPropGen || !heroPropsEnabled || !loader) return null;
+
+    const url = `/gali-cricket/models/props/${spec.id}.glb`;
+    return new Promise((resolve) => {
+      loader.load(
+        url,
+        (gltf) => {
+          const sceneRoot = gltf && gltf.scene ? gltf.scene : null;
+          if (!sceneRoot) {
+            resolve(null);
+            return;
+          }
+          if (disposed || myGen !== heroPropGen || !heroPropsEnabled) {
+            disposeObjectTree(sceneRoot);
+            resolve(null);
+            return;
+          }
+          const holder = new THREE.Group();
+          holder.name = `hero_prop_${spec.id}`;
+          sceneRoot.traverse((obj) => {
+            if (obj.isMesh) {
+              obj.castShadow = activeQuality !== 'eco';
+              obj.receiveShadow = true;
+            }
+          });
+          sceneRoot.scale.setScalar(spec.scale || 1.0);
+          sceneRoot.rotation.y = spec.rotY || 0;
+          sceneRoot.updateMatrixWorld(true);
+          const box = new THREE.Box3().setFromObject(sceneRoot);
+          if (Number.isFinite(box.min.y)) {
+            sceneRoot.position.y -= box.min.y;
+          }
+          holder.position.set(spec.x, spec.y, spec.z);
+          holder.add(sceneRoot);
+          worldRoot.add(holder);
+          heroPropGroup = holder;
+          heroPropLoadedId = spec.id;
+          resolve(spec.id);
+        },
+        undefined,
+        () => resolve(null)
+      );
+    });
+  }
+
+  function setHeroPropsEnabled(enabled, propIds = undefined) {
+    heroPropsEnabled = Boolean(enabled);
+    if (propIds !== undefined) {
+      heroPropOverrideSet = normalizePropIds(propIds);
+    }
+    if (!heroPropsEnabled) {
+      clearHeroProp();
+      return Promise.resolve(null);
+    }
+    return syncHeroPropForMap(activeMapId || 'mumbai-chawl');
+  }
+
+  function getHeroPropsState() {
+    return {
+      enabled: heroPropsEnabled,
+      loadedId: heroPropLoadedId,
+      mapId: activeMapId || 'mumbai-chawl'
+    };
+  }
+
   function setMap(mapId) {
     if (disposed) return activeMapId;
     const cfg = getMapConfig(mapId || 'mumbai-chawl');
@@ -2222,7 +2416,8 @@ export function createWorld3D(scene, renderer, options = {}) {
       return activeMapId;
     }
 
-    // Dispose and unmount previous map theme cleanly
+    // Dispose and unmount previous map theme and optional hero prop cleanly
+    clearHeroProp();
     if (currentTheme) {
       if (currentTheme.group) worldRoot.remove(currentTheme.group);
       if (typeof currentTheme.dispose === 'function') {
@@ -2244,6 +2439,11 @@ export function createWorld3D(scene, renderer, options = {}) {
     currentTheme = nextTheme;
     activeMapId = resolvedId;
     currentMapLabel = String(cfg?.name || cfg?.city || 'SHANTI NAGAR CUP • NIGHT TURF').toUpperCase();
+
+    // Optional zero-404 Wave 3 Blender landmark prop outside the cage
+    if (heroPropsEnabled) {
+      syncHeroPropForMap(resolvedId).catch(() => {});
+    }
 
     // Sky mood, fog, floodlight ambient tint
     activeMood = SKY_MOODS[cfg?.skyMood] ? cfg.skyMood : activeMood;
@@ -2344,7 +2544,8 @@ export function createWorld3D(scene, renderer, options = {}) {
     if (disposed) return;
     disposed = true;
 
-    // 1. Dispose active map theme first
+    // 1. Dispose active hero prop and map theme first
+    clearHeroProp();
     if (currentTheme) {
       if (currentTheme.group) worldRoot.remove(currentTheme.group);
       if (typeof currentTheme.dispose === 'function') {
@@ -2652,6 +2853,8 @@ export function createWorld3D(scene, renderer, options = {}) {
     setQuality,
     setMap,
     getMapId,
+    setHeroPropsEnabled,
+    getHeroPropsState,
     updateScoreboard,
     burstConfetti,
     triggerFirework,

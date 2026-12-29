@@ -55,6 +55,8 @@ const JOIN_TIMEOUT_MS = 10000;
 const HEARTBEAT_INTERVAL_MS = 5000;
 const HEARTBEAT_TIMEOUT_MS = 16000;
 const MAX_HOST_ID_RETRIES = 3;
+const MAX_SIGNALING_RECONNECTS = 2;
+const RECONNECT_DELAY_MS = 1500;
 
 const DEFAULT_ICE_SERVERS = [
   { urls: 'stun:stun.l.google.com:19302' },
@@ -356,6 +358,9 @@ export function createMultiplayerController(callbacks = {}) {
   let heartbeatTimer = null;
   let openTimer = null;
   let connectTimer = null;
+  let reconnectTimer = null;
+  let signalingReconnects = 0;
+  let cleanupPcListener = null;
   let lastInboundAt = 0;
   let disconnectNotified = false;
 
@@ -405,6 +410,10 @@ export function createMultiplayerController(callbacks = {}) {
       clearTimeout(connectTimer);
       connectTimer = null;
     }
+    if (reconnectTimer) {
+      clearTimeout(reconnectTimer);
+      reconnectTimer = null;
+    }
   }
 
   function resetState() {
@@ -417,12 +426,18 @@ export function createMultiplayerController(callbacks = {}) {
     };
     outboundTimestamps.length = 0;
     inboundTimestamps.length = 0;
+    signalingReconnects = 0;
     lastInboundAt = 0;
     disconnectNotified = false;
   }
 
   function teardownPeerAndConn() {
     clearTimers();
+
+    if (typeof cleanupPcListener === 'function') {
+      try { cleanupPcListener(); } catch { /* noop */ }
+      cleanupPcListener = null;
+    }
 
     const oldConn = conn;
     conn = null;
@@ -597,10 +612,14 @@ export function createMultiplayerController(callbacks = {}) {
     });
 
     // Detect fatal ICE/WebRTC state transitions (e.g., corporate firewall/NAT drop).
+    if (typeof cleanupPcListener === 'function') {
+      try { cleanupPcListener(); } catch { /* noop */ }
+      cleanupPcListener = null;
+    }
     try {
       const pc = dc.peerConnection;
       if (pc && typeof pc.addEventListener === 'function') {
-        pc.addEventListener('connectionstatechange', () => {
+        const onConnState = () => {
           if (disposed || activeSession !== sessionId || conn !== dc) return;
           if (pc.connectionState === 'failed' || pc.connectionState === 'closed') {
             if (state.connected) {
@@ -610,7 +629,13 @@ export function createMultiplayerController(callbacks = {}) {
               );
             }
           }
-        });
+        };
+        pc.addEventListener('connectionstatechange', onConnState);
+        cleanupPcListener = () => {
+          if (typeof pc.removeEventListener === 'function') {
+            pc.removeEventListener('connectionstatechange', onConnState);
+          }
+        };
       }
     } catch {
       // Optional listener; close/heartbeat handle disconnects otherwise.
@@ -784,7 +809,14 @@ export function createMultiplayerController(callbacks = {}) {
           failAttempt(msg, err?.type === 'unavailable-id');
           return;
         }
-        if (err?.type === 'peer-unavailable' || err?.type === 'webrtc' || err?.type === 'network') {
+        if (
+          err?.type === 'peer-unavailable' ||
+          err?.type === 'webrtc' ||
+          err?.type === 'network' ||
+          err?.type === 'server-error' ||
+          err?.type === 'socket-error' ||
+          err?.type === 'socket-closed'
+        ) {
           emitError(msg);
           if (state.connected) {
             handleRemoteDisconnect(activeSession, msg);
@@ -798,6 +830,17 @@ export function createMultiplayerController(callbacks = {}) {
         if (disposed || activeSession !== sessionId || peer !== hostPeer) return;
         if (!state.connected) {
           emitStatus('reconnecting', 'Signaling connection dropped…');
+          if (signalingReconnects < MAX_SIGNALING_RECONNECTS && typeof hostPeer.reconnect === 'function') {
+            signalingReconnects++;
+            if (reconnectTimer) clearTimeout(reconnectTimer);
+            reconnectTimer = setTimeout(() => {
+              reconnectTimer = null;
+              if (disposed || activeSession !== sessionId || peer !== hostPeer) return;
+              if (!hostPeer.destroyed && hostPeer.disconnected) {
+                try { hostPeer.reconnect(); } catch { /* noop */ }
+              }
+            }, RECONNECT_DELAY_MS);
+          }
         }
       });
     });
@@ -937,6 +980,14 @@ export function createMultiplayerController(callbacks = {}) {
           if (!settled) {
             failJoin(
               `WebRTC data channel failed for room ${normalizedCode} (firewall/NAT). ${LOCAL_FALLBACK_HINT}`
+            );
+          }
+        });
+
+        dc.on('close', () => {
+          if (!settled) {
+            failJoin(
+              `Room ${normalizedCode} closed before connecting. ${LOCAL_FALLBACK_HINT}`
             );
           }
         });

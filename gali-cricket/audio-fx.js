@@ -288,6 +288,7 @@ export function createAudioEngine() {
     } else if (ac) {
       const waitMs = Math.max(40, Math.ceil((endTime - ac.currentTime + 0.1) * 1000));
       setTimeout(() => {
+        if (disposed) return;
         for (const n of nodeList) {
           try { n.disconnect(); } catch (_) {}
         }
@@ -1644,9 +1645,11 @@ export function createAudioEngine() {
 
     idbOpenPromise = new Promise((resolve) => {
       let settled = false;
+      const openTimer = setTimeout(() => done(null), 3000);
       const done = (db) => {
         if (settled) return;
         settled = true;
+        clearTimeout(openTimer);
         if (!db) idbOpenPromise = null;
         resolve(db);
       };
@@ -1876,7 +1879,7 @@ export function createAudioEngine() {
     const copy = entry.rawBuffer.slice(0);
     decodeAudioDataCompat(ctx, copy)
       .then((decoded) => {
-        if (disposed || myGen !== clipGen || !voiceOn || voiceMode !== 'custom' || muted) {
+        if (disposed || myGen !== clipGen || !voiceOn || voiceMode !== 'custom' || muted || customClips.get(slot) !== entry) {
           if (myGen === clipGen) restoreMixAfterClip();
           return;
         }
@@ -1926,6 +1929,7 @@ export function createAudioEngine() {
     const cleanName = String(name || slot).trim().slice(0, 64) || slot;
     const cleanMime = String(mime || 'audio/webm');
 
+    if (lastClipSlot === slot && activeClipSrc) stopActiveClip(true);
     touchedSlots.add(slot);
     customClips.set(slot, {
       name: cleanName,
@@ -2220,6 +2224,7 @@ export function createAudioEngine() {
 
   async function clearCustomClip(slot) {
     if (!isValidSlot(slot)) return { ok: false, slot };
+    if (lastClipSlot === slot && activeClipSrc) stopActiveClip(true);
     touchedSlots.add(slot);
     customClips.delete(slot);
     if (lastClipSlot === slot) lastClipSlot = '';
