@@ -353,8 +353,45 @@ export function createCricket3D(container, opts = {}) {
     f.root.position.set(info.x, 0, info.z);
     f.root.lookAt(0, 0, nearStumpZ - 1.2);
     scene.add(f.root);
-    return { rig: f, homeX: info.x, homeZ: info.z, diving: false, diveDir: 1 };
+    return {
+      rig: f,
+      homeX: info.x,
+      homeZ: info.z,
+      state: 'home',
+      diving: false,
+      diveDir: 1,
+      diveDustFired: false,
+      throwTimer: 0,
+      throwDur: 0.55,
+      targetX: info.x,
+      targetZ: info.z
+    };
   });
+
+  // Dedicated throw-return ball mesh (reused, zero per-frame allocations, disposed cleanly)
+  const throwBallGeo = new THREE.SphereGeometry(0.115, 14, 12);
+  const throwBallMat = new THREE.MeshStandardMaterial({
+    color: 0xfacc15,
+    emissive: 0xca8a04,
+    emissiveIntensity: 0.45,
+    roughness: 0.38,
+    metalness: 0.08
+  });
+  const throwBall = new THREE.Mesh(throwBallGeo, throwBallMat);
+  throwBall.visible = false;
+  throwBall.castShadow = true;
+  scene.add(throwBall);
+  const throwState = {
+    active: false,
+    t: 0,
+    dur: 0.52,
+    startX: 0, startY: 1.5, startZ: 0,
+    endX: 0, endY: 1.0, endZ: 0,
+    fielderIdx: -1
+  };
+  let throwAutoFiredForHit = false;
+  const fielderSortBuf = [0, 1, 2, 3];
+  const fielderDists = [0, 0, 0, 0];
 
   scene.add(umpRig.root);
   scene.add(heroRig.root);
@@ -846,16 +883,98 @@ export function createCricket3D(container, opts = {}) {
     if (Math.abs(camRoll) > 0.0005) camera.rotateZ(camRoll);
   }
 
+  function triggerFielderThrow(targetEnd = 'far', fromX = null, fromZ = null) {
+    if (disposed || fielders.length === 0) return;
+    let bestIdx = 0;
+    let bestDist = Infinity;
+    const refX = Number.isFinite(fromX) ? fromX : tmpBallPos.x;
+    const refZ = Number.isFinite(fromZ) ? fromZ : tmpBallPos.z;
+    for (let i = 0; i < fielders.length; i++) {
+      const fr = fielders[i].rig.root.position;
+      const d = Math.hypot(fr.x - refX, fr.z - refZ);
+      if (d < bestDist) { bestDist = d; bestIdx = i; }
+    }
+    const f = fielders[bestIdx];
+    const destZ = targetEnd === 'near' ? nearStumpZ - 0.35 : farStumpZ + 0.35;
+    f.state = 'pickup_throw';
+    f.throwDur = 0.56;
+    f.throwTimer = 0.56;
+    f.targetX = 0;
+    f.targetZ = destZ;
+    f.rig.root.lookAt(0, 0, destZ);
+
+    throwState.active = true;
+    throwState.t = 0;
+    throwState.dur = 0.52;
+    throwState.startX = f.rig.root.position.x;
+    throwState.startY = 1.55;
+    throwState.startZ = f.rig.root.position.z;
+    throwState.endX = 0;
+    throwState.endY = 0.92;
+    throwState.endZ = destZ;
+    throwState.fielderIdx = bestIdx;
+    throwBall.visible = true;
+    throwBall.position.set(throwState.startX, throwState.startY, throwState.startZ);
+    throwAutoFiredForHit = true;
+  }
+
   function updateFielders(G, showBall, dancing, simDt, t) {
     const bx = tmpBallPos.x;
     const bz = tmpBallPos.z;
     const by = tmpBallPos.y;
+    const ball = G.ball || {};
+    const predX = THREE.MathUtils.clamp(bx + (ball.vx || 0) * 0.22, -7.8, 7.8);
+    const predZ = THREE.MathUtils.clamp(bz + (ball.vz || 0) * 0.22, farStumpZ - 3.6, nearStumpZ + 2.8);
     const liveHit = G.phase === 'hit_flight' && showBall;
+    const catchQte = G.phase === 'catch_qte';
+    const isSix = G.hitOutcome === 6;
+
+    // Step throw-return ball parabolic arc
+    if (throwState.active && simDt > 0) {
+      throwState.t += simDt;
+      const u = Math.min(1, throwState.t / Math.max(0.15, throwState.dur));
+      const arc = Math.sin(u * Math.PI) * 2.15;
+      throwBall.position.set(
+        THREE.MathUtils.lerp(throwState.startX, throwState.endX, u),
+        THREE.MathUtils.lerp(throwState.startY, throwState.endY, u) + arc,
+        THREE.MathUtils.lerp(throwState.startZ, throwState.endZ, u)
+      );
+      if (u >= 1) {
+        throwState.active = false;
+        throwBall.visible = false;
+        spawnDustPuff(throwState.endX, throwState.endZ, 5, 0xf8fafc);
+      }
+    }
+
+    // Rank fielders by proximity to predicted intercept point
+    let primaryIdx = -1;
+    let backupIdx = -1;
+    if (liveHit || catchQte) {
+      for (let i = 0; i < fielders.length; i++) {
+        fielderSortBuf[i] = i;
+        const rp = fielders[i].rig.root.position;
+        fielderDists[i] = Math.hypot(rp.x - predX, rp.z - predZ);
+      }
+      fielderSortBuf.sort((a, b) => fielderDists[a] - fielderDists[b]);
+      primaryIdx = fielderSortBuf[0];
+      backupIdx = fielderSortBuf[1];
+    }
 
     for (let i = 0; i < fielders.length; i++) {
       const f = fielders[i];
       const root = f.rig.root;
+
+      if (f.throwTimer > 0) {
+        f.throwTimer = Math.max(0, f.throwTimer - simDt);
+        const throwProg = 1 - f.throwTimer / Math.max(0.15, f.throwDur);
+        root.lookAt(f.targetX, 0, f.targetZ);
+        poseRig(f.rig, 'throw', t + i * 0.1, simDt, { throwProg });
+        if (f.throwTimer <= 0) f.state = 'return';
+        continue;
+      }
+
       if (dancing) {
+        f.diveDustFired = false;
         root.position.x = THREE.MathUtils.lerp(root.position.x, f.homeX, 1 - Math.exp(-simDt * 4));
         root.position.z = THREE.MathUtils.lerp(root.position.z, f.homeZ, 1 - Math.exp(-simDt * 4));
         root.lookAt(0, 0, nearStumpZ - 1.5);
@@ -863,29 +982,55 @@ export function createCricket3D(container, opts = {}) {
         continue;
       }
 
-      if (liveHit) {
-        const dx = bx - root.position.x;
-        const dz = bz - root.position.z;
-        const distHome = Math.hypot(bx - f.homeX, bz - f.homeZ);
-        const dist = Math.hypot(dx, dz);
-
-        if (distHome < 4.6 && by < 2.4 && Math.abs(bx) > 1.8) {
-          // Sprint or dive toward ball shooting past!
-          const tx = THREE.MathUtils.clamp(f.homeX + (bx - f.homeX) * 0.62, -7.8, 7.8);
-          const tz = THREE.MathUtils.clamp(f.homeZ + (bz - f.homeZ) * 0.45, farStumpZ - 3.0, nearStumpZ + 2.0);
-          root.position.x = THREE.MathUtils.lerp(root.position.x, tx, 1 - Math.exp(-simDt * 4.5));
-          root.position.z = THREE.MathUtils.lerp(root.position.z, tz, 1 - Math.exp(-simDt * 4.5));
+      if (liveHit || catchQte) {
+        const distNow = Math.hypot(bx - root.position.x, bz - root.position.z);
+        if (i === primaryIdx && !isSix) {
+          // Primary fielder sprints hard to intercept, then lunges/dives!
+          const tx = THREE.MathUtils.clamp(predX, -7.8, 7.8);
+          const tz = THREE.MathUtils.clamp(predZ, farStumpZ - 3.6, nearStumpZ + 2.8);
+          const sprintLambda = catchQte ? 7.8 : 6.6;
+          root.position.x = THREE.MathUtils.lerp(root.position.x, tx, 1 - Math.exp(-simDt * sprintLambda));
+          root.position.z = THREE.MathUtils.lerp(root.position.z, tz, 1 - Math.exp(-simDt * sprintLambda));
           root.lookAt(bx, 0, bz);
-          poseRig(f.rig, dist < 3.4 ? 'dive_catch' : 'run', t + i * 0.25, simDt, {});
+          const shouldDive = (catchQte && distNow < 4.2) || (liveHit && by < 2.6 && distNow < 3.65);
+          if (shouldDive) {
+            f.state = 'dive';
+            if (!f.diveDustFired) {
+              f.diveDustFired = true;
+              spawnDustPuff(root.position.x, root.position.z, 9, 0xe2e8f0);
+              internalShake = Math.max(internalShake, 2.5);
+            }
+            poseRig(f.rig, 'dive_catch', t + i * 0.2, simDt, {});
+          } else {
+            f.state = 'sprint';
+            poseRig(f.rig, 'run', t + i * 0.22, simDt, {});
+          }
+        } else if (i === backupIdx && !isSix) {
+          // Second fielder shifts aggressively to back up the intercept corridor
+          const bxTgt = THREE.MathUtils.clamp(f.homeX + (predX - f.homeX) * 0.46, -7.8, 7.8);
+          const bzTgt = THREE.MathUtils.clamp(f.homeZ + (predZ - f.homeZ) * 0.42, farStumpZ - 3.6, nearStumpZ + 2.8);
+          root.position.x = THREE.MathUtils.lerp(root.position.x, bxTgt, 1 - Math.exp(-simDt * 4.4));
+          root.position.z = THREE.MathUtils.lerp(root.position.z, bzTgt, 1 - Math.exp(-simDt * 4.4));
+          root.lookAt(bx, 0, bz);
+          poseRig(f.rig, 'run', t + i * 0.27, simDt, {});
         } else {
+          // Other fielders pivot to watch the ball (and track skyward on sixes!)
           root.lookAt(bx, 0, bz);
-          poseRig(f.rig, 'idle', t + i * 0.35, simDt, {});
+          poseRig(f.rig, isSix ? 'idle' : 'idle', t + i * 0.35, simDt, {});
         }
       } else {
-        root.position.x = THREE.MathUtils.lerp(root.position.x, f.homeX, 1 - Math.exp(-simDt * 3.8));
-        root.position.z = THREE.MathUtils.lerp(root.position.z, f.homeZ, 1 - Math.exp(-simDt * 3.8));
-        root.lookAt(0, 0, nearStumpZ - 1.2);
-        poseRig(f.rig, 'idle', t + i * 0.37, simDt, {});
+        f.diveDustFired = false;
+        const dHome = Math.hypot(root.position.x - f.homeX, root.position.z - f.homeZ);
+        root.position.x = THREE.MathUtils.lerp(root.position.x, f.homeX, 1 - Math.exp(-simDt * 4.2));
+        root.position.z = THREE.MathUtils.lerp(root.position.z, f.homeZ, 1 - Math.exp(-simDt * 4.2));
+        if (dHome > 0.45) {
+          root.lookAt(f.homeX, 0, f.homeZ);
+          poseRig(f.rig, 'run', t + i * 0.31, simDt, {});
+        } else {
+          f.state = 'home';
+          root.lookAt(0, 0, nearStumpZ - 1.2);
+          poseRig(f.rig, 'idle', t + i * 0.37, simDt, {});
+        }
       }
     }
   }
@@ -940,6 +1085,12 @@ export function createCricket3D(container, opts = {}) {
       }
       if (G.phase === 'ready' || G.phase === 'title') {
         prevBounced = false;
+        throwAutoFiredForHit = false;
+        throwState.active = false;
+        throwBall.visible = false;
+      } else if (G.phase === 'post_ball' && !throwAutoFiredForHit && G.ball && G.hitZone && G.umpirePose !== 'six') {
+        throwAutoFiredForHit = true;
+        triggerFielderThrow(G.playerRole === 'bat' ? 'near' : 'far', tmpBallPos.x, tmpBallPos.z);
       }
       prevPhase = G.phase;
     }
@@ -1210,6 +1361,10 @@ export function createCricket3D(container, opts = {}) {
     }
     fielders.length = 0;
 
+    scene.remove(throwBall);
+    try { throwBallGeo.dispose(); } catch (_) {}
+    try { throwBallMat.dispose(); } catch (_) {}
+
     for (let i = 0; i < fallbackLights.length; i++) {
       const l = fallbackLights[i];
       if (l.shadow && l.shadow.map) {
@@ -1240,6 +1395,7 @@ export function createCricket3D(container, opts = {}) {
     setBallVfx,
     setMap,
     spawnDustPuff,
+    triggerFielderThrow,
     shatterStumps,
     resetStumps,
     setSkyMood,

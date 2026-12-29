@@ -434,10 +434,11 @@ export function computeBowlDelivery(
   const isFinisher = Boolean(opts.isFinisher);
   const isFreeHit = Boolean(opts.isFreeHit);
   const direction = opts.direction || 'to_near';
-  const diff = opts.diff || 'normal';
+  const diff = opts.diff === 'easy' || opts.diff === 'pro' ? opts.diff : 'normal';
   const type = ['fast', 'york', 'spin', 'bounce'].includes(bowlType) ? bowlType : 'fast';
 
-  const diffSpeedMult = diff === 'easy' ? 0.84 : (diff === 'pro' ? 1.09 : 1.0);
+  const diffSpeedMult = diff === 'easy' ? 0.78 : (diff === 'pro' ? 1.08 : 0.98);
+  const diffMoveMult = diff === 'easy' ? 0.68 : (diff === 'pro' ? 1.08 : 1.0);
   const finisherSpeedMult = isFinisher ? 1.14 : 1.0;
   const slowMoMult = Number.isFinite(opts.speedMult) ? clamp(opts.speedMult, 0.5, 1.4) : 1.0;
 
@@ -528,18 +529,18 @@ export function computeBowlDelivery(
   let spinX = 0;
 
   if (type === 'fast') {
-    swingAccel = swingDir * (0.95 + rng() * 0.75) * pitch.swingFactor * finisherSpinBoost;
+    swingAccel = swingDir * (0.95 + rng() * 0.75) * pitch.swingFactor * diffMoveMult * finisherSpinBoost;
     spinX = -4; // slight seam backspin
   } else if (type === 'york') {
-    swingAccel = swingDir * (1.25 + rng() * 0.65) * pitch.swingFactor * finisherSpinBoost;
+    swingAccel = swingDir * (1.25 + rng() * 0.65) * pitch.swingFactor * diffMoveMult * finisherSpinBoost;
     spinX = 2;
   } else if (type === 'bounce') {
-    swingAccel = swingDir * (0.35 + rng() * 0.3) * pitch.swingFactor;
+    swingAccel = swingDir * (0.35 + rng() * 0.3) * pitch.swingFactor * diffMoveMult;
     spinX = -8;
   } else {
     // Flighted spin: generous side-spin (rad/s) + subtle topspin dip
-    swingAccel = swingDir * 0.35 * pitch.swingFactor;
-    spinZ = (aimX < 0 ? 1 : -1) * (6.2 + rng() * 2.2) * finisherSpinBoost;
+    swingAccel = swingDir * 0.35 * pitch.swingFactor * diffMoveMult;
+    spinZ = (aimX < 0 ? 1 : -1) * (6.2 + rng() * 2.2) * diffMoveMult * finisherSpinBoost;
     spinX = 6;
   }
 
@@ -671,7 +672,7 @@ export function computeSwingOutcome(ball, shotDir = 0, loft = false, timingErr =
   const isFreeHit = Boolean(opts.isFreeHit ?? ball?.isFreeHit);
   const isFinisher = Boolean(opts.isFinisher);
   const bonusWin = Number.isFinite(opts.bonusWin) ? opts.bonusWin : 0;
-  const diffForgive = opts.diff === 'easy' ? 0.025 : (opts.diff === 'pro' ? -0.01 : 0);
+  const diffForgive = opts.diff === 'easy' ? 0.048 : (opts.diff === 'pro' ? -0.012 : 0.008);
   const batPowerBonus = Number.isFinite(opts.powerBonus) ? opts.powerBonus : 0;
   const dir = clamp(Number.isFinite(shotDir) ? shotDir : 0, -1, 1);
   const shotZone = dir < -0.25 ? 'leg' : (dir > 0.25 ? 'off' : 'str');
@@ -1202,7 +1203,7 @@ export function createCpuDecision(
 ) {
   const pitch = resolvePitch(pitchProfile);
   const rules = resolveRulebook(rulebook);
-  const lvl = diff === 'easy' || diff === 'pro' ? diff : 'normal';
+  const lvl = (diff === 'easy' || diff === 'pro') ? diff : 'normal';
 
   function chooseBowl(ctx = {}) {
     const rng = typeof ctx.rng === 'function' ? ctx.rng : Math.random;
@@ -1212,19 +1213,25 @@ export function createCpuDecision(
     const bouncersThisOver = Number.isFinite(ctx.bouncersThisOver) ? ctx.bouncersThisOver : 0;
     const lastBowlType = typeof ctx.lastBowlType === 'string' ? ctx.lastBowlType : '';
     const isFreeHit = Boolean(ctx.isFreeHit);
-    const useFinisher = !isFreeHit && hype >= HYPE_RULES.MAX && (lvl === 'pro' ? true : (lvl === 'normal' ? rng() < 0.72 : rng() < 0.4));
+    const useFinisher = !isFreeHit && hype >= HYPE_RULES.MAX && (lvl === 'pro' ? true : (lvl === 'normal' ? rng() < 0.62 : rng() < 0.12));
 
-    // Exploit pitch characteristics, death overs, and bouncer cap naturally
-    let pool = ['fast', 'york', 'spin', 'bounce'];
-    if (pitch.spinTurn >= 1.2) pool = ['spin', 'spin', 'york', 'fast', 'bounce'];
-    else if (pitch.swingFactor >= 1.15) pool = ['fast', 'fast', 'york', 'spin', 'bounce'];
-    else if (pitch.bounceRestitution >= 0.74) pool = ['bounce', 'fast', 'york', 'spin'];
-    if (remBalls <= 2 || rrr >= 13) pool.push('york', 'york');
+    // Exploit pitch characteristics, death overs, and bouncer cap naturally (easy stays hittable & fun!)
+    let pool;
+    if (lvl === 'easy') {
+      pool = ['fast', 'fast', 'fast', 'spin', 'spin', 'bounce'];
+      if (remBalls <= 2 && rng() < 0.35) pool.push('york');
+    } else {
+      pool = ['fast', 'york', 'spin', 'bounce'];
+      if (pitch.spinTurn >= 1.2) pool = ['spin', 'spin', 'york', 'fast', 'bounce'];
+      else if (pitch.swingFactor >= 1.15) pool = ['fast', 'fast', 'york', 'spin', 'bounce'];
+      else if (pitch.bounceRestitution >= 0.74) pool = ['bounce', 'fast', 'york', 'spin'];
+      if (remBalls <= 2 || rrr >= 13) pool.push('york', 'york');
+    }
     if (isFreeHit) pool = pool.filter((t) => t !== 'bounce');
     if (bouncersThisOver >= (rules.maxBouncersPerOver ?? 2)) {
       pool = pool.filter((t) => t !== 'bounce');
     }
-    if (pool.length === 0) pool = ['fast', 'york', 'spin'];
+    if (pool.length === 0) pool = ['fast', 'spin'];
 
     // Avoid bowling the exact same delivery back-to-back unless forced
     const variedPool = lastBowlType && pool.some((t) => t !== lastBowlType)
@@ -1232,21 +1239,26 @@ export function createCpuDecision(
       : pool;
     const bowlType = variedPool[Math.floor(rng() * variedPool.length)];
 
-    // Smart line variation (off channel, stumps, occasional leg-stump cramp)
-    const lineChoices = bowlType === 'york'
-      ? [-0.14, 0, 0.14]
-      : (bowlType === 'spin' ? [-0.36, -0.22, 0.16, 0.34] : [-0.32, -0.08, 0.12, 0.28]);
-    const baseLine = lineChoices[Math.floor(rng() * lineChoices.length)];
-    const jitter = (rng() - 0.5) * (lvl === 'easy' ? 0.32 : (lvl === 'pro' ? 0.10 : 0.18));
-    const aimX = round2(clamp(baseLine + jitter, -0.58, 0.58));
+    // Smart line variation (easy gives hittable middle/slot balls; normal/pro probe channels)
+    let aimX, aimZ;
+    if (lvl === 'easy') {
+      aimX = round2(clamp((rng() - 0.5) * 0.44, -0.26, 0.26));
+      aimZ = round2(bowlType === 'york' ? 0.18 + rng() * 0.14 : (bowlType === 'bounce' ? 0.62 + rng() * 0.16 : 0.34 + rng() * 0.22));
+    } else {
+      const lineChoices = bowlType === 'york'
+        ? [-0.14, 0, 0.14]
+        : (bowlType === 'spin' ? [-0.36, -0.22, 0.16, 0.34] : [-0.32, -0.08, 0.12, 0.28]);
+      const baseLine = lineChoices[Math.floor(rng() * lineChoices.length)];
+      const jitter = (rng() - 0.5) * (lvl === 'pro' ? 0.10 : 0.18);
+      aimX = round2(clamp(baseLine + jitter, -0.58, 0.58));
+      aimZ = round2(
+        bowlType === 'york'
+          ? 0.08 + rng() * 0.14
+          : (bowlType === 'bounce' ? 0.72 + rng() * 0.22 : 0.26 + rng() * 0.38)
+      );
+    }
 
-    const aimZ = round2(
-      bowlType === 'york'
-        ? 0.08 + rng() * 0.14
-        : (bowlType === 'bounce' ? 0.72 + rng() * 0.22 : 0.26 + rng() * 0.38)
-    );
-
-    const errRange = lvl === 'easy' ? [0.14, 0.34] : (lvl === 'pro' ? [0.02, 0.11] : [0.06, 0.19]);
+    const errRange = lvl === 'easy' ? [0.20, 0.40] : (lvl === 'pro' ? [0.02, 0.11] : [0.08, 0.21]);
     const meterErr = round2(errRange[0] + rng() * (errRange[1] - errRange[0]));
 
     return { aimX, aimZ, meterErr, bowlType, useFinisher };
@@ -1295,17 +1307,17 @@ export function createCpuDecision(
 
     const roofPenalty = rules.roofOut ? 0.16 : 0;
     const aggression = clamp(
-      (lvl === 'pro' ? 0.56 : (lvl === 'easy' ? 0.30 : 0.44))
-      + (rrr >= 12 ? 0.22 : (rrr <= 6 ? -0.14 : 0))
-      + (isPowerplay ? 0.10 : 0)
-      + (isDeath ? 0.16 : 0)
-      + (isFreeHit ? 0.40 : 0)
+      (lvl === 'pro' ? 0.54 : (lvl === 'easy' ? 0.18 : 0.40))
+      + (rrr >= 12 ? (lvl === 'easy' ? 0.12 : 0.22) : (rrr <= 6 ? -0.14 : 0))
+      + (isPowerplay ? (lvl === 'easy' ? 0.04 : 0.10) : 0)
+      + (isDeath ? (lvl === 'easy' ? 0.08 : 0.16) : 0)
+      + (isFreeHit ? (lvl === 'easy' ? 0.22 : 0.40) : 0)
       - roofPenalty,
-      0.10,
-      0.95
+      0.08,
+      lvl === 'easy' ? 0.55 : 0.94
     );
 
-    const useFinisher = hype >= HYPE_RULES.MAX && (lvl === 'pro' ? true : (lvl === 'normal' ? rng() < 0.72 : rng() < 0.35));
+    const useFinisher = hype >= HYPE_RULES.MAX && (lvl === 'pro' ? rng() < 0.90 : (lvl === 'normal' ? rng() < 0.58 : rng() < 0.15));
 
     // 1. Wide ball: smart batter leaves wides instead of chasing recklessly
     if (isWide && !isFreeHit) {
@@ -1371,14 +1383,16 @@ export function createCpuDecision(
       }
     } else {
       // Good length fast/medium delivery
-      const defendChance = (!isDeath && rrr < 7.5 && Math.abs(offOffset) < 0.18) ? 0.22 : 0.08;
+      const defendChance = lvl === 'easy'
+        ? (isDeath ? 0.24 : 0.38)
+        : ((!isDeath && rrr < 7.5 && Math.abs(offOffset) < 0.18) ? 0.22 : 0.08);
       if (rng() < defendChance) {
         action = 'defend';
         shotDir = 0;
         loft = false;
         label = 'AI: DEFENDED';
       } else {
-        loft = rng() < clamp(aggression, 0.14, 0.82);
+        loft = rng() < clamp(aggression, 0.10, lvl === 'easy' ? 0.34 : 0.80);
         if (shotDir === 1) {
           action = 'drive';
           label = loft ? 'AI: LOFTED DRIVE' : 'AI: COVER DRIVE';
@@ -1392,12 +1406,12 @@ export function createCpuDecision(
       }
     }
 
-    const tRange = lvl === 'easy' ? [0.09, 0.23] : (lvl === 'pro' ? [0.02, 0.135] : [0.045, 0.165]);
+    const tRange = lvl === 'easy' ? [0.135, 0.265] : (lvl === 'pro' ? [0.025, 0.135] : [0.055, 0.185]);
     const spinDifficulty = bowlType === 'spin' ? Math.max(0, (pitch.spinTurn - 1) * 0.025) : 0;
     const paceDifficulty = speedKph > 98 ? 0.015 : 0;
     const yorkerDifficulty = lengthZone === 'yorker' && action !== 'defend' ? 0.022 : 0;
     const rawTiming = tRange[0] + rng() * (tRange[1] - tRange[0]) + spinDifficulty + paceDifficulty + yorkerDifficulty;
-    const timingErr = round2(clamp(rawTiming - (useFinisher ? 0.03 : 0), 0.01, 0.26));
+    const timingErr = round2(clamp(rawTiming - (useFinisher ? 0.03 : 0), 0.01, 0.28));
 
     return { shotDir, loft, timingErr, useFinisher, action, label };
   }

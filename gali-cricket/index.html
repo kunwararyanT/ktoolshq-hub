@@ -1587,42 +1587,42 @@
 
     // ---------- 16 Original Fictional Archetype Characters (Zero Real Names) ----------
     const CHARACTERS = [
-      // Sports Archetypes
-      { id:'chase', cat:'sports', name:'Chase Bhai', tag:'Cover Drive Pro', num:'18', color:'#f97316', hat:'#1e293b', style:'jersey', power:'laser', powerName:'Cover Laser', perk:'Next good hit = auto Boundary!', pitch:1.05, rate:1.06,
-        lines:{ intro:'Run bhaag, excuses mat maar!', six:'Boom! Seedha balcony mein!', out:'Walk karo bhai, scorecard jhoot nahi bolta!', kalesh:'Bat pe lagi thi, clear dikh raha hai!', power:'Laser mode ON — field dekho!', finisher:'Sky-rip finisher loaded!' } },
-      { id:'thala', cat:'sports', name:'Captain Coolji', tag:'Last-Ball Finisher', num:'07', color:'#eab308', hat:'#0f172a', style:'jersey', power:'heli', powerName:'Chopper Six', perk:'Wider sweet-spot + big Six boost!', pitch:0.88, rate:0.9,
-        lines:{ intro:'Match last ball tak jaayega.', six:'Simple math: ball slot mein, bahar!', out:'Process pe focus rakho, next ball.', kalesh:'Cool raho, voting karwa lete hain.', power:'Helicopter blade spinning!', finisher:'Last-over chopper unleashed!' } },
-      { id:'hitman', cat:'sports', name:'Sharmaji Hit', tag:'Lazy Opener', num:'45', color:'#2563eb', hat:'#1d4ed8', style:'jersey', power:'pull', powerName:'Sleepy Pull', perk:'Auto-upgrades single to Four!', pitch:0.92, rate:0.96,
-        lines:{ intro:'Arre bro, abhi aankh khuli hai!', six:'Neend mein pull maar diya maine!', out:'Arre yeh kaisa ball daala yaar?', kalesh:'Garden mein mat ghoomo, batting do!', power:'Wake up call — pull shot ready!', finisher:'Super pull — floodlight paar!' } },
-      { id:'boom', cat:'sports', name:'Toe-Crusher Rao', tag:'Yorker Specialist', num:'93', color:'#06b6d4', hat:'#083344', style:'jersey', power:'yorker', powerName:'Magic Yorker', perk:'Bowling sweet-spot is 2× wider!', pitch:1.0, rate:1.12,
-        lines:{ intro:'Pad tight bandh lo, yorker aa raha!', six:'Okay bad ball, next wala dekh!', out:'Stumps gaye! Seedha middle!', kalesh:'Review mein pakda jaayega!', power:'Toe-crusher loaded!', finisher:'Lightning yorker incoming!' } },
+      // Sports Archetypes (natural voice pitch 0.95..1.05 & rate 0.94..1.04 for crystal-clear TTS)
+      { id:'chase', cat:'sports', name:'Chase Bhai', tag:'Cover Drive Pro', num:'18', color:'#f97316', hat:'#1e293b', style:'jersey', power:'laser', powerName:'Cover Laser', perk:'Next good hit = auto Boundary!', pitch:1.02, rate:1.02,
+        lines:{ intro:'Run fast, no excuses.', six:'Boom, straight to the balcony.', out:'Walk back, the scorecard never lies.', kalesh:'That clearly hit the bat.', power:'Laser mode is on.', finisher:'Sky rip finisher loaded.' } },
+      { id:'thala', cat:'sports', name:'Captain Coolji', tag:'Last-Ball Finisher', num:'07', color:'#eab308', hat:'#0f172a', style:'jersey', power:'heli', powerName:'Chopper Six', perk:'Wider sweet-spot + big Six boost!', pitch:0.96, rate:0.95,
+        lines:{ intro:'This match goes to the last ball.', six:'Simple math, right out of the park.', out:'Focus on the next ball.', kalesh:'Stay calm, let us take a vote.', power:'Helicopter swing is ready.', finisher:'Last over chopper unleashed.' } },
+      { id:'hitman', cat:'sports', name:'Sharmaji Hit', tag:'Lazy Opener', num:'45', color:'#2563eb', hat:'#1d4ed8', style:'jersey', power:'pull', powerName:'Sleepy Pull', perk:'Auto-upgrades single to Four!', pitch:0.97, rate:0.97,
+        lines:{ intro:'Just woke up, ready to bat.', six:'Hit that pull shot half asleep.', out:'What kind of ball was that.', kalesh:'No strolling, give me my batting.', power:'Wake up call, pull shot ready.', finisher:'Super pull past the lights.' } },
+      { id:'boom', cat:'sports', name:'Toe-Crusher Rao', tag:'Yorker Specialist', num:'93', color:'#06b6d4', hat:'#083344', style:'jersey', power:'yorker', powerName:'Magic Yorker', perk:'Bowling sweet-spot is 2× wider!', pitch:1.0, rate:1.03,
+        lines:{ intro:'Tie your pads tight, yorker coming.', six:'Fair shot, watch the next one.', out:'Timber, straight through middle stump.', kalesh:'A replay will prove it.', power:'Toe crusher loaded.', finisher:'Lightning yorker incoming.' } },
       // Filmy / Actor Archetypes
-      { id:'king', cat:'actor', name:'Romesh Romantic', tag:'Arms-Open Hero', num:'01', color:'#dc2626', hat:'#18181b', style:'filmy', power:'slowmo', powerName:'Slow-Mo Hero', perk:'Slows incoming ball dramatically!', pitch:0.96, rate:0.95,
-        lines:{ intro:'Picture abhi baaki hai mere dost!', six:'Naam toh suna hi hoga — CHHAKKA!', out:'Bade bade matches mein aisi out hoti hai.', kalesh:'Hero haar nahi sakta, re-bowl!', power:'Background violin + Slow Motion!', finisher:'Climax scene six!' } },
-      { id:'bhai', cat:'actor', name:'Dabangg Chacha', tag:'Bracelet Swag', num:'10', color:'#7c3aed', hat:'#3b0764', style:'filmy', power:'mass', powerName:'Mass Smash', perk:'Next hit adds +2 bonus runs!', pitch:0.8, rate:0.92,
-        lines:{ intro:'Ek baar maine bat utha liya toh bas!', six:'Swag se maara, wall se bahar!', out:'Commitment hai — isliye walk kar raha.', kalesh:'Umpire bhai, ek baar phir soch lo!', power:'Swag level MAX!', finisher:'Full mass dhamaka!' } },
-      { id:'rocky', cat:'actor', name:'Rocky Bhau', tag:'Shades & Beard', num:'88', color:'#b45309', hat:'#451a03', style:'filmy', power:'intimidate', powerName:'Mass Entry', perk:'Forces Free Hit on next ball!', pitch:0.75, rate:0.88,
-        lines:{ intro:'Turf mein sirf sixes pasand hain.', six:'Dhamaka! Gali hil gaya!', out:'Temporary break hai, wapas aayega.', kalesh:'Rule mere bat se bante hain!', power:'Slow walk! FREE HIT activated!', finisher:'Thunder entrance activated!' } },
-      { id:'khiladi', cat:'actor', name:'Subah 4AM Raju', tag:'Stuntman Captain', num:'04', color:'#059669', hat:'#064e3b', style:'filmy', power:'dive', powerName:'Stunt Catch', perk:'Doubles Catch QTE forgiveness!', pitch:1.08, rate:1.15,
-        lines:{ intro:'Subah 4 baje utho, ball slow dikhegi!', six:'Full stunt six! Zero CGI!', out:'Koi baat nahi, agli film mein!', kalesh:'Paisa vasool drama chal raha hai!', power:'Stuntman reflexes ON!', finisher:'Top-gear stunt unleashed!' } },
+      { id:'king', cat:'actor', name:'Romesh Romantic', tag:'Arms-Open Hero', num:'01', color:'#dc2626', hat:'#18181b', style:'filmy', power:'slowmo', powerName:'Slow-Mo Hero', perk:'Slows incoming ball dramatically!', pitch:0.98, rate:0.96,
+        lines:{ intro:'The movie has only just begun.', six:'You know the name, massive six.', out:'Even heroes get out sometimes.', kalesh:'The hero cannot lose, bowl again.', power:'Slow motion hero mode active.', finisher:'Climax scene six.' } },
+      { id:'bhai', cat:'actor', name:'Dabangg Chacha', tag:'Bracelet Swag', num:'10', color:'#7c3aed', hat:'#3b0764', style:'filmy', power:'mass', powerName:'Mass Smash', perk:'Next hit adds +2 bonus runs!', pitch:0.95, rate:0.95,
+        lines:{ intro:'Once I pick up the bat, it is over.', six:'Pure style, straight over the wall.', out:'I promised to walk, so I walk.', kalesh:'Umpire, think about it once more.', power:'Full power swag unlocked.', finisher:'Massive smash incoming.' } },
+      { id:'rocky', cat:'actor', name:'Rocky Bhau', tag:'Shades & Beard', num:'88', color:'#b45309', hat:'#451a03', style:'filmy', power:'intimidate', powerName:'Mass Entry', perk:'Forces Free Hit on next ball!', pitch:0.95, rate:0.94,
+        lines:{ intro:'I only like big sixes on this turf.', six:'Huge hit, the whole lane shook.', out:'Just a quick break, I will be back.', kalesh:'The rules follow my bat.', power:'Free hit activated.', finisher:'Thunder entrance activated.' } },
+      { id:'khiladi', cat:'actor', name:'Subah 4AM Raju', tag:'Stuntman Captain', num:'04', color:'#059669', hat:'#064e3b', style:'filmy', power:'dive', powerName:'Stunt Catch', perk:'Doubles Catch QTE forgiveness!', pitch:1.04, rate:1.04,
+        lines:{ intro:'Wake up at four and every ball looks slow.', six:'Real stunt six, zero tricks.', out:'No worries, onto the next scene.', kalesh:'Pure entertainment right here.', power:'Stuntman reflexes on.', finisher:'Top gear stunt unleashed.' } },
       // Local Society / Fictional Politics Archetypes
-      { id:'mantri', cat:'neta', name:'Mantri Ji', tag:'Mic & Waistcoat', num:'00', color:'#e2e8f0', hat:'#ea580c', style:'neta', power:'freehit', powerName:'Gali Promise', perk:'Declares next ball a FREE HIT!', pitch:0.84, rate:0.86,
-        lines:{ intro:'Mitron… yeh ball… boundary jaayegi!', six:'Vikaas ki raftaar — 6 runs!', out:'Vipaksh ki saazish hai yeh!', kalesh:'Bhaaiyon behno, yeh totally NOT OUT hai!', power:'New scheme announced: FREE HIT!', finisher:'Mega rally finisher!' } },
-      { id:'neta', cat:'neta', name:'Chunav Bhaiya', tag:'Free Floodlights', num:'24', color:'#f8fafc', hat:'#2563eb', style:'neta', power:'calm', powerName:'Chai Break', perk:'Slows bowling meter for control!', pitch:0.9, rate:1.0,
-        lines:{ intro:'Vote do, light 2 AM tak jalegi!', six:'Seedha manifesto ke bahar!', out:'Abhi recounting baaqi hai!', kalesh:'Chai pe baith ke suljha lete hain!', power:'Budget passed: Meter slowed!', finisher:'Full majority blitz!' } },
-      { id:'sarpanch', cat:'neta', name:'Sarpanch Ji', tag:'On-Spot Faisla', num:'99', color:'#fef3c7', hat:'#b45309', style:'neta', power:'veto', powerName:'VIP Veto', perk:'Auto-wins the next Kalesh dispute!', pitch:0.78, rate:0.88,
-        lines:{ intro:'Panchayat shuru — batting seedhi rakho!', six:'Chaukhat paar! Shabash!', out:'Panchayat ne kaha… thoda doubtful hai.', kalesh:'Faisla mere paas hai — DO-BA-RA!', power:'Sarpanch Veto armed!', finisher:'Final verdict delivery!' } },
-      { id:'mla', cat:'neta', name:'VIP Siren Babu', tag:'Convoy Entry', num:'05', color:'#cbd5e1', hat:'#0f172a', style:'neta', power:'rebowl', powerName:'Siren Re-Bowl', perk:'Saves 1 wicket or adds +4 bonus!', pitch:0.95, rate:1.04,
-        lines:{ intro:'Gaadi bahar khadi hai, jaldi out ho!', six:'VIP pass! Ball seedha ghar!', out:'Protocol break mat karo bhai!', kalesh:'Siren bajao — dobara daalo!', power:'VIP protocol triggered!', finisher:'Convoy siren blitz!' } },
+      { id:'mantri', cat:'neta', name:'Mantri Ji', tag:'Mic & Waistcoat', num:'00', color:'#e2e8f0', hat:'#ea580c', style:'neta', power:'freehit', powerName:'Gali Promise', perk:'Declares next ball a FREE HIT!', pitch:0.96, rate:0.94,
+        lines:{ intro:'Friends, this ball is headed to the fence.', six:'Full speed progress, six runs.', out:'This looks like a conspiracy.', kalesh:'My friends, that is clearly not out.', power:'New scheme announced, free hit.', finisher:'Mega rally finisher.' } },
+      { id:'neta', cat:'neta', name:'Chunav Bhaiya', tag:'Free Floodlights', num:'24', color:'#f8fafc', hat:'#2563eb', style:'neta', power:'calm', powerName:'Chai Break', perk:'Slows bowling meter for control!', pitch:0.97, rate:0.99,
+        lines:{ intro:'Vote for me, floodlights stay on till two.', six:'Right outside the manifesto.', out:'Hold on, we need a recount.', kalesh:'Let us settle this over tea.', power:'Meter slowed down for control.', finisher:'Full majority blitz.' } },
+      { id:'sarpanch', cat:'neta', name:'Sarpanch Ji', tag:'On-Spot Faisla', num:'99', color:'#fef3c7', hat:'#b45309', style:'neta', power:'veto', powerName:'VIP Veto', perk:'Auto-wins the next Kalesh dispute!', pitch:0.95, rate:0.95,
+        lines:{ intro:'Court is open, keep your batting straight.', six:'Over the line, well played.', out:'The council thinks that is close.', kalesh:'My decision stands, bowl again.', power:'Veto power armed.', finisher:'Final verdict delivery.' } },
+      { id:'mla', cat:'neta', name:'VIP Siren Babu', tag:'Convoy Entry', num:'05', color:'#cbd5e1', hat:'#0f172a', style:'neta', power:'rebowl', powerName:'Siren Re-Bowl', perk:'Saves 1 wicket or adds +4 bonus!', pitch:1.0, rate:1.01,
+        lines:{ intro:'My car is waiting outside, get out fast.', six:'Fast pass, straight to the balcony.', out:'Do not break protocol now.', kalesh:'Ring the siren, bowl that again.', power:'Protocol triggered.', finisher:'Convoy siren blitz.' } },
       // Gully Heroes (New v2.0 Occupation Archetypes)
-      { id:'chaiwala', cat:'gully', name:'Babu Chaiwala', tag:'Cutting Master', num:'88', color:'#b91c1c', hat:'#7f1d1d', style:'gully', power:'chai', powerName:'Kadak Boost', perk:'Slows meter + adds +18% Hype!', pitch:0.98, rate:1.02,
-        lines:{ intro:'Ek cutting chai aur ek seedha chhakka!', six:'Kadak shot — cup hila diya!', out:'Thanda ho gaya, agli chai garam!', kalesh:'Tapri pe koi cheating nahi chalti!', power:'Ginger cardamom hype ON!', finisher:'Boiling kettle finisher!' } },
-      { id:'rider', cat:'gully', name:'Turbo Bunty', tag:'10-Min Express', num:'09', color:'#f97316', hat:'#365314', style:'gully', power:'express', powerName:'Express Pace', perk:'Faster ball + zero wide penalty!', pitch:1.06, rate:1.1,
-        lines:{ intro:'Helmet pehna hai, ball 10 minute mein out!', six:'Express delivery seedha roof pe!', out:'Order delivered — stumps packed!', kalesh:'OTP galat hai, re-bowl karo!', power:'Turbo mode — zero delay!', finisher:'Rocket scooter finisher!' } },
-      { id:'coder', cat:'gully', name:'Debug Dev', tag:'Night Shift Coder', num:'64', color:'#0891b2', hat:'#0f172a', style:'gully', power:'debug', powerName:'Hotfix Shot', perk:'Upgrades next edge/dot into a 4!', pitch:1.02, rate:0.98,
-        lines:{ intro:'Zero bugs, full straight drives!', six:'Shipped straight to production — 6!', out:'Null pointer exception on stumps!', kalesh:'Git blame check karo, edge nahi thi!', power:'Hotfix compiled cleanly!', finisher:'Deploy-on-Friday smash!' } },
-      { id:'uncle', cat:'gully', name:'Tiwari Uncle', tag:'Society Secretary', num:'60', color:'#d97706', hat:'#1e293b', style:'gully', power:'veto', powerName:'Notice Issued', perk:'Auto-wins the next Kalesh dispute!', pitch:0.86, rate:0.9,
-        lines:{ intro:'Gaadi ke sheeshe mat todna bacchon!', six:'Meeting mein complaint jaayegi!', out:'Society rule number 4 — OUT!', kalesh:'Secretary hoon, faisla mera!', power:'Warning notice stamped!', finisher:'Whistle-blown thunder!' } }
+      { id:'chaiwala', cat:'gully', name:'Babu Chaiwala', tag:'Cutting Master', num:'88', color:'#b91c1c', hat:'#7f1d1d', style:'gully', power:'chai', powerName:'Kadak Boost', perk:'Slows meter + adds +18% Hype!', pitch:1.0, rate:1.0,
+        lines:{ intro:'One strong tea and one straight six.', six:'Strong shot, rattled every cup.', out:'Went cold, next tea is hot.', kalesh:'No cheating at the tea stall.', power:'Strong tea hype boost active.', finisher:'Boiling kettle finisher.' } },
+      { id:'rider', cat:'gully', name:'Turbo Bunty', tag:'10-Min Express', num:'09', color:'#f97316', hat:'#365314', style:'gully', power:'express', powerName:'Express Pace', perk:'Faster ball + zero wide penalty!', pitch:1.04, rate:1.04,
+        lines:{ intro:'Helmet is on, delivery in ten minutes.', six:'Express delivery straight to the roof.', out:'Order delivered, stumps packed.', kalesh:'Wrong code, bowl it again.', power:'Turbo mode, zero delay.', finisher:'Rocket scooter finisher.' } },
+      { id:'coder', cat:'gully', name:'Debug Dev', tag:'Night Shift Coder', num:'64', color:'#0891b2', hat:'#0f172a', style:'gully', power:'debug', powerName:'Hotfix Shot', perk:'Upgrades next edge/dot into a 4!', pitch:1.01, rate:0.99,
+        lines:{ intro:'Zero bugs, clean straight drives.', six:'Shipped straight to production, six.', out:'Crash on the middle stump.', kalesh:'Check the replay, no edge there.', power:'Hotfix compiled cleanly.', finisher:'Friday deploy smash.' } },
+      { id:'uncle', cat:'gully', name:'Tiwari Uncle', tag:'Society Secretary', num:'60', color:'#d97706', hat:'#1e293b', style:'gully', power:'veto', powerName:'Notice Issued', perk:'Auto-wins the next Kalesh dispute!', pitch:0.96, rate:0.95,
+        lines:{ intro:'Do not break car windows, kids.', six:'I am complaining at the meeting.', out:'Society rule number four, out.', kalesh:'I am the secretary, I decide.', power:'Warning notice stamped.', finisher:'Whistle blown thunder.' } }
     ];
 
     const CHAR_MAP = Object.fromEntries(CHARACTERS.map(c => [c.id, c]));
@@ -1850,7 +1850,19 @@
     function playCueVoice(slot, fallbackText, char = null, who = 'you') {
       if (fallbackText) G.speechBubble = { text: fallbackText, who, timer: 2.4 };
       if (settings.voiceMode === 'off') return;
-      audio.playVoiceSlot(slot, fallbackText, char || null, isSpeaking => {
+      const cleanTxt = String(fallbackText || '')
+        .replace(/[…—–]+/g, ' ')
+        .replace(/\bQTE\b/gi, 'catch')
+        .replace(/\bLBW\b/gi, 'leg before')
+        .replace(/\bVIP\b/gi, 'big boss')
+        .replace(/\s+/g, ' ')
+        .trim();
+      const safeChar = char ? {
+        ...char,
+        pitch: Math.max(0.95, Math.min(1.05, Number(char.pitch) || 1.0)),
+        rate: Math.max(0.94, Math.min(1.04, Number(char.rate) || 0.98))
+      } : { pitch: 1.0, rate: 0.98 };
+      audio.playVoiceSlot(slot, cleanTxt, safeChar, isSpeaking => {
         if (isSpeaking && fallbackText && G.speechBubble.text === fallbackText) {
           G.speechBubble.timer = Math.max(G.speechBubble.timer, 1.5);
         }
@@ -3052,8 +3064,10 @@
     function applySwingResolution(shotDir, loft, timingErr, isFinisher, seed = 101) {
       const rb = activeRulebook();
       const rng = makeSeededRng(seed);
-      const bonusWin = (G.activeBuff === 'heli' || G.activeBuff === 'slowmo') ? 0.055 : 0;
-      const powerBonus = G.activeBuff === 'laser' ? 3.5 : 0;
+      const diffBatBonus = G.diff === 'easy' ? 0.068 : (G.diff === 'gali' ? 0.012 : 0);
+      const diffPowBonus = G.diff === 'easy' ? 2.2 : (G.diff === 'gali' ? 0.4 : 0);
+      const bonusWin = diffBatBonus + ((G.activeBuff === 'heli' || G.activeBuff === 'slowmo') ? 0.055 : 0);
+      const powerBonus = diffPowBonus + (G.activeBuff === 'laser' ? 3.5 : 0);
       const res = computeSwingOutcome(G.ball, shotDir, loft, timingErr, {
         rulebook: rb,
         roofOut: settings.roofOut,
@@ -3139,6 +3153,8 @@
       } else if (G.phase === 'ready' && G.meterActive) {
         G.meterActive = false;
         let err = Math.abs(G.meterPos - 0.5);
+        if (G.diff === 'easy') err *= 0.62;
+        else if (G.diff === 'gali') err *= 0.88;
         if (G.activeBuff === 'yorker' || G.activeBuff === 'express') { err *= 0.4; G.activeBuff = null; }
         const useFin = G.finisherArmed;
         G.finisherArmed = false;
@@ -3147,6 +3163,7 @@
         const seed = Math.floor(Math.random() * 99999) + 1;
         const b = computeBowlDelivery(G.aimX, G.aimZ, err, G.bowlType, pp, rb, {
           direction: 'to_far',
+          diff: G.diff === 'gali' ? 'normal' : G.diff,
           isFreeHit: G.freeHit,
           isFinisher: useFin,
           rng: makeSeededRng(seed)
@@ -3293,8 +3310,13 @@
           lbw: 'LBW OUT!',
           caught_1tip: '1-TIP 1-HAND!',
           roof_out: 'ROOF OUT!',
-          caught: 'CAUGHT OUT!'
+          caught: 'SHARP CATCH!'
         }[dismissal] || 'OUT!';
+        if (dismissal === 'caught' || dismissal === 'caught_1tip') {
+          if (engine3D && engine3D.triggerFielderThrow) {
+            engine3D.triggerFielderThrow(battingPlayer ? 'near' : 'far');
+          }
+        }
         showBanner(dLabel, '#fb7185');
         audio.playWkt();
         G.danceMode = !battingPlayer; G.celebTimer = G.danceMode ? 1.9 : 1.0;
@@ -3349,8 +3371,14 @@
           playCueVoice('four', T('Chauka! Deewar paar!', 'Cracking boundary — four!'), battingPlayer ? pChar() : rChar(), battingPlayer ? 'you' : 'opp');
           setComm(T('<em>CHAUKA!</em> Deewar pe seedha dhamaka!', '<em>FOUR!</em> Wall crunch!'));
         } else if (r > 0) {
-          showBanner(`${r} RUN${r > 1 ? 'S' : ''}`, '#38bdf8');
-          setComm(T(`Tez bhaage! <em>${r} run</em>.`, `Quick running for <em>${r}</em>.`));
+          if (engine3D && engine3D.triggerFielderThrow) {
+            engine3D.triggerFielderThrow(battingPlayer ? 'near' : 'far');
+          }
+          const isDivingStop = r <= 2 && Math.random() < 0.48;
+          showBanner(isDivingStop ? 'DIVING STOP!' : `${r} RUN${r > 1 ? 'S' : ''}`, isDivingStop ? '#34d399' : '#38bdf8');
+          setComm(isDivingStop
+            ? T(`<em>DIVING STOP!</em> Fielder ne boundary bacha li — <em>${r} run</em>, quick throw in!`, `<em>DIVING STOP!</em> Saved runs — held to <em>${r}</em>, quick throw in!`)
+            : T(`Tez bhaage! <em>${r} run</em>. Quick throw in!`, `Quick running for <em>${r}</em> — sharp throw back!`));
         } else {
           showBanner(meta.callout || 'DOT!', '#cbd5e1');
           audio.playDot();
@@ -3466,7 +3494,8 @@
 
     function triggerCatch() {
       if (isSimFrozen() || currentOverlay || G.ballResolved || G.phase !== 'catch_qte') return;
-      const win = G.activeBuff === 'dive' ? 0.36 : 0.22;
+      const baseWin = G.diff === 'easy' ? 0.34 : (G.diff === 'gali' ? 0.24 : 0.18);
+      const win = G.activeBuff === 'dive' ? baseWin + 0.14 : baseWin;
       if (G.activeBuff === 'dive') G.activeBuff = null;
       if (Math.abs(G.catchR - G.catchTarget) < win) {
         if (activeRulebook().kaleshEnabled && maybeKalesh('W', 'bowl', 'caught')) return;
@@ -3601,14 +3630,14 @@
       if (currentOverlay || G.ballResolved) return;
 
       if (G.meterActive) {
-        const sp = (G.diff === 'pro' ? 1.8 : (G.diff === 'easy' ? 1.0 : 1.32)) * ((G.activeBuff === 'calm' || G.activeBuff === 'chai') ? 0.58 : 1);
+        const sp = (G.diff === 'pro' ? 1.78 : (G.diff === 'easy' ? 0.78 : 1.22)) * ((G.activeBuff === 'calm' || G.activeBuff === 'chai') ? 0.58 : 1);
         G.meterPos += G.meterDir * dt * sp;
         if (G.meterPos >= 1) { G.meterPos = 1; G.meterDir = -1; }
         if (G.meterPos <= 0) { G.meterPos = 0; G.meterDir = 1; }
       }
 
       const pp = activeMap().pitchProfile;
-      const diffScale = (G.diff === 'easy' ? 0.72 : (G.diff === 'pro' ? 1.06 : 0.86)) * (G.activeBuff === 'slowmo' ? 0.58 : 1);
+      const diffScale = (G.diff === 'easy' ? 0.60 : (G.diff === 'pro' ? 1.04 : 0.84)) * (G.activeBuff === 'slowmo' ? 0.58 : 1);
 
       if (G.phase === 'bowling_run') {
         G.bowlerProg += dt * 1.65;
@@ -3775,7 +3804,7 @@
           resolveOutcome(out, { dismissal: G.hitDismissal, shotZone: G.hitZone });
         }
       } else if (G.phase === 'catch_qte') {
-        G.catchR -= dt * (G.diff === 'pro' ? 0.92 : 0.7);
+        G.catchR -= dt * (G.diff === 'pro' ? 0.90 : (G.diff === 'easy' ? 0.48 : 0.66));
         if (G.catchR <= 0.14) {
           audio.playCrowdGasp();
           showBanner('DROPPED!', '#fbbf24');

@@ -2467,7 +2467,8 @@ export function poseRig(rig, pose, t, dt = 0.016, opts = {}) {
 
   // Optional Blender .glb AnimationMixer support (keeps HDR crescent slash ribbon alive!)
   if (rig.isCustomGlb && rig.mixer && rig.actions) {
-    const clipKey = String(pose || 'idle').toLowerCase();
+    const rawKey = String(pose || 'idle').toLowerCase();
+    const clipKey = (rawKey === 'throw' && !rig.actions.throw && rig.actions.bowl_release) ? 'bowl_release' : rawKey;
     const nextAction = rig.actions[clipKey] || rig.actions.idle || null;
     if (nextAction && s.activeAction !== nextAction) {
       if (s.activeAction) s.activeAction.fadeOut(0.18);
@@ -2714,6 +2715,55 @@ export function poseRig(rig, pose, t, dt = 0.016, opts = {}) {
     lLHX = 0.65; lLSX = 0.45;
     lRHX = 0.48; lRSX = 0.68;
     lambda = 14.0;
+  } else if (pose === 'throw') {
+    // Athletic cricket fielder pickup -> crow-hop cock -> whip arm throw toward stumps!
+    const p = typeof opts.throwProg === 'number'
+      ? Math.max(0, Math.min(1, opts.throwProg))
+      : ((t * 2.2) % 1);
+    lambda = 30.0;
+    if (p < 0.34) {
+      // Coil sideways, right throwing hand cocks high behind ear, left points at target
+      const u = p / 0.34;
+      hY = 0.88 + Math.sin(u * Math.PI) * 0.08;
+      hrY = -0.82 * u;
+      trX = -0.14 * u;
+      trY = -0.45 * u;
+      hdY = 0.65 * u;
+      hdX = -0.06;
+      aLShX = -1.42 * u; aLShZ = -0.22; aLElX = -0.25;
+      aRShX = 0.85 * u;  aRShZ = 0.46;  aRElX = -1.35 * u;
+      lLHX = -0.42 * u; lLSX = 0.56 * u;
+      lRHX = 0.24 * u;  lRSX = 0.32;
+    } else if (p < 0.66) {
+      // Explosive over-the-top whip throw straight at target (+Z)
+      const u = (p - 0.34) / 0.32;
+      const e = 1 - Math.pow(1 - u, 2.2);
+      hY = 0.90;
+      hZ = u * 0.24;
+      hrY = -0.82 + e * 1.18;
+      trX = -0.14 + e * 0.54;
+      trY = -0.45 + e * 0.92;
+      hdY = 0.65 - e * 0.65;
+      hdX = -0.18 * e;
+      aRShX = 0.85 - e * 3.15;
+      aRShZ = 0.46 - e * 0.34;
+      aRElX = -1.35 + e * 1.18;
+      aLShX = -1.42 + e * 1.92; aLShZ = -0.35; aLElX = -1.15;
+      lLHX = -0.58; lLSX = 0.16;
+      lRHX = 0.38;  lRSX = 0.48;
+    } else {
+      // Balanced follow-through deceleration
+      const u = (p - 0.66) / 0.34;
+      hY = 0.88;
+      hZ = 0.24;
+      hrY = 0.36;
+      trX = 0.40 - u * 0.14;
+      trY = 0.47 - u * 0.14;
+      aRShX = -2.30 + u * 2.95; aRShZ = -0.38; aRElX = -0.82;
+      aLShX = 0.50; aLShZ = -0.32; aLElX = -0.92;
+      lLHX = -0.46; lLSX = 0.34;
+      lRHX = 0.32;  lRSX = 0.44;
+    }
   } else if (pose === 'dance') {
     // Energetic Desi Bhangra! Bouncy knees, shoulder pump, high angled arms!
     const b = t * 9.0 + phOff * 0.45; // Loosely synchronized across squad!

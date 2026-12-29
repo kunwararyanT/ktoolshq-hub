@@ -72,6 +72,65 @@ const MAX_RECORD_MS = 5000; // 5s auto-stop cap for mic recordings
 const AUDIO_EXT_RE = /\.(mp3|wav|wave|ogg|oga|opus|webm|m4a|aac|flac|mp4)$/i;
 const VALID_VOICE_MODES = new Set(['off', 'browser', 'custom']);
 
+const ROBOTIC_VOICE_RE = /\b(espeak|festival|mbrola|compact|novelty|zarvox|trinoids|boing|albert|whisper|fred|ralph|kathy|pipe organ|cellos|bells|bubbles|bad news|good news|deranged|hysterical|jester|superstar|wobble|organ|bahh)\b/i;
+const NATURAL_VOICE_RE = /\b(natural|neural|online|enhanced|premium|google|microsoft|aria|jenny|sonia|neerja|prabhat|rishi|heera|samantha|daniel|karen|moira|tessa|serena|oliver)\b/i;
+const ACRONYM_MAP = [
+  [/\bLBW\b/gi, 'leg before'],
+  [/\bQTE\b/gi, 'quick catch'],
+  [/\bCRR\b/gi, 'run rate'],
+  [/\bRRR\b/gi, 'required rate'],
+  [/\bFH\b/g, 'free hit'],
+  [/\bNB\b/g, 'no ball'],
+  [/\bWD\b/g, 'wide'],
+  [/\bWKT\b/gi, 'wicket'],
+  [/\bKM\/H\b/gi, 'kph'],
+];
+
+export function sanitizeSpeechText(raw) {
+  if (!raw) return '';
+  let s = String(raw);
+  // Strip HTML tags & emojis/pictographs/unusual symbols
+  s = s.replace(/<[^>]*>/g, ' ');
+  s = s.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE00}-\u{FE0F}\u{200D}]/gu, ' ');
+  // Normalize dashes, ellipses, slashes, and repeated punctuation into smooth pauses
+  s = s.replace(/[…]+|\.{2,}/g, ', ');
+  s = s.replace(/[—–]+|--+/g, ', ');
+  s = s.replace(/&amp;/gi, ' and ').replace(/&nbsp;/gi, ' ');
+  s = s.replace(/[*_~`#@^|\\[\]{}<>]/g, ' ');
+  for (const [re, rep] of ACRONYM_MAP) s = s.replace(re, rep);
+  s = s.replace(/!{2,}/g, '!').replace(/\?{2,}/g, '?').replace(/,{2,}/g, ',');
+  // Convert ALL-CAPS hype words (2+ chars) to lowercase so TTS speaks naturally instead of spelling/shrieking
+  s = s.replace(/\b[A-Z]{2,}\b/g, (w) => w.toLowerCase());
+  // Collapse whitespace & stray leading/trailing punctuation
+  s = s.replace(/\s*,\s*,+\s*/g, ', ').replace(/\s+([,.;!?])/g, '$1').replace(/\s+/g, ' ').replace(/^[\s,.;:!?-]+/, '').trim();
+  // Capitalize first letter for natural intonation
+  if (s.length > 0) s = s[0].toUpperCase() + s.slice(1);
+  // Keep spoken lines crisp & intelligible (cap ~140 chars at word boundary)
+  if (s.length > 140) {
+    const cut = s.lastIndexOf(' ', 138);
+    s = (cut > 40 ? s.slice(0, cut) : s.slice(0, 138)).replace(/[,;:-\s]+$/, '');
+  }
+  return s;
+}
+
+function scoreVoiceClarity(v) {
+  if (!v) return -999;
+  const lang = String(v.lang || '');
+  const name = String(v.name || '');
+  if (!/^en(?:[-_]|$)/i.test(lang)) return -500;
+  let score = 0;
+  if (/^en[-_]IN$/i.test(lang)) score += 12;
+  else if (/^en[-_]GB$/i.test(lang)) score += 10;
+  else if (/^en[-_]US$/i.test(lang)) score += 9;
+  else score += 5;
+  if (NATURAL_VOICE_RE.test(name)) score += 28;
+  if (/\bgoogle\b/i.test(name)) score += 8;
+  if (/\bmicrosoft\b/i.test(name) && /\b(online|natural)\b/i.test(name)) score += 14;
+  if (v.localService === true) score += 3;
+  if (ROBOTIC_VOICE_RE.test(name)) score -= 80;
+  return score;
+}
+
 function isValidSlot(slot) {
   return typeof slot === 'string' && VOICE_CLIP_SLOTS.includes(slot);
 }
@@ -221,11 +280,16 @@ export function createAudioEngine() {
     if (!synth) return null;
     try {
       const list = synth.getVoices ? synth.getVoices() || [] : [];
-      cachedVoice =
-        list.find((v) => /hi-IN/i.test(v.lang)) ||
-        list.find((v) => /en-IN/i.test(v.lang)) ||
-        list.find((v) => /^en/i.test(v.lang)) ||
-        null;
+      let best = null;
+      let bestScore = -100;
+      for (const v of list) {
+        const sc = scoreVoiceClarity(v);
+        if (sc > bestScore) {
+          bestScore = sc;
+          best = v;
+        }
+      }
+      cachedVoice = bestScore > -100 ? best : (list.find((v) => /^en/i.test(v.lang)) || null);
     } catch (_) {
       cachedVoice = null;
     }
@@ -2313,9 +2377,23 @@ export function createAudioEngine() {
     }
   }
 
+  function duckForSpeech(active) {
+    if (disposed || !ac) return;
+    if (active) {
+      if (sfxBus) rampParam(sfxBus.gain, 0.58, 0.04);
+      if (ambienceBus && ambienceOn && desiredAmbActive) {
+        rampParam(ambienceBus.gain, 0.24, 0.06);
+      }
+    } else {
+      if (sfxBus) rampParam(sfxBus.gain, 1.0, 0.14);
+      syncAmbience();
+    }
+  }
+
   function notifySpeechEnd(cb) {
     clearSpeechTimer();
     activeUtterance = null;
+    duckForSpeech(false);
     if (typeof cb === 'function') {
       try { cb(false); } catch (_) {}
     }
@@ -2326,6 +2404,7 @@ export function createAudioEngine() {
     activeOnState = null;
     clearSpeechTimer();
     activeUtterance = null;
+    duckForSpeech(false);
     const synth = getSpeechSynth();
     if (synth) {
       try { synth.cancel(); } catch (_) {}
@@ -2342,7 +2421,7 @@ export function createAudioEngine() {
 
   function speak(text, char = null, onState = null) {
     if (disposed || !text) return;
-    const clean = String(text).trim();
+    const clean = sanitizeSpeechText(text);
     if (!clean) return;
 
     const cb = typeof onState === 'function' ? onState : null;
@@ -2351,11 +2430,11 @@ export function createAudioEngine() {
 
     const nowMs = Date.now();
     // Skip duplicate back-to-back voice lines inside cooldown window.
-    if (clean === lastSpokenText && nowMs - lastSpokenAt < 950) {
+    if (clean === lastSpokenText && nowMs - lastSpokenAt < 1400) {
       return;
     }
-    // Skip micro-burst stale lines fired almost simultaneously.
-    if (nowMs - lastSpokenAt < 160 && synth.speaking) {
+    // Avoid chopping active clear sentences off mid-word during rapid events.
+    if (nowMs - lastSpokenAt < 450 && (synth.speaking || activeUtterance)) {
       return;
     }
 
@@ -2379,9 +2458,10 @@ export function createAudioEngine() {
       } else {
         u.lang = 'en-IN';
       }
-      u.pitch = clamp(safeNum(char?.pitch, 1.0), 0.55, 1.6);
-      u.rate = clamp(safeNum(char?.rate, 1.05), 0.72, 1.38);
-      u.volume = reducedIntensity ? 0.62 : 0.86;
+      // Keep pitch & rate tightly within crisp natural human speech bounds.
+      u.pitch = clamp(safeNum(char?.pitch, 1.0), 0.95, 1.05);
+      u.rate = clamp(safeNum(char?.rate, 0.98), 0.94, 1.04);
+      u.volume = reducedIntensity ? 0.72 : 0.92;
 
       activeUtterance = u;
       activeOnState = cb;
@@ -2390,9 +2470,12 @@ export function createAudioEngine() {
 
       let started = false;
       const emitStart = () => {
-        if (!started && activeUtterance === u && cb) {
+        if (!started && activeUtterance === u) {
           started = true;
-          try { cb(true); } catch (_) {}
+          duckForSpeech(true);
+          if (cb) {
+            try { cb(true); } catch (_) {}
+          }
         }
       };
 
@@ -2407,7 +2490,7 @@ export function createAudioEngine() {
       u.onerror = finish;
 
       // Fallback timer in case headless/mobile browsers omit onend.
-      speechResetTimer = setTimeout(finish, clamp(clean.length * 95 + 1400, 1800, 6000));
+      speechResetTimer = setTimeout(finish, clamp(clean.length * 105 + 1600, 2000, 6800));
 
       emitStart();
       synth.speak(u);
