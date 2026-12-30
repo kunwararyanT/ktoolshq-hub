@@ -946,6 +946,82 @@
       background: rgba(56,189,248,0.22); border-color: rgba(56,189,248,0.65); color: #e0f2fe;
     }
 
+    /* Playtest Overhaul: Airy Hero Title, Tabbed Setup, Open/Turf Map Badges, FPV Visor, MP Recovery & Mic Meter */
+    .hero-card {
+      width: min(460px, 100%); padding: 24px 22px 20px; border-radius: 22px; text-align: center;
+      background: linear-gradient(180deg, rgba(10,16,34,0.72), rgba(6,10,22,0.88));
+      border: 1px solid rgba(250,204,21,0.42); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 24px 68px rgba(0,0,0,0.65);
+    }
+    .hero-tagline { margin: 4px 0 14px; font-size: 0.9rem; color: #dbe5f5; line-height: 1.4; }
+    .hero-play {
+      width: 100%; min-height: 54px; border-radius: 14px; font-size: 1.08rem; font-weight: 900;
+      letter-spacing: 0.03em; background: linear-gradient(135deg, #f97316, #facc15); color: #09090b;
+      box-shadow: 0 12px 30px rgba(249,115,22,0.42);
+    }
+    .hero-play:hover { filter: brightness(1.06); }
+    .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .hero-sec {
+      min-height: 48px; padding: 10px 12px; border-radius: 12px; font-size: 0.84rem; font-weight: 800;
+      background: rgba(15,23,42,0.88); border: 1px solid rgba(148,163,184,0.38); color: #f8fafc;
+    }
+    .hero-sec:hover { border-color: var(--gold); }
+    .hero-foot {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+      margin-top: 12px; font-size: 0.75rem; color: #cbd5e1;
+    }
+    .hero-mini-pill {
+      display: inline-flex; align-items: center; gap: 4px; padding: 6px 10px; min-height: 36px; border-radius: 999px;
+      background: rgba(168,85,247,0.2); border: 1px solid rgba(192,132,252,0.52); color: #f3e8ff; font-weight: 800;
+    }
+    @media (max-width: 639px) { .hero-mini-pill { min-height: 44px; } }
+    .setup-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+    .mode-grid.cols-4-maps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    @media (min-width: 560px) { .mode-grid.cols-4-maps { grid-template-columns: repeat(4, 1fr); } }
+    .map-kind-tag {
+      display: inline-block; margin-top: 3px; padding: 1px 6px; border-radius: 999px;
+      font-size: 0.65rem; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .map-kind-tag.open { background: rgba(56,189,248,0.2); border: 1px solid rgba(56,189,248,0.55); color: #bae6fd; }
+    .map-kind-tag.turf { background: rgba(250,204,21,0.16); border: 1px solid rgba(250,204,21,0.48); color: #fde68a; }
+    .fpv-overlay {
+      position: absolute; inset: 0; z-index: 8; pointer-events: none; overflow: hidden;
+      background: radial-gradient(ellipse at center, transparent 48%, rgba(4,6,15,0.68) 100%);
+    }
+    .fpv-overlay svg { width: 100%; height: 100%; display: block; opacity: 0.44; }
+    .mp-recovery {
+      position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 18;
+      display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px;
+      background: rgba(127,29,29,0.92); border: 1px solid rgba(251,113,133,0.75); color: #fff;
+      font-size: 0.76rem; font-weight: 800; box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    }
+    .mp-recovery button {
+      min-height: 34px; padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 900;
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.4); color: #fff;
+    }
+    .mp-recovery button.primary { background: var(--gold); color: #09090b; border-color: var(--gold); }
+    .vp-mic-wrap {
+      display: flex; align-items: center; gap: 8px; margin: 6px 0 8px; padding: 6px 10px;
+      border-radius: 10px; background: #070b18; border: 1px solid var(--border);
+    }
+    .vp-mic-track { flex: 1; height: 10px; border-radius: 99px; background: #1e293b; overflow: hidden; }
+    .vp-mic-fill {
+      display: block; height: 100%; width: 0%;
+      background: linear-gradient(90deg, #22c55e, #facc15, #ef4444);
+      transition: width 60ms linear;
+    }
+    .vp-rec-state { font-size: 0.72rem; font-weight: 900; color: #fecdd3; min-width: 72px; text-align: right; }
+    .emote-pop {
+      position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 17;
+      display: flex; gap: 6px; padding: 6px; border-radius: 999px;
+      background: rgba(6,9,22,0.92); border: 1px solid rgba(250,204,21,0.5);
+    }
+    .emote-pop button {
+      min-height: 40px; padding: 4px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 800;
+      background: var(--panel-2); border: 1px solid var(--border); color: #f8fafc; white-space: nowrap;
+    }
+    .emote-pop button:hover { border-color: var(--gold); }
+
     /* Respect OS Reduced Motion preference */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -991,6 +1067,8 @@
           <button type="button" class="icon-btn" id="btnLang" aria-label="Toggle Hinglish or English commentary" title="Toggle Hinglish / English">HI</button>
           <button type="button" class="icon-btn on" id="btnVoice" aria-label="Toggle voice lines" title="Toggle Voice Mode">🗣️<span class="lbl-hide-sm"> Voice</span></button>
           <button type="button" class="icon-btn on" id="btnMute" aria-label="Toggle sound effects" title="Toggle Sound Effects">🔊<span class="lbl-hide-sm"> SFX</span></button>
+          <button type="button" class="icon-btn" id="btnCam" aria-label="Cycle camera angle (C)" title="Camera Angle (C)">📹<span class="lbl-hide-sm"> Cam</span></button>
+          <button type="button" class="icon-btn" id="btnEmote" aria-label="Emote menu (1/2/3)" title="Emote (1 / 2 / 3)">😄</button>
           <button type="button" class="icon-btn" id="btnPause" aria-label="Pause Match (P)" title="Pause Match (P)"><svg class="ico-svg" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg><span class="lbl-hide-sm"> Pause</span></button>
           <button type="button" class="icon-btn" id="btnSettings" aria-label="Open Game Settings and Voice Pack" title="Settings &amp; Graphics">⚙️</button>
           <button type="button" class="icon-btn" id="btnFull" aria-label="Toggle Fullscreen (F)" title="Toggle Fullscreen (F)">⛶<span class="lbl-hide-sm"> Full</span></button>
@@ -1023,6 +1101,32 @@
           <div class="hud-chip speed-pill hidden" id="speedPill" aria-live="off">-- km/h</div>
         </div>
 
+        <!-- First-Person Helmet Grille / Visor Overlay (non-blocking) -->
+        <div class="fpv-overlay hidden" id="fpvOverlay" aria-hidden="true">
+          <svg viewBox="0 0 400 260" preserveAspectRatio="none">
+            <path d="M0,18 Q200,52 400,18" fill="none" stroke="#0f172a" stroke-width="10"/>
+            <path d="M0,218 Q200,204 400,218" fill="none" stroke="#0f172a" stroke-width="8"/>
+            <path d="M0,242 Q200,226 400,242" fill="none" stroke="#0f172a" stroke-width="10"/>
+            <line x1="120" y1="210" x2="128" y2="260" stroke="#0f172a" stroke-width="6"/>
+            <line x1="200" y1="208" x2="200" y2="260" stroke="#0f172a" stroke-width="6"/>
+            <line x1="280" y1="210" x2="272" y2="260" stroke="#0f172a" stroke-width="6"/>
+          </svg>
+        </div>
+
+        <!-- Multiplayer Recovery Watchdog Pill -->
+        <div class="mp-recovery hidden" id="mpRecoveryBar" role="alert">
+          <span id="mpRecoveryText">Waiting on peer…</span>
+          <button type="button" class="primary" id="btnMpResync">RESYNC</button>
+          <button type="button" id="btnMpGoLocal">GO LOCAL</button>
+        </div>
+
+        <!-- Quick Emote Pop Picker -->
+        <div class="emote-pop hidden" id="emotePop" aria-label="Quick emote picker">
+          <button type="button" data-emote-slot="1">1 · Signature</button>
+          <button type="button" data-emote-slot="2">2 · Dance</button>
+          <button type="button" data-emote-slot="3">3 · Namaste</button>
+        </div>
+
         <!-- Floating Ergonomic Thumb-Zone Touch Overlay -->
         <div class="touch-hud hidden" id="touchHud" aria-label="Touch gameplay controls"></div>
         <div class="swipe-hint hidden" id="swipeHint">Swipe pitch to bat · Drag to aim</div>
@@ -1033,91 +1137,126 @@
           <span class="chyron-text" id="chyronText"></span>
         </div>
 
-        <!-- 1. Setup / Start Overlay -->
-        <div class="overlay" id="ovTitle" role="dialog" aria-modal="true" aria-labelledby="titleHeading" style="background:rgba(5,8,20,0.52);backdrop-filter:blur(4px);">
-          <div class="modal modal-has-footer">
+        <!-- 1. Clean Airy Hero Start Overlay (3-second zero-scroll landing!) -->
+        <div class="overlay" id="ovTitle" role="dialog" aria-modal="true" aria-labelledby="titleHeading" style="background:rgba(5,8,20,0.28);backdrop-filter:blur(2px);">
+          <div class="hero-card">
+            <span class="modal-badge" style="margin-bottom:6px;">8 Maps · Open Gullies &amp; Night Turfs · 16 Captains</span>
+            <h1 id="titleHeading" style="margin:0;font-size:clamp(1.65rem,4.5vw,2.25rem);font-weight:900;line-height:1.08;">Gali Cricket: <span style="color:var(--gold)">Night Turf</span></h1>
+            <p class="hero-tagline">Real-feel Indian street &amp; box cricket with animated crowds, FPV mode, and friend challenges.</p>
+
+            <div class="chal-banner hidden" id="chalBanner" style="margin-bottom:10px;">
+              <div class="daily-meta">
+                <strong id="chalBannerTitle">⚔️ Friend Challenge Active</strong>
+                <small id="chalBannerDesc">Beat the target score to earn bragging rights!</small>
+              </div>
+              <button type="button" class="vp-btn" id="btnClearChal" aria-label="Cancel friend challenge">Clear</button>
+            </div>
+
+            <button type="button" class="hero-play" id="btnQuickPlay">▶ PLAY NOW</button>
+            <div class="hero-actions">
+              <button type="button" class="hero-sec" id="btnTitleMulti">⚔️ 2P / Online</button>
+              <button type="button" class="hero-sec" id="btnOpenSetup">⚙ Setup</button>
+            </div>
+            <div class="hero-foot">
+              <span id="heroSummary">Mumbai · 2-Ov · Gully · Chase Bhai</span>
+              <button type="button" class="hero-mini-pill" id="btnOpenVoicePack">🎙️ Voice</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1b. Tabbed Match Setup Modal (Maps / Rules & Mode / Captains) -->
+        <div class="overlay hidden top-z" id="ovSetup" role="dialog" aria-modal="true" aria-labelledby="setupHeading">
+          <div class="modal modal-wide modal-has-footer" style="max-width:740px;">
+            <div class="modal-head">
+              <div>
+                <span class="modal-badge" style="margin-bottom:2px;">8 Maps · 16 Fictional Captains</span>
+                <h2 id="setupHeading">Match Setup</h2>
+              </div>
+              <button type="button" class="close-x" id="btnCloseSetup" aria-label="Close Match Setup">✕</button>
+            </div>
+
+            <div class="setup-tabs" id="setupTabs" role="tablist" aria-label="Setup sections">
+              <button type="button" class="ctab active" data-stab="maps" role="tab" aria-selected="true">🗺️ Maps (8)</button>
+              <button type="button" class="ctab" data-stab="rules" role="tab" aria-selected="false">⚙ Rules &amp; Mode</button>
+              <button type="button" class="ctab" data-stab="captains" role="tab" aria-selected="false">🏏 Captains (16)</button>
+            </div>
+
             <div class="modal-scroll">
-              <span class="modal-badge">v2.5 · 5 City Maps · 16 Captains · Viral Mode</span>
-              <h1 id="titleHeading">Gali Cricket: <span style="color:var(--gold)">Night Turf</span></h1>
-
-              <div class="chal-banner hidden" id="chalBanner">
-                <div class="daily-meta">
-                  <strong id="chalBannerTitle">⚔️ Friend Challenge Active</strong>
-                  <small id="chalBannerDesc">Beat the target score to earn bragging rights!</small>
+              <div id="stabMaps">
+                <div class="sec-lbl"><span>Pick Venue (Open Street Gullies + Night Turfs)</span><span id="mapCoords" style="color:var(--gold)">19.0178°N, 72.8478°E</span></div>
+                <div class="mode-grid cols-4-maps" id="mapPick"></div>
+                <div class="pitch-bar">
+                  <span id="mapPitchLabel"><strong>Mumbai:</strong> Wet Skiddy Turf</span>
+                  <div class="pitch-chips" id="mapPitchChips"></div>
                 </div>
-                <button type="button" class="vp-btn" id="btnClearChal" aria-label="Cancel friend challenge">Clear</button>
-              </div>
-
-              <div class="daily-card" id="dailyRuleCard">
-                <div class="daily-meta">
-                  <strong id="dailyTitle">Daily Rule: Loading…</strong>
-                  <small id="dailyDesc">Deterministic rule rotates every midnight.</small>
+                <div class="daily-card" id="dailyRuleCard" style="margin-top:8px;">
+                  <div class="daily-meta">
+                    <strong id="dailyTitle">Daily Rule: Loading…</strong>
+                    <small id="dailyDesc">Deterministic rule rotates every midnight.</small>
+                  </div>
+                  <span class="streak-pill" id="streakPill">🔥 0 Streak</span>
+                  <button type="button" class="s-tog on" id="togDailyRule" aria-pressed="true" style="min-height:38px;padding:4px 9px;"><span>Daily</span><span class="dot"></span></button>
                 </div>
-                <span class="streak-pill" id="streakPill">🔥 0 Streak</span>
-                <button type="button" class="s-tog on" id="togDailyRule" aria-pressed="true" style="min-height:38px;padding:4px 9px;"><span>Daily</span><span class="dot"></span></button>
+                <div class="unlock-row" id="titleUnlocks"></div>
               </div>
-              <div class="unlock-row" id="titleUnlocks"></div>
 
-              <div class="vp-cta-card" id="voiceChaosCard">
-                <div style="flex:1;min-width:170px;">
-                  <strong>🎙️ Record Your Own Voice Lines</strong>
-                  <small>Record mic shouts or import <code>.gcvp.json</code> packs to banter your squad — 100% stored locally in your browser (zero server upload; you're responsible for your own audio).</small>
+              <div id="stabRules" class="hidden">
+                <div class="sec-lbl"><span>Play Mode &amp; Rulebook</span><span id="ruleHint" style="color:var(--gold)">Gully Rules</span></div>
+                <div class="mode-grid" id="playModePick">
+                  <button type="button" class="m-opt active" data-pmode="solo">Solo vs CPU<small>Balanced AI</small></button>
+                  <button type="button" class="m-opt" data-pmode="local">2P Local<small>Pass &amp; Play</small></button>
+                  <button type="button" class="m-opt" data-pmode="online">Online Room<small>P2P Code</small></button>
                 </div>
-                <button type="button" class="vp-btn" id="btnOpenVoicePack" style="border-color:#c084fc;color:#f3e8ff;">Open Voice Pack</button>
+                <div class="rule-row">
+                  <button type="button" class="m-opt active" data-rb="gully" id="rbGully">Gully Rules<small>1-Tip, Drama</small></button>
+                  <button type="button" class="m-opt" data-rb="official" id="rbOfficial">Official Mini<small>LBW, Overstep</small></button>
+                  <button type="button" class="s-tog on" id="togRuleRoof" aria-pressed="true"><span>Roof Out</span><span class="dot"></span></button>
+                  <button type="button" class="s-tog on" id="togRuleTrial" aria-pressed="true"><span>Trial Ball</span><span class="dot"></span></button>
+                </div>
+
+                <div class="sec-lbl"><span>Format</span><span id="fmtHint">Bat + Bowl · 2 Overs</span></div>
+                <div class="mode-grid cols-5" id="modePick">
+                  <button type="button" class="m-opt" data-mode="super">Super Over<small>6 balls</small></button>
+                  <button type="button" class="m-opt active" data-mode="quick">2-Over<small>12 balls</small></button>
+                  <button type="button" class="m-opt" data-mode="classic">5-Over<small>30 balls</small></button>
+                  <button type="button" class="m-opt" data-mode="chase">Chase 24<small>12 balls</small></button>
+                  <button type="button" class="m-opt" data-mode="cup">🏆 Gali Cup<small>3-Match KO</small></button>
+                </div>
+                <div class="sec-lbl" style="margin-top:6px;"><span>Difficulty</span><span id="bestLine">Best: 0 · Wins: 0 · Cups: 0</span></div>
+                <div class="mode-grid" id="diffPick">
+                  <button type="button" class="m-opt" data-diff="easy">Chill<small>Easy</small></button>
+                  <button type="button" class="m-opt active" data-diff="gali">Gali<small>Balanced</small></button>
+                  <button type="button" class="m-opt" data-diff="pro">Night Pro<small>Fast</small></button>
+                </div>
+
+                <div class="vp-cta-card" id="voiceChaosCard" style="margin-top:10px;">
+                  <div style="flex:1;min-width:170px;">
+                    <strong>🎙️ Record Your Own Voice Lines</strong>
+                    <small>Record mic shouts or import <code>.gcvp.json</code> packs — 100% stored locally in your browser (zero server upload; you're responsible for your own audio).</small>
+                  </div>
+                  <button type="button" class="vp-btn" id="btnSetupVoicePack" style="border-color:#c084fc;color:#f3e8ff;">Voice Pack</button>
+                </div>
               </div>
 
-              <div class="sec-lbl"><span>1. City Map (Live 3D Preview)</span><span id="mapCoords" style="color:var(--gold)">19.0178°N, 72.8478°E</span></div>
-              <div class="mode-grid cols-5" id="mapPick"></div>
-              <div class="pitch-bar">
-                <span id="mapPitchLabel"><strong>Mumbai:</strong> Wet Skiddy Turf</span>
-                <div class="pitch-chips" id="mapPitchChips"></div>
+              <div id="stabCaptains" class="hidden">
+                <div class="sec-lbl"><span>Pick Captains (16 Fictional Archetypes)</span><span id="selCapLabel" style="color:var(--gold)">Chase Bhai #18</span></div>
+                <div class="p2-pick-bar hidden" id="p2PickBar">
+                  <button type="button" class="p2-slot-btn active" id="pickSlotP1">Picking P1: Chase Bhai</button>
+                  <button type="button" class="p2-slot-btn p2" id="pickSlotP2">Picking P2: Babu Chaiwala</button>
+                </div>
+                <div class="char-tabs" id="charTabs" role="tablist" aria-label="Captain categories">
+                  <button type="button" class="ctab active" data-cat="sports" role="tab" aria-selected="true">🏏 Sports</button>
+                  <button type="button" class="ctab" data-cat="actor" role="tab" aria-selected="false">🎬 Filmy</button>
+                  <button type="button" class="ctab" data-cat="neta" role="tab" aria-selected="false">🎤 Local Neta</button>
+                  <button type="button" class="ctab" data-cat="gully" role="tab" aria-selected="false">🛵 Gully Heroes</button>
+                </div>
+                <div class="char-grid" id="charGrid"></div>
               </div>
-
-              <div class="sec-lbl"><span>2. Play Mode &amp; Rulebook</span><span id="ruleHint" style="color:var(--gold)">Gully Rules</span></div>
-              <div class="mode-grid" id="playModePick">
-                <button type="button" class="m-opt active" data-pmode="solo">Solo vs CPU<small>Balanced AI</small></button>
-                <button type="button" class="m-opt" data-pmode="local">2P Local<small>Pass &amp; Play</small></button>
-                <button type="button" class="m-opt" data-pmode="online">Online Room<small>P2P Code</small></button>
-              </div>
-              <div class="rule-row">
-                <button type="button" class="m-opt active" data-rb="gully" id="rbGully">Gully Rules<small>1-Tip, Drama</small></button>
-                <button type="button" class="m-opt" data-rb="official" id="rbOfficial">Official Mini<small>LBW, Overstep</small></button>
-                <button type="button" class="s-tog on" id="togRuleRoof" aria-pressed="true"><span>Roof Out</span><span class="dot"></span></button>
-                <button type="button" class="s-tog on" id="togRuleTrial" aria-pressed="true"><span>Trial Ball</span><span class="dot"></span></button>
-              </div>
-
-              <div class="sec-lbl"><span>3. Format &amp; Difficulty</span><span id="fmtHint">Bat + Bowl · 2 Overs</span></div>
-              <div class="mode-grid cols-5" id="modePick">
-                <button type="button" class="m-opt" data-mode="super">Super Over<small>6 balls</small></button>
-                <button type="button" class="m-opt active" data-mode="quick">2-Over<small>12 balls</small></button>
-                <button type="button" class="m-opt" data-mode="classic">5-Over<small>30 balls</small></button>
-                <button type="button" class="m-opt" data-mode="chase">Chase 24<small>12 balls</small></button>
-                <button type="button" class="m-opt" data-mode="cup">🏆 Gali Cup<small>3-Match KO</small></button>
-              </div>
-              <div class="sec-lbl" style="margin-top:6px;"><span>Difficulty</span><span id="bestLine">Best: 0 · Wins: 0 · Cups: 0</span></div>
-              <div class="mode-grid" id="diffPick">
-                <button type="button" class="m-opt" data-diff="easy">Chill<small>Easy</small></button>
-                <button type="button" class="m-opt active" data-diff="gali">Gali<small>Balanced</small></button>
-                <button type="button" class="m-opt" data-diff="pro">Night Pro<small>Fast</small></button>
-              </div>
-
-              <div class="sec-lbl"><span>4. Pick Captains (16 Fictional Archetypes)</span><span id="selCapLabel" style="color:var(--gold)">Chase Bhai #18</span></div>
-              <div class="p2-pick-bar hidden" id="p2PickBar">
-                <button type="button" class="p2-slot-btn active" id="pickSlotP1">Picking P1: Chase Bhai</button>
-                <button type="button" class="p2-slot-btn p2" id="pickSlotP2">Picking P2: Babu Chaiwala</button>
-              </div>
-              <div class="char-tabs" id="charTabs" role="tablist" aria-label="Captain categories">
-                <button type="button" class="ctab active" data-cat="sports" role="tab" aria-selected="true">🏏 Sports</button>
-                <button type="button" class="ctab" data-cat="actor" role="tab" aria-selected="false">🎬 Filmy</button>
-                <button type="button" class="ctab" data-cat="neta" role="tab" aria-selected="false">🎤 Local Neta</button>
-                <button type="button" class="ctab" data-cat="gully" role="tab" aria-selected="false">🛵 Gully Heroes</button>
-              </div>
-              <div class="char-grid" id="charGrid"></div>
             </div>
 
             <div class="modal-footer">
-              <button type="button" class="btn-big" id="btnPlay" style="margin-top:0;">Start Toss (Geela ya Sookha)</button>
-              <p class="best-line" style="margin-bottom:0;"><strong>Q</strong> Finisher (100% Hype) · <strong>E</strong> Perk · <strong>S</strong> Stats · <strong>F</strong> Fullscreen · <strong>P</strong> Pause</p>
+              <button type="button" class="btn-big" id="btnPlay" style="margin-top:0;">Start Match (Geela ya Sookha)</button>
+              <p class="best-line" style="margin-bottom:0;"><strong>C</strong> Cam (incl. FPV) · <strong>1/2/3</strong> Emotes · <strong>Q</strong> Finisher · <strong>E</strong> Perk · <strong>S</strong> Stats · <strong>P</strong> Pause</p>
             </div>
           </div>
         </div>
@@ -1202,11 +1341,13 @@
                 <button type="button" class="m-opt" data-q="ultra">Ultra<small>Sharp</small></button>
               </div>
 
-              <div class="sec-lbl"><span>Camera Angle</span><span id="setCamHint" style="color:var(--gold)">Broadcast</span></div>
-              <div class="mode-grid" id="setCamera">
-                <button type="button" class="m-opt" data-cam="broadcast">Broadcast<small>Clean view</small></button>
-                <button type="button" class="m-opt" data-cam="pro">Pro Low<small>Hero angle</small></button>
-                <button type="button" class="m-opt" data-cam="dynamic">Dynamic<small>TV cinema</small></button>
+              <div class="sec-lbl"><span>Camera Angle (Hotkey: C)</span><span id="setCamHint" style="color:var(--gold)">Broadcast</span></div>
+              <div class="mode-grid cols-5" id="setCamera">
+                <button type="button" class="m-opt" data-cam="broadcast">Broadcast<small>Wide</small></button>
+                <button type="button" class="m-opt" data-cam="pro">Pro Low<small>Hero</small></button>
+                <button type="button" class="m-opt" data-cam="dynamic">Dynamic<small>Cinema</small></button>
+                <button type="button" class="m-opt" data-cam="umpire">Umpire<small>Straight</small></button>
+                <button type="button" class="m-opt" data-cam="fpv">FPV<small>Eye-view</small></button>
               </div>
 
               <div class="sec-lbl"><span>Controls Mode</span><span id="setCtrlHint" style="color:var(--gold)">Auto</span></div>
@@ -1235,6 +1376,13 @@
               <div id="voicePackSection">
                 <div class="sec-lbl"><span>Custom Meme Voice Pack (Local Only)</span><span>Max 5s mic / 2.5 MB</span></div>
                 <p style="font-size:0.78rem;color:var(--muted);margin:0 0 6px;">Stored only in your browser — never uploaded to any server. You are responsible for any audio or pack you record or import. Share your squad's own clips via <code>.gcvp.json</code>.</p>
+                <div class="toggle-grid" style="margin-bottom:6px;">
+                  <button type="button" class="s-tog" id="togShareVoiceMp"><span>Share Clips in MP</span><span class="dot"></span></button>
+                </div>
+                <div class="vp-mic-wrap hidden" id="vpMicWrap" aria-live="polite">
+                  <div class="vp-mic-track"><span class="vp-mic-fill" id="vpMicFill"></span></div>
+                  <span class="vp-rec-state" id="vpRecState">PRE-ROLL…</span>
+                </div>
                 <div class="btn-row" style="margin:4px 0 8px;">
                   <button type="button" class="btn-alt" id="btnExportPack">⬇ Export .gcvp.json</button>
                   <label class="btn-alt" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer;" aria-label="Import squad voice pack JSON">⬆ Import .gcvp.json<input type="file" id="inpImportPack" accept=".json,application/json" class="sr-only"></label>
@@ -1513,8 +1661,8 @@
       </section>
 
       <section class="guide-card" aria-label="City maps and architectural notes">
-        <h2>5 Real-World Inspired Maps &amp; Pitch Behavior</h2>
-        <p>Each venue changes the skyline, fog lighting, ambient palette, and actual <strong>3D physics pitch profile</strong> — spin turn, bounce restitution, and Magnus air swing shift ball behavior between cities. <em>Transparency note:</em> every landmark, balcony, vehicle, and courtyard is stylized procedural 3D geometry inspired by public architectural heritage; no Google Street View imagery or third-party photos are scraped.</p>
+        <h2>8 Real-World Inspired Maps (5 Night Turfs + 3 Open Street Gullies)</h2>
+        <p>Each venue changes the skyline, cage openness (enclosed night turf vs open-sky street lane with animated spectators), fog lighting, and actual <strong>3D physics pitch profile</strong> — spin turn, bounce restitution, and Magnus air swing shift ball behavior between cities. <em>Transparency note:</em> every landmark, balcony, vehicle, and courtyard is stylized procedural 3D geometry inspired by public architectural heritage; no Google Street View imagery or third-party photos are scraped.</p>
         <div class="info-grid cols-3">
           <article class="map-note-card">
             <h3>Old Delhi — Chandni Chowk Haveli</h3>
@@ -1541,6 +1689,21 @@
             <span class="coords">22.5958°N, 88.3639°E · Swing Oxide Floor</span>
             <p>Ochre and red colonial verandas, teal louvered shutters, yellow cabs, tram-wire poles, and a distant steel truss bridge. Pronounced swing (1.28×) plus lively spin (1.20×).</p>
           </article>
+          <article class="map-note-card">
+            <h3>Bandra By-Lane (Open Street)</h3>
+            <span class="coords">19.0544°N, 72.8402°E · Fast Tiled Lane</span>
+            <p>Pastel coastal cottages, wooden verandas, bougainvillea planters, fairy lights, and open coastal sky with chalk boundary markings.</p>
+          </article>
+          <article class="map-note-card">
+            <h3>Varanasi Ghat Lane (Open Street)</h3>
+            <span class="coords">25.3109°N, 83.0107°E · Gripping Stone Steps</span>
+            <p>Terraced sandstone steps, carved arches, saffron awnings, warm glowing diyas, and distant river horizon &amp; spires.</p>
+          </article>
+          <article class="map-note-card">
+            <h3>Old Pune Wada Alley (Open Street)</h3>
+            <span class="coords">18.5196°N, 73.8553°E · Courtyard Bounce</span>
+            <p>Brick and teakwood wada balconies, brass-studded doors, green shutters, overhead clotheslines, and leafy courtyard canopy.</p>
+          </article>
         </div>
       </section>
 
@@ -1562,7 +1725,7 @@
             <li><strong>Aim / Shot Direction:</strong> <code>A</code> / <code>W</code> / <code>D</code> (or Arrow keys) choose Leg, Straight, or Off while batting; move the pitch landing target while bowling (<code>S</code> adjusts length during live bowling).</li>
             <li><strong>Action &amp; Loft:</strong> <code>Space</code> swings the bat, starts/stops the bowling release meter, or triggers the Catch QTE. Press <code>Shift</code> to toggle Loft for high six attempts.</li>
             <li><strong>Finishers &amp; Perks:</strong> <code>E</code> triggers your captain's one-time match perk. When your Hype bar reaches <strong>100%</strong> (symmetric for both teams via boundaries, dots, and wickets), press <code>Q</code> to unleash a Sky-Rip Batting or Thunder Bowling Finisher.</li>
-            <li><strong>Utilities:</strong> <code>S</code> opens Match Center &amp; Wagon Wheel stats (outside live bowling aim), <code>F</code> toggles Fullscreen/Theater mode, <code>P</code> pauses, and <code>Esc</code> closes any open dialog.</li>
+            <li><strong>Utilities &amp; Cameras:</strong> <code>C</code> cycles 5 camera angles (Broadcast, Pro Low, Dynamic, Umpire, and First-Person <code>FPV</code>), <code>1</code>/<code>2</code>/<code>3</code> trigger signature emotes, <code>S</code> opens Match Center &amp; Wagon Wheel stats (outside live bowling aim), <code>F</code> toggles Fullscreen/Theater mode, <code>P</code> pauses, and <code>Esc</code> closes any open dialog.</li>
           </ul>
           <h3>Mobile &amp; Tablet Touch</h3>
           <p>Ergonomic thumb-zone controls (<code>&ge;48px</code> targets) appear automatically on touch devices: tap <strong>LEG / STR / OFF</strong> + <strong>LOFT</strong> or swipe directly across the pitch to bat; use the 2&times;2 delivery pad (<strong>FAST / YORK / SPIN / BNCE</strong>) and drag the pitch to aim while bowling.</p>
@@ -1663,7 +1826,7 @@
     const SETTINGS_KEY = 'ktools_gali_cricket_settings_v2';
     const DEFAULT_SETTINGS = {
       quality: 'auto',      // auto | eco | high | ultra
-      camera: 'broadcast',  // broadcast | pro | dynamic
+      camera: 'broadcast',  // broadcast | pro | dynamic | umpire | fpv
       controls: 'auto',     // auto | touch | deck
       mapId: 'mumbai-chawl',
       rulebookId: 'gully',
@@ -1671,13 +1834,14 @@
       trialBall: true,
       hinglish: true,
       voiceMode: 'browser', // off | browser | custom
+      shareVoiceMp: false,
       sfxOn: true,
       ambienceOn: true,
       reduceFlashes: prefersReducedMotion,
       showFps: false
     };
     const VALID_QUAL = ['auto', 'eco', 'high', 'ultra'];
-    const VALID_CAM = ['broadcast', 'pro', 'dynamic'];
+    const VALID_CAM = ['broadcast', 'pro', 'dynamic', 'umpire', 'fpv'];
     const VALID_CTRL = ['auto', 'touch', 'deck'];
     const VALID_VMODE = ['off', 'browser', 'custom'];
 
@@ -1691,7 +1855,7 @@
         if (VALID_VMODE.includes(saved.voiceMode)) settings.voiceMode = saved.voiceMode;
         if (typeof saved.mapId === 'string' && MAPS_CATALOG.some(m => m.id === saved.mapId)) settings.mapId = saved.mapId;
         if (saved.rulebookId === 'gully' || saved.rulebookId === 'official') settings.rulebookId = saved.rulebookId;
-        ['roofOut', 'trialBall', 'hinglish', 'sfxOn', 'ambienceOn', 'reduceFlashes', 'showFps'].forEach(k => {
+        ['roofOut', 'trialBall', 'hinglish', 'shareVoiceMp', 'sfxOn', 'ambienceOn', 'reduceFlashes', 'showFps'].forEach(k => {
           if (typeof saved[k] === 'boolean') settings[k] = saved[k];
         });
       }
@@ -1991,6 +2155,10 @@
       ballResolved: false,
       battingReadyTimer: 0,
       battingReadyActive: false,
+      celebTeam: null,
+      heroEmote: null,
+      rivalEmote: null,
+      matchWon: false,
       matchGen: 0,
       ballGen: 0,
       cpuDecided: false,
@@ -2063,7 +2231,11 @@
       if (G.phase !== 'post_ball' || currentOverlay || isSimFrozen()) return false;
       clearScheduled();
       G.danceMode = false;
+      G.celebTeam = null;
+      G.heroEmote = null;
+      G.rivalEmote = null;
       G.bannerTimer = 0;
+      if (engine3D && engine3D.setCrowdMood) engine3D.setCrowdMood('idle', 1);
       beginNextBall(320);
       return true;
     }
@@ -2077,7 +2249,7 @@
       toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
     };
 
-    const ALL_OVERLAYS = ['ovTitle', 'ovToss', 'ovKalesh', 'ovBreak', 'ovResult', 'ovPause', 'ovSettings', 'ovVault', 'ovStats', 'ovOnline'];
+    const ALL_OVERLAYS = ['ovTitle', 'ovSetup', 'ovToss', 'ovKalesh', 'ovBreak', 'ovResult', 'ovPause', 'ovSettings', 'ovVault', 'ovStats', 'ovOnline'];
 
     function syncInertState(modalId) {
       const hasModal = Boolean(modalId);
@@ -2096,6 +2268,7 @@
         if (el) el.classList.toggle('hidden', k !== id);
       });
       syncInertState(currentOverlay);
+      syncFpvOverlay();
       if (opts.restoreFocus && focusReturnStack.length) {
         const el = focusReturnStack.pop();
         if (el && el.isConnected && typeof el.focus === 'function' && (!id || $(id).contains(el))) {
@@ -2135,7 +2308,7 @@
     function closeSubModal(id) {
       if (currentOverlay !== id) return;
       audio.playUiTick();
-      if (id === 'ovSettings') audio.stopRecordingClip().catch(() => {});
+      if (id === 'ovSettings') { stopMicMeter(); recordingSlot = null; audio.stopRecordingClip().catch(() => {}); }
       const entry = overlayStack.pop() || { modal: null, pausedByThis: false };
       if (entry.pausedByThis) {
         paused = false;
@@ -2200,9 +2373,18 @@
       onPacket: msg => handleOnlinePacket(msg),
       onPeerLeft: () => {
         netErrorMsg = 'Opponent disconnected. You can host again or switch to 2P Local Pass-and-Play.';
+        mpWaitingSince = 0;
+        syncMpRecoveryBar();
         updateOnlineUI(mp.getState());
         toast('Opponent disconnected');
         announce('Online opponent disconnected');
+      },
+      onConnectionIssue: info => {
+        if (mp.getState().mode === 'online') {
+          mpWaitingSince = mpWaitingSince || (Date.now() - 6100);
+          const msg = (info && typeof info === 'object') ? (info.message || info.kind || 'Connection stalled') : String(info || 'Connection stalled');
+          syncMpRecoveryBar(msg);
+        }
       },
       onError: errMsg => {
         netErrorMsg = String(errMsg || 'Network error. Try 2P Local Pass-and-Play.');
@@ -2210,6 +2392,104 @@
         toast(netErrorMsg);
       }
     });
+
+    let mpWaitingSince = 0;
+    function syncMpRecoveryBar(label = '') {
+      const bar = $('mpRecoveryBar');
+      if (!bar) return;
+      const st = mp.getState();
+      const show = st.mode === 'online' && LIVE_PHASES.includes(G.phase) && mpWaitingSince > 0 && (Date.now() - mpWaitingSince >= 6000);
+      bar.classList.toggle('hidden', !show);
+      if (show) $('mpRecoveryText').textContent = label || 'Waiting on peer…';
+    }
+    function broadcastStateSync() {
+      const st = mp.getState();
+      if (!st.connected || st.role !== 'host') return;
+      const payload = {
+        phase: G.phase,
+        innings: G.innings,
+        playerScore: G.scores.player,
+        oppScore: G.scores.opp,
+        pW: G.scores.pW,
+        oW: G.scores.oW,
+        balls: G.balls,
+        target: G.target,
+        strikerIdx: { ...G.strikerIdx },
+        freeHit: Boolean(G.freeHit),
+        pHype: Math.round(matchStats.pHype || 0),
+        oHype: Math.round(matchStats.oHype || 0),
+        ballGen: G.ballGen,
+        matchGen: G.matchGen,
+        playerRole: G.playerRole
+      };
+      if (typeof mp.sendReliable === 'function') mp.sendReliable('state_sync', payload);
+      else mp.send('state_sync', payload);
+    }
+    function reconcileStateSync(p) {
+      if (!p || typeof p !== 'object') return;
+      mpWaitingSince = 0;
+      syncMpRecoveryBar();
+      if (Number.isFinite(p.innings)) G.innings = Math.max(1, Math.min(2, p.innings));
+      if (Number.isFinite(p.playerScore)) G.scores.opp = Math.max(0, Math.min(300, p.playerScore));
+      if (Number.isFinite(p.oppScore)) G.scores.player = Math.max(0, Math.min(300, p.oppScore));
+      if (Number.isFinite(p.pW)) G.scores.oW = Math.max(0, Math.min(10, p.pW));
+      if (Number.isFinite(p.oW)) G.scores.pW = Math.max(0, Math.min(10, p.oW));
+      if (Number.isFinite(p.balls)) G.balls = Math.max(0, Math.min(G.maxBalls, p.balls));
+      if (p.target === null || Number.isFinite(p.target)) G.target = p.target;
+      if (typeof p.freeHit === 'boolean') G.freeHit = p.freeHit;
+      if (Number.isFinite(p.pHype)) matchStats.oHype = Math.max(0, Math.min(100, p.pHype));
+      if (Number.isFinite(p.oHype)) matchStats.pHype = Math.max(0, Math.min(100, p.oHype));
+      if (p.phase === 'ready' && (G.phase === 'post_ball' || G.ballResolved)) {
+        G.ballResolved = false;
+        G.ball.active = false;
+        G.phase = 'ready';
+      }
+      updateHUD();
+      renderControls(true);
+    }
+    function relayVoiceClipIfEnabled(slot) {
+      if (!settings.shareVoiceMp || !mp.getState().connected || typeof audio.encodeClipForRelay !== 'function') return;
+      try {
+        const res = audio.encodeClipForRelay(slot);
+        if (res && typeof res.then === 'function') {
+          res.then(pkg => { if (pkg) mp.send('voice_clip', pkg); }).catch(() => {});
+        } else if (res) {
+          mp.send('voice_clip', res);
+        }
+      } catch (_) {}
+    }
+
+    const EMOTE_BY_CHAR = {
+      king: 'emote_arms', khiladi: 'emote_arms',
+      chase: 'emote_heli', thala: 'emote_heli',
+      bhai: 'emote_flex', rocky: 'emote_flex', hitman: 'emote_flex', boom: 'emote_flex',
+      mantri: 'emote_namaste', neta: 'emote_namaste', sarpanch: 'emote_namaste', mla: 'emote_namaste',
+      chaiwala: 'emote_chai', rider: 'emote_rev', coder: 'emote_code', uncle: 'emote_whistle'
+    };
+    function getCharEmote(charId) { return EMOTE_BY_CHAR[charId] || 'dance'; }
+    function triggerEmote(slot = 1, fromRemote = false) {
+      if (isSimFrozen() || currentOverlay) return;
+      const ch = fromRemote ? rChar() : pChar();
+      const pose = slot === 2 ? 'dance' : (slot === 3 ? 'emote_namaste' : getCharEmote(ch.id));
+      const label = slot === 2 ? 'BHANGRA!' : (slot === 3 ? 'NAMASTE!' : `${ch.name.split(' ')[0].toUpperCase()} EMOTE!`);
+      if (fromRemote) {
+        G.rivalEmote = pose;
+        showBanner(`${ch.name}: ${label}`, '#38bdf8');
+      } else {
+        G.heroEmote = pose;
+        showBanner(label, '#facc15');
+        if (mp.getState().connected) mp.send('emote', { slot, pose });
+      }
+      if (engine3D && engine3D.setCrowdMood) engine3D.setCrowdMood('cheer', 0.85);
+      $('emotePop')?.classList.add('hidden');
+      const clearMs = 2400;
+      const myMatchGen = G.matchGen;
+      setTimeout(() => {
+        if (G.matchGen !== myMatchGen) return;
+        if (fromRemote) G.rivalEmote = null;
+        else G.heroEmote = null;
+      }, clearMs);
+    }
 
     function updateOnlineUI(info = mp.getState()) {
       const st = mp.getState();
@@ -2296,6 +2576,16 @@
         if (G.phase === 'kalesh') {
           finishKalesh(String(payload.choice || 'vote'), false, true);
         }
+      } else if (type === 'state_sync') {
+        reconcileStateSync(payload);
+      } else if (type === 'resync_req') {
+        if (mp.getState().role === 'host') broadcastStateSync();
+      } else if (type === 'emote') {
+        triggerEmote(Number(payload.slot) || 1, true);
+      } else if (type === 'voice_clip') {
+        if (typeof audio.playRemoteVoiceClip === 'function') {
+          audio.playRemoteVoiceClip(payload);
+        }
       }
     }
 
@@ -2342,23 +2632,30 @@
         const slot = b.dataset.vprec;
         if (recordingSlot === slot) {
           recordingSlot = null;
+          stopMicMeter();
           await audio.stopRecordingClip();
           renderVoicePackUI();
           return;
         }
-        if (recordingSlot) await audio.stopRecordingClip();
+        if (recordingSlot) { stopMicMeter(); await audio.stopRecordingClip(); }
         recordingSlot = slot;
         renderVoicePackUI();
+        startMicMeter();
         const res = await audio.startRecordingClip(slot, autoRes => {
           recordingSlot = null;
+          stopMicMeter();
           renderVoicePackUI();
           if (autoRes && autoRes.ok) {
             updateSetting('voiceMode', 'custom');
             toast(`Saved ${slot} clip (${Number(autoRes.dur || 0).toFixed(1)}s)!`);
           }
+        }, lvl => {
+          const fill = $('vpMicFill');
+          if (fill) fill.style.width = `${Math.max(0, Math.min(100, Math.round((Number(lvl) || 0) * 100)))}%`;
         });
         if (res && res.error) {
           recordingSlot = null;
+          stopMicMeter();
           renderVoicePackUI();
           toast(res.error);
         }
@@ -2397,6 +2694,34 @@
       });
     }
     let recordingSlot = null;
+    let micMeterRaf = 0;
+    let preRollTimer = null;
+    function stopMicMeter() {
+      if (micMeterRaf) cancelAnimationFrame(micMeterRaf);
+      micMeterRaf = 0;
+      if (preRollTimer) clearTimeout(preRollTimer);
+      preRollTimer = null;
+      $('vpMicWrap')?.classList.add('hidden');
+      const fill = $('vpMicFill');
+      if (fill) fill.style.width = '0%';
+    }
+    function startMicMeter() {
+      stopMicMeter();
+      const wrap = $('vpMicWrap');
+      const fill = $('vpMicFill');
+      const st = $('vpRecState');
+      if (!wrap || !fill || !st) return;
+      wrap.classList.remove('hidden');
+      st.textContent = 'PRE-ROLL…';
+      preRollTimer = setTimeout(() => { st.textContent = 'REC ●'; }, 190);
+      const tick = () => {
+        if (!recordingSlot) { stopMicMeter(); return; }
+        const lvl = (typeof audio.getMicLevel === 'function') ? Number(audio.getMicLevel() || 0) : 0.08;
+        fill.style.width = `${Math.max(0, Math.min(100, Math.round(lvl * 100)))}%`;
+        micMeterRaf = requestAnimationFrame(tick);
+      };
+      micMeterRaf = requestAnimationFrame(tick);
+    }
 
     function applySettingsToSystems() {
       if (settings.voiceMode !== 'off') lastNonOffVoiceMode = settings.voiceMode;
@@ -2425,7 +2750,7 @@
       $('setQuality').querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.q === settings.quality));
       $('setQualHint').textContent = settings.quality.toUpperCase();
       $('setCamera').querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.cam === settings.camera));
-      $('setCamHint').textContent = { broadcast:'Broadcast', pro:'Pro Low', dynamic:'Dynamic' }[settings.camera];
+      $('setCamHint').textContent = { broadcast:'Broadcast', pro:'Pro Low', dynamic:'Dynamic', umpire:'Umpire', fpv:'FPV Eye' }[settings.camera] || 'Broadcast';
       $('setControls').querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.ctrl === settings.controls));
       $('setCtrlHint').textContent = { auto:'Auto', touch:'Touch', deck:'Classic' }[settings.controls];
       $('setVoiceMode').querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.vmode === settings.voiceMode));
@@ -2437,10 +2762,26 @@
       $('togAmbience').classList.toggle('on', settings.ambienceOn);
       $('togReduceFlash').classList.toggle('on', settings.reduceFlashes);
       $('togFps').classList.toggle('on', settings.showFps);
+      $('togShareVoiceMp')?.classList.toggle('on', settings.shareVoiceMp);
+      syncFpvOverlay();
 
       fpsPill.classList.toggle('hidden', !settings.showFps);
       renderControls();
       syncAmbience();
+    }
+
+    function syncFpvOverlay() {
+      const el = $('fpvOverlay');
+      if (!el) return;
+      const show = settings.camera === 'fpv' && !currentOverlay && !['title', 'toss', 'result', 'kalesh'].includes(G.phase);
+      el.classList.toggle('hidden', !show);
+    }
+
+    function cycleCamera() {
+      const idx = VALID_CAM.indexOf(settings.camera);
+      const next = VALID_CAM[(idx + 1) % VALID_CAM.length];
+      updateSetting('camera', next);
+      toast(`Camera: ${{ broadcast:'Broadcast', pro:'Pro Low', dynamic:'Dynamic', umpire:'Umpire View', fpv:'First-Person (FPV)' }[next]}`);
     }
 
     function updateSetting(key, val) {
@@ -2451,22 +2792,35 @@
       applySettingsToSystems();
     }
 
-    // ---------- Maps Picker & Rulebook UI ----------
+    // ---------- Maps Picker & Rulebook UI (8 Maps: 5 Turfs + 3 Open Street Gullies) ----------
     const MAP_VIBES = {
       'chandni-chowk': 'Old Delhi havelis, Mughal domes & blue doors',
       'mumbai-chawl': 'Art Deco terrace, Arabian Sea arc & palms',
       'jaipur-pink': 'Pink terracotta jharokhas & scalloped parapets',
       'bengaluru-turf': 'Brick jali cafés, rain trees & metro viaduct',
-      'kolkata-para': 'Ochre verandas, teal shutters & truss bridge'
+      'kolkata-para': 'Ochre verandas, teal shutters & truss bridge',
+      'bandra-lane': 'Pastel cottages, bougainvillea & open coastal lane',
+      'varanasi-ghat': 'Sandstone steps, river horizon & glowing diyas',
+      'pune-wada': 'Timber wada balconies, brass doors & leafy alley'
     };
+
+    function syncHeroSummary() {
+      const el = $('heroSummary');
+      if (!el) return;
+      const m = activeMap();
+      const fmt = G.mode === 'cup' ? 'Cup' : (G.mode === 'super' ? '1-Ov' : (G.mode === 'classic' ? '5-Ov' : '2-Ov'));
+      el.textContent = `${m.city} (${m.kind === 'open' ? 'Open' : 'Turf'}) · ${fmt} · ${pChar().name}`;
+    }
 
     function renderMapPicker() {
       $('mapPick').innerHTML = MAPS_CATALOG.map(m => {
         const vibe = MAP_VIBES[m.id] || m.pitchProfile.surfaceLabel;
-        const lbl = `${m.name} — ${m.pitchProfile.surfaceLabel}. ${vibe}`;
+        const kind = m.kind === 'open' ? 'open' : 'turf';
+        const lbl = `${m.name} (${kind.toUpperCase()}) — ${m.pitchProfile.surfaceLabel}. ${vibe}`;
         return `
         <button type="button" class="m-opt ${settings.mapId === m.id ? 'active' : ''}" data-map="${m.id}" title="${lbl}" aria-label="${lbl}" aria-pressed="${settings.mapId === m.id}">
           ${m.city}<small>${m.pitchProfile.surfaceLabel.split(' ')[0]}</small>
+          <span class="map-kind-tag ${kind}">${kind === 'open' ? 'OPEN' : 'TURF'}</span>
         </button>`;
       }).join('');
       $('mapPick').querySelectorAll('[data-map]').forEach(b => b.onclick = () => {
@@ -2525,6 +2879,7 @@
       $('modePick').querySelectorAll('button').forEach(x => x.classList.toggle('active', x.dataset.mode === G.mode));
       $('fmtHint').textContent = FORMAT_META[G.mode].hint;
       syncMapMetaUI();
+      syncHeroSummary();
     }
 
     // ---------- Hidden-in-Plain-Sight K Tools HQ Night Pass ----------
@@ -2763,7 +3118,27 @@
     });
 
     // ---------- FPS Pill Update ----------
+    function resetSetupTab(tab = 'maps') {
+      const mapEl = $('stabMaps'), ruleEl = $('stabRules'), capEl = $('stabCaptains');
+      if (mapEl) mapEl.classList.toggle('hidden', tab !== 'maps');
+      if (ruleEl) ruleEl.classList.toggle('hidden', tab !== 'rules');
+      if (capEl) capEl.classList.toggle('hidden', tab !== 'captains');
+      $('setupTabs')?.querySelectorAll('[data-stab]').forEach(b => {
+        const active = b.dataset.stab === tab;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+    }
+    function openSetupModal(tab = 'maps') {
+      resetSetupTab(tab);
+      syncSetupUI();
+      syncDailyAndChallengeUI();
+      renderCharPicker();
+      openSubModal('ovSetup');
+    }
+
     const fpsTimer = setInterval(() => {
+      syncMpRecoveryBar();
       if (document.hidden || !settings.showFps || !engine3D || !engine3D.getPerfStats) return;
       const st = engine3D.getPerfStats();
       if (!st) return;
@@ -3110,8 +3485,10 @@
       }
       const sp = team === 'o' ? rChar() : pChar();
       playCueVoice('finisher', sp.lines.finisher || 'FINISHER!', sp, team === 'o' ? 'opp' : 'you');
+      relayVoiceClipIfEnabled('finisher');
       showBanner(side === 'bat' ? 'SKY-RIP FINISHER!' : 'THUNDER FINISHER!', side === 'bat' ? '#facc15' : '#38bdf8');
       showChyron('finisher', { player: sp.name, fallback: `${sp.name} unlocked the finisher!` });
+      if (engine3D && engine3D.setCrowdMood) engine3D.setCrowdMood('cheer', 1.0);
       announce(`${sp.name} activated ${side === 'bat' ? 'batting' : 'bowling'} Finisher!`);
     }
 
@@ -3288,6 +3665,10 @@
       }
       G.finisherPose = null;
       G.finisherProg = 0;
+      G.celebTeam = null;
+      G.heroEmote = null;
+      G.rivalEmote = null;
+      if (engine3D && engine3D.setCrowdMood) engine3D.setCrowdMood('idle', 1);
       G.ball = createBallSim({ active: false, swingable: false });
       G.bowlerProg = 0; G.swingAnim = 0; G.umpirePose = 'idle'; G.meterActive = false;
       if (engine3D) {
@@ -3326,6 +3707,7 @@
         if (mp.getState().connected) {
           G.battingReadyActive = false;
           G.battingReadyTimer = 0;
+          mpWaitingSince = Date.now();
           setComm(T(`${rChar().name} ball daalne wala hai… ready raho!`, `Waiting for ${rChar().name} to bowl…`));
         } else {
           // Calm Ready Period so player can set shot direction, loft, perk (E), or finisher (Q) first!
@@ -3354,6 +3736,8 @@
       G.ball = b;
       G.phase = 'bowling_run';
       G.bowlerProg = 0;
+      mpWaitingSince = 0;
+      syncMpRecoveryBar();
       if (data.isFinisher) activateFinisherVisuals('bowl', 'o');
       setComm(T(`${rChar().name} bowls <em>${b.bowlType.toUpperCase()} (${b.deliverySpeedKph.toFixed(0)} km/h)</em>!`, `${rChar().name}: <em>${b.bowlType.toUpperCase()} · ${b.deliverySpeedKph.toFixed(0)} km/h</em>!`));
       updateHUD(); syncAmbience();
@@ -3405,6 +3789,8 @@
       G.ball = b;
       G.phase = 'bowling_run';
       G.bowlerProg = 0;
+      mpWaitingSince = 0;
+      syncMpRecoveryBar();
       setComm(T(`${rChar().name} daud raha hai… <em>${b.bowlType.toUpperCase()} ${b.deliverySpeedKph.toFixed(0)} km/h</em>!`, `${rChar().name} bowls <em>${b.bowlType.toUpperCase()} (${b.deliverySpeedKph.toFixed(0)} km/h)</em>!`));
       updateHUD(); syncAmbience();
     }
@@ -3674,7 +4060,15 @@
         }
         showBanner(dLabel, '#fb7185');
         audio.playWkt();
-        G.danceMode = !battingPlayer; G.celebTimer = G.danceMode ? 1.9 : 1.0;
+        audio.playCrowdCheer?.('wicket', 0.9);
+        // Strict team-only celebration: BOWLER + FIELDERS celebrate, BATTER is dejected!
+        G.celebTeam = 'bowl';
+        G.danceMode = false;
+        G.celebTimer = 2.4;
+        if (battingPlayer) { G.heroEmote = 'dejected'; G.rivalEmote = getCharEmote(rChar().id); }
+        else { G.heroEmote = getCharEmote(pChar().id); G.rivalEmote = 'dejected'; }
+        if (engine3D && engine3D.setCrowdMood) engine3D.setCrowdMood('wicket', 1.0);
+        relayVoiceClipIfEnabled('out');
         const speaker = battingPlayer ? pChar() : rChar();
         const batRunsSoFar = battingPlayer ? G.scores.player : G.scores.opp;
         if (batRunsSoFar === 0) {
@@ -3731,6 +4125,15 @@
           const isMonster = hitMeters >= 85;
           showBanner(isMonster ? `${hitMeters}m MONSTER!` : (r > 6 ? `MASS ${r}!` : 'CHHAKKA! 6'), '#facc15');
           audio.playSix();
+          audio.playCrowdCheer?.('six', 1.0);
+          // Strict team-only celebration: BATTER celebrates, BOWLER + FIELDERS are dejected!
+          G.celebTeam = 'bat';
+          G.danceMode = false;
+          G.celebTimer = 2.4;
+          if (battingPlayer) { G.heroEmote = getCharEmote(pChar().id); G.rivalEmote = 'dejected'; }
+          else { G.heroEmote = 'dejected'; G.rivalEmote = getCharEmote(rChar().id); }
+          if (engine3D && engine3D.setCrowdMood) engine3D.setCrowdMood('six', 1.0);
+          relayVoiceClipIfEnabled('six');
           if (isMonster && audio.playMemeSfx) audio.playMemeSfx('boom');
           // Rare glass smash drama via rollGullyEvent on lofted corner sixes
           const hitEv = (typeof rollGullyEvent === 'function')
@@ -3752,7 +4155,6 @@
           } else {
             showChyron(isMonster ? 'monster_six' : 'six', { distM: hitMeters, player: battingPlayer ? pChar().name : rChar().name, fallback: `${hitMeters}m MONSTER SIX!` });
           }
-          G.danceMode = true; G.celebTimer = 2.0;
           const sp = battingPlayer ? pChar() : rChar();
           playCueVoice('six', sp.lines.six, sp, battingPlayer ? 'you' : 'opp');
           setComm(T(`<em>${hitMeters}m CHHAKKA!</em> ${G.lastSpeedKph.toFixed(0)} km/h rocket roof pe!`, `<em>${hitMeters}m SIX!</em> ${G.lastSpeedKph.toFixed(0)} km/h off the bat!`));
@@ -3769,6 +4171,12 @@
           haptic(20);
           showBanner('CHAUKA! 4', '#34d399');
           audio.playFour();
+          audio.playCrowdCheer?.('cheer', 0.72);
+          G.celebTeam = 'bat';
+          if (battingPlayer) { G.heroEmote = getCharEmote(pChar().id); G.rivalEmote = 'dejected'; }
+          else { G.heroEmote = 'dejected'; G.rivalEmote = getCharEmote(rChar().id); }
+          if (engine3D && engine3D.setCrowdMood) engine3D.setCrowdMood('cheer', 0.85);
+          relayVoiceClipIfEnabled('four');
           playCueVoice('four', T('Chauka! Deewar paar!', 'Cracking boundary — four!'), battingPlayer ? pChar() : rChar(), battingPlayer ? 'you' : 'opp');
           setComm(T('<em>CHAUKA!</em> Deewar pe seedha dhamaka!', '<em>FOUR!</em> Wall crunch!'));
         } else if (r > 0) {
@@ -3794,10 +4202,15 @@
       updateHUD();
       renderControls(true);
       syncAmbience();
-      const delayMs = (outcome >= 6 || outcome === 'W') ? 1550 : 950;
+      broadcastStateSync();
+      const delayMs = (outcome >= 6 || outcome === 'W') ? 2400 : 1050;
       scheduleAction(() => {
         if (currentOverlay) return;
         G.danceMode = false;
+        G.celebTeam = null;
+        G.heroEmote = null;
+        G.rivalEmote = null;
+        if (engine3D && engine3D.setCrowdMood) engine3D.setCrowdMood('idle', 1);
         beginNextBall(550);
       }, delayMs, { matchGen: myMatchGen, ballGen: myBallGen });
     }
@@ -3818,6 +4231,8 @@
       G.kaleshData = { ev, pendingOutcome, side, dismissal };
       G.phase = 'kalesh';
       audio.playKalesh();
+      if (engine3D && engine3D.setCrowdMood) engine3D.setCrowdMood('kalesh', 1.0);
+      relayVoiceClipIfEnabled('kalesh');
       if (audio.playMemeSfx) audio.playMemeSfx('bleep');
       showChyron('kalesh', { player: side === 'bat' ? pChar().name : rChar().name, fallback: 'KALESH ALERT: Heated [BEEP] dispute at the crease!' });
       pushScoreboard('KALESH!');
@@ -3964,6 +4379,9 @@
       const oSc = targetBeat;
       const won = friendChallenge ? (pSc > friendChallenge.runs) : (G.mode === 'chase' ? pSc >= 24 : pSc > oSc);
       const tie = !friendChallenge && G.mode !== 'chase' && pSc === oSc;
+      G.matchWon = won;
+      G.celebTeam = null;
+      if (engine3D && engine3D.setCrowdMood) engine3D.setCrowdMood(won ? 'six' : 'gasp', 1.0);
       if (won) { best.wins++; audio.playDhol(); }
       if (G.stats.pRuns > best.high) best.high = G.stats.pRuns;
 
@@ -4598,9 +5016,50 @@
     });
 
     $('btnPlay').onclick = () => {
+      if (currentOverlay === 'ovSetup') closeSubModal('ovSetup');
       if (G.playMode === 'online' && !mp.getState().connected) { openOnlineModal(); return; }
       startNewEntry(false);
     };
+    $('btnQuickPlay')?.addEventListener('click', () => {
+      audio.ensureAudio(); audio.playUiTick();
+      if (G.playMode === 'online' && !mp.getState().connected) { openOnlineModal(); return; }
+      startNewEntry(false);
+    });
+    $('btnTitleMulti')?.addEventListener('click', () => {
+      audio.ensureAudio(); audio.playUiTick();
+      openSetupModal('rules');
+    });
+    $('btnOpenSetup')?.addEventListener('click', () => openSetupModal('maps'));
+    $('btnCloseSetup')?.addEventListener('click', () => closeSubModal('ovSetup'));
+    $('setupTabs')?.querySelectorAll('[data-stab]').forEach(b => b.onclick = () => {
+      audio.ensureAudio(); audio.playUiTick();
+      resetSetupTab(b.dataset.stab);
+    });
+    $('btnCam')?.addEventListener('click', cycleCamera);
+    $('btnEmote')?.addEventListener('click', () => {
+      audio.ensureAudio(); audio.playUiTick();
+      $('emotePop')?.classList.toggle('hidden');
+    });
+    document.querySelectorAll('[data-emote-slot]').forEach(b => b.onclick = () => {
+      audio.ensureAudio();
+      triggerEmote(Number(b.dataset.emoteSlot) || 1, false);
+    });
+    $('btnMpResync')?.addEventListener('click', () => {
+      audio.ensureAudio(); audio.playUiTick();
+      mpWaitingSince = 0; syncMpRecoveryBar();
+      if (mp.getState().role === 'host') broadcastStateSync();
+      else if (typeof mp.requestResync === 'function') mp.requestResync();
+      else mp.send('resync_req', { ballGen: G.ballGen });
+      toast('Resync requested!');
+    });
+    $('btnMpGoLocal')?.addEventListener('click', () => {
+      mp.setLocalMode(true);
+      G.playMode = 'local';
+      mpWaitingSince = 0; syncMpRecoveryBar();
+      updateOnlineUI(mp.getState());
+      syncSetupUI();
+      toast('Switched to 2P Local!');
+    });
     $('btnGeela').onclick = () => resolveToss('geela');
     $('btnSookha').onclick = () => resolveToss('sookha');
     $('btnPickBat').onclick = () => {
@@ -4757,9 +5216,9 @@
     $('togReduceFlash').onclick = () => updateSetting('reduceFlashes', !settings.reduceFlashes);
     $('togFps').onclick = () => updateSetting('showFps', !settings.showFps);
 
-    // Open Settings straight to Voice Pack section from Title CTA
-    const openVpBtn = $('btnOpenVoicePack');
-    if (openVpBtn) openVpBtn.onclick = () => {
+    // Open Settings straight to Voice Pack section from Title/Setup CTA
+    const jumpToVoicePack = () => {
+      if (currentOverlay === 'ovSetup') closeSubModal('ovSetup');
       openSettings();
       setTimeout(() => {
         const sec = $('voicePackSection');
@@ -4770,6 +5229,9 @@
         }
       }, 120);
     };
+    $('btnOpenVoicePack')?.addEventListener('click', jumpToVoicePack);
+    $('btnSetupVoicePack')?.addEventListener('click', jumpToVoicePack);
+    $('togShareVoiceMp')?.addEventListener('click', () => updateSetting('shareVoiceMp', !settings.shareVoiceMp));
 
     // Share buttons
     $('btnShareWide').onclick = () => exportScorecard('wide');
@@ -4881,7 +5343,7 @@
     });
 
     // Global Keyboard Controls + Modal Focus Trap
-    const FOCUS_TRAP_MODALS = new Set(['ovToss', 'ovKalesh', 'ovBreak', 'ovResult', 'ovPause', 'ovSettings', 'ovVault', 'ovStats', 'ovOnline']);
+    const FOCUS_TRAP_MODALS = new Set(['ovSetup', 'ovToss', 'ovKalesh', 'ovBreak', 'ovResult', 'ovPause', 'ovSettings', 'ovVault', 'ovStats', 'ovOnline']);
     document.addEventListener('keydown', e => {
       if (e.key === 'Tab' && currentOverlay && FOCUS_TRAP_MODALS.has(currentOverlay)) {
         const ovEl = $(currentOverlay);
@@ -4904,10 +5366,12 @@
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const k = e.key.toLowerCase();
 
+      if (k === 'c') { e.preventDefault(); cycleCamera(); return; }
+      if (k === '1' || k === '2' || k === '3') { e.preventDefault(); triggerEmote(Number(k), false); return; }
       if (k === 'f') { e.preventDefault(); toggleFullscreen(); return; }
       if (k === 'k') { e.preventDefault(); openVault(); return; }
       if (k === 'escape') {
-        if (['ovVault', 'ovSettings', 'ovStats', 'ovOnline'].includes(currentOverlay)) {
+        if (['ovSetup', 'ovVault', 'ovSettings', 'ovStats', 'ovOnline'].includes(currentOverlay)) {
           e.preventDefault(); closeSubModal(currentOverlay); return;
         }
         if (paused && currentOverlay === 'ovPause') { e.preventDefault(); setPaused(false); return; }
@@ -4961,6 +5425,7 @@
 
     window.addEventListener('beforeunload', () => {
       clearScheduled();
+      stopMicMeter();
       if (chyronTimer) clearTimeout(chyronTimer);
       if (rafId) cancelAnimationFrame(rafId);
       clearInterval(fpsTimer);

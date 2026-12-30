@@ -8,6 +8,7 @@ const ATTRIBUTION_TEXT =
 export const MAPS_CATALOG = [
   {
     id: 'chandni-chowk',
+    kind: 'turf',
     name: 'Old Delhi — Chandni Chowk Haveli',
     city: 'Old Delhi',
     coords: '28.6562°N, 77.2300°E',
@@ -42,6 +43,7 @@ export const MAPS_CATALOG = [
   },
   {
     id: 'mumbai-chawl',
+    kind: 'turf',
     name: 'Mumbai — Dadar / Marine Drive Terrace',
     city: 'Mumbai',
     coords: '19.0178°N, 72.8478°E',
@@ -76,6 +78,7 @@ export const MAPS_CATALOG = [
   },
   {
     id: 'jaipur-pink',
+    kind: 'turf',
     name: 'Jaipur — Pink City Courtyard',
     city: 'Jaipur',
     coords: '26.9239°N, 75.8267°E',
@@ -110,6 +113,7 @@ export const MAPS_CATALOG = [
   },
   {
     id: 'bengaluru-turf',
+    kind: 'turf',
     name: 'Bengaluru — Indiranagar Dusk Turf',
     city: 'Bengaluru',
     coords: '12.9784°N, 77.6408°E',
@@ -144,6 +148,7 @@ export const MAPS_CATALOG = [
   },
   {
     id: 'kolkata-para',
+    kind: 'turf',
     name: 'Kolkata — North Para Courtyard',
     city: 'Kolkata',
     coords: '22.5958°N, 88.3639°E',
@@ -175,8 +180,125 @@ export const MAPS_CATALOG = [
       surfaceLabel: 'Swing Oxide Floor'
     },
     puddleOpacity: 0.34
+  },
+  {
+    id: 'bandra-lane',
+    kind: 'open',
+    name: 'Bandra — Coastal By-Lane',
+    city: 'Mumbai',
+    coords: '19.0596°N, 72.8295°E',
+    tagline: 'Open-sky pastel cottages, arched wooden verandas, bougainvillea planters & fairy lights.',
+    attribution: ATTRIBUTION_TEXT,
+    skyMood: 'night',
+    fogHex: 0x101c33,
+    fogDensity: 0.0096,
+    ambientTint: 0xcbe6ff,
+    skyColors: {
+      top: 0x081329,
+      mid: 0x152c54,
+      horizon: 0x2e3f63,
+      haze: 0xf472b6,
+      cloudCol: 0x243b61,
+      moonCol: 0xfff8e7,
+      moonHalo: 0x93c5fd
+    },
+    palette: {
+      primary: '#a7f3d0',
+      secondary: '#f9a8d4',
+      accent: '#fde68a'
+    },
+    pitchProfile: {
+      spinTurn: 0.92,
+      bounceRestitution: 0.72,
+      swingFactor: 1.24,
+      surfaceColor: '#6b7280',
+      surfaceLabel: 'Fast Tiled Lane'
+    },
+    puddleOpacity: 0.22
+  },
+  {
+    id: 'varanasi-ghat',
+    kind: 'open',
+    name: 'Varanasi — Ghat Sandstone Lane',
+    city: 'Varanasi',
+    coords: '25.3109°N, 83.0104°E',
+    tagline: 'Open-sky terraced sandstone steps, carved arches, saffron awnings, glowing diyas & river vista.',
+    attribution: ATTRIBUTION_TEXT,
+    skyMood: 'classic',
+    fogHex: 0x241614,
+    fogDensity: 0.0098,
+    ambientTint: 0xffcfa0,
+    skyColors: {
+      top: 0x120b1c,
+      mid: 0x2c1a24,
+      horizon: 0x613224,
+      haze: 0xf59e0b,
+      cloudCol: 0x452626,
+      moonCol: 0xffedd5,
+      moonHalo: 0xf97316
+    },
+    palette: {
+      primary: '#d99156',
+      secondary: '#b45309',
+      accent: '#fbbf24'
+    },
+    pitchProfile: {
+      spinTurn: 1.48,
+      bounceRestitution: 0.60,
+      swingFactor: 0.85,
+      surfaceColor: '#9a5b32',
+      surfaceLabel: 'Gripping Stone Lane'
+    },
+    puddleOpacity: 0.08
+  },
+  {
+    id: 'pune-wada',
+    kind: 'open',
+    name: 'Old Pune — Wada Courtyard Alley',
+    city: 'Pune',
+    coords: '18.5196°N, 73.8553°E',
+    tagline: 'Open-sky brick & teakwood wada balconies, green shutters, clotheslines & leafy alley shade.',
+    attribution: ATTRIBUTION_TEXT,
+    skyMood: 'night',
+    fogHex: 0x131d24,
+    fogDensity: 0.0102,
+    ambientTint: 0xe6e0c2,
+    skyColors: {
+      top: 0x0a131c,
+      mid: 0x172b36,
+      horizon: 0x33414a,
+      haze: 0x86efac,
+      cloudCol: 0x243942,
+      moonCol: 0xfef9c3,
+      moonHalo: 0x34d399
+    },
+    palette: {
+      primary: '#8f4c34',
+      secondary: '#3f2e22',
+      accent: '#15803d'
+    },
+    pitchProfile: {
+      spinTurn: 1.15,
+      bounceRestitution: 0.69,
+      swingFactor: 1.05,
+      surfaceColor: '#7c2d12',
+      surfaceLabel: 'Bouncy Wada Alley'
+    },
+    puddleOpacity: 0.14
   }
 ];
+
+// Optional Blender Wave 3/4 landmark props placed strictly outside the cage/pitch corridor.
+export const MAP_HERO_PROPS = Object.freeze({
+  'chandni-chowk': Object.freeze({ id: 'chandni_arch', x: -13.6, y: -0.05, z: 0.2, rotY: Math.PI / 2, scale: 1.0 }),
+  'mumbai-chawl': Object.freeze({ id: 'mumbai_cab', x: -14.0, y: -0.05, z: 0.8, rotY: 0.24, scale: 1.0 }),
+  'jaipur-pink': Object.freeze({ id: 'jaipur_chhatri', x: 14.8, y: -0.05, z: 0.4, rotY: 0, scale: 1.0 }),
+  'bengaluru-turf': Object.freeze({ id: 'bengaluru_tree', x: -11.8, y: -0.05, z: -21.8, rotY: 0.4, scale: 1.0 }),
+  'kolkata-para': Object.freeze({ id: 'kolkata_taxi', x: 14.2, y: -0.05, z: 0.6, rotY: -0.22, scale: 1.0 }),
+  'bandra-lane': Object.freeze({ id: 'bandra_scooter', x: -12.6, y: -0.05, z: 1.2, rotY: 0.65, scale: 1.0 }),
+  'varanasi-ghat': Object.freeze({ id: 'varanasi_diya_pillar', x: 12.2, y: -0.05, z: -16.2, rotY: 0, scale: 1.0 }),
+  'pune-wada': Object.freeze({ id: 'pune_wada_balcony', x: 15.2, y: -0.05, z: -2.0, rotY: -Math.PI / 2, scale: 1.0 })
+});
 
 const MAPS_BY_ID = new Map(MAPS_CATALOG.map((m) => [m.id, m]));
 
@@ -1932,6 +2054,194 @@ function buildKolkataPara(ctx) {
   });
 }
 
+// =====================================================================
+// THEME 6 (OPEN): Bandra — Coastal By-Lane
+// =====================================================================
+function buildBandraLane(ctx) {
+  const { THREE, group } = ctx;
+  const pastels = [
+    ['#d1fae5', '#a7f3d0'],
+    ['#fce7f3', '#f9a8d4'],
+    ['#fef3c7', '#fde68a'],
+    ['#e0f2fe', '#bae6fd']
+  ];
+  const texSet = pastels.map(([b, t], i) => createArtDecoFacadeTex(ctx, b, t, 1101 + i * 47));
+  const cottages = [
+    [-20.5, -18, 9.5, 9.2, 10.5], [-21.0, -5.5, 9.5, 10.5, 11.0], [-20.5, 7.5, 9.5, 8.8, 10.5],
+    [20.5, -18, 9.5, 9.8, 10.5], [21.0, -5.5, 9.5, 8.6, 11.0], [20.5, 7.5, 9.5, 10.2, 10.5],
+    [-16, 29, 11, 9.5, 9.5], [0, 30, 12, 10.5, 9.5], [16, 29, 11, 9.2, 9.5]
+  ];
+  const roofTileMat = ctx.stdMat({ color: 0x9a3412, roughness: 0.85, metalness: 0.04 });
+  const woodMat = ctx.stdMat({ color: 0x78350f, roughness: 0.78, metalness: 0.04 });
+
+  cottages.forEach(([bx, bz, bw, bh, bd], idx) => {
+    const tex = texSet[idx % texSet.length];
+    const b = new THREE.Mesh(
+      new THREE.BoxGeometry(bw, bh, bd),
+      ctx.stdMat({ map: tex.albedo, emissive: 0xffffff, emissiveMap: tex.emissive, emissiveIntensity: 0.48, roughness: 0.82 })
+    );
+    b.position.set(bx, bh / 2 - 0.06, bz);
+    group.add(b);
+    // Pitched coastal Mangalore-tile gable roof cap
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(Math.max(bw, bd) * 0.74, 2.2, 4), roofTileMat);
+    roof.rotation.y = Math.PI / 4;
+    roof.position.set(bx, bh + 1.0, bz);
+    group.add(roof);
+    // Arched wooden veranda overhang facing the lane
+    if (idx < 6) {
+      const vx = bx + (bx < 0 ? bw / 2 + 0.7 : -bw / 2 - 0.7);
+      const veranda = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.24, bd * 0.78), woodMat);
+      veranda.position.set(vx, 3.6, bz);
+      group.add(veranda);
+    }
+  });
+
+  // Bougainvillea magenta planters lining the open lane
+  [[-12.0, -14.5], [12.0, -14.5], [-12.0, -4.0], [12.0, -4.0], [-12.0, 6.5], [12.0, 6.5]].forEach(([px, pz], i) => {
+    makePlanter(ctx, px, -0.05, pz, 0xfef3c7, i % 2 === 0 ? 0xdb2777 : 0xec4899, 1.05);
+  });
+
+  // Swaying palms framing open coastal horizon
+  makeCoconutPalm(ctx, -14.8, -0.05, -24.5, 11.4, 2.0, 0.5, 0x15803d);
+  makeCoconutPalm(ctx, 14.8, -0.05, -24.5, 11.8, 2.1, 2.6, 0x166534);
+  makeDistantRidge(ctx, -68, 9.5, 0x132642, 136, 111);
+
+  // Overhead fairy lights crossing the open lane
+  makeLanternString(ctx, [-15.8, 7.6, -11.5], [15.8, 7.6, -11.5], 0.9, 11, 0xfde68a, 1.6, 0.16);
+  makeLanternString(ctx, [-15.8, 8.2, -19.0], [15.8, 8.2, -19.0], 1.0, 11, 0xf9a8d4, 1.5, 0.15);
+
+  makeSignBoard(ctx, -15.4, 4.6, -5.5, Math.PI / 2, 4.8, 1.15, 'PALM BAKERY', 'FRESH PAO & CHAI', '#0f172a', '#fce7f3', '#f472b6');
+  makeSignBoard(ctx, 15.4, 4.6, -5.5, -Math.PI / 2, 4.8, 1.15, 'BANDRA CHAI', 'SUNSET BY-LANE', '#064e3b', '#fef9c3', '#34d399');
+  makeScooter(ctx, 13.4, -0.05, -7.2, -0.45, 0x99f6e4);
+}
+
+// =====================================================================
+// THEME 7 (OPEN): Varanasi — Ghat Sandstone Lane
+// =====================================================================
+function buildVaranasiGhat(ctx) {
+  const { THREE, group } = ctx;
+  const sandTex = [
+    createHaveliFacadeTex(ctx, '#d99156', '#a15027', '#b45309', 1201),
+    createHaveliFacadeTex(ctx, '#c97c46', '#7c2d12', '#d97706', 1217)
+  ];
+  const stoneMat = ctx.stdMat({ color: 0xc28554, roughness: 0.88, metalness: 0.04 });
+  const awningMat = ctx.stdMat({ color: 0xea580c, roughness: 0.78, metalness: 0.04 });
+  const flameMat = ctx.basicMat({ color: new THREE.Color(2.2, 1.35, 0.35), toneMapped: false });
+
+  // Sandstone havelis framing sides, opening wide to the -Z river ghat horizon!
+  [
+    [-21.5, -18, 9.5, 13.0, 11.0], [-21.5, -4.5, 9.5, 14.5, 11.5], [-21.5, 9.0, 9.5, 12.0, 11.0],
+    [21.5, -18, 9.5, 13.5, 11.0], [21.5, -4.5, 9.5, 12.5, 11.5], [21.5, 9.0, 9.5, 14.0, 11.0],
+    [-16, 30, 11, 13.5, 9.5], [0, 31, 12, 15.0, 9.5], [16, 30, 11, 13.0, 9.5]
+  ].forEach(([bx, bz, bw, bh, bd], idx) => {
+    const tex = sandTex[idx % sandTex.length];
+    const b = new THREE.Mesh(
+      new THREE.BoxGeometry(bw, bh, bd),
+      ctx.stdMat({ map: tex.albedo, emissive: 0xffffff, emissiveMap: tex.emissive, emissiveIntensity: 0.56, roughness: 0.86 })
+    );
+    b.position.set(bx, bh / 2 - 0.06, bz);
+    group.add(b);
+    if (idx < 6) {
+      // Saffron cloth ghat awnings
+      const ax = bx + (bx < 0 ? bw / 2 + 0.8 : -bw / 2 - 0.8);
+      const awning = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.14, bd * 0.65), awningMat);
+      awning.position.set(ax, 3.8, bz);
+      awning.rotation.z = bx < 0 ? -0.18 : 0.18;
+      group.add(awning);
+    }
+  });
+
+  // Terraced sandstone ghat steps leading down to the calm night river!
+  for (let i = 0; i < 4; i++) {
+    const step = new THREE.Mesh(new THREE.BoxGeometry(46, 0.32, 1.8), stoneMat);
+    step.position.set(0, 0.25 - i * 0.16, -20.5 - i * 1.7);
+    group.add(step);
+  }
+  const waterTex = createWaterTex(ctx, '#091324', '#162842', '#fbbf24', 1299);
+  const river = new THREE.Mesh(
+    new THREE.PlaneGeometry(168, 72, 1, 1),
+    ctx.stdMat({ map: waterTex.albedo, bumpMap: waterTex.bump, bumpScale: 0.05, color: 0x1e3a5f, emissive: 0x1a1510, emissiveIntensity: 0.42, roughness: 0.22, metalness: 0.68 })
+  );
+  river.rotation.x = -Math.PI / 2;
+  river.position.set(0, 0.06, -62);
+  group.add(river);
+  ctx.setWaterMesh(river, waterTex);
+
+  // Distant sandstone temple spires & chhatri silhouettes across the horizon
+  [-20, 0, 20].forEach((sx, i) => {
+    const h = i === 1 ? 10.5 : 8.2;
+    const spire = new THREE.Mesh(new THREE.ConeGeometry(2.6, h, 8), stoneMat);
+    spire.position.set(sx, h * 0.5 + 0.2, -38.5);
+    group.add(spire);
+    makeChhatri(ctx, sx + (sx < 0 ? -5.0 : 5.0), 0.1, -35.5, 0.78, 0xc28554, 0xfef3c7);
+  });
+
+  // Glowing floating ghat diya row along the water edge & lane corners
+  const diyaGeo = new THREE.SphereGeometry(0.16, 7, 5);
+  for (let dx = -16; dx <= 16; dx += 3.2) {
+    const diya = new THREE.Mesh(diyaGeo, flameMat);
+    diya.position.set(dx, 0.18, -26.8);
+    group.add(diya);
+  }
+  makeLanternString(ctx, [-16.0, 8.6, -15.0], [16.0, 8.6, -15.0], 1.1, 12, 0xf97316, 1.75, 0.2);
+  makeSignBoard(ctx, -16.2, 5.2, -4.5, Math.PI / 2, 5.0, 1.2, 'GHAT CHAI STALL', 'KULHAD & MALAI', '#7c2d12', '#fef3c7', '#fbbf24');
+}
+
+// =====================================================================
+// THEME 8 (OPEN): Old Pune — Wada Courtyard Alley
+// =====================================================================
+function buildPuneWada(ctx) {
+  const { THREE, group } = ctx;
+  const wadaTex = [
+    createColonialParaFacadeTex(ctx, '#8f4c34', '#166534', 1301),
+    createColonialParaFacadeTex(ctx, '#7a3e2b', '#14532d', 1319)
+  ];
+  const teakMat = ctx.stdMat({ color: 0x3f2e22, roughness: 0.76, metalness: 0.08 });
+  const roofMat = ctx.stdMat({ color: 0x5c2e20, roughness: 0.86, metalness: 0.04 });
+
+  // Brick & teakwood wada walls with wooden balcony galleries
+  [
+    [-20.5, -18, 9.5, 11.5, 11.0], [-20.5, -4.5, 9.5, 12.8, 11.5], [-20.5, 9.0, 9.5, 11.0, 11.0],
+    [20.5, -18, 9.5, 12.0, 11.0], [20.5, -4.5, 9.5, 11.5, 11.5], [20.5, 9.0, 9.5, 12.5, 11.0],
+    [-16, 30, 11, 12.0, 9.5], [0, 31, 12, 13.5, 9.5], [16, 30, 11, 11.5, 9.5]
+  ].forEach(([bx, bz, bw, bh, bd], idx) => {
+    const tex = wadaTex[idx % wadaTex.length];
+    const b = new THREE.Mesh(
+      new THREE.BoxGeometry(bw, bh, bd),
+      ctx.stdMat({ map: tex.albedo, emissive: 0xffffff, emissiveMap: tex.emissive, emissiveIntensity: 0.50, roughness: 0.84 })
+    );
+    b.position.set(bx, bh / 2 - 0.06, bz);
+    group.add(b);
+    const eave = new THREE.Mesh(new THREE.BoxGeometry(bw + 0.8, 0.35, bd + 0.8), roofMat);
+    eave.position.set(bx, bh, bz);
+    group.add(eave);
+    if (idx < 6) {
+      const gx = bx + (bx < 0 ? bw / 2 + 0.65 : -bw / 2 - 0.65);
+      const gal = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.25, bd * 0.84), teakMat);
+      gal.position.set(gx, 4.4, bz);
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.95, bd * 0.84), teakMat);
+      rail.position.set(gx + (bx < 0 ? 0.58 : -0.58), 4.95, bz);
+      group.add(gal, rail);
+    }
+  });
+
+  // High overhead alley clotheslines & subtle warm dusk bulbs
+  makeCableLine(ctx, [-15.8, 8.8, -16.5], [15.8, 8.8, -16.5], 0.95, 0x1f2937);
+  makeCableLine(ctx, [-15.8, 9.4, -21.5], [15.8, 9.4, -21.5], 1.1, 0x1f2937);
+  makeLanternString(ctx, [-15.8, 8.4, -12.5], [15.8, 8.4, -12.5], 0.85, 10, 0xfde68a, 1.45, 0.16);
+
+  // Leafy courtyard canopy trees & terracotta planters
+  makeCanopyTree(ctx, -14.8, -0.05, -22.5, 1.0, 0x3b261d, [0x14532d, 0x166534, 0x15803d], true);
+  makeCanopyTree(ctx, 14.8, -0.05, -22.5, 1.05, 0x3b261d, [0x14532d, 0x166534, 0x15803d], true);
+  makeDistantRidge(ctx, -64, 11.0, 0x122624, 134, 131);
+  [[-12.0, -15.2], [12.0, -15.2], [-12.0, 14.8], [12.0, 14.8]].forEach(([px, pz]) => {
+    makePlanter(ctx, px, -0.05, pz, 0x7c2d12, 0x15803d, 1.02);
+  });
+
+  makeSignBoard(ctx, -15.6, 5.2, -4.5, Math.PI / 2, 5.0, 1.2, 'WADA MISAL CLUB', 'EVENING ALLEY MATCH', '#451a03', '#fef3c7', '#fbbf24');
+  makeScooter(ctx, -13.2, -0.05, 4.8, 0.72, 0x86efac);
+}
+
 // ---------- Main Export: buildMapThemeProps ----------
 const TEX_SLOTS = ['map', 'emissiveMap', 'bumpMap', 'normalMap', 'roughnessMap', 'metalnessMap', 'alphaMap', 'aoMap', 'lightMap', 'envMap'];
 
@@ -2029,6 +2339,9 @@ export function buildMapThemeProps(mapId, THREE, makeCanvasTex) {
   else if (resolvedId === 'mumbai-chawl') buildMumbaiChawl(ctx);
   else if (resolvedId === 'jaipur-pink') buildJaipurPink(ctx);
   else if (resolvedId === 'bengaluru-turf') buildBengaluruTurf(ctx);
+  else if (resolvedId === 'bandra-lane') buildBandraLane(ctx);
+  else if (resolvedId === 'varanasi-ghat') buildVaranasiGhat(ctx);
+  else if (resolvedId === 'pune-wada') buildPuneWada(ctx);
   else buildKolkataPara(ctx);
 
   // Track every geometry & material placed inside group up front

@@ -1,5 +1,5 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
-import { getMapConfig, buildMapThemeProps } from '/gali-cricket/maps3d.js';
+import { getMapConfig, buildMapThemeProps, MAP_HERO_PROPS } from '/gali-cricket/maps3d.js';
 
 // ---------- Seeded RNG for Deterministic Craftsmanship ----------
 function makeRng(seed = 1337) {
@@ -882,20 +882,11 @@ function createVolumetricBeamMat(hexColor, trackMat) {
   }));
 }
 
-// ---------- Optional Zero-404 Blender Wave 3 Hero Landmark Props ----------
+// ---------- Optional Zero-404 Blender Wave 3/4 Hero Landmark Props ----------
 const GLTF_LOADER_URL = 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js';
 const MODELS_MANIFEST_URL = '/gali-cricket/models/manifest.json';
 const HERO_PROP_ID_RE = /^[a-z0-9_-]+$/i;
 const HERO_PROP_TEX_KEYS = ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'bumpMap', 'alphaMap', 'aoMap', 'lightMap'];
-
-// Every landmark sits strictly outside the box-cricket cage (|x| > 9.4 or |z| > 14.5).
-const MAP_HERO_PROPS = Object.freeze({
-  'chandni-chowk': Object.freeze({ id: 'chandni_arch', x: -13.6, y: -0.05, z: 0.2, rotY: Math.PI / 2, scale: 1.0 }),
-  'mumbai-chawl': Object.freeze({ id: 'mumbai_cab', x: -14.0, y: -0.05, z: 0.8, rotY: 0.24, scale: 1.0 }),
-  'jaipur-pink': Object.freeze({ id: 'jaipur_chhatri', x: 14.8, y: -0.05, z: 0.4, rotY: 0, scale: 1.0 }),
-  'bengaluru-turf': Object.freeze({ id: 'bengaluru_tree', x: -11.8, y: -0.05, z: -21.8, rotY: 0.4, scale: 1.0 }),
-  'kolkata-para': Object.freeze({ id: 'kolkata_taxi', x: 14.2, y: -0.05, z: 0.6, rotY: -0.22, scale: 1.0 })
-});
 
 let cachedPropsManifestPromise = null;
 let cachedGltfLoaderPromise = null;
@@ -1135,7 +1126,27 @@ export function createWorld3D(scene, renderer, options = {}) {
   pitch.receiveShadow = true;
   worldRoot.add(pitch);
 
-  // 6. Heavy Box-Cricket Steel Truss Cage, Arched Rafters & Diamond-Mesh Netting
+  // 6. Heavy Box-Cricket Steel Truss Cage (hidden automatically on 'open' street gully maps!)
+  const cageGroup = new THREE.Group();
+  cageGroup.name = 'box_cricket_cage';
+  worldRoot.add(cageGroup);
+
+  // Subtle painted chalk alley boundary lines visible ONLY on 'open' street gully maps
+  const openBoundaryGroup = new THREE.Group();
+  openBoundaryGroup.name = 'open_gully_boundaries';
+  openBoundaryGroup.visible = false;
+  const chalkMat = trackMat(new THREE.MeshBasicMaterial({ color: 0xfef3c7, transparent: true, opacity: 0.62, depthWrite: false }));
+  const addChalkLine = (w, d, x, z) => {
+    const ln = new THREE.Mesh(trackGeo(new THREE.PlaneGeometry(w, d)), chalkMat);
+    ln.rotation.x = -Math.PI / 2;
+    ln.position.set(x, 0.015, z);
+    openBoundaryGroup.add(ln);
+  };
+  addChalkLine(0.14, 28.2, -9.15, 0);
+  addChalkLine(0.14, 28.2, 9.15, 0);
+  addChalkLine(18.4, 0.14, 0, -14.1);
+  worldRoot.add(openBoundaryGroup);
+
   const steelMat = trackMat(new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.36, metalness: 0.78 }));
   const darkSteelMat = trackMat(new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.42, metalness: 0.74 }));
   const netTex = createNetTexture(makeWorldTex);
@@ -1176,7 +1187,7 @@ export function createWorld3D(scene, renderer, options = {}) {
     }
   }
   postsIM.castShadow = true;
-  worldRoot.add(postsIM, baseIM, flangeIM);
+  cageGroup.add(postsIM, baseIM, flangeIM);
 
   const sideBeamGeo = trackGeo(new THREE.BoxGeometry(0.24, 0.26, 28.6));
   const leftBeam = new THREE.Mesh(sideBeamGeo, steelMat);
@@ -1190,7 +1201,7 @@ export function createWorld3D(scene, renderer, options = {}) {
   midRailL.position.set(-9.2, 4.1, 0);
   const midRailR = new THREE.Mesh(midRailGeo, darkSteelMat);
   midRailR.position.set(9.2, 4.1, 0);
-  worldRoot.add(leftBeam, rightBeam, farBeam, midRailL, midRailR);
+  cageGroup.add(leftBeam, rightBeam, farBeam, midRailL, midRailR);
 
   // Overhead diagonal Warren-style truss arched rafters
   const festoonBulbPositions = [];
@@ -1211,7 +1222,7 @@ export function createWorld3D(scene, renderer, options = {}) {
     );
     const lowArch = new THREE.Mesh(trackGeo(new THREE.TubeGeometry(lowCurve, 20, 0.065, 6, false)), steelMat);
     const highArch = new THREE.Mesh(trackGeo(new THREE.TubeGeometry(highCurve, 20, 0.065, 6, false)), darkSteelMat);
-    worldRoot.add(lowArch, highArch);
+    cageGroup.add(lowArch, highArch);
 
     const segs = 10;
     for (let s = 0; s < segs; s++) {
@@ -1240,7 +1251,7 @@ export function createWorld3D(scene, renderer, options = {}) {
   });
   const webIM = new THREE.InstancedMesh(trackGeo(new THREE.CylinderGeometry(0.025, 0.025, 1, 5)), darkSteelMat, webMatrices.length);
   webMatrices.forEach((m, i) => webIM.setMatrixAt(i, m));
-  worldRoot.add(webIM);
+  cageGroup.add(webIM);
 
   [-8.95, 8.95].forEach((sx) => {
     for (let z = -12.6; z <= 12.6; z += 1.68) {
@@ -1264,7 +1275,7 @@ export function createWorld3D(scene, renderer, options = {}) {
   backNetR.position.set(6.85, 3.9, -14.18);
   const backNetLow = new THREE.Mesh(trackGeo(new THREE.PlaneGeometry(9.2, 4.1)), netMat);
   backNetLow.position.set(0, 2.05, -14.18);
-  worldRoot.add(leftNet, rightNet, backNetL, backNetR, backNetLow);
+  cageGroup.add(leftNet, rightNet, backNetL, backNetR, backNetLow);
 
   // Curved translucent roof net above trusses
   const roofCurve = new THREE.QuadraticBezierCurve3(
@@ -1291,7 +1302,7 @@ export function createWorld3D(scene, renderer, options = {}) {
   roofGeo.setAttribute('uv', new THREE.Float32BufferAttribute(rUvs, 2));
   roofGeo.setIndex(rIdx);
   roofGeo.computeVertexNormals();
-  worldRoot.add(new THREE.Mesh(roofGeo, roofNetMat));
+  cageGroup.add(new THREE.Mesh(roofGeo, roofNetMat));
 
   // Draped Festoon Bulbs (InstancedMesh)
   const bulbMat = trackMat(new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }));
@@ -1306,7 +1317,7 @@ export function createWorld3D(scene, renderer, options = {}) {
   });
   festoonIM.instanceMatrix.needsUpdate = true;
   if (festoonIM.instanceColor) festoonIM.instanceColor.needsUpdate = true;
-  worldRoot.add(festoonIM);
+  cageGroup.add(festoonIM);
 
   // 7. 4 Corner Floodlight Masts, Bloom-Ready LED Head Panels & Volumetric Cones
   const ledTileMat = trackMat(new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 2.25, 1.75), toneMapped: false }));
@@ -1632,11 +1643,15 @@ export function createWorld3D(scene, renderer, options = {}) {
 
   const specBodyGeo = trackGeo(new THREE.CapsuleGeometry(0.22, 0.65, 4, 7));
   const specHeadGeo = trackGeo(new THREE.SphereGeometry(0.17, 7, 6));
+  const specArmGeo = trackGeo(new THREE.CapsuleGeometry(0.065, 0.42, 3, 6));
   const specBodyMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.78 }));
   const specHeadMat = trackMat(new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.7 }));
+  const specArmMat = trackMat(new THREE.MeshStandardMaterial({ color: 0xd6a47d, roughness: 0.65 }));
   const specCount = specPositions.length;
   const specBodyIM = new THREE.InstancedMesh(specBodyGeo, specBodyMat, specCount);
   const specHeadIM = new THREE.InstancedMesh(specHeadGeo, specHeadMat, specCount);
+  const specArmLIM = new THREE.InstancedMesh(specArmGeo, specArmMat, specCount);
+  const specArmRIM = new THREE.InstancedMesh(specArmGeo, specArmMat, specCount);
   const shirtPalette = [0xf43f5e, 0x3b82f6, 0xfacc15, 0x10b981, 0xa855f7, 0xf97316, 0xe2e8f0];
   specPositions.forEach((sp, i) => {
     specBodyIM.setColorAt(i, new THREE.Color(shirtPalette[i % shirtPalette.length]));
@@ -1644,9 +1659,25 @@ export function createWorld3D(scene, renderer, options = {}) {
     specBodyIM.setMatrixAt(i, tmpM);
     tmpM.makeTranslation(sp.x, sp.y + 1.16, sp.z);
     specHeadIM.setMatrixAt(i, tmpM);
+    tmpM.makeTranslation(sp.x - 0.28, sp.y + 0.72, sp.z);
+    specArmLIM.setMatrixAt(i, tmpM);
+    tmpM.makeTranslation(sp.x + 0.28, sp.y + 0.72, sp.z);
+    specArmRIM.setMatrixAt(i, tmpM);
   });
   if (specBodyIM.instanceColor) specBodyIM.instanceColor.needsUpdate = true;
-  worldRoot.add(specBodyIM, specHeadIM);
+  worldRoot.add(specBodyIM, specHeadIM, specArmLIM, specArmRIM);
+
+  let crowdMood = 'idle';
+  let crowdIntensity = 1;
+  let crowdMoodTimer = 0;
+  const tmpArmObj = new THREE.Object3D();
+
+  function setCrowdMood(mood = 'idle', intensity = 1) {
+    const valid = ['idle', 'cheer', 'six', 'wicket', 'gasp', 'kalesh', 'team_bat', 'team_bowl'];
+    crowdMood = valid.includes(mood) ? mood : 'idle';
+    crowdIntensity = THREE.MathUtils.clamp(Number.isFinite(intensity) ? intensity : 1, 0.2, 1.5);
+    crowdMoodTimer = crowdMood === 'idle' ? 0 : (crowdMood === 'six' || crowdMood === 'wicket' ? 3.2 : 2.2);
+  }
 
   const phoneGeo = trackGeo(new THREE.BufferGeometry());
   phoneGeo.setAttribute('position', new THREE.Float32BufferAttribute(phonePts, 3));
@@ -2471,7 +2502,12 @@ export function createWorld3D(scene, renderer, options = {}) {
     activeMapId = resolvedId;
     currentMapLabel = String(cfg?.name || cfg?.city || 'SHANTI NAGAR CUP • NIGHT TURF').toUpperCase();
 
-    // Optional zero-404 Wave 3 Blender landmark prop outside the cage
+    // Open-sky street gully maps hide the enclosed box cage and show clean chalk boundaries
+    const isOpenMap = cfg?.kind === 'open';
+    cageGroup.visible = !isOpenMap;
+    openBoundaryGroup.visible = isOpenMap;
+
+    // Optional zero-404 Wave 3/4 Blender landmark prop outside the cage/pitch corridor
     if (heroPropsEnabled) {
       syncHeroPropForMap(resolvedId).catch(() => {});
     }
@@ -2677,19 +2713,42 @@ export function createWorld3D(scene, renderer, options = {}) {
     }
     if (festoonIM.instanceColor) festoonIM.instanceColor.needsUpdate = true;
 
-    // Animated perimeter spectators cheering/bouncing
-    const cheerSpd = dancing ? 11.0 : (exciting ? 7.5 : 2.4);
-    const cheerAmp = dancing ? 0.24 : (exciting ? 0.16 : 0.045);
+    // Animated perimeter spectators responding to live crowdMood (jumps, arm-waves, kalesh lean-in)
+    if (crowdMoodTimer > 0) {
+      crowdMoodTimer = Math.max(0, crowdMoodTimer - safeDt);
+      if (crowdMoodTimer === 0) crowdMood = 'idle';
+    }
+    const effMood = (crowdMood !== 'idle') ? crowdMood : (dancing ? 'six' : (exciting ? 'cheer' : 'idle'));
+    const isBigCheer = effMood === 'six' || effMood === 'wicket' || effMood === 'team_bat' || effMood === 'team_bowl';
+    const cheerSpd = isBigCheer ? 11.0 : (effMood === 'cheer' ? 7.5 : (effMood === 'kalesh' ? 5.2 : 2.3));
+    const cheerAmp = (isBigCheer ? 0.26 : (effMood === 'cheer' ? 0.16 : (effMood === 'gasp' ? 0.09 : 0.045))) * crowdIntensity;
     for (let i = 0; i < specCount; i++) {
       const sp = specPositions[i];
       const bob = Math.abs(Math.sin(t * cheerSpd + sp.phase)) * cheerAmp;
-      tmpM.makeTranslation(sp.x, sp.y + 0.56 + bob, sp.z);
+      const leanX = effMood === 'kalesh' ? -Math.sign(sp.x) * 0.18 : 0;
+      const headShake = effMood === 'gasp' ? Math.sin(t * 10 + sp.phase) * 0.08 : 0;
+      tmpM.makeTranslation(sp.x + leanX, sp.y + 0.56 + bob, sp.z);
       specBodyIM.setMatrixAt(i, tmpM);
-      tmpM.makeTranslation(sp.x, sp.y + 1.16 + bob * 1.08, sp.z);
+      tmpM.makeTranslation(sp.x + leanX + headShake, sp.y + 1.16 + bob * 1.08, sp.z);
       specHeadIM.setMatrixAt(i, tmpM);
+
+      const wave = isBigCheer
+        ? 2.45 + Math.sin(t * 12 + sp.phase) * 0.45
+        : (effMood === 'cheer' ? 1.85 + Math.sin(t * 8 + sp.phase) * 0.35 : (effMood === 'kalesh' ? 1.35 + Math.sin(t * 7 + sp.phase) * 0.25 : 0.18 + Math.sin(t * 2 + sp.phase) * 0.08));
+      const armY = sp.y + (isBigCheer || effMood === 'cheer' ? 1.02 : 0.72) + bob * 1.05;
+      tmpArmObj.position.set(sp.x + leanX - 0.28, armY, sp.z);
+      tmpArmObj.rotation.set(0, 0, wave);
+      tmpArmObj.updateMatrix();
+      specArmLIM.setMatrixAt(i, tmpArmObj.matrix);
+      tmpArmObj.position.set(sp.x + leanX + 0.28, armY, sp.z);
+      tmpArmObj.rotation.set(0, 0, -wave);
+      tmpArmObj.updateMatrix();
+      specArmRIM.setMatrixAt(i, tmpArmObj.matrix);
     }
     specBodyIM.instanceMatrix.needsUpdate = true;
     specHeadIM.instanceMatrix.needsUpdate = true;
+    specArmLIM.instanceMatrix.needsUpdate = true;
+    specArmRIM.instanceMatrix.needsUpdate = true;
 
     // Twinkling phone flashlights intensifying on excitement
     const pCols = phoneGeo.attributes.color.array;
@@ -2893,6 +2952,7 @@ export function createWorld3D(scene, renderer, options = {}) {
     triggerFinisherFX,
     triggerGlassSmashFX,
     setBallVfx,
+    setCrowdMood,
     getResourceStats,
     dispose,
     step

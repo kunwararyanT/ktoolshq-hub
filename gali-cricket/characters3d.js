@@ -2461,6 +2461,7 @@ function applySlashRibbons(rig, s, sp, safeDt) {
 
 const ONE_SHOT_GLB_CLIPS = new Set(['swing', 'bowl_release', 'dive_catch', 'throw', 'finisher_bat', 'finisher_bowl']);
 const SNAPPY_GLB_CLIPS = new Set(['swing', 'bowl_release', 'dive_catch', 'throw', 'finisher_bat', 'finisher_bowl']);
+const ONE_SHOT_CLB_SAFE = key => ONE_SHOT_GLB_CLIPS.has(key);
 
 export function poseRig(rig, pose, t, dt = 0.016, opts = {}) {
   if (!rig) return;
@@ -2469,32 +2470,42 @@ export function poseRig(rig, pose, t, dt = 0.016, opts = {}) {
   const phOff = s.beatOffset * Math.PI * 2;
 
   // Optional Blender .glb AnimationMixer support (smooth cross-fades, LoopOnce one-shots, speed scaling, HDR slash ribbon!)
+  // Run emotes and 'dejected' procedurally on mapped bones so all 18 GLBs perform signature celebrations!
+  const isProceduralEmote = (pose === 'dejected' || String(pose || '').startsWith('emote_'));
   if (rig.isCustomGlb && rig.mixer && rig.actions) {
-    const rawKey = String(pose || 'idle').toLowerCase();
-    const clipKey = (rawKey === 'throw' && !rig.actions.throw && rig.actions.bowl_release) ? 'bowl_release' : rawKey;
-    const nextAction = rig.actions[clipKey] || rig.actions.idle || null;
-    if (nextAction && s.activeAction !== nextAction) {
-      const fadeDur = SNAPPY_GLB_CLIPS.has(rawKey) ? 0.08 : 0.22;
-      const isOneShot = ONE_SHOT_GLB_CLIPS.has(rawKey);
-      if (typeof nextAction.setLoop === 'function') {
-        nextAction.setLoop(isOneShot ? THREE.LoopOnce : THREE.LoopRepeat, isOneShot ? 1 : Infinity);
-        nextAction.clampWhenFinished = isOneShot;
+    if (isProceduralEmote && rig._hasMatchedBones) {
+      if (s.activeAction) {
+        s.activeAction.fadeOut(0.12);
+        s.activeAction = null;
       }
-      if (s.activeAction) s.activeAction.fadeOut(fadeDur);
-      nextAction.reset().fadeIn(fadeDur).play();
-      s.activeAction = nextAction;
-    }
-    const ts = Number.isFinite(opts.timeScale) ? Math.max(0.65, Math.min(1.45, opts.timeScale)) : 1.0;
-    rig.mixer.timeScale = ts;
-    if (safeDt > 0) rig.mixer.update(safeDt);
-    // Let Blender AnimationMixer clips drive matched bones cleanly unless caller forces procedural override
-    if ((nextAction || !rig._hasMatchedBones) && opts.driveBones !== true) {
-      const slashPose = (pose === 'swing' || pose === 'finisher_bat' || pose === 'finisher_bowl' || (opts.swingAnim != null && opts.swingAnim > 0))
-        ? (pose === 'finisher_bat' || pose === 'finisher_bowl' ? pose : 'swing')
-        : '';
-      applySlashRibbons(rig, s, computeSlashParams(slashPose, t, opts), safeDt);
-      s.lastPose = pose;
-      return;
+      if (safeDt > 0) rig.mixer.update(safeDt);
+    } else {
+      const rawKey = String(pose || 'idle').toLowerCase();
+      const clipKey = (rawKey === 'throw' && !rig.actions.throw && rig.actions.bowl_release) ? 'bowl_release' : rawKey;
+      const nextAction = rig.actions[clipKey] || rig.actions.idle || null;
+      if (nextAction && s.activeAction !== nextAction) {
+        const fadeDur = SNAPPY_GLB_CLIPS.has(rawKey) ? 0.08 : 0.22;
+        const isOneShot = ONE_SHOT_CLB_SAFE(rawKey);
+        if (typeof nextAction.setLoop === 'function') {
+          nextAction.setLoop(isOneShot ? THREE.LoopOnce : THREE.LoopRepeat, isOneShot ? 1 : Infinity);
+          nextAction.clampWhenFinished = isOneShot;
+        }
+        if (s.activeAction) s.activeAction.fadeOut(fadeDur);
+        nextAction.reset().fadeIn(fadeDur).play();
+        s.activeAction = nextAction;
+      }
+      const ts = Number.isFinite(opts.timeScale) ? Math.max(0.65, Math.min(1.45, opts.timeScale)) : 1.0;
+      rig.mixer.timeScale = ts;
+      if (safeDt > 0) rig.mixer.update(safeDt);
+      // Let Blender AnimationMixer clips drive matched bones cleanly unless caller forces procedural override
+      if ((nextAction || !rig._hasMatchedBones) && opts.driveBones !== true) {
+        const slashPose = (pose === 'swing' || pose === 'finisher_bat' || pose === 'finisher_bowl' || (opts.swingAnim != null && opts.swingAnim > 0))
+          ? (pose === 'finisher_bat' || pose === 'finisher_bowl' ? pose : 'swing')
+          : '';
+        applySlashRibbons(rig, s, computeSlashParams(slashPose, t, opts), safeDt);
+        s.lastPose = pose;
+        return;
+      }
     }
   }
 
@@ -2823,6 +2834,115 @@ export function poseRig(rig, pose, t, dt = 0.016, opts = {}) {
     aRShX = -0.32; aRShZ = 2.35 + pump * 0.34;  aRElX = -0.82 + pump * 0.22;
     batX = -0.25; batZ = 0.35;
     lambda = 16.0;
+  } else if (pose === 'emote_arms') {
+    // Signature Arms-Open Hero Pose (king / khiladi)
+    const breathe = Math.sin(t * 3.8 + phOff) * 0.04;
+    hY = 0.94 + breathe * 0.4;
+    trX = -0.18;
+    trY = Math.sin(t * 1.8 + phOff) * 0.12;
+    hdX = -0.18;
+    aLShX = -0.15; aLShZ = -1.62 + breathe; aLElX = -0.12;
+    aRShX = -0.15; aRShZ = 1.62 - breathe;  aRElX = -0.12;
+    lLHX = -0.16; lLHZ = -0.14; lLSX = 0.24; lLFX = -0.08;
+    lRHX = 0.12;  lRHZ = 0.14;  lRSX = 0.16; lRFX = -0.10;
+    lambda = 14.0;
+  } else if (pose === 'emote_heli') {
+    // Signature Helicopter Bat Pump (chase / thala)
+    const pump = Math.sin(t * 10.2 + phOff);
+    const hop = Math.abs(Math.sin(t * 5.1 + phOff)) * 0.12;
+    hY = 0.90 + hop;
+    trX = -0.08;
+    trY = Math.sin(t * 5.0 + phOff) * 0.28;
+    hdX = -0.16;
+    aRShX = -2.25 + pump * 0.35; aRShZ = 0.42; aRElX = -0.25;
+    aLShX = -1.85 - pump * 0.25; aLShZ = -0.35; aLElX = -0.45;
+    batX = 0.4; batY = t * 8.5; batZ = 0.2;
+    lLHX = -0.28; lLHZ = -0.12; lLSX = 0.42; lLFX = -0.14;
+    lRHX = -0.12; lRHZ = 0.14;  lRSX = 0.28; lRFX = -0.12;
+    lambda = 18.0;
+  } else if (pose === 'emote_flex') {
+    // Signature Bracelet Swag Double Flex (bhai / rocky / hitman / boom)
+    const pulse = Math.sin(t * 6.4 + phOff) * 0.09;
+    hY = 0.92;
+    trX = -0.10;
+    hdY = Math.sin(t * 2.5 + phOff) * 0.22;
+    hdX = -0.06;
+    aLShX = -0.35; aLShZ = -1.48; aLElX = -1.58 - pulse;
+    aRShX = -0.35; aRShZ = 1.48;  aRElX = -1.58 - pulse;
+    lLHX = -0.14; lLHZ = -0.16; lLSX = 0.22; lLFX = -0.08;
+    lRHX = -0.14; lRHZ = 0.16;  lRSX = 0.22; lRFX = -0.08;
+    lambda = 16.0;
+  } else if (pose === 'emote_namaste') {
+    // Signature Respectful Namaste Bow (mantri / neta / sarpanch / mla)
+    const bow = 0.5 + 0.5 * Math.sin(t * 3.0 + phOff);
+    hY = 0.92;
+    trX = 0.14 + bow * 0.16;
+    hdX = 0.12 + bow * 0.10;
+    aLShX = -1.08; aLShY = 0.46; aLShZ = -0.22; aLElX = -1.18;
+    aRShX = -1.08; aRShY = -0.46; aRShZ = 0.22; aRElX = -1.18;
+    lLHX = -0.06; lLHZ = -0.08; lLSX = 0.10; lLFX = -0.04;
+    lRHX = -0.06; lRHZ = 0.08;  lRSX = 0.10; lRFX = -0.04;
+    lambda = 12.0;
+  } else if (pose === 'emote_chai') {
+    // Signature Cutting Chai Toast Salute (chaiwala)
+    const lift = Math.sin(t * 5.2 + phOff) * 0.12;
+    hY = 0.92;
+    trX = -0.04;
+    hdY = Math.sin(t * 2.8 + phOff) * 0.18;
+    aRShX = -1.58 + lift; aRShY = -0.18; aRShZ = 0.24; aRElX = -0.82;
+    aLShX = -0.25; aLShZ = -0.45; aLElX = -0.95;
+    lLHX = -0.10; lLHZ = -0.12; lLSX = 0.18; lLFX = -0.08;
+    lRHX = -0.10; lRHZ = 0.12;  lRSX = 0.18; lRFX = -0.08;
+    lambda = 14.0;
+  } else if (pose === 'emote_rev') {
+    // Signature Scooter Throttle Rev Pump (rider)
+    const rev = Math.sin(t * 14.0 + phOff) * 0.18;
+    hY = 0.87 + Math.abs(Math.sin(t * 7.0 + phOff)) * 0.06;
+    trX = 0.24;
+    hdX = -0.16;
+    aRShX = -1.25 + rev; aRShZ = 0.26; aRElX = -0.88 - rev * 0.6;
+    aLShX = -1.22; aLShZ = -0.26; aLElX = -0.92;
+    lLHX = -0.34; lLHZ = -0.18; lLSX = 0.56; lLFX = -0.22;
+    lRHX = -0.34; lRHZ = 0.18;  lRSX = 0.56; lRFX = -0.22;
+    lambda = 20.0;
+  } else if (pose === 'emote_code') {
+    // Signature Air-Keyboard Victory Type (coder)
+    const tapL = Math.sin(t * 18.0 + phOff) * 0.14;
+    const tapR = Math.cos(t * 18.0 + phOff) * 0.14;
+    hY = 0.90 + Math.abs(Math.sin(t * 4.5 + phOff)) * 0.05;
+    trX = 0.14;
+    hdX = 0.10 + Math.sin(t * 4.0) * 0.08;
+    aLShX = -1.12 + tapL; aLShY = 0.28; aLShZ = -0.14; aLElX = -1.08;
+    aRShX = -1.12 + tapR; aRShY = -0.28; aRShZ = 0.14; aRElX = -1.08;
+    lLHX = -0.16; lLHZ = -0.10; lLSX = 0.26; lLFX = -0.10;
+    lRHX = -0.16; lRHZ = 0.10;  lRSX = 0.26; lRFX = -0.10;
+    lambda = 22.0;
+  } else if (pose === 'emote_whistle') {
+    // Signature Secretary Whistle & Finger Wag (uncle)
+    const wag = Math.sin(t * 11.5 + phOff) * 0.28;
+    hY = 0.92;
+    trX = 0.04;
+    hdY = Math.sin(t * 5.8 + phOff) * 0.24;
+    aRShX = -1.48; aRShY = -0.12 + wag; aRShZ = 0.18; aRElX = -0.76;
+    aLShX = -0.18; aLShZ = -0.48; aLElX = -1.12; // hand on hip
+    lLHX = -0.08; lLHZ = -0.10; lLSX = 0.16; lLFX = -0.08;
+    lRHX = -0.08; lRHZ = 0.10;  lRSX = 0.16; lRFX = -0.08;
+    showIndex = true;
+    lambda = 16.0;
+  } else if (pose === 'dejected') {
+    // Hands-on-hips slumped head-shake (losing side of the ball!)
+    const shake = Math.sin(t * 4.2 + phOff) * 0.22;
+    hY = 0.89;
+    trX = 0.26;
+    trZ = Math.sin(t * 1.8 + phOff) * 0.04;
+    hdX = 0.30;
+    hdY = shake;
+    aLShX = -0.08; aLShZ = -0.56; aLElX = -1.28;
+    aRShX = -0.08; aRShZ = 0.56;  aRElX = -1.28;
+    lLHX = -0.10; lLHZ = -0.12; lLSX = 0.20; lLFX = -0.10;
+    lRHX = -0.10; lRHZ = 0.12;  lRSX = 0.20; lRFX = -0.10;
+    batX = 0.95; batZ = 0.25;
+    lambda = 8.5;
   } else if (pose === 'ump_out') {
     // Crisp upright official OUT — straight raised index finger + slight nod!
     hY = 0.94;

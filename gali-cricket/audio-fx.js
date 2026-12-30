@@ -69,6 +69,10 @@ const VOICE_DB_NAME = 'ktools_gali_voiceclips_v1';
 const VOICE_STORE_NAME = 'clips';
 const MAX_CLIP_BYTES = Math.floor(2.5 * 1024 * 1024); // 2.5 MB max import size
 const MAX_PACK_BYTES = 4 * 1024 * 1024; // 4 MB max shared .gcvp.json voice pack
+const MAX_RELAY_BYTES = 180 * 1024; // 180 KB compact P2P voice relay cap
+const MAX_RELAY_B64_LEN = 240000;
+const RELAY_PLAY_COOLDOWN_MS = 2500;
+const REC_PREROLL_MS = 180; // lets click thump & game audio fade completely before recording starts
 const MAX_RECORD_MS = 5000; // 5s auto-stop cap for mic recordings
 const AUDIO_EXT_RE = /\.(mp3|wav|wave|ogg|oga|opus|webm|m4a|aac|flac|mp4)$/i;
 const VALID_VOICE_MODES = new Set(['off', 'browser', 'custom']);
@@ -226,11 +230,12 @@ function pickRecorderMime() {
   if (typeof MediaRecorder === 'undefined' || typeof MediaRecorder.isTypeSupported !== 'function') {
     return '';
   }
+  // Prefer high-clarity Opus WebM / MP4 / Ogg for clean desktop & mobile voice capture.
   const candidates = [
     'audio/webm;codecs=opus',
     'audio/webm',
-    'audio/ogg;codecs=opus',
     'audio/mp4',
+    'audio/ogg;codecs=opus',
     'audio/aac',
   ];
   for (const mime of candidates) {
@@ -308,16 +313,23 @@ export function createAudioEngine() {
   let lastClipSlot = '';
   let lastClipAt = 0;
 
-  // Mic MediaRecorder state.
+  // Mic MediaRecorder + live level metering state.
   let activeRecorder = null;
   let activeRecStream = null;
   let activeRecSlot = null;
   let activeRecChunks = [];
   let activeRecMime = '';
   let activeRecAutoStop = null;
+  let activeRecPreRoll = null;
   let activeRecOnAutoStop = null;
   let activeRecStopPromise = null;
   let activeRecResolve = null;
+  let activeRecMeterSrc = null;
+  let activeRecAnalyser = null;
+  let activeRecMeterBuf = null;
+  let activeRecLevelRaf = null;
+  let activeRecLevel = 0;
+  let lastRemoteVoiceAt = 0;
   let recSessionId = 0;
 
   function pickVoice() {
@@ -1742,6 +1754,39 @@ export function createAudioEngine() {
     ring(1318.51, 0.115, 0.065, 0.68);
   }
 
+  function playCrowdCheer(mood = 'cheer', intensity = 0.8) {
+    if (!getReadyCtx()) return false;
+    const key = String(mood || 'cheer').toLowerCase().trim();
+    const k = clamp(safeNum(intensity, 0.8), 0.15, 1.25);
+    if (key === 'six' || key === 'team_bat') {
+      playCheer(1.45, k * 1.1);
+      dholBass(0.0, 0.24 * k, true);
+      dholTreble(0.14, 0.14 * k, true);
+      clap(0.08, 0.075 * k);
+      clap(0.28, 0.065 * k);
+      return true;
+    }
+    if (key === 'wicket' || key === 'team_bowl') {
+      playCrowdGasp();
+      playCheer(1.15, k * 0.95, 0.2);
+      // Rising stadium cheer whistle accent.
+      tone({ freq: 1480, midFreq: 1960, midRatio: 0.45, endFreq: 1620, dur: 0.18, vol: 0.045 * k, type: 'sine', delay: 0.18, attack: 0.015 });
+      return true;
+    }
+    if (key === 'gasp') {
+      playCrowdGasp();
+      return true;
+    }
+    if (key === 'kalesh') {
+      playCrowdGasp();
+      noiseBurst({ buf: 'pink', dur: 0.72, vol: 0.095 * k, freq: 760, q: 1.4, delay: 0.15, attack: 0.05 });
+      return true;
+    }
+    if (key === 'idle') return false;
+    playCheer(0.9, k * 0.85);
+    return true;
+  }
+
   function playMemeSfx(id) {
     const ctx = getReadyCtx();
     if (!ctx) return false;
@@ -2219,9 +2264,111 @@ export function createAudioEngine() {
     return true;
   }
 
+  // ---------- DSP Cleanup for Recorded Mic Clips (removes DC, 90Hz boom, clicks) ----------
+
+  function cleanAudioBufferInPlace(audioBuf) {
+    if (!audioBuf || !audioBuf.numberOfChannels || !audioBuf.length) return audioBuf;
+    const sr = audioBuf.sampleRate || 48000;
+    const len = audioBuf.length;
+    const fadeInSamples = Math.min(Math.floor(len * 0.25), Math.floor(sr * 0.06));
+    const fadeOutSamples = Math.min(Math.floor(len * 0.25), Math.floor(sr * 0.08));
+    // 1-pole high-pass (~90Hz) coefficient to kill desk/breath/click booms cleanly
+    const rc = 1 / (2 * Math.PI * 90);
+    const dt = 1 / sr;
+    const alpha = rc / (rc + dt);
+
+    let globalPeak = 0;
+    for (let ch = 0; ch < audioBuf.numberOfChannels; ch++) {
+      const data = audioBuf.getChannelData(ch);
+      let mean = 0;
+      for (let i = 0; i < len; i++) mean += data[i];
+      mean /= len;
+
+      let prevX = 0;
+      let prevY = 0;
+      for (let i = 0; i < len; i++) {
+        const x = data[i] - mean;
+        const y = alpha * (prevY + x - prevX);
+        prevX = x;
+        prevY = y;
+        let sample = y;
+        if (i < fadeInSamples) sample *= i / Math.max(1, fadeInSamples);
+        else if (i >= len - fadeOutSamples) sample *= (len - 1 - i) / Math.max(1, fadeOutSamples);
+        data[i] = sample;
+        const abs = Math.abs(sample);
+        if (abs > globalPeak) globalPeak = abs;
+      }
+    }
+
+    if (globalPeak > 0.008) {
+      const gain = Math.min(8.0, 0.85 / globalPeak);
+      for (let ch = 0; ch < audioBuf.numberOfChannels; ch++) {
+        const data = audioBuf.getChannelData(ch);
+        for (let i = 0; i < len; i++) {
+          data[i] = clamp(data[i] * gain, -0.95, 0.95);
+        }
+      }
+    }
+    return audioBuf;
+  }
+
+  function encodeClipForRelay(slot) {
+    if (disposed || !isValidSlot(slot)) return null;
+    const entry = customClips.get(slot);
+    if (!entry || !entry.rawBuffer || entry.rawBuffer.byteLength <= 0) return null;
+    if (entry.rawBuffer.byteLength > MAX_RELAY_BYTES) return null;
+    const mime = normalizeBaseMime(entry.mime);
+    if (!ALLOWED_PACK_MIMES.has(mime)) return null;
+    const data = arrayBufferToBase64(entry.rawBuffer);
+    if (!data || data.length > MAX_RELAY_B64_LEN) return null;
+    return {
+      slot,
+      mime,
+      dur: Math.max(0, safeNum(entry.dur, 0)),
+      data,
+    };
+  }
+
+  function playRemoteVoiceClip(payload) {
+    if (disposed || muted || !payload || typeof payload !== 'object') return false;
+    const nowMs = Date.now();
+    if (nowMs - lastRemoteVoiceAt < RELAY_PLAY_COOLDOWN_MS) return false;
+    const slot = typeof payload.slot === 'string' ? payload.slot.toLowerCase().trim() : '';
+    if (!isValidSlot(slot)) return false;
+    const mime = normalizeBaseMime(payload.mime);
+    if (!ALLOWED_PACK_MIMES.has(mime)) return false;
+    const data = payload.data;
+    if (typeof data !== 'string' || data.length === 0 || data.length > MAX_RELAY_B64_LEN) return false;
+    const rawBuf = base64ToArrayBuffer(data);
+    if (!rawBuf || rawBuf.byteLength === 0 || rawBuf.byteLength > MAX_RELAY_BYTES) return false;
+
+    const ctx = getReadyCtx();
+    if (!ctx || !sfxBus) return false;
+    lastRemoteVoiceAt = nowMs;
+
+    decodeAudioDataCompat(ctx, rawBuf.slice(0))
+      .then((decoded) => {
+        if (disposed || muted || !decoded || decoded.duration <= 0) return;
+        cleanAudioBufferInPlace(decoded);
+        const src = ctx.createBufferSource();
+        src.buffer = decoded;
+        const g = ctx.createGain();
+        g.gain.value = reducedIntensity ? 0.65 : 0.90;
+        src.connect(g);
+        g.connect(sfxBus);
+        src.onended = () => {
+          try { src.disconnect(); } catch (_) {}
+          try { g.disconnect(); } catch (_) {}
+        };
+        src.start(0);
+      })
+      .catch(() => {});
+    return true;
+  }
+
   // ---------- Custom Clip Import / Recording / Listing API ----------
 
-  async function saveClipBuffer(slot, rawBuffer, name, mime) {
+  async function saveClipBuffer(slot, rawBuffer, name, mime, opts = {}) {
     if (disposed) return { ok: false, slot, dur: 0, error: 'Audio engine disposed' };
     if (!rawBuffer || rawBuffer.byteLength === 0) {
       return { ok: false, slot, dur: 0, error: 'Empty audio data' };
@@ -2245,6 +2392,10 @@ export function createAudioEngine() {
     if (disposed) return { ok: false, slot, dur: 0, error: 'Audio engine disposed' };
     if (!decoded || !Number.isFinite(decoded.duration) || decoded.duration <= 0) {
       return { ok: false, slot, dur: 0, error: 'Decoded clip has zero duration' };
+    }
+
+    if (opts.applyDsp !== false) {
+      cleanAudioBufferInPlace(decoded);
     }
 
     const dur = Math.round(decoded.duration * 100) / 100;
@@ -2313,10 +2464,50 @@ export function createAudioEngine() {
       clearTimeout(activeRecAutoStop);
       activeRecAutoStop = null;
     }
+    if (activeRecPreRoll) {
+      clearTimeout(activeRecPreRoll);
+      activeRecPreRoll = null;
+    }
+    if (activeRecLevelRaf && typeof cancelAnimationFrame === 'function') {
+      cancelAnimationFrame(activeRecLevelRaf);
+      activeRecLevelRaf = null;
+    }
+  }
+
+  function restoreMixAfterRecording() {
+    if (disposed || !ac) return;
+    if (sfxBus) rampParam(sfxBus.gain, 1.0, 0.12);
+    syncAmbience();
+  }
+
+  function disconnectMeterNodes() {
+    try { activeRecMeterSrc?.disconnect(); } catch (_) {}
+    try { activeRecAnalyser?.disconnect(); } catch (_) {}
+    activeRecMeterSrc = null;
+    activeRecAnalyser = null;
+    activeRecMeterBuf = null;
+    activeRecLevel = 0;
+  }
+
+  function getMicLevel() {
+    if (activeRecAnalyser && activeRecMeterBuf) {
+      try {
+        activeRecAnalyser.getByteTimeDomainData(activeRecMeterBuf);
+        let sumSq = 0;
+        for (let i = 0; i < activeRecMeterBuf.length; i++) {
+          const v = (activeRecMeterBuf[i] - 128) / 128;
+          sumSq += v * v;
+        }
+        activeRecLevel = clamp(Math.sqrt(sumSq / activeRecMeterBuf.length) * 3.2, 0, 1);
+      } catch (_) {}
+    }
+    return activeRecLevel;
   }
 
   function resetRecorderRefs() {
     clearRecTimer();
+    disconnectMeterNodes();
+    restoreMixAfterRecording();
     const stream = activeRecStream;
     activeRecorder = null;
     activeRecStream = null;
@@ -2332,6 +2523,8 @@ export function createAudioEngine() {
   function forceAbortRecording() {
     recSessionId += 1;
     clearRecTimer();
+    disconnectMeterNodes();
+    restoreMixAfterRecording();
     const rec = activeRecorder;
     const stream = activeRecStream;
     const resolvePending = activeRecResolve;
@@ -2364,6 +2557,10 @@ export function createAudioEngine() {
     const rec = activeRecorder;
     const slot = activeRecSlot;
     if (!rec) {
+      // Cancel cleanly if still inside the 180ms pre-roll window.
+      if (activeRecPreRoll || activeRecStream) {
+        forceAbortRecording();
+      }
       return Promise.resolve({ ok: false, slot: null, dur: 0, error: 'No active recording' });
     }
 
@@ -2386,6 +2583,9 @@ export function createAudioEngine() {
           done({ ok: false, slot, dur: 0, error: 'Recording already stopped' });
           return;
         }
+        try {
+          if (typeof rec.requestData === 'function') rec.requestData();
+        } catch (_) {}
         rec.stop();
       } catch (_) {
         resetRecorderRefs();
@@ -2395,7 +2595,7 @@ export function createAudioEngine() {
     return activeRecStopPromise;
   }
 
-  async function startRecordingClip(slot, onAutoStop = null) {
+  async function startRecordingClip(slot, onAutoStop = null, onLevel = null) {
     if (disposed) return { ok: false, slot, error: 'Audio engine disposed' };
     if (!isValidSlot(slot)) return { ok: false, slot, error: 'Invalid voice clip slot' };
 
@@ -2415,9 +2615,21 @@ export function createAudioEngine() {
     const mySession = ++recSessionId;
     let stream = null;
     try {
-      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true,
+          sampleRate: 48000,
+          channelCount: 1,
+        },
+      });
     } catch (_) {
-      return { ok: false, slot, error: 'Microphone permission denied or unavailable' };
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      } catch (__) {
+        return { ok: false, slot, error: 'Microphone permission denied or unavailable' };
+      }
     }
 
     // Release mic immediately if cancelled or disposed while awaiting permission.
@@ -2426,18 +2638,53 @@ export function createAudioEngine() {
       return { ok: false, slot, error: 'Recording cancelled' };
     }
 
+    // Silence SFX & ambience so game audio/click thumps never bleed into frame 1.
+    if (ac) {
+      if (sfxBus) rampParam(sfxBus.gain, 0.0001, 0.02);
+      if (ambienceBus) rampParam(ambienceBus.gain, 0.0001, 0.02);
+    }
+
+    // Optional live mic level meter via AnalyserNode.
+    try {
+      const mCtx = ensureDecodeContext();
+      if (mCtx && typeof mCtx.createMediaStreamSource === 'function' && typeof mCtx.createAnalyser === 'function') {
+        activeRecMeterSrc = mCtx.createMediaStreamSource(stream);
+        activeRecAnalyser = mCtx.createAnalyser();
+        activeRecAnalyser.fftSize = 256;
+        activeRecMeterBuf = new Uint8Array(activeRecAnalyser.fftSize);
+        activeRecMeterSrc.connect(activeRecAnalyser);
+        if (typeof onLevel === 'function' && typeof requestAnimationFrame === 'function') {
+          const tickLevel = () => {
+            if (disposed || mySession !== recSessionId || !activeRecAnalyser) return;
+            try { onLevel(getMicLevel()); } catch (_) {}
+            activeRecLevelRaf = requestAnimationFrame(tickLevel);
+          };
+          activeRecLevelRaf = requestAnimationFrame(tickLevel);
+        }
+      }
+    } catch (_) {}
+
     let recorder = null;
     const preferredMime = pickRecorderMime();
     try {
-      recorder = preferredMime
-        ? new MediaRecorder(stream, { mimeType: preferredMime })
-        : new MediaRecorder(stream);
+      const recOpts = preferredMime
+        ? { mimeType: preferredMime, audioBitsPerSecond: 128000 }
+        : { audioBitsPerSecond: 128000 };
+      recorder = new MediaRecorder(stream, recOpts);
     } catch (_) {
       try {
-        recorder = new MediaRecorder(stream);
+        recorder = preferredMime
+          ? new MediaRecorder(stream, { mimeType: preferredMime })
+          : new MediaRecorder(stream);
       } catch (__) {
-        releaseStreamTracks(stream);
-        return { ok: false, slot, error: 'MediaRecorder could not be initialized' };
+        try {
+          recorder = new MediaRecorder(stream);
+        } catch (___) {
+          disconnectMeterNodes();
+          restoreMixAfterRecording();
+          releaseStreamTracks(stream);
+          return { ok: false, slot, error: 'MediaRecorder could not be initialized' };
+        }
       }
     }
 
@@ -2479,11 +2726,14 @@ export function createAudioEngine() {
       const resolvePending = activeRecResolve;
 
       // Immediately release all microphone tracks before async decode.
-      if (mySession === recSessionId) {
-        activeRecStream = null;
-        resetRecorderRefs();
+      try {
+        if (mySession === recSessionId) {
+          activeRecStream = null;
+          resetRecorderRefs();
+        }
+      } finally {
+        releaseStreamTracks(stream);
       }
-      releaseStreamTracks(stream);
 
       if (disposed || mySession !== recSessionId) {
         const cancelRes = { ok: false, slot, dur: 0, error: 'Recording cancelled' };
@@ -2501,7 +2751,7 @@ export function createAudioEngine() {
             res = { ok: false, slot, dur: 0, error: 'Empty recording' };
           } else {
             const rawBuf = await readBlobAsArrayBuffer(blob);
-            res = await saveClipBuffer(slot, rawBuf, `Mic (${slot})`, recMime);
+            res = await saveClipBuffer(slot, rawBuf, `Mic (${slot})`, recMime, { applyDsp: true });
           }
         } catch (_) {
           res = { ok: false, slot, dur: 0, error: 'Failed to save recording' };
@@ -2515,18 +2765,22 @@ export function createAudioEngine() {
       }
     };
 
-    try {
-      recorder.start();
-    } catch (_) {
-      resetRecorderRefs();
-      return { ok: false, slot, error: 'Failed to start microphone recorder' };
-    }
-
-    activeRecAutoStop = setTimeout(() => {
-      if (mySession === recSessionId && activeRecorder === recorder) {
-        triggerStopRecording(true);
+    // 180ms pre-roll avoids recording the UI click thump / game SFX tail on desktop mics.
+    activeRecPreRoll = setTimeout(() => {
+      activeRecPreRoll = null;
+      if (disposed || mySession !== recSessionId || activeRecorder !== recorder) return;
+      try {
+        recorder.start(); // single-flush recording (no flaky timeslice chunks)
+      } catch (_) {
+        resetRecorderRefs();
+        return;
       }
-    }, MAX_RECORD_MS);
+      activeRecAutoStop = setTimeout(() => {
+        if (mySession === recSessionId && activeRecorder === recorder) {
+          triggerStopRecording(true);
+        }
+      }, MAX_RECORD_MS);
+    }, REC_PREROLL_MS);
 
     return { ok: true, slot, error: null };
   }
@@ -2848,6 +3102,7 @@ export function createAudioEngine() {
     playFirework,
     playDhol,
     playCheer,
+    playCrowdCheer,
     playCrowdGasp,
     playMemeSfx,
     playUiTick,
@@ -2857,10 +3112,13 @@ export function createAudioEngine() {
     importCustomClip,
     startRecordingClip,
     stopRecordingClip,
+    getMicLevel,
     clearCustomClip,
     listCustomClips,
     exportVoicePackJson,
     importVoicePackJson,
+    encodeClipForRelay,
+    playRemoteVoiceClip,
     cancelSpeech,
     dispose,
   };

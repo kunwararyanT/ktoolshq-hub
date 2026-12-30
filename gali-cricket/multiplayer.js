@@ -31,10 +31,23 @@ export const ALLOWED_PACKET_TYPES = new Set([
   'kalesh_vote',
   'taunt',
   'state',
+  'state_sync',
+  'ack',
+  'resync_req',
+  'emote',
+  'voice_clip',
   'rematch',
   'ping',
   'pong',
 ]);
+
+const ALLOWED_VOICE_SLOTS = new Set(['intro', 'six', 'four', 'out', 'kalesh', 'finisher']);
+const ALLOWED_VOICE_MIMES = new Set(['audio/webm', 'audio/mp4', 'audio/mpeg', 'audio/wav', 'audio/ogg']);
+const MAX_VOICE_B64_LEN = 240000; // ~180 KB binary cap for P2P voice clip relay
+const MAX_VOICE_PACKET_BYTES = 260 * 1024;
+const VOICE_RELAY_COOLDOWN_MS = 2500;
+const RELIABLE_RETRY_MS = 1200;
+const RELIABLE_MAX_RETRIES = 3;
 
 const DANGEROUS_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
@@ -52,8 +65,9 @@ const INBOUND_MAX_PER_WINDOW = 60;
 const CDN_LOAD_TIMEOUT_MS = 10000;
 const HOST_OPEN_TIMEOUT_MS = 12000;
 const JOIN_TIMEOUT_MS = 10000;
-const HEARTBEAT_INTERVAL_MS = 5000;
-const HEARTBEAT_TIMEOUT_MS = 16000;
+const HEARTBEAT_INTERVAL_MS = 4000;
+const HEARTBEAT_STALL_MS = 8500;
+const HEARTBEAT_TIMEOUT_MS = 12000;
 const MAX_HOST_ID_RETRIES = 3;
 const MAX_SIGNALING_RECONNECTS = 2;
 const RECONNECT_DELAY_MS = 1500;
@@ -130,6 +144,30 @@ function sanitizeValue(value, depth) {
   return undefined;
 }
 
+function normalizeVoiceMime(mime) {
+  const base = String(mime || '').toLowerCase().split(';')[0].trim();
+  if (base === 'audio/mp3' || base === 'audio/x-mpeg') return 'audio/mpeg';
+  if (base === 'audio/wave' || base === 'audio/x-wav') return 'audio/wav';
+  if (base === 'audio/oga') return 'audio/ogg';
+  if (base === 'audio/m4a' || base === 'audio/x-m4a') return 'audio/mp4';
+  return base;
+}
+
+function validateVoiceClipPayload(rawPayload) {
+  if (!isPlainObject(rawPayload)) return null;
+  const slot = typeof rawPayload.slot === 'string' ? rawPayload.slot.trim().toLowerCase() : '';
+  if (!ALLOWED_VOICE_SLOTS.has(slot)) return null;
+  const mime = normalizeVoiceMime(rawPayload.mime);
+  if (!ALLOWED_VOICE_MIMES.has(mime)) return null;
+  const data = rawPayload.data;
+  if (typeof data !== 'string' || data.length === 0 || data.length > MAX_VOICE_B64_LEN) return null;
+  if (!/^[A-Za-z0-9+/]+={0,2}$/.test(data)) return null;
+  const dur = typeof rawPayload.dur === 'number' && Number.isFinite(rawPayload.dur)
+    ? Math.max(0, Math.min(8, rawPayload.dur))
+    : 0;
+  return { slot, mime, dur, data };
+}
+
 function validateIncomingPacket(raw) {
   if (!isPlainObject(raw)) return null;
   if (!Object.prototype.hasOwnProperty.call(raw, 'type')) return null;
@@ -137,24 +175,33 @@ function validateIncomingPacket(raw) {
   const type = raw.type;
   if (typeof type !== 'string' || !ALLOWED_PACKET_TYPES.has(type)) return null;
 
+  const maxBytes = type === 'voice_clip' ? MAX_VOICE_PACKET_BYTES : MAX_PACKET_BYTES;
   let serialized;
   try {
     serialized = JSON.stringify(raw);
   } catch {
     return null;
   }
-  if (typeof serialized !== 'string' || byteLengthUtf8(serialized) > MAX_PACKET_BYTES) {
+  if (typeof serialized !== 'string' || byteLengthUtf8(serialized) > maxBytes) {
     return null;
   }
 
-  const hasPayload = Object.prototype.hasOwnProperty.call(raw, 'payload');
-  const cleanedPayload = hasPayload ? sanitizeValue(raw.payload, 0) : {};
+  let cleanedPayload;
+  if (type === 'voice_clip') {
+    cleanedPayload = validateVoiceClipPayload(raw.payload);
+    if (!cleanedPayload) return null;
+  } else {
+    const hasPayload = Object.prototype.hasOwnProperty.call(raw, 'payload');
+    cleanedPayload = hasPayload ? sanitizeValue(raw.payload, 0) : {};
+  }
   const ts = typeof raw.ts === 'number' && Number.isFinite(raw.ts) ? raw.ts : Date.now();
+  const seq = typeof raw.seq === 'number' && Number.isFinite(raw.seq) && raw.seq >= 0 ? Math.floor(raw.seq) : null;
 
   return {
     type,
     payload: cleanedPayload === undefined ? {} : cleanedPayload,
     ts,
+    ...(seq !== null ? { seq } : {}),
   };
 }
 
@@ -363,6 +410,12 @@ export function createMultiplayerController(callbacks = {}) {
   let cleanupPcListener = null;
   let lastInboundAt = 0;
   let disconnectNotified = false;
+  let stallWarned = false;
+  let outboundSeq = 0;
+  let lastRecvSeq = 0;
+  let lastInboundVoiceAt = 0;
+  let lastOutboundVoiceAt = 0;
+  const pendingReliable = new Map(); // seq -> { timer, retries, packet }
 
   const outboundTimestamps = [];
   const inboundTimestamps = [];
@@ -397,7 +450,23 @@ export function createMultiplayerController(callbacks = {}) {
     safeCall(cbs.onError, String(message));
   }
 
+  function emitConnectionIssue(issue) {
+    if (disposed) return;
+    safeCall(cbs.onConnectionIssue, {
+      ...getState(),
+      ...issue,
+    });
+  }
+
+  function clearPendingReliable() {
+    for (const entry of pendingReliable.values()) {
+      if (entry && entry.timer) clearTimeout(entry.timer);
+    }
+    pendingReliable.clear();
+  }
+
   function clearTimers() {
+    clearPendingReliable();
     if (heartbeatTimer) {
       clearInterval(heartbeatTimer);
       heartbeatTimer = null;
@@ -429,6 +498,11 @@ export function createMultiplayerController(callbacks = {}) {
     signalingReconnects = 0;
     lastInboundAt = 0;
     disconnectNotified = false;
+    stallWarned = false;
+    outboundSeq = 0;
+    lastRecvSeq = 0;
+    lastInboundVoiceAt = 0;
+    lastOutboundVoiceAt = 0;
   }
 
   function teardownPeerAndConn() {
@@ -462,28 +536,34 @@ export function createMultiplayerController(callbacks = {}) {
     }
   }
 
-  function sendInternal(type, payload) {
+  function sendInternal(type, payload, seq = null) {
     if (!conn || !conn.open || state.mode !== 'online' || !state.connected) return false;
     if (!ALLOWED_PACKET_TYPES.has(type)) return false;
 
-    // Reject oversized raw payloads before sanitizing (never silently truncate >8KB sends).
-    let rawSerialized;
-    try {
-      rawSerialized = JSON.stringify({ type, payload: payload === undefined ? {} : payload, ts: Date.now() });
-    } catch {
-      return false;
+    const maxBytes = type === 'voice_clip' ? MAX_VOICE_PACKET_BYTES : MAX_PACKET_BYTES;
+    let cleanPayload;
+    if (type === 'voice_clip') {
+      cleanPayload = validateVoiceClipPayload(payload);
+      if (!cleanPayload) return false;
+    } else {
+      let rawSerialized;
+      try {
+        rawSerialized = JSON.stringify({ type, payload: payload === undefined ? {} : payload, ts: Date.now() });
+      } catch {
+        return false;
+      }
+      if (typeof rawSerialized !== 'string' || byteLengthUtf8(rawSerialized) > maxBytes) {
+        return false;
+      }
+      cleanPayload = payload === undefined ? {} : sanitizeValue(payload, 0);
+      if (cleanPayload === undefined) return false;
     }
-    if (typeof rawSerialized !== 'string' || byteLengthUtf8(rawSerialized) > MAX_PACKET_BYTES) {
-      return false;
-    }
-
-    const cleanPayload = payload === undefined ? {} : sanitizeValue(payload, 0);
-    if (cleanPayload === undefined) return false;
 
     const packet = {
       type,
       payload: cleanPayload,
       ts: Date.now(),
+      ...(seq !== null ? { seq } : {}),
     };
 
     let serialized;
@@ -492,7 +572,7 @@ export function createMultiplayerController(callbacks = {}) {
     } catch {
       return false;
     }
-    if (typeof serialized !== 'string' || byteLengthUtf8(serialized) > MAX_PACKET_BYTES) {
+    if (typeof serialized !== 'string' || byteLengthUtf8(serialized) > maxBytes) {
       return false;
     }
 
@@ -511,10 +591,60 @@ export function createMultiplayerController(callbacks = {}) {
     if (typeof type !== 'string' || !ALLOWED_PACKET_TYPES.has(type)) {
       return false;
     }
+    if (type === 'voice_clip') {
+      const now = Date.now();
+      if (now - lastOutboundVoiceAt < VOICE_RELAY_COOLDOWN_MS) return false;
+      const ok = sendInternal('voice_clip', payload);
+      if (ok) lastOutboundVoiceAt = now;
+      return ok;
+    }
     if (!allowRateWindow(outboundTimestamps, OUTBOUND_MAX_PER_WINDOW, Date.now())) {
       return false;
     }
     return sendInternal(type, payload);
+  }
+
+  function sendReliable(type, payload = {}) {
+    if (disposed || state.mode !== 'online' || !state.connected || !conn || !conn.open) {
+      return false;
+    }
+    if (typeof type !== 'string' || !ALLOWED_PACKET_TYPES.has(type) || type === 'ack' || type === 'voice_clip') {
+      return false;
+    }
+    if (!allowRateWindow(outboundTimestamps, OUTBOUND_MAX_PER_WINDOW, Date.now())) {
+      return false;
+    }
+    const seq = ++outboundSeq;
+    const sent = sendInternal(type, payload, seq);
+    if (!sent) return false;
+
+    const activeSession = sessionId;
+    const entry = { retries: 0, timer: null, type, payload, seq };
+    const scheduleRetry = () => {
+      entry.timer = setTimeout(() => {
+        if (disposed || activeSession !== sessionId || !pendingReliable.has(seq)) return;
+        if (entry.retries >= RELIABLE_MAX_RETRIES) {
+          pendingReliable.delete(seq);
+          emitConnectionIssue({
+            kind: 'ack_timeout',
+            type,
+            seq,
+            message: 'Opponent connection stalled — try Resync or switch to Local.',
+          });
+          return;
+        }
+        entry.retries++;
+        sendInternal(entry.type, entry.payload, entry.seq);
+        scheduleRetry();
+      }, RELIABLE_RETRY_MS);
+    };
+    pendingReliable.set(seq, entry);
+    scheduleRetry();
+    return seq;
+  }
+
+  function requestResync() {
+    return send('resync_req', { lastRecvSeq, t: Date.now() });
   }
 
   function handleRemoteDisconnect(activeSession, reason) {
@@ -533,13 +663,27 @@ export function createMultiplayerController(callbacks = {}) {
       heartbeatTimer = null;
     }
     lastInboundAt = Date.now();
+    stallWarned = false;
     heartbeatTimer = setInterval(() => {
       if (disposed || activeSession !== sessionId || !state.connected || !conn || !conn.open) {
         return;
       }
-      if (Date.now() - lastInboundAt > HEARTBEAT_TIMEOUT_MS) {
+      const idleMs = Date.now() - lastInboundAt;
+      if (idleMs > HEARTBEAT_TIMEOUT_MS) {
+        emitConnectionIssue({
+          kind: 'timeout',
+          message: 'Connection timed out (opponent stopped responding).',
+        });
         handleRemoteDisconnect(activeSession, 'Connection timed out (opponent stopped responding).');
         return;
+      }
+      if (idleMs > HEARTBEAT_STALL_MS && !stallWarned) {
+        stallWarned = true;
+        emitConnectionIssue({
+          kind: 'stalled',
+          idleMs,
+          message: 'Connection lagging — you can Resync or switch to Local.',
+        });
       }
       sendInternal('ping', { t: Date.now() });
     }, HEARTBEAT_INTERVAL_MS);
@@ -580,6 +724,33 @@ export function createMultiplayerController(callbacks = {}) {
       if (!msg) return;
 
       lastInboundAt = now;
+      stallWarned = false;
+
+      if (msg.type === 'voice_clip') {
+        if (now - lastInboundVoiceAt < VOICE_RELAY_COOLDOWN_MS) return;
+        lastInboundVoiceAt = now;
+      }
+
+      if (msg.type === 'ack') {
+        const ackSeq = typeof msg.payload?.seq === 'number' && Number.isFinite(msg.payload.seq)
+          ? Math.floor(msg.payload.seq)
+          : null;
+        if (ackSeq !== null && pendingReliable.has(ackSeq)) {
+          const entry = pendingReliable.get(ackSeq);
+          if (entry && entry.timer) clearTimeout(entry.timer);
+          pendingReliable.delete(ackSeq);
+        }
+        return;
+      }
+
+      if (typeof msg.seq === 'number' && Number.isFinite(msg.seq) && msg.seq > 0) {
+        sendInternal('ack', { seq: msg.seq });
+        if (msg.seq <= lastRecvSeq) {
+          // Duplicate reliable retransmit — already processed cleanly.
+          return;
+        }
+        lastRecvSeq = msg.seq;
+      }
 
       if (msg.type === 'ping') {
         const echoT = typeof msg.payload?.t === 'number' && Number.isFinite(msg.payload.t)
@@ -1020,6 +1191,8 @@ export function createMultiplayerController(callbacks = {}) {
     hostRoom,
     joinRoom,
     send,
+    sendReliable,
+    requestResync,
     leave,
     dispose,
   };

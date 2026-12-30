@@ -51,8 +51,12 @@ const QUALITY_PROFILES = {
 };
 
 const VALID_QUALITIES = new Set(['auto', 'eco', 'high', 'ultra']);
-const VALID_PRESETS = new Set(['broadcast', 'pro', 'dynamic']);
+const VALID_PRESETS = new Set(['broadcast', 'pro', 'dynamic', 'umpire', 'fpv']);
 const VALID_MOODS = new Set(['night', 'classic', 'final']);
+const MAX_FIELDER_SPRINT = 6.2;   // m/s strict physical sprint cap (zero teleport!)
+const MAX_FIELDER_JOG = 4.2;      // m/s smooth return jog between balls
+const MAX_FIELDER_REACH = 7.2;    // m zone-aware commitment radius
+const MAX_DIVE_REACH = 2.2;       // m realistic dive lunge radius
 
 const FIREWORK_COLORS = [0xfacc15, 0x34d399, 0xec4899, 0x38bdf8, 0xf97316, 0xa855f7];
 
@@ -689,6 +693,11 @@ export function createCricket3D(container, opts = {}) {
     world.setSkyMood?.(skyMood);
   }
 
+  function setCrowdMood(mood = 'idle', intensity = 1) {
+    if (disposed) return;
+    world.setCrowdMood?.(mood, intensity);
+  }
+
   function setQuality(q) {
     requestedQuality = normalizeQuality(q);
     activeQuality = requestedQuality === 'auto' ? resolveAutoQuality() : requestedQuality;
@@ -783,7 +792,36 @@ export function createCricket3D(container, opts = {}) {
       const bx = tmpBallPos.x;
       const by = tmpBallPos.y;
       const bz = tmpBallPos.z;
-      if (cameraPreset === 'broadcast') {
+      if (cameraPreset === 'fpv') {
+        if (isBat) {
+          // First-person batter eye view looking straight down pitch at bowler!
+          const eyeX = heroRig ? heroRig.root.position.x : -0.5;
+          const eyeZ = (heroRig ? heroRig.root.position.z : nearStumpZ - 0.72) - 0.28;
+          camTargetPos.set(eyeX, 1.62, eyeZ);
+          const lookX = showBall && G.phase === 'ball_flight' ? THREE.MathUtils.clamp(tmpBallPos.x * 0.65, -2.5, 2.5) : 0;
+          const lookY = showBall && G.phase === 'ball_flight' ? THREE.MathUtils.clamp(tmpBallPos.y, 0.5, 3.2) : 1.38;
+          const lookZ = showBall && G.phase === 'ball_flight' ? Math.min(eyeZ - 2.0, tmpBallPos.z) : farStumpZ;
+          camTargetLook.set(lookX, lookY, lookZ);
+        } else {
+          // First-person bowler shoulder eye view looking down pitch at batter & stumps!
+          const eyeX = (heroRig ? heroRig.root.position.x : 0.42) + 0.16;
+          const eyeZ = (heroRig ? heroRig.root.position.z : nearStumpZ + 0.65) - 0.34;
+          camTargetPos.set(eyeX, 1.72, eyeZ);
+          camTargetLook.set((aimX || 0) * 1.15, 1.15, farStumpZ);
+          targetRoll = G.phase === 'ball_flight' ? -0.025 : 0;
+        }
+        baseFov = isPortrait ? 78 : 66;
+      } else if (cameraPreset === 'umpire') {
+        // Straight down-the-pitch umpire / non-striker corridor view!
+        if (isBat) {
+          camTargetPos.set(0.22, 2.18 + portraitLift * 0.4, nearStumpZ + 3.45 + portraitBack * 0.5);
+          camTargetLook.set(0, 1.12, farStumpZ + 0.5);
+        } else {
+          camTargetPos.set(-0.22, 2.22 + portraitLift * 0.4, nearStumpZ + 3.25 + portraitBack * 0.5);
+          camTargetLook.set((aimX || 0) * 0.9, 1.10, farStumpZ + 0.2);
+        }
+        baseFov = 45 + portraitFovBoost;
+      } else if (cameraPreset === 'broadcast') {
         camTargetPos.set(bx * 0.32, 4.65 + portraitLift, nearStumpZ + 7.1 + portraitBack);
         camTargetLook.set(bx * 0.68, Math.max(1.08, by * 0.62), THREE.MathUtils.clamp(bz, farStumpZ - 4, nearStumpZ - 2));
       } else if (cameraPreset === 'pro') {
@@ -809,7 +847,36 @@ export function createCricket3D(container, opts = {}) {
       const deliveryPull = G.phase === 'bowling_run' ? (G.bowlerProg || 0) * 0.55 : (G.phase === 'ball_flight' ? 0.78 : 0);
       const ballLeanX = G.phase === 'ball_flight' && showBall ? tmpBallPos.x * 0.16 : 0;
 
-      if (cameraPreset === 'broadcast') {
+      if (cameraPreset === 'fpv') {
+        if (isBat) {
+          // First-person batter eye view looking straight down pitch at bowler!
+          const eyeX = heroRig ? heroRig.root.position.x : -0.5;
+          const eyeZ = (heroRig ? heroRig.root.position.z : nearStumpZ - 0.72) - 0.28;
+          camTargetPos.set(eyeX, 1.62, eyeZ);
+          const lookX = showBall && G.phase === 'ball_flight' ? THREE.MathUtils.clamp(tmpBallPos.x * 0.65, -2.5, 2.5) : 0;
+          const lookY = showBall && G.phase === 'ball_flight' ? THREE.MathUtils.clamp(tmpBallPos.y, 0.5, 3.2) : 1.38;
+          const lookZ = showBall && G.phase === 'ball_flight' ? Math.min(eyeZ - 2.0, tmpBallPos.z) : farStumpZ;
+          camTargetLook.set(lookX, lookY, lookZ);
+        } else {
+          // First-person bowler shoulder eye view looking down pitch at batter & stumps!
+          const eyeX = (heroRig ? heroRig.root.position.x : 0.42) + 0.16;
+          const eyeZ = (heroRig ? heroRig.root.position.z : nearStumpZ + 0.65) - 0.34;
+          camTargetPos.set(eyeX, 1.72, eyeZ);
+          camTargetLook.set((aimX || 0) * 1.15, 1.15, farStumpZ);
+          targetRoll = G.phase === 'ball_flight' ? -0.025 : 0;
+        }
+        baseFov = isPortrait ? 78 : 66;
+      } else if (cameraPreset === 'umpire') {
+        // Straight down-the-pitch umpire / non-striker corridor view!
+        if (isBat) {
+          camTargetPos.set(0.22, 2.18 + portraitLift * 0.4, nearStumpZ + 3.45 + portraitBack * 0.5);
+          camTargetLook.set(0, 1.12, farStumpZ + 0.5);
+        } else {
+          camTargetPos.set(-0.22, 2.22 + portraitLift * 0.4, nearStumpZ + 3.25 + portraitBack * 0.5);
+          camTargetLook.set((aimX || 0) * 0.9, 1.10, farStumpZ + 0.2);
+        }
+        baseFov = 45 + portraitFovBoost;
+      } else if (cameraPreset === 'broadcast') {
         if (isBat) {
           camTargetPos.set(-1.1 + shotDir * 0.25 + ballLeanX, 4.35 + portraitLift, nearStumpZ + 7.25 + portraitBack);
           camTargetLook.set(0, 1.05, farStumpZ + 1.5);
@@ -934,6 +1001,18 @@ export function createCricket3D(container, opts = {}) {
     throwAutoFiredForHit = true;
   }
 
+  function moveFielderCapped(root, tx, tz, maxSpeed, simDt) {
+    if (simDt <= 0) return 0;
+    const dx = tx - root.position.x;
+    const dz = tz - root.position.z;
+    const dist = Math.hypot(dx, dz);
+    if (dist < 0.001) return 0;
+    const step = Math.min(dist, maxSpeed * simDt);
+    root.position.x += (dx / dist) * step;
+    root.position.z += (dz / dist) * step;
+    return dist;
+  }
+
   function updateFielders(G, showBall, dancing, simDt, t) {
     const bx = tmpBallPos.x;
     const bz = tmpBallPos.z;
@@ -944,6 +1023,7 @@ export function createCricket3D(container, opts = {}) {
     const liveHit = G.phase === 'hit_flight' && showBall;
     const catchQte = G.phase === 'catch_qte';
     const isSix = G.hitOutcome === 6;
+    const celebTeam = G.celebTeam || null; // 'bat' | 'bowl' | null
 
     // Step throw-return ball parabolic arc
     if (throwState.active && simDt > 0) {
@@ -962,18 +1042,21 @@ export function createCricket3D(container, opts = {}) {
       }
     }
 
-    // Rank fielders by proximity to predicted intercept point
+    // Zone-aware commitment using real current distance / MAX_FIELDER_SPRINT (zero teleport!)
     let primaryIdx = -1;
     let backupIdx = -1;
-    if (liveHit || catchQte) {
+    if ((liveHit || catchQte) && !isSix) {
       for (let i = 0; i < fielders.length; i++) {
         fielderSortBuf[i] = i;
         const rp = fielders[i].rig.root.position;
-        fielderDists[i] = Math.hypot(rp.x - predX, rp.z - predZ);
+        const d = Math.hypot(rp.x - predX, rp.z - predZ);
+        // Penalize fielders trapped behind the opposite crease corridor
+        const sameHalfPenalty = (rp.z * predZ < -12) ? 6.0 : 0;
+        fielderDists[i] = d + sameHalfPenalty;
       }
       fielderSortBuf.sort((a, b) => fielderDists[a] - fielderDists[b]);
-      primaryIdx = fielderSortBuf[0];
-      backupIdx = fielderSortBuf[1];
+      if (fielderDists[fielderSortBuf[0]] <= MAX_FIELDER_REACH) primaryIdx = fielderSortBuf[0];
+      if (fielderDists[fielderSortBuf[1]] <= MAX_FIELDER_REACH + 2.8) backupIdx = fielderSortBuf[1];
     }
 
     for (let i = 0; i < fielders.length; i++) {
@@ -989,26 +1072,35 @@ export function createCricket3D(container, opts = {}) {
         continue;
       }
 
-      if (dancing) {
+      // Strict team-only celebrations: fielders are ALWAYS on the bowling team!
+      if (celebTeam === 'bat') {
         f.diveDustFired = false;
-        root.position.x = THREE.MathUtils.lerp(root.position.x, f.homeX, 1 - Math.exp(-simDt * 4));
-        root.position.z = THREE.MathUtils.lerp(root.position.z, f.homeZ, 1 - Math.exp(-simDt * 4));
+        root.lookAt(0, 0, nearStumpZ - 1.5);
+        poseRig(f.rig, 'dejected', t + i * 0.35, simDt, {});
+        continue;
+      }
+      if (celebTeam === 'bowl' || (dancing && G.playerRole === 'bowl')) {
+        f.diveDustFired = false;
+        moveFielderCapped(root, f.homeX, f.homeZ, MAX_FIELDER_JOG, simDt);
         root.lookAt(0, 0, nearStumpZ - 1.5);
         poseRig(f.rig, 'dance', t + i * 0.42, simDt, {});
+        continue;
+      }
+      if (G.phase === 'result') {
+        f.diveDustFired = false;
+        root.lookAt(0, 0, nearStumpZ - 1.5);
+        poseRig(f.rig, G.playerRole === 'bat' ? 'dejected' : 'dance', t + i * 0.42, simDt, {});
         continue;
       }
 
       if (liveHit || catchQte) {
         const distNow = Math.hypot(bx - root.position.x, bz - root.position.z);
         if (i === primaryIdx && !isSix) {
-          // Primary fielder sprints hard to intercept, then lunges/dives!
           const tx = THREE.MathUtils.clamp(predX, -7.8, 7.8);
           const tz = THREE.MathUtils.clamp(predZ, farStumpZ - 3.6, nearStumpZ + 2.8);
-          const sprintLambda = catchQte ? 7.8 : 6.6;
-          root.position.x = THREE.MathUtils.lerp(root.position.x, tx, 1 - Math.exp(-simDt * sprintLambda));
-          root.position.z = THREE.MathUtils.lerp(root.position.z, tz, 1 - Math.exp(-simDt * sprintLambda));
+          moveFielderCapped(root, tx, tz, MAX_FIELDER_SPRINT, simDt);
           root.lookAt(bx, 0, bz);
-          const shouldDive = (catchQte && distNow < 4.2) || (liveHit && by < 2.6 && distNow < 3.65);
+          const shouldDive = distNow <= MAX_DIVE_REACH && by < 2.2;
           if (shouldDive) {
             f.state = 'dive';
             if (!f.diveDustFired) {
@@ -1022,23 +1114,21 @@ export function createCricket3D(container, opts = {}) {
             poseRig(f.rig, 'run', t + i * 0.22, simDt, {});
           }
         } else if (i === backupIdx && !isSix) {
-          // Second fielder shifts aggressively to back up the intercept corridor
-          const bxTgt = THREE.MathUtils.clamp(f.homeX + (predX - f.homeX) * 0.46, -7.8, 7.8);
-          const bzTgt = THREE.MathUtils.clamp(f.homeZ + (predZ - f.homeZ) * 0.42, farStumpZ - 3.6, nearStumpZ + 2.8);
-          root.position.x = THREE.MathUtils.lerp(root.position.x, bxTgt, 1 - Math.exp(-simDt * 4.4));
-          root.position.z = THREE.MathUtils.lerp(root.position.z, bzTgt, 1 - Math.exp(-simDt * 4.4));
+          const bxTgt = THREE.MathUtils.clamp(f.homeX + (predX - f.homeX) * 0.42, -7.8, 7.8);
+          const bzTgt = THREE.MathUtils.clamp(f.homeZ + (predZ - f.homeZ) * 0.36, farStumpZ - 3.6, nearStumpZ + 2.8);
+          moveFielderCapped(root, bxTgt, bzTgt, MAX_FIELDER_JOG, simDt);
           root.lookAt(bx, 0, bz);
           poseRig(f.rig, 'run', t + i * 0.27, simDt, {});
         } else {
-          // Other fielders pivot to watch the ball (and track skyward on sixes!)
+          // Distant fielders hold their zone & pivot toward the ball (no jumping across the ground!)
+          const sxTgt = THREE.MathUtils.clamp(f.homeX + Math.sign(bx - f.homeX) * 0.65, -7.8, 7.8);
+          moveFielderCapped(root, sxTgt, f.homeZ, 2.4, simDt);
           root.lookAt(bx, 0, bz);
           poseRig(f.rig, 'idle', t + i * 0.35, simDt, {});
         }
       } else {
         f.diveDustFired = false;
-        const dHome = Math.hypot(root.position.x - f.homeX, root.position.z - f.homeZ);
-        root.position.x = THREE.MathUtils.lerp(root.position.x, f.homeX, 1 - Math.exp(-simDt * 4.2));
-        root.position.z = THREE.MathUtils.lerp(root.position.z, f.homeZ, 1 - Math.exp(-simDt * 4.2));
+        const dHome = moveFielderCapped(root, f.homeX, f.homeZ, MAX_FIELDER_JOG, simDt);
         if (dHome > 0.45) {
           root.lookAt(f.homeX, 0, f.homeZ);
           poseRig(f.rig, 'run', t + i * 0.31, simDt, {});
@@ -1181,9 +1271,23 @@ export function createCricket3D(container, opts = {}) {
     if (G.phase === 'kalesh') {
       poseRig(heroRig, 'kalesh', time, simDt, {});
       poseRig(rivalRig, 'kalesh', time + 0.55, simDt, {});
+    } else if (G.heroEmote || G.rivalEmote || G.celebTeam) {
+      // Strict team-only celebrations: winner celebrates with signature emote, loser slumps ('dejected')!
+      const batWins = G.celebTeam === 'bat';
+      const bowlWins = G.celebTeam === 'bowl';
+      const heroPose = G.heroEmote
+        || (batWins ? (isBat ? 'dance' : 'dejected') : (bowlWins ? (isBat ? 'dejected' : 'dance') : (isBat ? 'idle_bat' : 'idle')));
+      const rivalPose = G.rivalEmote
+        || (batWins ? (isBat ? 'dejected' : 'dance') : (bowlWins ? (isBat ? 'dance' : 'dejected') : (isBat ? 'idle' : 'idle_bat')));
+      poseRig(heroRig, heroPose, time, simDt, {});
+      poseRig(rivalRig, rivalPose, time + 0.35, simDt, {});
+    } else if (G.phase === 'result') {
+      const heroWon = Boolean(G.matchWon);
+      poseRig(heroRig, heroWon ? (G.heroEmote || 'dance') : 'dejected', time, simDt, {});
+      poseRig(rivalRig, heroWon ? 'dejected' : (G.rivalEmote || 'dance'), time + 0.45, simDt, {});
     } else if (dancing) {
       poseRig(heroRig, 'dance', time, simDt, {});
-      poseRig(rivalRig, G.phase === 'result' ? 'dance' : 'idle', time + 0.45, simDt, {});
+      poseRig(rivalRig, 'dejected', time + 0.45, simDt, {});
     } else if (isBat) {
       const batPose = finisherPose === 'bat' ? 'finisher_bat' : (swingAnim > 0 ? 'swing' : 'idle_bat');
       poseRig(heroRig, batPose, time, simDt, finisherPose === 'bat' ? finisherBatOpts : shotOpts);
@@ -1209,6 +1313,10 @@ export function createCricket3D(container, opts = {}) {
     prevBatSwing = (G.phase === 'hit_flight' || G.phase === 'catch_qte')
       ? Math.max(0.06, prevBatSwing - simDt)
       : 0.34;
+
+    // Hide hero head cleanly during First-Person View (FPV) to prevent mesh clipping
+    const hideHeadForFpv = cameraPreset === 'fpv' && G.phase !== 'title' && G.phase !== 'toss' && G.phase !== 'result' && G.phase !== 'kalesh';
+    if (heroRig && heroRig.head) heroRig.head.visible = !hideHeadForFpv;
 
     // Umpire pose
     let umpPose = 'idle';
@@ -1420,6 +1528,7 @@ export function createCricket3D(container, opts = {}) {
     shatterStumps,
     resetStumps,
     setSkyMood,
+    setCrowdMood,
     setQuality,
     setCameraPreset,
     setReducedFlash,
