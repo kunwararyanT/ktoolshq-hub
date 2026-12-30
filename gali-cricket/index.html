@@ -1275,6 +1275,7 @@
               <button type="button" class="btn-big" id="btnPickBat" style="margin-top:0;">🏏 Bat First</button>
               <button type="button" class="btn-big" id="btnPickBowl" style="margin-top:0;background:linear-gradient(135deg,#4f46e5,#8b5cf6);color:#fff;">🎯 Bowl First</button>
             </div>
+            <button type="button" class="btn-big hidden" id="btnTossContinue" style="margin-top:8px;">Start Match →</button>
           </div>
         </div>
 
@@ -1452,13 +1453,17 @@
           <div class="modal modal-settings modal-has-footer" style="max-width:500px;border-color:rgba(52,211,153,0.5);">
             <div class="modal-head">
               <div>
-                <span class="modal-badge" style="margin-bottom:2px;background:rgba(52,211,153,0.18);color:#a7f3d0;">Zero-Backend WebRTC P2P</span>
-                <h2 id="onlineHeading">Online Room</h2>
+                <span class="modal-badge" style="margin-bottom:2px;background:rgba(52,211,153,0.18);color:#a7f3d0;">2P Pass &amp; Play · WebRTC Online</span>
+                <h2 id="onlineHeading">Multiplayer</h2>
               </div>
-              <button type="button" class="close-x" id="btnCloseOnline" aria-label="Close Online Room">✕</button>
+              <button type="button" class="close-x" id="btnCloseOnline" aria-label="Close Multiplayer">✕</button>
             </div>
             <div class="modal-scroll">
-              <p style="font-size:0.82rem;color:#cbd5e1;margin-bottom:8px;">Play a friend with a 4-letter room code. Peer-to-peer networking downloads <strong>only</strong> after you tap Host or Join — zero extra load for solo players.</p>
+              <div class="pitch-bar" style="margin-top:0;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <span><strong>Same Device:</strong> 2P Pass &amp; Play</span>
+                <button type="button" class="btn-alt" id="btnStartLocalQuick" style="border-color:var(--gold);color:#fde047;">▶ Play 2P Local Now</button>
+              </div>
+              <p style="font-size:0.82rem;color:#cbd5e1;margin:8px 0;">Or play Online with a 4-letter room code. Peer-to-peer networking downloads <strong>only</strong> after you tap Host or Join.</p>
 
               <div class="pitch-bar" style="margin-top:0;">
                 <span id="onlineStatusPill"><strong>Status:</strong> Offline (Solo)</span>
@@ -2558,6 +2563,8 @@
         if (payload.start && G.phase !== 'toss') startSingleMatch(true);
         if (payload.role && (payload.role === 'bat' || payload.role === 'bowl')) {
           G.playerRole = payload.role === 'bat' ? 'bowl' : 'bat';
+          G.activeTeam = G.playerRole === 'bat' ? 'p' : 'o';
+          G.tossBusy = false;
           showOverlay(null);
           beginNextBall(650);
         }
@@ -3611,35 +3618,84 @@
         beginNextBall(900); return;
       }
       G.phase = 'toss';
-      $('tossBtns').classList.remove('hidden'); $('roleBtns').classList.add('hidden');
+      G.tossBusy = false;
+      const isOnlineGuest = mp.getState().connected && mp.getState().role === 'guest';
+      $('tossBtns').classList.toggle('hidden', isOnlineGuest);
+      $('roleBtns').classList.add('hidden');
+      $('btnTossContinue')?.classList.add('hidden');
+      $('tossHeading').textContent = 'Geela ya Sookha?';
       $('tossBadge').textContent = G.cup.active
         ? `Gali Cup · ${['Quarter-Final','Semi-Final','Grand Final'][G.cup.round]}`
         : `${rb.label} · ${activeMap().city}`;
-      $('tossText').innerHTML = T(
-        `<strong>${pChar().name}</strong> vs <strong>${rChar().name}</strong>! Pick <strong>Geela (Wet)</strong> or <strong>Sookha (Dry)</strong>.`,
-        `<strong>${pChar().name}</strong> vs <strong>${rChar().name}</strong>! Call Wet or Dry:`
-      );
+      $('tossText').innerHTML = isOnlineGuest
+        ? `<strong>${pChar().name}</strong> vs <strong>${rChar().name}</strong>! Waiting for Host to call <strong>Geela</strong> or <strong>Sookha</strong>…`
+        : T(
+            `<strong>${pChar().name}</strong> vs <strong>${rChar().name}</strong>! Pick <strong>Geela (Wet)</strong> or <strong>Sookha (Dry)</strong>.`,
+            `<strong>${pChar().name}</strong> vs <strong>${rChar().name}</strong>! Call Wet or Dry:`
+          );
       playCueVoice('intro', T('Geela ya Sookha? Toss time!', 'Wet or dry? Call the toss!'), null, 'ump');
       showOverlay('ovToss'); updateHUD(); renderControls(); syncAmbience();
     }
 
+    function fairCoinBit() {
+      try {
+        if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+          const buf = new Uint32Array(1);
+          window.crypto.getRandomValues(buf);
+          return (buf[0] & 1) === 1;
+        }
+      } catch (_) {}
+      return Math.random() < 0.5;
+    }
+
+    function finishLostTossNow() {
+      if (G.phase !== 'toss') return;
+      clearScheduled();
+      G.tossBusy = false;
+      showOverlay(null);
+      playCueVoice('intro', rChar().lines.intro, rChar(), 'opp');
+      beginNextBall(650);
+    }
+
     function resolveToss(pick) {
+      if (G.phase !== 'toss' || G.tossBusy) return;
+      if (mp.getState().connected && mp.getState().role === 'guest') return;
+      G.tossBusy = true;
       audio.ensureAudio();
       audio.playToss();
       haptic(14);
-      const actual = Math.random() < 0.5 ? 'geela' : 'sookha';
-      if (pick === actual) {
-        $('tossBtns').classList.add('hidden'); $('roleBtns').classList.remove('hidden');
-        $('tossText').innerHTML = T(`<strong>${actual==='geela'?'Geela':'Sookha'} aaya!</strong> Toss jeet gaye — Bat ya Bowl?`, `Landed <strong>${actual==='geela'?'Wet':'Dry'}!</strong> You won the toss!`);
-      } else {
-        G.playerRole = Math.random() < 0.5 ? 'bat' : 'bowl';
-        G.activeTeam = G.playerRole === 'bat' ? 'p' : 'o';
-        if (mp.getState().connected) mp.send('toss', { role: G.playerRole });
-        showOverlay(null);
-        playCueVoice('intro', rChar().lines.intro, rChar(), 'opp');
-        setComm(T(`${rChar().name} toss jeete — aap <em>${G.playerRole==='bat'?'BAT':'BOWL'}</em> karoge!`, `${rChar().name} won toss — you <em>${G.playerRole==='bat'?'BAT':'BOWL'}</em> first!`));
-        beginNextBall(950);
-      }
+      $('tossBtns').classList.add('hidden');
+      $('roleBtns').classList.add('hidden');
+      $('btnTossContinue')?.classList.add('hidden');
+      $('tossHeading').textContent = 'Bat Flipping…';
+      $('tossText').textContent = `You called ${pick === 'geela' ? 'Geela (Wet)' : 'Sookha (Dry)'} — waiting for the bat to land…`;
+
+      const actual = fairCoinBit() ? 'geela' : 'sookha';
+      const rivalRolePick = fairCoinBit() ? 'bat' : 'bowl';
+      scheduleAction(() => {
+        if (G.phase !== 'toss') return;
+        const sideLbl = actual === 'geela' ? 'Geela (Wet)' : 'Sookha (Dry)';
+        if (pick === actual) {
+          G.tossBusy = false;
+          $('tossHeading').textContent = `${actual === 'geela' ? '💧 Geela' : '☀️ Sookha'} Landed!`;
+          $('roleBtns').classList.remove('hidden');
+          $('tossText').innerHTML = T(
+            `<strong>${sideLbl} aaya!</strong> Toss jeet gaye — Bat ya Bowl?`,
+            `<strong>${sideLbl}!</strong> You won the toss — pick Bat or Bowl:`
+          );
+        } else {
+          // Rival won the toss: show clear loss outcome before starting ball 1
+          G.playerRole = rivalRolePick;
+          G.activeTeam = G.playerRole === 'bat' ? 'p' : 'o';
+          if (mp.getState().connected) mp.send('toss', { role: G.playerRole });
+          const rivalChose = G.playerRole === 'bat' ? 'BOWL' : 'BAT';
+          $('tossHeading').textContent = `${actual === 'geela' ? '💧 Geela' : '☀️ Sookha'} Landed!`;
+          $('tossText').innerHTML = `<strong>${rChar().name}</strong> won the toss and chose to <strong>${rivalChose}</strong> first (you <strong>${G.playerRole.toUpperCase()}</strong>).`;
+          $('btnTossContinue')?.classList.remove('hidden');
+          setComm(`${rChar().name} won toss — you <em>${G.playerRole === 'bat' ? 'BAT' : 'BOWL'}</em> first!`);
+          scheduleAction(finishLostTossNow, 1750, { allowInOverlay: true });
+        }
+      }, 650, { allowInOverlay: true });
     }
 
     function beginNextBall(delay = 1000) {
@@ -5027,7 +5083,17 @@
     });
     $('btnTitleMulti')?.addEventListener('click', () => {
       audio.ensureAudio(); audio.playUiTick();
-      openSetupModal('rules');
+      openOnlineModal();
+    });
+    $('btnStartLocalQuick')?.addEventListener('click', () => {
+      audio.ensureAudio(); audio.playUiTick();
+      mp.setLocalMode(true);
+      G.playMode = 'local';
+      updateOnlineUI(mp.getState());
+      closeSubModal('ovOnline');
+      syncSetupUI();
+      renderCharPicker();
+      startNewEntry(false);
     });
     $('btnOpenSetup')?.addEventListener('click', () => openSetupModal('maps'));
     $('btnCloseSetup')?.addEventListener('click', () => closeSubModal('ovSetup'));
@@ -5062,6 +5128,7 @@
     });
     $('btnGeela').onclick = () => resolveToss('geela');
     $('btnSookha').onclick = () => resolveToss('sookha');
+    $('btnTossContinue')?.addEventListener('click', () => { audio.playUiTick(); finishLostTossNow(); });
     $('btnPickBat').onclick = () => {
       audio.playUiTick(); G.playerRole = 'bat'; G.activeTeam = 'p';
       if (mp.getState().connected) mp.send('toss', { role: 'bat' });
