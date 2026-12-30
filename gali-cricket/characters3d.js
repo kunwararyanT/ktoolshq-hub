@@ -2578,16 +2578,16 @@ export function poseRig(rig, pose, t, dt = 0.016, opts = {}) {
     lLHX = -0.48; lLHZ = -0.14; lLSX = 0.86; lLFX = -0.38;
     lRHX = -0.42; lRHZ = 0.16;  lRSX = 0.80; lRFX = -0.38;
 
-    // Both gloved hands gripping bat handle close together near back pad
-    aRShX = -0.46 + tap * 0.55; aRShY = -0.22; aRShZ = 0.22;
-    aRElX = -0.68 - tap * 0.45; aRElZ = -0.18;
-    aLShX = -0.68 + tap * 0.38; aLShY = 0.45; aLShZ = -0.22;
-    aLElX = -0.62 - tap * 0.32;
+    // Both gloved hands gripping bat handle close together IN FRONT of lead pad / torso centerline
+    aRShX = -0.56 + tap * 0.48; aRShY = 0.42; aRShZ = -0.10;
+    aRElX = -0.82 - tap * 0.36; aRElZ = -0.16;
+    aLShX = -0.66 + tap * 0.36; aLShY = 0.44; aLShZ = -0.20;
+    aLElX = -0.72 - tap * 0.30;
 
-    // Bat face slightly angled with crisp periodic crease tap
-    batX = 0.52 - tap * 1.15;
-    batY = -0.35;
-    batZ = -0.18;
+    // Bat face angled cleanly down directly in front of the crease / stumps
+    batX = 0.46 - tap * 1.0;
+    batY = -0.22;
+    batZ = 0.08;
     lambda = 12.5;
   } else if (pose === 'swing') {
     const swingAnim = opts.swingAnim ?? 0;

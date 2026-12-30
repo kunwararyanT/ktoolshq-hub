@@ -795,7 +795,7 @@ export function createCricket3D(container, opts = {}) {
       if (cameraPreset === 'fpv') {
         if (isBat) {
           // First-person batter eye view looking straight down pitch at bowler!
-          const eyeX = heroRig ? heroRig.root.position.x : -0.5;
+          const eyeX = heroRig ? heroRig.root.position.x : -0.23;
           const eyeZ = (heroRig ? heroRig.root.position.z : nearStumpZ - 0.72) - 0.28;
           camTargetPos.set(eyeX, 1.62, eyeZ);
           const lookX = showBall && G.phase === 'ball_flight' ? THREE.MathUtils.clamp(tmpBallPos.x * 0.65, -2.5, 2.5) : 0;
@@ -825,7 +825,7 @@ export function createCricket3D(container, opts = {}) {
         camTargetPos.set(bx * 0.32, 4.65 + portraitLift, nearStumpZ + 7.1 + portraitBack);
         camTargetLook.set(bx * 0.68, Math.max(1.08, by * 0.62), THREE.MathUtils.clamp(bz, farStumpZ - 4, nearStumpZ - 2));
       } else if (cameraPreset === 'pro') {
-        camTargetPos.set(bx * 0.28 - 0.5, 2.65 + portraitLift * 0.6, nearStumpZ + 4.35 + portraitBack);
+        camTargetPos.set(bx * 0.28 - 0.26, 2.65 + portraitLift * 0.6, nearStumpZ + 4.35 + portraitBack);
         camTargetLook.set(bx * 0.78, Math.max(1.4, by * 0.75), THREE.MathUtils.clamp(bz, farStumpZ - 5, nearStumpZ - 1));
         targetRoll = THREE.MathUtils.clamp(-bx * 0.008, -0.04, 0.04);
       } else {
@@ -850,7 +850,7 @@ export function createCricket3D(container, opts = {}) {
       if (cameraPreset === 'fpv') {
         if (isBat) {
           // First-person batter eye view looking straight down pitch at bowler!
-          const eyeX = heroRig ? heroRig.root.position.x : -0.5;
+          const eyeX = heroRig ? heroRig.root.position.x : -0.23;
           const eyeZ = (heroRig ? heroRig.root.position.z : nearStumpZ - 0.72) - 0.28;
           camTargetPos.set(eyeX, 1.62, eyeZ);
           const lookX = showBall && G.phase === 'ball_flight' ? THREE.MathUtils.clamp(tmpBallPos.x * 0.65, -2.5, 2.5) : 0;
@@ -1238,12 +1238,18 @@ export function createCricket3D(container, opts = {}) {
       rivalRig.root.position.set(0.92, 0, 0.2);
       rivalRig.root.rotation.y = -Math.PI / 2;
     } else if (isBat) {
-      heroRig.root.position.set(-0.56 + (G.shotDir || 0) * 0.30, 0, batZ);
+      const batActive = (G.swingAnim || 0) > 0 || G.finisherPose === 'bat';
+      const targetBatX = -0.23 + (batActive ? (G.shotDir || 0) * 0.15 : 0);
+      heroRig.root.position.x = simDt > 0 ? THREE.MathUtils.lerp(heroRig.root.position.x, targetBatX, 1 - Math.exp(-simDt * 12)) : targetBatX;
+      heroRig.root.position.z = batZ;
       heroRig.root.rotation.y = Math.PI; // facing bowler down pitch
       rivalRig.root.position.set(0.42, 0, farStumpZ - 1.35 + bowlRunProg * 2.1);
       rivalRig.root.rotation.y = 0; // facing batter
     } else {
-      rivalRig.root.position.set(-0.34, 0, cpuBatZ);
+      const cpuBatActive = (G.cpuSwingAnim || 0) > 0 || G.finisherPose === 'bat';
+      const targetCpuX = 0.23 - (cpuBatActive ? (G.cpuShotDir || 0) * 0.14 : 0);
+      rivalRig.root.position.x = simDt > 0 ? THREE.MathUtils.lerp(rivalRig.root.position.x, targetCpuX, 1 - Math.exp(-simDt * 12)) : targetCpuX;
+      rivalRig.root.position.z = cpuBatZ;
       rivalRig.root.rotation.y = 0;
       heroRig.root.position.set(0.42, 0, nearStumpZ + 0.65 - bowlRunProg * 2.1);
       heroRig.root.rotation.y = Math.PI;
