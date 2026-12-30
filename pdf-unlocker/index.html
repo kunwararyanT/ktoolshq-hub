@@ -7,19 +7,16 @@
   <meta name="author" content="K Tools HQ" />
   <meta name="theme-color" content="#0f172a" />
 
-  <!-- Primary SEO -->
   <title>Free PDF Password Remover &amp; Unlocker | SecurePDF by K Tools HQ</title>
   <meta name="description" content="Remove password protection from a PDF when you know the document password. SecurePDF processes the file in your browser and creates an unlocked PDF for download." />
   <link rel="canonical" href="https://www.ktoolshq.com/pdf-unlocker" />
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Free PDF Password Remover &amp; Unlocker | SecurePDF" />
   <meta property="og:description" content="Unlock a password-protected PDF with its valid password. Browser-based PDF processing with no file upload to a K Tools server." />
   <meta property="og:url" content="https://www.ktoolshq.com/pdf-unlocker" />
   <meta property="og:site_name" content="K Tools HQ" />
 
-  <!-- Twitter -->
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Free PDF Password Remover &amp; Unlocker | SecurePDF" />
   <meta name="twitter:description" content="Unlock a password-protected PDF using its valid password. Process the file in your browser and download the result." />
@@ -29,13 +26,10 @@
   <link rel="preconnect" href="https://www.googletagmanager.com" />
   <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
 
-  <!-- Google Search Console Verification -->
   <meta name="google-site-verification" content="_AOP3FzDG-MczhFdtDD-kOjIGzcSB6B3dPU3tdQWILE" />
 
-  <!-- Google AdSense -->
   <script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2943193093838118"></script>
 
-  <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-B8VMVB3VEP"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -44,10 +38,8 @@
     gtag('config', 'G-B8VMVB3VEP');
   </script>
 
-  <!-- Tailwind CSS -->
   <link rel="stylesheet" href="/assets/tailwind.min.css?v=1">
 
-  <!-- Dual Browser PDF Engines: @cantoo/pdf-lib (Vector) + Mozilla PDF.js (Universal AES-256 R=6 / Signed PDFs) -->
   <script defer src="https://cdn.jsdelivr.net/npm/@cantoo/pdf-lib@2.11.1/dist/pdf-lib.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
@@ -56,9 +48,17 @@
     body { font-family: 'Inter', sans-serif; }
     .drag-active { border-color: #2563eb !important; background-color: #eff6ff !important; }
     .lang-btn.active { color: #60a5fa; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
+    .doc-table-wrap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 0.75rem; background: #ffffff; }
+    .doc-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; text-align: left; }
+    .doc-table th { background: #f8fafc; color: #0f172a; padding: 0.85rem 1rem; border-bottom: 1px solid #e2e8f0; font-weight: 700; }
+    .doc-table td { padding: 0.85rem 1rem; border-bottom: 1px solid #f1f5f9; color: #475569; vertical-align: top; line-height: 1.55; }
+    .doc-table tr:last-child td { border-bottom: none; }
+    .doc-code { background: #f1f5f9; color: #0f172a; padding: 0.12rem 0.4rem; border-radius: 0.35rem; font-size: 0.82rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .doc-callout { background: #fffbeb; border: 1px solid #fde68a; border-radius: 0.75rem; padding: 1rem 1.25rem; color: #92400e; font-size: 0.875rem; line-height: 1.65; }
+    .doc-link { display: inline-block; padding: 0.5rem 0.9rem; border-radius: 0.55rem; background: #f8fafc; border: 1px solid #cbd5e1; color: #1d4ed8; font-size: 0.82rem; font-weight: 700; text-decoration: none; }
+    .doc-link:hover { border-color: #2563eb; background: #eff6ff; }
   </style>
 
-  <!-- SoftwareApplication + FAQ structured data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -82,25 +82,30 @@
           "Batch drag-and-drop PDF input",
           "Live unlocked page preview",
           "Download an unlocked PDF copy locally"
-        ]
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "K Tools HQ",
+          "url": "https://www.ktoolshq.com/"
+        }
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Can I remove a PDF password if I know the password?",
+            "name": "What is the difference between a user password and an owner permissions password?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Enter the valid password for the PDF and the tool will attempt to open and save an unlocked copy using its multi-engine browser decryption pipeline."
+              "text": "A user open password blocks viewing the PDF until the correct password is entered, whereas an owner permissions password lets anyone open the file while disabling printing, copying, or editing. SecurePDF requires the valid password for user-locked files and can strip owner-only restrictions directly."
             }
           },
           {
             "@type": "Question",
-            "name": "Are my PDF files uploaded to a K Tools server?",
+            "name": "Why does the universal AES-256 fallback flatten selectable text?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The PDF processing code runs in your browser. The page does not send the PDF contents or document password to a K Tools upload endpoint. The page may still load third-party scripts for analytics, advertising, fonts, and PDF processing."
+              "text": "When lossless vector decryption cannot re-save an AES-256 R=6 or digitally signed PDF, SecurePDF falls back to rendering each page via Mozilla PDF.js at 150, 220, or 300 DPI and embedding page images into a clean PDF container, which converts selectable text into raster page imagery."
             }
           },
           {
@@ -108,15 +113,15 @@
             "name": "Can this tool crack a PDF password without knowing it?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. This utility asks you to provide the document password; it is not a password-cracking or brute-force tool."
+              "text": "No. This utility requires you to provide the valid document password for user-locked PDFs; it does not perform brute-force or dictionary attacks."
             }
           },
           {
             "@type": "Question",
-            "name": "Why does an encrypted PDF sometimes fail to unlock?",
+            "name": "Are my PDF files uploaded to a K Tools server?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A corrupted PDF, an incorrect password, or proprietary DRM plugins can prevent unlocking. SecurePDF uses a cascading browser engine (vector decryption plus Mozilla PDF.js universal fallback) to handle AES-256, signed statements, and owner-locked PDFs."
+              "text": "The PDF processing code runs in your browser memory via @cantoo/pdf-lib and Mozilla PDF.js without uploading the document or password to a K Tools HQ endpoint."
             }
           }
         ]
@@ -334,124 +339,144 @@
     </section>
   </main>
 
-  <!-- Useful supporting content -->
-  <section class="border-t border-slate-200 bg-white py-16 px-4">
-    <div class="max-w-4xl mx-auto space-y-12">
-      <div class="space-y-5">
-        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-          How to Remove a Password from a PDF
-        </h2>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          SecurePDF is intended for cases where you already know the password for a protected PDF. It can be useful for bank statements, invoices, reports, forms, and other documents that you are authorized to access. The browser loads the selected file into memory, opens it with the supplied password using our multi-engine decryption pipeline, verifies the unlocked copy, and starts the download.
-        </p>
-        <h3 class="text-xl font-bold text-slate-800 pt-3">Steps</h3>
-        <ol class="list-decimal list-inside text-sm text-slate-600 space-y-2 leading-relaxed">
-          <li>Select or drag one or more password-protected PDFs into the tool.</li>
-          <li>Enter the valid password for the document (leave blank if the PDF only blocks printing or copying).</li>
-          <li>Select <strong>Unlock &amp; Download PDF</strong>.</li>
-          <li>Preview the verified first page and save the generated unlocked PDF to your device.</li>
-        </ol>
-        <h3 class="text-xl font-bold text-slate-800 pt-3">What the tool does not do</h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          This is not a PDF password cracker. It does not try password lists or brute-force unknown passwords. You must already know the valid password for any user-locked PDF you want to unlock.
-        </p>
-      </div>
+  <section class="border-t border-slate-200 bg-white py-14 px-4">
+    <div class="max-w-4xl mx-auto space-y-10">
 
-      <div>
-        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mb-5">
-          Common Uses for a PDF Unlocker
+      <div class="space-y-4">
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+          User Open Passwords vs. Owner Permissions Locks (Authorized-Use Scope)
         </h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="rounded-xl border border-slate-200 p-5">
-            <h3 class="font-bold text-slate-800 mb-1">Bank &amp; Credit Card Statements</h3>
-            <p class="text-sm text-slate-600">Create an unlocked copy when a statement is protected by a password you already have, including modern AES-256 encrypted PDFs.</p>
-          </div>
-          <div class="rounded-xl border border-slate-200 p-5">
-            <h3 class="font-bold text-slate-800 mb-1">Invoices &amp; Reports</h3>
-            <p class="text-sm text-slate-600">Open and save a reusable PDF copy for documents you are authorized to edit, print, or share.</p>
-          </div>
-          <div class="rounded-xl border border-slate-200 p-5">
-            <h3 class="font-bold text-slate-800 mb-1">Forms &amp; Applications</h3>
-            <p class="text-sm text-slate-600">Remove supported PDF restrictions before uploading or working with the file in another application.</p>
-          </div>
-          <div class="rounded-xl border border-slate-200 p-5">
-            <h3 class="font-bold text-slate-800 mb-1">Personal Document Archives</h3>
-            <p class="text-sm text-slate-600">Keep an accessible copy of a document after unlocking it with the correct password.</p>
-          </div>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Under the ISO 32000 PDF standard, password protection actually covers two completely different locks. Knowing which lock your document uses explains why some files ask for a password immediately while others open freely yet block printing or copying:
+        </p>
+        <div class="doc-table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>Protection Type</th>
+                <th>Behavior in PDF Viewers</th>
+                <th>Password Requirement in SecurePDF</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>User (Document-Open) Password</strong></td>
+                <td>Every stream and string inside the PDF is encrypted using a key derived from the user password. Viewers cannot render page 1 without it (common on bank statements, e-Aadhaar, and payslips).</td>
+                <td><strong>Required:</strong> You must supply the valid password provided by the issuer. SecurePDF never guesses, dictionary-attacks, or brute-forces unknown credentials.</td>
+              </tr>
+              <tr>
+                <td><strong>Owner (Permissions) Lock Only</strong></td>
+                <td>The file opens without a prompt because the encryption key uses the standard public padding string, while permission flags (<span class="doc-code">/P</span>) disable printing, text selection, form edits, or page assembly.</td>
+                <td><strong>Leave Blank:</strong> When the status badge reads <em>Owner/Print Lock — Ready</em>, click Unlock directly to write a clean copy with full print/copy permissions.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="doc-callout">
+          <strong>Authorized use only:</strong> Only decrypt documents you own or are legally authorized to store and print. Also keep in mind that removing protection invalidates embedded cryptographic digital signatures (such as Aadhaar e-Sign or bank validation seals), so always retain your original signed PDF for official verification.
         </div>
       </div>
+
+      <div class="space-y-4">
+        <h2 class="text-2xl font-bold text-slate-900">RC4 vs. AES-128 vs. AES-256 Encryption &amp; Cascading Engines</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          PDF security handlers evolved across four major revisions: legacy <strong>RC4-40 / RC4-128</strong> (PDF 1.1–1.4), <strong>AES-128</strong> (PDF 1.6, revision 4), and <strong>AES-256</strong> (PDF 1.7 ExtensionLevel 3 / PDF 2.0, revisions 5 and 6). Modern Indian bank statements, credit card bills, and government ID PDFs almost universally use AES-256 <span class="doc-code">R=6</span> combined with an <span class="doc-code">/Encrypt</span> dictionary and digital signature blocks that break naive PDF writers.
+        </p>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          To handle both legacy and modern statements reliably inside browser memory without server uploads, SecurePDF cascades across three decryption paths:
+        </p>
+        <ul class="list-disc list-inside text-sm text-slate-600 space-y-2 leading-relaxed">
+          <li><strong>Tier 1A — Direct Vector Save (<span class="doc-code">@cantoo/pdf-lib</span>):</strong> Loads the PDF with your password and saves an unencrypted object tree (<span class="doc-code">useObjectStreams: false</span>). Preserves original vector fonts, selectable text, hyperlinks, and compact file size.</li>
+          <li><strong>Tier 1B — Vector Clean-Container Rescue:</strong> If direct saving fails because of malformed signature objects or legacy encryption dictionaries, SecurePDF creates a blank <span class="doc-code">PDFDocument</span> and copies intact vector pages via <span class="doc-code">copyPages()</span>.</li>
+          <li><strong>Tier 2 — Universal Deep-Decrypt Engine (<span class="doc-code">Mozilla PDF.js</span>):</strong> When AES-256 <span class="doc-code">R=6</span>, custom font tables, or signed PDF locks reject vector re-serialization—or when you select <em>Force Universal Clean Rebuild</em>—PDF.js authenticates and renders each page cleanly onto a white-backed HTML5 canvas, which is then reassembled into a password-free PDF matching the exact physical page dimensions (<span class="doc-code">vpBase.width × vpBase.height</span>).</li>
+        </ul>
+      </div>
+
+      <div class="space-y-4">
+        <h2 class="text-2xl font-bold text-slate-900">Why Rasterized Fallback Flattens Selectable Vector Text</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Check the green badge on the Unlocked Verification Card after processing: if it says <strong>Lossless Vector Mode</strong> or <strong>Lossless Vector Rescue</strong>, your text glyphs and vector lines remain intact. If it says <strong>Universal Deep-Decrypt (220 DPI Verified)</strong>, the output uses the Tier 2 rasterized rebuild.
+        </p>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          In Tier 2, PDF.js paints each page onto a pixel canvas (capped at 3500 px on desktop or 2400 px on mobile to prevent browser tab crashes on long statements) and embeds a 92%-quality JPEG onto each output page. While that reliably defeats stubborn print locks and renders identical visual typography for printing or portal uploads, <strong>selectable text, <span class="doc-code">Ctrl+F</span> searchability, vector crispness at 800% zoom, and PDF/UA accessibility tags are flattened into page images</strong>. Choose <strong>300 DPI</strong> in Unlock Engine Options when printing fine financial tables, or <strong>150 DPI</strong> when minimizing MB size for email/portal uploads.
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        <h2 class="text-2xl font-bold text-slate-900">Verifying Output Accessibility &amp; Integrity</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Before sending or archiving an unlocked PDF, run four quick sanity checks on the downloaded file:
+        </p>
+        <ol class="list-decimal list-inside text-sm text-slate-600 space-y-2 leading-relaxed">
+          <li><strong>Confirm zero password prompt:</strong> SecurePDF automatically runs an independent <span class="doc-code">pdfjsLib.getDocument({ password: '' })</span> check before displaying <em>Verified Unlocked ✓</em>; open the saved file in a separate viewer or browser tab to confirm it loads immediately.</li>
+          <li><strong>Check text selectability (<span class="doc-code">Ctrl+F</span>):</strong> Try highlighting a word or searching for an account number. If text is unselectable because Tier 2 rasterized fallback ran, run OCR in a desktop PDF reader if you need screen-reader accessibility or searchable text.</li>
+          <li><strong>Verify print &amp; merge permissions:</strong> Confirm Document Properties shows Printing and Content Copying as <em>Allowed</em>, especially if you plan to merge pages or submit to an automated portal.</li>
+          <li><strong>Keep the original signed copy:</strong> Never delete the password-protected original if the document carries a legally binding cryptographic signature.</li>
+        </ol>
+      </div>
+
+      <div class="space-y-4">
+        <h2 class="text-2xl font-bold text-slate-900">Frequently Asked Questions</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+            <h3 class="text-base font-bold text-slate-800 mb-1.5">Does this work on e-Aadhaar, e-PAN, and bank statements?</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Yes, provided you enter the valid password issued to you. Use the <em>Common Bank / ID Password Formats?</em> toggle above the password box if you need a quick reminder of standard uppercase/DOB formatting.
+            </p>
+          </div>
+          <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+            <h3 class="text-base font-bold text-slate-800 mb-1.5">Are my PDF contents or password uploaded to a server?</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              No. Decryption runs locally in your browser using <span class="doc-code">@cantoo/pdf-lib</span> and <span class="doc-code">PDF.js</span>. Neither your document bytes nor your password are sent to a K Tools HQ endpoint.
+            </p>
+          </div>
+          <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+            <h3 class="text-base font-bold text-slate-800 mb-1.5">Why can an encrypted PDF still fail to unlock?</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              An incorrect password (check Caps Lock and trailing spaces), a truncated/corrupted PDF download, or proprietary third-party DRM wrappers (such as Adobe Experience Manager / FileOpen plugins) cannot be unlocked in a browser.
+            </p>
+          </div>
+          <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+            <h3 class="text-base font-bold text-slate-800 mb-1.5">Can I unlock multiple statements together?</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Yes—drop multiple PDFs sharing the same password (or owner-only locks) or click <strong>+ Add</strong> to batch-process and download them sequentially.
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2.5 pt-2">
+          <a class="doc-link" href="/guides/how-to-unlock-password-protected-pdf">Guide: PDF Encryption, Vector vs. Raster &amp; Legal Scope →</a>
+          <a class="doc-link" href="/remove-metadata">EXIF Metadata Scrubber →</a>
+          <a class="doc-link" href="/image-size-reducer">Image Size Reducer →</a>
+          <a class="doc-link" href="/guides">All Guides →</a>
+        </div>
+      </div>
+
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="max-w-4xl mx-auto px-4 py-12 border-t border-slate-200">
-    <div class="text-center mb-10">
-      <h2 class="text-3xl font-bold text-slate-900 mb-3">Frequently Asked Questions</h2>
-      <p class="text-slate-600">Answers about PDF passwords, browser processing, and supported files.</p>
-    </div>
-    <div class="space-y-6">
-      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-        <h3 class="text-lg font-bold text-slate-800 mb-2">Can I remove a PDF password if I know the password?</h3>
-        <p class="text-slate-600 leading-relaxed">
-          Yes. Enter the valid password and SecurePDF will attempt lossless vector decryption first, automatically falling back to its universal PDF.js deep-decrypt engine for complex AES-256 or digitally signed PDFs.
-        </p>
-      </div>
-      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-        <h3 class="text-lg font-bold text-slate-800 mb-2">Can I use this for a bank statement or credit card PDF?</h3>
-        <p class="text-slate-600 leading-relaxed">
-          Yes, provided you are authorized to access the document and you know its password. Bank-issued PDFs can use different password and encryption rules, and the multi-engine pipeline is built to handle modern bank encryption locally.
-        </p>
-      </div>
-      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-        <h3 class="text-lg font-bold text-slate-800 mb-2">Are my PDF contents uploaded to a K Tools server?</h3>
-        <p class="text-slate-600 leading-relaxed">
-          The unlock operation in this page reads and processes the PDF in your browser. The page does not send the PDF contents or password to a K Tools upload endpoint. Third-party services can still receive normal page or analytics requests, so this should not be described as an anonymous or completely network-isolated page.
-        </p>
-      </div>
-      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-        <h3 class="text-lg font-bold text-slate-800 mb-2">Can this crack an unknown PDF password?</h3>
-        <p class="text-slate-600 leading-relaxed">
-          No. You need the valid document password. This utility does not perform brute-force or password-recovery attacks.
-        </p>
-      </div>
-      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-        <h3 class="text-lg font-bold text-slate-800 mb-2">Why can an encrypted PDF sometimes fail to unlock?</h3>
-        <p class="text-slate-600 leading-relaxed">
-          An incorrect password, a corrupted PDF file, or proprietary third-party DRM plugins (like Adobe LifeCycle DRM) can prevent unlocking. If a valid PDF fails in standard vector mode, SecurePDF automatically switches to its universal rebuild engine.
-        </p>
-      </div>
-      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-        <h3 class="text-lg font-bold text-slate-800 mb-2">Does it work on Windows, Mac, Android, and iPhone?</h3>
-        <p class="text-slate-600 leading-relaxed">
-          Yes. The tool is designed for modern browsers with JavaScript and WebAssembly support across desktop and mobile devices.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Dynamic More Tools Widget -->
   <div id="related-tools"></div>
 
-  <!-- Footer -->
   <footer class="bg-slate-900 text-slate-400 py-8 text-sm mt-auto">
     <div class="max-w-6xl mx-auto px-6 text-center">
       <p class="mb-4">
-        <strong>Use &amp; authorization:</strong> Only unlock documents you are authorized to access. This tool requires the existing PDF password and is not intended for password cracking or bypassing unknown credentials.
+        <strong>Use &amp; authorization:</strong> Only unlock documents you are authorized to access. This tool requires the existing PDF password for user-locked files and is not a password-cracking utility.
       </p>
       <p class="mb-4 text-xs text-slate-500">
-        Browser processing means the PDF is handled by JavaScript running on your device during the unlock operation. This page also uses third-party services such as analytics, advertising, fonts, and the PDF processing libraries.
+        Decryption runs locally in browser memory during the unlock operation; this page also loads third-party scripts for analytics, advertising, fonts, and PDF processing.
       </p>
-      <div class="flex justify-center gap-6">
-        <a class="hover:text-white transition" href="https://www.ktoolshq.com/about">About</a>
-        <a class="hover:text-white transition" href="https://www.ktoolshq.com/privacy">Privacy Policy</a>
-        <a class="hover:text-white transition" href="https://www.ktoolshq.com/terms">Terms of Service</a>
-<a class="hover:text-white transition" href="/disclaimer">Disclaimer</a>
+      <div class="flex flex-wrap justify-center gap-5">
+        <a class="hover:text-white transition" href="/">All Utilities</a>
+        <a class="hover:text-white transition" href="/guides">Guides</a>
+        <a class="hover:text-white transition" href="/about">About</a>
+        <a class="hover:text-white transition" href="/privacy">Privacy Policy</a>
+        <a class="hover:text-white transition" href="/terms">Terms of Service</a>
+        <a class="hover:text-white transition" href="/disclaimer">Disclaimer</a>
+        <a class="hover:text-white transition" href="/contact">Contact</a>
       </div>
       <p class="mt-6">© 2026 SecurePDF by K Tools HQ. All rights reserved.</p>
     </div>
   </footer>
 
-  <!-- Heartbeat Tracking -->
   <script>
     let activeSeconds = 0;
     setInterval(() => {
@@ -469,7 +494,6 @@
     }, 30000);
   </script>
 
-  <!-- Upgraded 3-Tier Universal Client-Side PDF Decryption Engine -->
   <script>
     (function () {
       // Configure Mozilla PDF.js Worker (safe with deferred pdf.min.js)
@@ -1149,7 +1173,6 @@
     })();
   </script>
 
-  <!-- Dynamic More Tools Widget & K-Assistant Scripts -->
   <script defer src="/tools-widget.js"></script>
   <script defer src="/assets/k-assistant.js"></script>
 </body>

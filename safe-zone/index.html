@@ -2,6 +2,29 @@
 
 <html class="dark" lang="en">
 <head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link rel="preconnect" href="https://www.googletagmanager.com"/>
+<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin/>
+<title>Free Social Media Safe Zone Visualizer | Reels, TikTok &amp; Shorts</title>
+<meta content="Preview vertical videos and images with reference safe-zone overlays for Instagram Reels, TikTok, and YouTube Shorts. Free, browser-based, no account required." name="description"/>
+<meta content="index, follow" name="robots"/>
+<link href="https://www.ktoolshq.com/safe-zone" rel="canonical"/>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+<link rel="icon" href="/favicon.ico" sizes="48x48"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<meta content="website" property="og:type"/>
+<meta content="https://www.ktoolshq.com/safe-zone" property="og:url"/>
+<meta content="Free Social Media Safe Zone Visualizer | K Tools HQ" property="og:title"/>
+<meta content="Preview vertical media with reference UI safe zones for Instagram Reels, TikTok, and YouTube Shorts." property="og:description"/>
+<meta property="og:image" content="https://www.ktoolshq.com/assets/og-card.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Free Social Media Safe Zone Visualizer | K Tools HQ" name="twitter:title"/>
+<meta content="Check where captions, buttons, and interface overlays may cover vertical video content." name="twitter:description"/>
+<meta name="twitter:image" content="https://www.ktoolshq.com/assets/og-card.png"/>
+<meta content="_AOP3FzDG-MczhFdtDD-kOjIGzcSB6B3dPU3tdQWILE" name="google-site-verification"/>
 <!-- Google tag (gtag.js) -->
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-B8VMVB3VEP"></script>
 <script>
@@ -11,29 +34,17 @@
 
       gtag('config', 'G-B8VMVB3VEP');
     </script>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<!-- Lean SEO Meta Tags -->
-<title>Free Social Media Safe Zone Visualizer | Reels, TikTok &amp; Shorts</title>
-<meta content="Preview vertical videos and images with reference safe-zone overlays for Instagram Reels, TikTok, and YouTube Shorts. Free, browser-based, no account required." name="description"/>
-<meta content="index, follow" name="robots"/> <meta content="website" property="og:type"/> <meta content="https://www.ktoolshq.com/safe-zone" property="og:url"/> <meta content="Free Social Media Safe Zone Visualizer | K Tools HQ" property="og:title"/> <meta content="Preview vertical media with reference UI safe zones for Instagram Reels, TikTok, and YouTube Shorts." property="og:description"/> <meta content="summary" name="twitter:card"/> <meta content="Free Social Media Safe Zone Visualizer | K Tools HQ" name="twitter:title"/> <meta content="Check where captions, buttons, and interface overlays may cover vertical video content." name="twitter:description"/>
-<link href="https://www.ktoolshq.com/safe-zone" rel="canonical"/>
-<!-- Google Search Console Verification Tag -->
-<meta content="_AOP3FzDG-MczhFdtDD-kOjIGzcSB6B3dPU3tdQWILE" name="google-site-verification">
-<!-- Google AdSense Verification Tag -->
 <script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2943193093838118"></script>
-<link rel="stylesheet" href="/assets/tailwind.min.css?v=1">
+<link rel="stylesheet" href="/assets/tailwind.min.css?v=1"/>
 <style>
-        /* Custom scrollbar for a premium feel */
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: #0f172a; }
         ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #475569; }
         
-        /* Danger Zone Styles (Red areas represent platform UI) */
         .danger-zone {
             position: absolute;
-            background-color: rgba(239, 68, 68, 0.6); /* Tailwind Red-500 with opacity */
+            background-color: rgba(239, 68, 68, 0.6);
             border: 1px dashed #f87171;
             pointer-events: none;
             display: flex;
@@ -43,103 +54,101 @@
             font-size: 0.75rem;
             font-weight: bold;
             text-shadow: 1px 1px 2px black;
-            opacity: 0.6; /* Default controllable by slider */
+            opacity: 0.6;
             transition: all 0.3s ease;
         }
 
-        /* 2026 TikTok Dimensions (1080x1920) */
         .tiktok-top { top: 0; left: 0; right: 0; height: 13.2%; }
         .tiktok-bottom { bottom: 0; left: 0; right: 0; height: 36.8%; }
         .tiktok-right { top: 13.2%; bottom: 36.8%; right: 0; width: 22.4%; }
         .tiktok-left { top: 13.2%; bottom: 36.8%; left: 0; width: 11.3%; }
 
-        /* 2026 IG Reels Dimensions (1080x1920) */
         .reels-top { top: 0; left: 0; right: 0; height: 10.4%; }
         .reels-bottom { bottom: 0; left: 0; right: 0; height: 20.8%; }
         .reels-right { top: 10.4%; bottom: 20.8%; right: 0; width: 11.1%; }
         .reels-left { top: 10.4%; bottom: 20.8%; left: 0; width: 5.5%; }
 
-        /* 2026 YT Shorts Dimensions (1080x1920) */
         .shorts-top { top: 0; left: 0; right: 0; height: 7.8%; }
         .shorts-bottom { bottom: 0; left: 0; right: 0; height: 23.4%; }
         .shorts-right { top: 7.8%; bottom: 23.4%; right: 0; width: 13.8%; }
 
         table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
-        th { background: #0f172a; color: #fff; text-align: left; padding: 1rem; border-bottom: 2px solid #1e293b; }
-        td { padding: 1rem; border-bottom: 1px solid #1e293b; color: #94a3b8; }
-    </style> <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "K Tools HQ Safe Zone Visualizer",
-      "url": "https://www.ktoolshq.com/safe-zone",
-      "description": "Browser-based visualizer that overlays reference interface safe zones for vertical social media content.",
-      "applicationCategory": "DesignApplication",
-      "operatingSystem": "Web Browser",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "featureList": [
-        "Instagram Reels reference overlay",
-        "TikTok reference overlay",
-        "YouTube Shorts reference overlay",
-        "Vertical video and image preview",
-        "Adjustable overlay opacity",
-        "Browser-based media preview"
-      ]
-    }
-    </script>
+        th { background: #0f172a; color: #fff; text-align: left; padding: 0.85rem 1rem; border-bottom: 2px solid #1e293b; }
+        td { padding: 0.85rem 1rem; border-bottom: 1px solid #1e293b; color: #94a3b8; }
+    </style>
 <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "How do I use a social media safe zone?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Upload a vertical video or image, choose Instagram Reels, TikTok, or YouTube Shorts, and use the overlay to keep important text, faces, and graphics away from areas commonly occupied by platform interface elements."
-          }
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "K Tools HQ Safe Zone Visualizer",
+        "url": "https://www.ktoolshq.com/safe-zone",
+        "description": "Browser-based visualizer that overlays reference interface safe zones for vertical social media content.",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web Browser",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
         },
-        {
-          "@type": "Question",
-          "name": "Are Instagram Reels, TikTok, and YouTube Shorts safe zones identical?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Their interfaces can place controls, captions, titles, and other elements in different areas. This tool provides separate reference overlays so you can check a composition for each platform."
+        "featureList": [
+          "Instagram Reels reference overlay",
+          "TikTok reference overlay",
+          "YouTube Shorts reference overlay",
+          "Vertical video and image preview",
+          "Adjustable overlay opacity",
+          "Browser-based media preview"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.ktoolshq.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Safe Zone Visualizer", "item": "https://www.ktoolshq.com/safe-zone" }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I use a social media safe zone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Upload a vertical video or image, choose Instagram Reels, TikTok, or YouTube Shorts, and use the overlay to keep important text, faces, and graphics away from areas commonly occupied by platform interface elements."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are Instagram Reels, TikTok, and YouTube Shorts safe zones identical?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Their interfaces can place controls, captions, titles, and other elements in different areas. This tool provides separate reference overlays so you can check a composition for each platform."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the safe zone visualizer upload my video to K Tools HQ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The current visualizer creates a local object URL for the selected media and displays it in the browser. It does not send the media to a K Tools processing endpoint."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use an image instead of a video?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The file picker accepts common image types as well as video files, so you can check a still frame, thumbnail, or design before publishing."
+            }
           }
-        },
-        {
-          "@type": "Question",
-          "name": "Does the safe zone visualizer upload my video to K Tools HQ?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The current visualizer creates a local object URL for the selected media and displays it in the browser. It does not send the media to a K Tools processing endpoint."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I use an image instead of a video?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. The file picker accepts common image types as well as video files, so you can check a still frame, thumbnail, or design before publishing."
-          }
-        }
-      ]
-    }
+        ]
+      }
+    ]
     </script>
-</meta>  <link rel="preconnect" href="https://www.googletagmanager.com">
-  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="icon" href="/favicon.ico" sizes="48x48">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta property="og:image" content="https://www.ktoolshq.com/assets/og-card.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:image" content="https://www.ktoolshq.com/assets/og-card.png">
 </head>
 <body class="bg-slate-900 text-slate-100 min-h-screen font-sans flex flex-col items-center">
 <!-- Top Navigation -->
@@ -165,7 +174,6 @@
                 Free to use. No account or subscription required.
             </p>
 </section>
-<!-- Left Column: Controls & Ad Space -->
 <div class="col-span-1 space-y-6">
 <!-- Tool Panel -->
 <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-2xl">
@@ -217,89 +225,133 @@
 <div class="absolute inset-0 pointer-events-none" id="overlayContainer"></div>
 </div>
 </div>
-<!-- LEAN SEO SECTION (Spans full width below tool) -->
 <section class="col-span-1 lg:col-span-3 border-t border-slate-800 pt-12 mt-4 space-y-10">
-<!-- 3-Step How-To Guide -->
-<div>
-<h2 class="text-xl font-bold text-white mb-4">How to Use This Safe Zone Visualizer</h2>
-<ol class="space-y-3 text-slate-400 text-sm list-decimal list-inside bg-slate-800/50 border border-slate-700/50 p-6 rounded-2xl">
-<li><strong class="text-slate-200">Upload your media:</strong> Select a vertical video or image frame. The current page displays the selected media using a browser object URL.</li>
-<li><strong class="text-slate-200">Select a reference overlay:</strong> Choose TikTok, Instagram Reels, or YouTube Shorts to display the corresponding template.</li>
-<li><strong class="text-slate-200">Check important elements:</strong> Keep essential captions, faces, logos, and calls to action away from highlighted areas. The overlays are reference guides, not guarantees of the live app UI on every device or version.</li>
-</ol>
-</div>
-<!-- High-Value Reference Table -->
-<div>
-<h3 class="text-lg font-bold text-white mb-4">Vertical Video Interface Reference Zones</h3>
+<div class="space-y-4">
+<h2 class="text-2xl font-bold text-white">Exact 1080×1920 Pixel Safe Margins by Platform</h2>
+<p class="text-sm text-slate-400 leading-relaxed">
+                A full-bleed vertical export is <strong class="text-white">1080 × 1920 pixels</strong> (9:16), yet mobile apps draw persistent navigation pills, action buttons, account handles, and multi-line captions directly over the frame. When captions or product callouts land behind those overlays, viewers miss the hook even when the raw timeline looks sharp in Premiere Pro or CapCut.
+              </p>
 <div class="overflow-x-auto rounded-xl border border-slate-800">
 <table>
 <thead>
 <tr>
-<th>Platform</th>
-<th>Bottom UI (Captions/Title)</th>
-<th>Right UI (Action Buttons)</th>
+<th>Platform (1080×1920 Base)</th>
+<th>Top HUD Pill</th>
+<th>Bottom Caption &amp; Audio Bar</th>
+<th>Right Action Rail</th>
+<th>Left Margin</th>
+<th>Clear Core Box</th>
 </tr>
 </thead>
 <tbody class="bg-slate-900">
 <tr class="hover:bg-slate-800 transition">
 <td><strong class="text-white">TikTok</strong></td>
-<td>Reference overlay: bottom 36.8%</td>
-<td>Reference overlay: right 22.4%</td>
+<td class="font-mono">253 px (13.2%)</td>
+<td class="font-mono">707 px (36.8%)</td>
+<td class="font-mono">242 px (22.4%)</td>
+<td class="font-mono">122 px (11.3%)</td>
+<td class="font-mono text-indigo-400">716 × 960 px</td>
 </tr>
 <tr class="hover:bg-slate-800 transition">
-<td><strong class="text-white">IG Reels</strong></td>
-<td>Reference overlay: bottom 20.8%</td>
-<td>Reference overlay: right 11.1%</td>
+<td><strong class="text-white">Instagram Reels</strong></td>
+<td class="font-mono">200 px (10.4%)</td>
+<td class="font-mono">399 px (20.8%)</td>
+<td class="font-mono">120 px (11.1%)</td>
+<td class="font-mono">59 px (5.5%)</td>
+<td class="font-mono text-indigo-400">901 × 1321 px</td>
 </tr>
 <tr class="hover:bg-slate-800 transition">
-<td><strong class="text-white">YT Shorts</strong></td>
-<td>Reference overlay: bottom 23.4%</td>
-<td>Reference overlay: right 13.8%</td>
+<td><strong class="text-white">YouTube Shorts</strong></td>
+<td class="font-mono">150 px (7.8%)</td>
+<td class="font-mono">449 px (23.4%)</td>
+<td class="font-mono">149 px (13.8%)</td>
+<td class="font-mono">~48 px buffer</td>
+<td class="font-mono text-indigo-400">~883 × 1321 px</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p class="text-xs text-slate-500 mt-3 leading-relaxed">
-                These percentages are built into this visualizer as reference templates. Social platforms can change interface placement,
-                controls, and safe areas across app versions, devices, account states, and content types, so use the overlay as a layout aid rather than a guaranteed pixel-perfect specification.
+<p class="text-xs text-slate-500 leading-relaxed">
+                Notice why cross-posting requires designing for the strictest boundary: TikTok's bottom caption drawer plus search/audio bar can climb roughly <strong class="text-slate-300">707 px</strong> up from the bottom edge, and its right rail plus spinning sound disc claims up to <strong class="text-slate-300">242 px</strong>. If a single master edit goes to TikTok, Reels, and Shorts, keeping burned-in subtitles and lower-thirds above <code class="text-slate-300">y = 1210 px</code> (and inset at least <code class="text-slate-300">245 px</code> from the right edge) avoids overlap across all three apps.
               </p>
 </div>
-<!-- Targeted FAQ -->
-<div>
-<h3 class="text-lg font-bold text-white mb-4">Frequently Asked Questions</h3>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-slate-800/50 border border-slate-700/50 rounded-2xl p-6 space-y-3">
+<h3 class="text-lg font-bold text-white">The 4:5 Profile Grid Crop Math (1080×1350)</h3>
+<p class="text-sm text-slate-400 leading-relaxed">
+                  Passing the Reel player HUD is only half the layout check. When an Instagram Reel renders inside a user's main feed or 4:5 / 3:4 profile grid preview, the app center-crops the vertical <code class="text-slate-200">1080 × 1920</code> frame down to <strong class="text-white">1080 × 1350 pixels</strong> (or narrower in 3:4).
+                </p>
+<p class="text-sm text-slate-400 leading-relaxed">
+                  The vertical crop math is straightforward: <code class="text-slate-200">(1920 − 1350) / 2 = 285 px</code> removed from the very top and <code class="text-slate-200">285 px</code> removed from the very bottom. Any cover headline placed in the top 285 px—or lower graphic placed in the bottom 285 px—gets sliced off on the feed card even though it looked unobstructed inside the full-screen Reels player. Keep cover titles inside the central <code class="text-slate-200">y = 320 px to 1480 px</code> band.
+                </p>
+</div>
+<div class="bg-slate-800/50 border border-slate-700/50 rounded-2xl p-6 space-y-3">
+<h3 class="text-lg font-bold text-white">Typography Contrast &amp; Motion Readability Rules</h3>
+<p class="text-sm text-slate-400 leading-relaxed">
+                  On a 6.1-inch phone screen, a <code class="text-slate-200">1080 px</code> export scales down to roughly <code class="text-slate-200">390 CSS px</code> (~2.77× downscale). Small <code class="text-slate-200">28 px</code> timeline fonts shrink to ~10 px on mobile and blur after platform H.264 re-compression.
+                </p>
+<ul class="text-sm text-slate-400 space-y-2 list-disc list-inside leading-relaxed">
+<li><strong class="text-slate-200">Minimum title &amp; hook size:</strong> Set opening hook text to <code class="text-slate-200">54–72 px</code> and spoken subtitles to <code class="text-slate-200">42–52 px</code> on a 1080×1920 canvas.</li>
+<li><strong class="text-slate-200">Luminance separation:</strong> Add a <code class="text-slate-200">4–8 px</code> dark outline or semi-opaque pill backing behind white/yellow text so bright skies or shirts never wash out letters.</li>
+<li><strong class="text-slate-200">Word pacing:</strong> Limit burned-in subtitles to 2–4 words per beat inside the lower-middle safe pocket (<code class="text-slate-200">y ≈ 58%–68%</code>) rather than hugging the bottom rail.</li>
+</ul>
+</div>
+</div>
+
+<div class="bg-slate-800/50 border border-slate-700/50 rounded-2xl p-6 space-y-3">
+<h3 class="text-lg font-bold text-white">Platform-Specific HUD Pitfalls &amp; Notch Clearance</h3>
+<p class="text-sm text-slate-400 leading-relaxed">
+                Static percentage templates only tell part of the story because modern apps dynamically expand UI drawers depending on metadata:
+              </p>
+<ul class="text-sm text-slate-400 space-y-2 list-disc list-inside leading-relaxed">
+<li><strong class="text-slate-200">TikTok bottom-left expansion:</strong> Pinned location tags, Anchor links, Shop badges, or related search-query pills push the bottom overlay higher than a plain one-line caption—treat the full <code class="text-slate-200">36.8%</code> bottom zone as off-limits for subtitles.</li>
+<li><strong class="text-slate-200">Instagram Reels expandable captions &amp; audio marquee:</strong> Tapping "more" darkens the lower half of the screen, and long trending audio titles stretch across the bottom-left corner right under your subject's chest line.</li>
+<li><strong class="text-slate-200">YouTube Shorts top &amp; bottom stacks:</strong> Taller modern phones (<code class="text-slate-200">19.5:9</code> / <code class="text-slate-200">20:9</code>) crop slightly off the left/right edges of a <code class="text-slate-200">9:16</code> canvas, while status bars and Dynamic Island cutouts sit near the top <code class="text-slate-200">120–150 px</code>. Keep faces and top badges at least <code class="text-slate-200">220 px</code> below the top border.</li>
+</ul>
+</div>
+
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-<div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700/50">
-<h4 class="font-bold text-white mb-1 text-sm">How do I keep text safe on Instagram Reels?</h4>
-<p class="text-xs text-slate-400 leading-relaxed">Use the Instagram Reels overlay as a visual guide and keep essential text and graphics away from areas where interface controls may appear. Exact UI placement can vary by app version and device.</p>
+<div class="bg-slate-800/50 p-5 rounded-2xl border border-slate-700/50 space-y-2">
+<h4 class="font-bold text-white text-sm">Why does 9:16 sometimes crop slightly on tall phones?</h4>
+<p class="text-xs text-slate-400 leading-relaxed">Most smartphones today have narrower screens (around 19.5:9 or 20:9) than standard 16:9 / 9:16 video. Full-screen players zoom slightly to fill the height, trimming roughly 5–8% off the left and right edges—another reason to leave comfortable side padding.</p>
 </div>
-<div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700/50">
-<h4 class="font-bold text-white mb-1 text-sm">Are TikTok and Reels safe zones the same?</h4>
-<p class="text-xs text-slate-400 leading-relaxed">No. The templates use different reference boundaries. Check each target platform separately when the same creative will be published across multiple apps.</p>
+<div class="bg-slate-800/50 p-5 rounded-2xl border border-slate-700/50 space-y-2">
+<h4 class="font-bold text-white text-sm">Does previewing a video upload it to a server?</h4>
+<p class="text-xs text-slate-400 leading-relaxed">No. Selected videos and still frames load directly via a local browser <code class="text-slate-200">URL.createObjectURL()</code> reference in memory. Nothing is sent to a K Tools HQ upload endpoint, so multi-hundred-megabyte ProRes or MP4 drafts preview instantaneously.</p>
 </div>
-<div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700/50">
-<h4 class="font-bold text-white mb-1 text-sm">Do my videos get uploaded to a server?</h4>
-<p class="text-xs text-slate-400 leading-relaxed">The selected media is displayed locally in the browser with a temporary object URL. This page does not send the selected file to a K Tools processing endpoint. Normal page services such as analytics can still load.</p>
 </div>
+
+<div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="space-y-1">
+<h3 class="text-base font-bold text-white">Related Layout &amp; Caption Workflows</h3>
+<p class="text-xs text-slate-400">Pair these safe-zone checks with exact pixel math and local caption rendering before you export.</p>
+</div>
+<div class="flex flex-wrap gap-3 text-xs font-semibold">
+<a class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-600 text-indigo-400 border border-slate-700 transition" href="/guides/instagram-reels-safe-zone-and-dimensions">Reels Safe Zone Guide →</a>
+<a class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-600 text-slate-200 border border-slate-700 transition" href="/reels-aspect-ratio">Aspect Ratio Calculator</a>
+<a class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-600 text-slate-200 border border-slate-700 transition" href="/ai-auto-captions">Local AI Captions</a>
 </div>
 </div>
 </section>
 </main>
-<!-- Dynamic More Tools Widget -->
 <div id="related-tools"></div>
-<!-- Footer for Legal Compliance -->
 <footer class="w-full border-t border-slate-800 bg-slate-950 py-8 mt-auto">
-<div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center px-6 text-sm text-slate-500">
-<p class="mb-4 max-w-3xl mx-auto">
-<strong>Reference notice:</strong> Safe-zone overlays are visual layout guides based on the templates implemented in this tool.
-                They are not official platform specifications and may not match every current app interface, device, or account experience.
-                Always review your final post in the target platform before publishing.
-            </p>
+<div class="max-w-6xl mx-auto px-6 space-y-4 text-xs text-slate-500">
+<p class="max-w-4xl leading-relaxed">
+<strong class="text-slate-400">Reference notice:</strong> Safe-zone overlays are visual layout guides based on the templates implemented in this tool and run locally via temporary browser object URLs without uploading your media. Platform interfaces vary across devices and app updates—always verify final framing in the destination app before publishing.
+</p>
+<div class="flex flex-col md:flex-row justify-between items-center gap-4 pt-2 border-t border-slate-800">
 <p>© 2026 K Tools HQ. Free browser utility — no account or subscription required.</p>
-<div class="space-x-4 mt-4 md:mt-0">
-<a class="hover:text-slate-300" href="https://www.ktoolshq.com/about">About</a>
-<a class="hover:text-slate-300" href="https://www.ktoolshq.com/privacy">Privacy Policy</a>
-<a class="hover:text-slate-300" href="https://www.ktoolshq.com/terms">Terms of Service</a>
+<div class="flex flex-wrap gap-4">
+<a class="hover:text-slate-300" href="/">All Tools</a>
+<a class="hover:text-slate-300" href="/guides">Guides</a>
+<a class="hover:text-slate-300" href="/about">About</a>
+<a class="hover:text-slate-300" href="/privacy">Privacy Policy</a>
+<a class="hover:text-slate-300" href="/terms">Terms of Service</a>
 <a class="hover:text-slate-300" href="/disclaimer">Disclaimer</a>
+<a class="hover:text-slate-300" href="/contact">Contact</a>
+</div>
 </div>
 </div>
 </footer>

@@ -71,7 +71,11 @@
       "@context": "https://schema.org",
       "@type": "Organization",
       "name": "K Tools HQ",
-      "url": "https://www.ktoolshq.com/"
+      "url": "https://www.ktoolshq.com/",
+      "founder": {
+        "@type": "Person",
+        "name": "Kunwar Aryan Tomar"
+      }
     }
   ]
   </script>
@@ -742,6 +746,96 @@
       line-height: 1.65;
     }
 
+    .editorial-section {
+      border-top: 1px solid rgba(63, 63, 70, 0.65);
+      background: rgba(9, 9, 11, 0.6);
+      padding: 4.5rem 1rem;
+      content-visibility: auto;
+      contain-intrinsic-size: 900px;
+    }
+
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.75rem;
+    }
+
+    .editorial-card {
+      padding: 1.45rem;
+      border: 1px solid #27272a;
+      border-radius: 1rem;
+      background: #18181b;
+    }
+
+    .editorial-card h3 {
+      margin: 0;
+      color: #fff;
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+
+    .editorial-card p,
+    .editorial-card li {
+      margin: 0.6rem 0 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.7;
+    }
+
+    .editorial-card ul {
+      margin: 0.65rem 0 0;
+      padding-left: 1.15rem;
+    }
+
+    .editorial-card a {
+      color: var(--indigo-light);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .author-strip {
+      margin-top: 1.5rem;
+      padding: 1.35rem 1.5rem;
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: 1rem;
+      background: rgba(24, 24, 27, 0.9);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 1.5rem;
+    }
+
+    .author-strip h3 {
+      margin: 0;
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .author-strip p {
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+      line-height: 1.65;
+      max-width: 44rem;
+    }
+
+    .author-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--indigo-light);
+    }
+
+    .author-links a:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
     .site-footer {
       border-top: 1px solid #27272a;
       background: #09090b;
@@ -851,7 +945,8 @@
       }
 
       .steps-grid,
-      .faq-grid {
+      .faq-grid,
+      .editorial-grid {
         grid-template-columns: 1fr;
       }
 
@@ -994,19 +1089,11 @@
       </div>
     </section>
 
-    <!--
-      AdSense:
-      The global AdSense script is loaded above.
-      Auto Ads can be enabled from the AdSense dashboard without reserving a
-      large blocking placeholder inside the critical rendering area.
-    -->
-
     <!-- Main Tool Directory -->
     <main id="tools" class="tools-section">
       <div class="container">
         <div id="toolsGrid" class="tools-grid">
 
-          <!-- Gali Cricket: Night Turf -->
           <a
             href="/gali-cricket"
             class="tool-card featured"
@@ -1057,7 +1144,7 @@
                     <path d="m10 9 5 3-5 3V9Z"></path>
                   </svg>
                 </span>
-                <span class="tool-badge">New · Viral</span>
+                <span class="tool-badge">Creator Tool</span>
               </div>
 
               <h2 class="tool-title">YouTube Thumbnail A/B Preview</h2>
@@ -1778,6 +1865,81 @@
       </div>
     </section>
 
+    <!-- Editorial Standards, Architecture & Author -->
+    <section class="editorial-section" aria-labelledby="editorial-heading">
+      <div class="section-inner">
+        <div class="overview-copy">
+          <h2 id="editorial-heading">Editorial Standards &amp; Engineering Architecture</h2>
+          <p>
+            K Tools HQ is an independent web engineering hub built and maintained by
+            <strong>Kunwar Aryan Tomar</strong>. Every utility and technical guide on this site is
+            designed to solve a concrete workflow—from layered PSD editing and KB-targeted image
+            compression to FPS sensitivity math and Web Audio arcade games—without forcing user
+            accounts, paywalls, or export watermarks.
+          </p>
+        </div>
+
+        <div class="editorial-grid">
+          <article class="editorial-card">
+            <h3>Local Browser Processing vs. External CDNs &amp; APIs</h3>
+            <ul>
+              <li>
+                <strong>Pure on-device tools:</strong> K Photo Studio, Image Size Reducer, EXIF
+                Metadata Remover, PDF Password Unlocker, Safe Zone Visualizer, Aspect Ratio
+                Calculator, Hook Scorer, Caption Risk Checker, Sensitivity Matcher, Hz &amp; Polling
+                Tester, Gali Cricket, and Retro Arcade run inside your browser using HTML5 Canvas,
+                Web Audio, and local JavaScript/WebAssembly parsers.
+              </li>
+              <li>
+                <strong>On-demand client-side AI weights:</strong> AI Auto Captions, AI Background
+                Remover, and optional K-CORE WebLLM download open-source models from public CDNs
+                (such as jsDelivr or Hugging Face) and cache them in the browser Cache API.
+              </li>
+              <li>
+                <strong>Live public APIs:</strong> Gaming Deals &amp; Freebies Finder queries
+                CheapShark and GamerPower directly from your browser for current store listings.
+              </li>
+            </ul>
+          </article>
+
+          <article class="editorial-card">
+            <h3>How Tools &amp; Guides Are Verified</h3>
+            <p>
+              Each utility documents its real-world constraints instead of claiming impossible
+              guarantees. FPS Sensitivity Matcher publishes the underlying yaw constants behind
+              <code>cm/360</code> math; Monitor Hz &amp; Polling Tester explains browser pointer-event
+              coalescing and OS throttling; and Caption Risk Checker &amp; Sanitizer makes clear that
+              it matches pasted text against local word dictionaries rather than inspecting live
+              social platform accounts.
+            </p>
+            <p>
+              Paired walkthroughs in <a href="/guides">K Tools Guides</a> are tested against the live
+              tools on this site, covering edge cases like rasterized PDF flattening, JPEG vs. WebP
+              chroma trade-offs, and Instagram Reels 4:5 grid crops.
+            </p>
+          </article>
+        </div>
+
+        <div class="author-strip">
+          <div>
+            <h3>Maintained by Kunwar Aryan Tomar</h3>
+            <p>
+              Supported transparently by Google AdSense so all utilities stay free without accounts.
+              Read full architecture notes, disclosures, or send a bug report anytime.
+            </p>
+          </div>
+          <nav class="author-links" aria-label="Trust and documentation links">
+            <a href="/about">About</a>
+            <a href="/guides">Guides</a>
+            <a href="/privacy">Privacy</a>
+            <a href="/terms">Terms</a>
+            <a href="/disclaimer">Disclaimer</a>
+            <a href="/contact">Contact</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
     <!-- Try More Free Utilities -->
     <section class="more-section">
       <div class="section-inner">
@@ -1931,7 +2093,7 @@
         <div class="footer-brand">
           <div class="footer-brand-name">K TOOLS HQ</div>
           <div class="footer-brand-sub">
-            Free browser utilities for creators, gamers & power users.
+            Independent browser utilities by Kunwar Aryan Tomar.
           </div>
         </div>
 

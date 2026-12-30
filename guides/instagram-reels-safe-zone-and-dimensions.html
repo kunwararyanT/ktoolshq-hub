@@ -1,122 +1,319 @@
 <!DOCTYPE html>
-
 <html class="dark" lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<!-- Informational SEO Meta Tags -->
-<title>Vertical Video Dimensions and Safe-Zone Checks for Reels and Shorts | K Tools HQ</title>
-<meta content="Understand common 9:16 vertical-video dimensions and use reference overlays to check whether captions, faces and important text may be covered by platform controls." name="description"/>
-<meta content="index, follow" name="robots"/>
-<link href="https://www.ktoolshq.com/guides/instagram-reels-safe-zone-and-dimensions" rel="canonical"/>
-<!-- Google Search Console Verification Tag -->
-<meta content="_AOP3FzDG-MczhFdtDD-kOjIGzcSB6B3dPU3tdQWILE" name="google-site-verification">
-<!-- Google tag (gtag.js) -->
-<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-B8VMVB3VEP"></script>
-<script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-B8VMVB3VEP');
-    </script>
-<!-- Google AdSense Tag -->
-<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2943193093838118"></script>
-<link rel="stylesheet" href="/assets/tailwind.min.css?v=1">
-<style>
-        :root { --bg-color: #09090b; --text-main: #f4f4f5; --accent: #6366f1; }
-        body { background-color: var(--bg-color); color: var(--text-main); font-family: system-ui, sans-serif; line-height: 1.7; }
-        h1, h2, h3 { color: #fff; font-weight: bold; }
-        h1 { font-size: 2.5rem; line-height: 1.2; margin-bottom: 1.5rem; }
-        h2 { font-size: 1.75rem; margin-top: 2.5rem; margin-bottom: 1rem; color: #818cf8; }
-        p { color: #a1a1aa; margin-bottom: 1.5rem; font-size: 1.05rem; }
-        .cta-box { background: #18181b; border-left: 4px solid var(--accent); padding: 2rem; border-radius: 0 12px 12px 0; margin: 2.5rem 0; }
-        .cta-btn { background: var(--accent); color: white; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: bold; display: inline-block; text-decoration: none; margin-top: 1rem; }
-    </style>
-<!-- Informational Article JSON-LD Schema -->
-</meta>  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instagram Reels &amp; Shorts Safe-Zone Coordinates and Crop Math | K Tools HQ</title>
+  <meta name="description" content="Exact 1080x1920 safe-zone margins, UI overlay coordinates, 4:5 and 1:1 profile grid crop math, and caption contrast rules for Reels, Shorts, and TikTok.">
+  <meta name="author" content="Kunwar Aryan Tomar">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.ktoolshq.com/guides/instagram-reels-safe-zone-and-dimensions">
+  <meta name="google-site-verification" content="_AOP3FzDG-MczhFdtDD-kOjIGzcSB6B3dPU3tdQWILE">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B8VMVB3VEP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-B8VMVB3VEP');
+  </script>
+  <script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2943193093838118"></script>
+  <link rel="stylesheet" href="/assets/tailwind.min.css?v=1">
+  <style>
+    :root { --bg-color: #09090b; --text-main: #f4f4f5; --accent: #6366f1; }
+    body { background-color: var(--bg-color); color: var(--text-main); font-family: system-ui, -apple-system, sans-serif; line-height: 1.75; }
+    h1, h2, h3 { color: #fff; font-weight: 800; letter-spacing: -0.02em; }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.5rem); line-height: 1.18; margin-bottom: 1rem; }
+    h2 { font-size: 1.55rem; margin-top: 2.5rem; margin-bottom: 1rem; color: #818cf8; border-bottom: 1px solid #27272a; padding-bottom: 0.45rem; }
+    h3 { font-size: 1.2rem; margin-top: 1.75rem; margin-bottom: 0.75rem; color: #e4e4e7; }
+    p { color: #d4d4d8; margin-bottom: 1.35rem; font-size: 1.03rem; }
+    ul, ol { color: #d4d4d8; font-size: 1.03rem; margin-bottom: 1.5rem; padding-left: 1.5rem; }
+    ul { list-style-type: disc; }
+    ol { list-style-type: decimal; }
+    li { margin-bottom: 0.6rem; }
+    strong { color: #fff; }
+    article a { color: #a5b4fc; text-decoration: underline; text-underline-offset: 3px; }
+    article a:hover { color: #c7d2fe; }
+    code { background: #18181b; border: 1px solid #27272a; color: #c7d2fe; padding: 0.12rem 0.4rem; border-radius: 6px; font-size: 0.9em; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .formula-box { display: block; background: #111114; border: 1px solid #303036; border-radius: 10px; padding: 0.95rem 1.15rem; margin: 1.25rem 0; color: #c7d2fe; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92rem; overflow-x: auto; }
+    .byline { display: flex; flex-wrap: wrap; gap: 0.4rem 0.75rem; font-size: 0.85rem; color: #a1a1aa; padding-bottom: 1.5rem; margin-bottom: 2rem; border-bottom: 1px solid #27272a; }
+    .byline a { color: #c7d2fe; text-decoration: none; font-weight: 600; }
+    .byline a:hover { text-decoration: underline; }
+    .table-wrap { overflow-x: auto; margin: 1.5rem 0 2rem; border: 1px solid #27272a; border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 0.92rem; }
+    th { background: #18181b; color: #fff; text-align: left; padding: 0.85rem 1rem; border-bottom: 1px solid #3f3f46; font-weight: 700; }
+    td { padding: 0.85rem 1rem; border-bottom: 1px solid #27272a; color: #d4d4d8; vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    .callout { background: #18181b; border: 1px solid #27272a; border-left: 4px solid var(--accent); padding: 1.15rem 1.35rem; border-radius: 0 12px 12px 0; margin: 1.75rem 0; }
+    .callout-warn { border-left-color: #d97706; }
+    .callout p:last-child { margin-bottom: 0; }
+    .cta-box { background: #18181b; border: 1px solid #3f3f46; border-left: 4px solid var(--accent); padding: 1.65rem; border-radius: 12px; margin: 2.25rem 0; }
+    .cta-btn { background: var(--accent); color: #fff !important; padding: 0.7rem 1.35rem; border-radius: 8px; font-weight: 700; display: inline-block; text-decoration: none !important; margin-top: 0.75rem; font-size: 0.95rem; }
+    .cta-btn:hover { background: #4f46e5; }
+    .faq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1.5rem 0 2rem; }
+    .faq-card { background: #141417; border: 1px solid #27272a; border-radius: 12px; padding: 1.15rem; }
+    .faq-card h3 { margin-top: 0; font-size: 1rem; color: #fff; }
+    .faq-card p { font-size: 0.92rem; margin-bottom: 0; color: #a1a1aa; }
+  </style>
+  <link rel="preconnect" href="https://www.googletagmanager.com">
   <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.ktoolshq.com/guides/instagram-reels-safe-zone-and-dimensions">
+  <meta property="og:title" content="Instagram Reels &amp; Shorts Safe-Zone Coordinates and Crop Math | K Tools HQ">
+  <meta property="og:description" content="Exact 1080x1920 pixel margins, 4:5 and 1:1 profile grid crop math, and subtitle contrast rules for vertical video.">
   <meta property="og:image" content="https://www.ktoolshq.com/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:image" content="https://www.ktoolshq.com/assets/og-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Article",
-      "headline": "Vertical Video Dimensions and Safe-Zone Checks for Reels and Shorts | K Tools HQ",
-      "description": "Understand common 9:16 vertical-video dimensions and use reference overlays to check whether captions, faces and important text may be covered by platform controls.",
-      "mainEntityOfPage": "https://www.ktoolshq.com/guides/instagram-reels-safe-zone-and-dimensions",
-      "image": "https://www.ktoolshq.com/assets/og-card.png",
-      "author": {
-        "@type": "Organization",
-        "name": "K Tools HQ",
-        "url": "https://www.ktoolshq.com/"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "K Tools HQ",
-        "url": "https://www.ktoolshq.com/"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://www.ktoolshq.com/"
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Instagram Reels & Shorts Safe-Zone Coordinates and Crop Math",
+        "description": "Exact 1080x1920 safe-zone margins, UI overlay coordinates, 4:5 and 1:1 profile grid crop math, and caption contrast rules for Reels, Shorts, and TikTok.",
+        "mainEntityOfPage": "https://www.ktoolshq.com/guides/instagram-reels-safe-zone-and-dimensions",
+        "image": "https://www.ktoolshq.com/assets/og-card.png",
+        "datePublished": "2026-08-31",
+        "dateModified": "2026-12-30",
+        "author": {
+          "@type": "Person",
+          "name": "Kunwar Aryan Tomar",
+          "url": "https://www.ktoolshq.com/about"
         },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Guides",
-          "item": "https://www.ktoolshq.com/guides"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Vertical Video Dimensions and Safe-Zone Checks for Reels and Shorts | K Tools HQ",
-          "item": "https://www.ktoolshq.com/guides/instagram-reels-safe-zone-and-dimensions"
+        "publisher": {
+          "@type": "Organization",
+          "name": "K Tools HQ",
+          "url": "https://www.ktoolshq.com/"
         }
-      ]
-    }
-  ]
-}
-</script>
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.ktoolshq.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.ktoolshq.com/guides" },
+          { "@type": "ListItem", "position": 3, "name": "Reels Safe Zone & Dimensions", "item": "https://www.ktoolshq.com/guides/instagram-reels-safe-zone-and-dimensions" }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
-<body>
-<header class="border-b border-zinc-800 bg-zinc-900/80 backdrop-blur sticky top-0 z-50">
-<div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
-<a class="flex items-center gap-3" href="/"><span class="font-black text-xl text-white">K TOOLS<span class="text-indigo-500">HQ</span></span></a>
-<nav class="hidden md:flex gap-6 text-sm font-medium text-zinc-400">
-<a class="hover:text-white" href="/guides">← Back to Guides</a>
-</nav>
-</div>
-</header>
-<main class="max-w-3xl mx-auto px-4 py-16">
-<article><h1>Vertical Video Dimensions and Safe-Zone Checks for Reels and Shorts</h1><p>A vertical video is commonly prepared at a 9:16 aspect ratio; 1080 × 1920 pixels is one widely used working size. The correct export dimensions and permitted file settings can change by platform and feature, so check the destination's current upload guidance when a specific specification matters.</p>
-<h2>Check the aspect ratio first</h2><p>Aspect ratio compares the width and height rather than file size. A 9:16 frame is taller than it is wide. If the source footage is landscape, filling a vertical frame may crop material from the sides; scaling it to fit may leave empty space. Inspect faces, products, text and motion near the edges after reframing.</p>
-<h2>Use safe-zone overlays as references</h2><p>Reels, TikTok and YouTube Shorts may place captions, account information and action controls over a video. Their positions and sizes can vary with app version, device, language, account state and feature. A safe-zone overlay is therefore a planning guide, not an official promise that a region will always remain clear.</p>
-<h2>Workflow</h2><ol><li>Open the <a href="/reels-aspect-ratio">Aspect Ratio Calculator</a> and calculate dimensions for the source and target frame.</li><li>Open the <a href="/safe-zone">Safe Zone Visualizer</a> and select the relevant reference overlay.</li><li>Check the overlay against a representative frame from the actual edit. Keep essential text and faces away from areas likely to contain controls.</li><li>Preview a real upload or draft in the target app when possible. Verify that captions, the account name and action buttons do not cover important content.</li><li>Adjust the edit and recheck on a phone-sized preview before exporting the final version.</li></ol>
-<h2>What to keep away from edges</h2><ul><li>Important words, prices, disclaimers and calls to action.</li><li>Faces, logos and objects that must remain fully visible.</li><li>Captions that need to be read from the beginning to the end.</li></ul>
-<p>Do not use one fixed margin as a guarantee for every platform. A region that looks clear in an editor can be covered after upload. Leave practical breathing room, then inspect the actual destination preview.</p>
-<h2>When a video is still cropped</h2><p>Check whether the export dimensions and aspect ratio are correct, whether the platform applies its own preview crop, and whether the video was uploaded to the expected format or post type. Reopen the exported file before upload so you can separate an export problem from an in-app UI overlay.</p>
-<p>The tools on this site provide calculations and visual references; they do not publish or certify official platform specifications. Confirm any strict delivery requirement with the platform or client requesting the file.</p></article>
-</main>
-<!-- Dynamic More Tools Widget -->
-<div id="related-tools"></div>
-<footer class="border-t border-zinc-800 bg-zinc-950 py-8 text-center text-zinc-500 text-sm mt-auto">
-        © 2026 K Tools HQ. An independent project maintained by K Tools HQ.
-    </footer>
-<!-- Dynamic More Tools Widget Script -->
-<script defer="" src="/tools-widget.js"></script>
-<script defer src="/assets/k-assistant.js"></script>
+<body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col">
+  <header class="border-b border-zinc-800 bg-zinc-900/80 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a class="flex items-center gap-2.5" href="/">
+        <span class="font-black text-xl text-white tracking-tight">K TOOLS<span class="text-indigo-500">HQ</span></span>
+      </a>
+      <nav class="flex items-center gap-5 text-sm font-medium text-zinc-400" aria-label="Primary navigation">
+        <a class="hover:text-white transition-colors" href="/#tools">All Utilities</a>
+        <a class="hover:text-white transition-colors" href="/guides">← Back to Guides</a>
+        <a class="hidden sm:inline hover:text-white transition-colors" href="/about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-12 flex-1 w-full">
+    <nav class="text-xs text-zinc-500 mb-4 flex items-center gap-2" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-zinc-300">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/guides" class="hover:text-zinc-300">Guides</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-zinc-300">Reels Safe Zones &amp; Dimensions</span>
+    </nav>
+
+    <article>
+      <h1>Instagram Reels &amp; Shorts Safe-Zone Coordinates and Crop Math</h1>
+
+      <div class="byline">
+        <span>By <a href="/about">Kunwar Aryan Tomar</a> · K Tools HQ</span>
+        <span aria-hidden="true">·</span>
+        <span>Updated <time datetime="2026-12-30">Dec 30, 2026</time></span>
+        <span aria-hidden="true">·</span>
+        <span>~6 min read</span>
+      </div>
+
+      <p>Exporting a vertical video at <code>1080 × 1920</code> pixels (9:16 aspect ratio) is only half of the framing problem. Once your video lands in Instagram Reels, YouTube Shorts, or TikTok, the app paints navigation controls, your account handle, a multi-line caption, audio attribution, and a column of engagement buttons directly on top of the frame. Worse, when someone opens your main profile grid, Instagram center-crops that 9:16 frame down into a shorter vertical or square tile.</p>
+
+      <p>If subtitles sit too low, the caption drawer swallows them. If a title card sits near the top edge, the camera icon or profile-grid crop slices off the headline. Mapping your edit around concrete pixel margins solves both problems before you export.</p>
+
+      <h2>1080×1920 Planning Safe Margins (UI Overlay Coordinates)</h2>
+      <p>On a standard <code>1080 × 1920 px</code> canvas (origin <code>x=0, y=0</code> at the top-left corner), use the following reference margins when positioning text overlays, product callouts, and lower-thirds:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Canvas Edge / Zone</th>
+              <th>Reserved Margin (at 1080×1920)</th>
+              <th>Coordinate Range</th>
+              <th>What Platforms Place Here</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Top UI Zone</strong></td>
+              <td>210 – 250 px</td>
+              <td><code>y: 0</code> to <code>250</code></td>
+              <td>Status bar, "Reels" / "Shorts" header, camera/search icons, notch/Dynamic Island clearance</td>
+            </tr>
+            <tr>
+              <td><strong>Bottom UI Zone</strong></td>
+              <td>380 – 420 px</td>
+              <td><code>y: 1500</code> to <code>1920</code></td>
+              <td>Username, Follow button, expandable caption lines, audio ticker, scrubber bar</td>
+            </tr>
+            <tr>
+              <td><strong>Right Action Rail</strong></td>
+              <td>120 – 140 px</td>
+              <td><code>x: 940</code> to <code>1080</code> (lower 60%)</td>
+              <td>Like, comment, share, save/remix buttons, audio cover thumbnail</td>
+            </tr>
+            <tr>
+              <td><strong>Left Edge Buffer</strong></td>
+              <td>60 px</td>
+              <td><code>x: 0</code> to <code>60</code></td>
+              <td>Prevents letters from touching rounded OLED screen corners or swipe-back gestures</td>
+            </tr>
+            <tr>
+              <td><strong>Core Safe Area</strong></td>
+              <td>~880 × 1250 px</td>
+              <td><code>x: 60..940</code>, <code>y: 250..1500</code></td>
+              <td>Primary faces, burned-in captions, product UI, pricing, and CTAs</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-warn">
+        <p><strong>Treat coordinates as planning guides, not guaranteed contracts:</strong> Phone screen aspect ratios range from 16:9 to 20:9, and platforms frequently A/B test button placement or show longer sponsored/shopping bars. Leave extra breathing room inside the core zone and always check a private draft on a real phone before publishing.</p>
+      </div>
+
+      <h2>4:5 and 1:1 Profile Grid Crop Math (Why Headlines Get Cut)</h2>
+      <p>Even when a Reel fits perfectly inside the full-screen Reels tab, viewers browsing your main profile grid see a center-cropped thumbnail. Depending on the app version and grid layout, profile previews crop 9:16 video to <strong>4:5</strong> (or 3:4 on newer grid updates) or <strong>1:1</strong> in older embedded previews. Here is the exact crop math on a <code>1080 × 1920</code> frame:</p>
+
+      <code class="formula-box">4:5 Grid Tile (1080 × 1350):
+Cropped vertical pixels = 1920 - 1350 = 570 px total
+Top slice removed       = 570 ÷ 2 = 285 px  (y: 0 to 285 hidden)
+Bottom slice removed    = 570 ÷ 2 = 285 px  (y: 1635 to 1920 hidden)
+
+1:1 Square Preview (1080 × 1080):
+Cropped vertical pixels = 1920 - 1080 = 840 px total
+Top slice removed       = 840 ÷ 2 = 420 px  (y: 0 to 420 hidden)
+Bottom slice removed    = 840 ÷ 2 = 420 px  (y: 1500 to 1920 hidden)</code>
+
+      <p>Notice what that math means for your opening title or custom Reel cover. If you place a hook headline at <code>y = 260 px</code>, it clears the 250 px top Reels UI, <em>but</em> the 4:5 profile grid trims off everything above <code>y = 285 px</code>—so half your headline disappears on your profile page. Keeping cover headlines inside <code>y = 440</code> to <code>y = 1460</code> guarantees your thumbnail reads cleanly in 9:16, 4:5, and 1:1 views at the same time.</p>
+
+      <h2>Common Vertical Export Resolutions Compared</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Aspect Ratio</th>
+              <th>Standard Pixels</th>
+              <th>Best Use Case</th>
+              <th>Scaling Watchout</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>9:16</strong></td>
+              <td><code>1080 × 1920</code></td>
+              <td>Instagram Reels, YouTube Shorts, TikTok</td>
+              <td>Avoid exporting 4K (<code>2160 × 3840</code>) unless required; platforms re-compress heavily above 1080p</td>
+            </tr>
+            <tr>
+              <td><strong>4:5</strong></td>
+              <td><code>1080 × 1350</code></td>
+              <td>Instagram feed photo/carousel posts</td>
+              <td>Gives ~25% more vertical feed real estate than 1:1 without triggering Reels UI overlays</td>
+            </tr>
+            <tr>
+              <td><strong>1:1</strong></td>
+              <td><code>1080 × 1080</code></td>
+              <td>Cross-platform square graphics and safe-zone thumbnails</td>
+              <td>Safe inside almost every profile crop, though smaller on vertical feeds</td>
+            </tr>
+            <tr>
+              <td><strong>16:9</strong></td>
+              <td><code>1920 × 1080</code></td>
+              <td>Standard YouTube landscape video</td>
+              <td>Cropping 16:9 directly to 9:16 keeps only <code>607.5 px</code> of the original 1920 px width (31.6% of horizontal scene)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Caption Readability and Contrast Rules on Mobile Screens</h2>
+      <p>Placement is only half of subtitle legibility; contrast and reading speed decide whether a viewer actually reads your text while scrolling:</p>
+      <ul>
+        <li><strong>Type size:</strong> At a <code>1080 × 1920</code> export canvas, keep primary burned-in captions around <strong>42–56 px</strong> (roughly 4–5% of canvas width). Text under 30 px turns fuzzy after platform compression.</li>
+        <li><strong>Line length and pacing:</strong> Cap each subtitle block at <strong>1–2 short lines</strong> (3–6 words per beat). Long 3-line paragraphs drift into the bottom UI zone or force viewers to stop watching the visuals.</li>
+        <li><strong>Background separation:</strong> Never place bare white text over bright sky, white shirts, or light walls. Use a dark semi-transparent pill box (70–85% opacity black/charcoal) or a crisp 2–3 px dark outline plus soft shadow so text meets high visual contrast regardless of scene brightness.</li>
+        <li><strong>Consistent vertical anchor:</strong> Keep your subtitle baseline near <code>y = 1280–1420 px</code> (lower third, yet comfortably above the <code>y = 1500</code> bottom danger line) so viewers' eyes do not have to hunt up and down the screen on every cut.</li>
+      </ul>
+
+      <h2>Step-by-Step Framing Workflow</h2>
+      <ol>
+        <li><strong>Calculate target frame dimensions first.</strong> If you are converting 16:9 or 4:3 footage to vertical, open the <a href="/reels-aspect-ratio">Aspect Ratio Calculator</a> to see exact crop or letterbox dimensions.</li>
+        <li><strong>Upload a representative frame to the overlay checker.</strong> Open the <a href="/safe-zone">Safe Zone Visualizer</a> and test a real screenshot from your edit—especially frames with subtitles, price tags, or your opening cover.</li>
+        <li><strong>Move colliding elements inward.</strong> Push captions above <code>y = 1500</code>, keep right-aligned graphics left of <code>x = 940</code>, and center cover text inside the 4:5/1:1 grid region.</li>
+        <li><strong>Verify in a platform draft.</strong> Upload as an unlisted Short or private Reel draft on your phone. Check whether auto-generated captions or an unusually long two-line description overlap your burned-in text.</li>
+      </ol>
+
+      <div class="cta-box">
+        <h3 style="margin-top:0">Test your frame against UI overlays before exporting</h3>
+        <p style="margin-bottom:0">Preview your vertical video frame against Reels, Shorts, and TikTok overlay guides, or compute exact crop dimensions.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:0.5rem">
+          <a class="cta-btn" href="/safe-zone">Open Safe Zone Visualizer →</a>
+          <a class="cta-btn" style="background:#27272a" href="/reels-aspect-ratio">Open Aspect Ratio Calculator</a>
+        </div>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-grid">
+        <div class="faq-card">
+          <h3>Should I export Reels at 1080p or 4K?</h3>
+          <p><code>1080 × 1920</code> at 30 or 60 fps is the practical sweet spot. Uploading 4K vertical video often triggers heavier server-side downscaling and compression artifacts on mobile networks.</p>
+        </div>
+        <div class="faq-card">
+          <h3>Why do my captions look clear in Premiere or CapCut but get covered on Instagram?</h3>
+          <p>Editing software shows the clean 9:16 canvas without Instagram's bottom caption gradient or right-side icon stack. Always toggle a safe-zone PNG overlay inside your editor timeline.</p>
+        </div>
+        <div class="faq-card">
+          <h3>Does YouTube Shorts use the exact same safe zone as Reels?</h3>
+          <p>They are similar, though Shorts places the channel title, audio chip, and Remix/Subscribe controls slightly higher in some layouts. Staying inside <code>x: 60..920, y: 260..1450</code> protects both.</p>
+        </div>
+        <div class="faq-card">
+          <h3>How do I avoid blurring when converting 16:9 gameplay to 9:16?</h3>
+          <p>Zooming a 1920×1080 clip up to 1920 px tall scales it 1.78×, which softens detail. Record gameplay at 1440p or 4K if you plan to crop out vertical HUD/facecam layouts cleanly.</p>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <div id="related-tools"></div>
+
+  <footer class="border-t border-zinc-800 bg-zinc-950 mt-auto py-10">
+    <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
+      <p class="text-zinc-500">© 2026 K Tools HQ. Maintained by Kunwar Aryan Tomar.</p>
+      <nav class="flex flex-wrap justify-center gap-5" aria-label="Footer navigation">
+        <a href="/" class="hover:text-white transition-colors">Home</a>
+        <a href="/guides" class="hover:text-white transition-colors">Guides</a>
+        <a href="/about" class="hover:text-white transition-colors">About</a>
+        <a href="/privacy" class="hover:text-white transition-colors">Privacy</a>
+        <a href="/terms" class="hover:text-white transition-colors">Terms</a>
+        <a href="/disclaimer" class="hover:text-white transition-colors">Disclaimer</a>
+        <a href="/contact" class="hover:text-white transition-colors">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script defer src="/tools-widget.js"></script>
+  <script defer src="/assets/k-assistant.js"></script>
 </body>
 </html>

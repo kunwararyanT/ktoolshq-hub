@@ -66,7 +66,7 @@
       name: 'Gali Cricket: Night Turf',
       category: 'Gaming & Arcade',
       keywords: ['cricket', 'gali', 'box cricket', 'game', 'turf', 'kalesh', 'toss', 'geela', 'sookha', 'chhakka', 'scorecard'],
-      summary: 'Free browser-based 11 PM Indian night box cricket game with Geela ya Sookha toss, timing-ring batting and bowling, Catch QTE, hilarious Kalesh dispute arguments, synthesized dhol beats, and shareable PNG scorecards.',
+      summary: 'Free browser-based 11 PM night box cricket game with Geela ya Sookha toss, timing-ring batting and bowling, Catch QTE, Kalesh dispute rounds, synthesized dhol beats, and shareable PNG scorecards.',
       steps: 'Pick 2-Over Match, Chase 24, or Super Over, call Geela ya Sookha, use A/W/D + Space (or mobile buttons) to bat, bowl, and catch, and share your scorecard PNG.',
       tips: 'Toggle Hinglish / English commentary and Sound in the top HUD bar anytime.'
     },
@@ -138,9 +138,9 @@
       name: 'Caption Risk Checker & Sanitizer',
       category: 'Creator & Video',
       keywords: ['shadowban', 'caption risk', 'sanitizer', 'banned words', 'flag', 'flagged', 'trigger', 'censor', 'moderation'],
-      summary: 'Scan pasted captions or scripts against configurable multilingual word dictionaries and generate cleaner replacement wording.',
-      steps: 'Paste your caption or script text, review highlighted risk words, and apply clean replacements before publishing.',
-      tips: 'Useful for avoiding reach suppression on Instagram Reels, YouTube Shorts, and X.'
+      summary: 'Scan pasted captions or scripts locally against configurable multilingual word dictionaries and generate replacement wording.',
+      steps: 'Paste your caption or script text, review highlighted terms, and apply clean replacements before publishing.',
+      tips: 'Runs locally against configurable word lists; it does not connect to social platforms or detect account-level shadowbans.'
     },
     {
       path: '/image-size-reducer',
@@ -423,7 +423,7 @@
 
     // Specific shortcut question on Photo Studio
     if (/shortcut|hotkey|keys/i.test(q) && (currentTool?.path === '/photo-studio' || /photo|studio|psd/i.test(q))) {
-      const ps = TOOLS[0];
+      const ps = TOOLS.find((t) => t.path === '/photo-studio') || TOOLS[0];
       return {
         text: `K Photo Studio shortcuts:\n${ps.tips}`,
         links: ['/photo-studio']
@@ -457,7 +457,7 @@
     }
 
     return {
-      text: 'I can help you navigate all 15 K Tools HQ utilities—like K Photo Studio (.PSD editor), AI Background Remover, Image Size Reducer, AI Auto Captions, Safe Zone Visualizer, PDF Unlocker, and FPS Sens Matcher. What task are you working on?',
+      text: 'I can help you navigate all 17 K Tools HQ utilities—like K Photo Studio (.PSD editor), AI Background Remover, Image Size Reducer, AI Auto Captions, Safe Zone Visualizer, PDF Unlocker, and FPS Sens Matcher. What task are you working on?',
       links: ['/photo-studio', '/image-size-reducer', '/sens-matcher', '/guides']
     };
   }
@@ -469,7 +469,7 @@
       .join('\n');
 
     return [
-      `Site Overview: ${SITE_META.name} (ktoolshq.com) was created by ${SITE_META.creator}. It is a multi-tool hub of 15 free browser utilities for creators, gamers, and file/privacy tasks (including photo/PSD editing, AI captions, background removal, image compression, PDF unlocking, and FPS sensitivity conversion).`,
+      `Site Overview: ${SITE_META.name} (ktoolshq.com) was created by ${SITE_META.creator}. It is a multi-tool hub of 17 free browser utilities for creators, gamers, and file/privacy tasks (including photo/PSD editing, AI captions, background removal, image compression, PDF unlocking, and FPS sensitivity conversion).`,
       `Your role: You are K-CORE, an automated read-only help assistant for visitors using ${SITE_META.name}.`,
       'Rules:',
       '1. Only answer questions about K Tools HQ tools, workflows, shortcuts, and general usage of those tools.',

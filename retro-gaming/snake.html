@@ -11,13 +11,27 @@
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Press+Start+2P&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Press+Start+2P&display=swap"></noscript>
     
     <style>
-        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #e2e8f0; overflow: hidden; touch-action: none; margin: 0; }
+        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #e2e8f0; margin: 0; overflow-x: hidden; }
         .pixel-font { font-family: 'Press Start 2P', cursive; }
-        /* Keeping a square-ish aspect ratio for Snake is usually best */
-        #game-container { position: relative; width: 100%; max-width: 500px; margin: 0 auto; height: 100vh; background: #1e293b; border-left: 2px solid #eab308; border-right: 2px solid #eab308; box-shadow: 0 0 30px rgba(234, 179, 8, 0.15); }
-        canvas { display: block; width: 100%; height: 100%; }
+        .top-nav { height: 48px; background: #0f172a; border-bottom: 1px solid #1e293b; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; position: sticky; top: 0; z-index: 30; }
+        .nav-hint { font-size: 12px; font-weight: 600; color: #94a3b8; text-decoration: none; white-space: nowrap; }
+        .nav-hint:hover { color: #facc15; }
+        #stage-wrap { width: 100%; background: #0b1120; border-bottom: 1px solid #1e293b; }
+        #game-container { position: relative; width: 100%; max-width: 500px; margin: 0 auto; height: calc(100vh - 48px); height: calc(100svh - 48px); min-height: 440px; touch-action: none; background: #1e293b; border-left: 2px solid #eab308; border-right: 2px solid #eab308; box-shadow: 0 0 30px rgba(234, 179, 8, 0.15); }
+        canvas { display: block; width: 100%; height: 100%; touch-action: none; }
         .overlay { position: absolute; inset: 0; background: rgba(15, 23, 42, 0.85); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 10; text-align: center; padding: 20px; }
+        .scroll-cue { margin-top: 24px; font-size: 11px; font-weight: 600; color: #cbd5e1; background: rgba(15, 23, 42, 0.9); border: 1px solid #334155; padding: 6px 14px; border-radius: 9999px; text-decoration: none; }
+        .scroll-cue:hover { border-color: #eab308; color: #ffffff; }
         .hidden { display: none !important; }
+        .manual-wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px; }
+        .manual-card { background: rgba(30, 41, 59, 0.65); border: 1px solid #334155; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+        .controls-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 10px; }
+        .controls-table th, .controls-table td { border-bottom: 1px solid #334155; padding: 10px 8px; text-align: left; }
+        .controls-table th { color: #facc15; font-weight: 600; }
+        .site-footer { background: #020617; border-top: 1px solid #1e293b; padding: 28px 20px; text-align: center; font-size: 13px; color: #94a3b8; }
+        .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-bottom: 12px; }
+        .footer-links a { color: #cbd5e1; text-decoration: none; }
+        .footer-links a:hover { color: #facc15; }
     </style>
     
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,33 +48,98 @@
 <body>
 
     <!-- Top Navigation Bar -->
-    <nav class="bg-slate-900 border-b border-slate-800 py-3 px-4 z-20 absolute top-0 w-full flex justify-between items-center">
-        <a href="https://www.ktoolshq.com/retro-gaming" class="pixel-font text-xs text-yellow-400 hover:text-yellow-300 transition">&lt; BACK TO GRID</a>
+    <nav class="top-nav" aria-label="Game navigation">
+        <a href="/retro-gaming" class="pixel-font text-xs text-yellow-400 hover:text-yellow-300 transition">&lt; BACK TO GRID</a>
+        <a href="#game-manual" class="nav-hint">Scroll ↓ for Game Rules &amp; Strategy</a>
     </nav>
 
-    <!-- Game Container -->
-    <div id="game-container">
-        <canvas id="gameCanvas"></canvas>
-        
-        <!-- Start Screen Overlay -->
-        <div id="start-screen" class="overlay">
-            <h1 class="pixel-font text-2xl text-yellow-400 mb-4 tracking-widest">PIXEL SNAKE</h1>
-            <p class="text-slate-300 mb-8 text-xs md:text-sm leading-relaxed max-w-xs">
-                Use Arrow Keys or Swipe on screen to change direction.<br><br>
-                Eat the <span class="text-yellow-400 font-bold">yellow dots</span> to grow.<br>
-                Don't bite your own tail.<br>
-                Don't hit the walls.
-            </p>
-            <button id="start-btn" class="pixel-font bg-yellow-600 hover:bg-yellow-500 text-slate-900 py-3 px-6 rounded shadow-[0_0_15px_rgba(202,138,4,0.5)] transition-all transform hover:scale-105">START GAME</button>
-        </div>
+    <!-- Locked Play Stage -->
+    <div id="stage-wrap">
+      <div id="game-container">
+          <canvas id="gameCanvas"></canvas>
 
-        <!-- Game Over Overlay -->
-        <div id="game-over-screen" class="overlay hidden">
-            <h2 class="pixel-font text-3xl text-red-500 mb-2 tracking-widest">GAME OVER</h2>
-            <p class="pixel-font text-lg text-white mb-6">LENGTH: <span id="final-score" class="text-yellow-400">0</span></p>
-            <button id="restart-btn" class="pixel-font bg-green-600 hover:bg-green-500 text-white py-3 px-6 rounded shadow-[0_0_15px_rgba(22,163,74,0.5)] transition-all transform hover:scale-105">PLAY AGAIN</button>
-        </div>
+          <!-- Start Screen Overlay -->
+          <div id="start-screen" class="overlay">
+              <h1 class="pixel-font text-2xl text-yellow-400 mb-4 tracking-widest">PIXEL SNAKE</h1>
+              <p class="text-slate-300 mb-8 text-xs md:text-sm leading-relaxed max-w-xs">
+                  Use Arrow Keys or Swipe on screen to change direction.<br><br>
+                  Eat the <span class="text-yellow-400 font-bold">yellow dots</span> to grow.<br>
+                  Don't bite your own tail.<br>
+                  Don't hit the walls.
+              </p>
+              <button id="start-btn" class="pixel-font bg-yellow-600 hover:bg-yellow-500 text-slate-900 py-3 px-6 rounded shadow-[0_0_15px_rgba(202,138,4,0.5)] transition-all transform hover:scale-105">START GAME</button>
+              <a href="#game-manual" class="scroll-cue">Scroll ↓ for Game Rules &amp; Strategy</a>
+          </div>
+
+          <!-- Game Over Overlay -->
+          <div id="game-over-screen" class="overlay hidden">
+              <h2 class="pixel-font text-3xl text-red-500 mb-2 tracking-widest">GAME OVER</h2>
+              <p class="pixel-font text-lg text-white mb-6">LENGTH: <span id="final-score" class="text-yellow-400">0</span></p>
+              <button id="restart-btn" class="pixel-font bg-green-600 hover:bg-green-500 text-white py-3 px-6 rounded shadow-[0_0_15px_rgba(22,163,74,0.5)] transition-all transform hover:scale-105">PLAY AGAIN</button>
+              <a href="#game-manual" class="scroll-cue">Scroll ↓ for Game Rules &amp; Strategy</a>
+          </div>
+      </div>
     </div>
+
+    <!-- Scrollable Game Manual & Strategy -->
+    <main id="game-manual" class="manual-wrap">
+      <div class="manual-card">
+        <h2 class="text-xl font-bold text-white mb-3">How to Play Pixel Snake</h2>
+        <p class="text-sm text-slate-300 leading-relaxed mb-3">
+          Pixel Snake renders a crisp 20×20 pixel grid inside the play stage. You begin as a three-segment green snake moving steadily across the board. Each glowing yellow dot you collect extends your length by one segment, increments your score, and gradually quickens the game's step interval.
+        </p>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          To prevent accidental self-collisions when tapping two directions quickly inside a single tick, Pixel Snake buffers your upcoming direction (<code class="text-yellow-300">nextDx</code> / <code class="text-yellow-300">nextDy</code>) and rejects instant 180-degree reversals against your current heading.
+        </p>
+      </div>
+
+      <div class="manual-card">
+        <h3 class="text-lg font-bold text-yellow-400 mb-2">Controls Reference</h3>
+        <table class="controls-table">
+          <thead>
+            <tr><th>Input Device</th><th>Action</th><th>Behavior</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Keyboard</td><td>Arrow Keys or W / A / S / D</td><td>Queues 90-degree turns; page scroll is blocked during active runs</td></tr>
+            <tr><td>Touchscreen</td><td>Swipe up, down, left, or right (30px min)</td><td><code class="text-yellow-300">touch-action: none</code> prevents accidental page swipes</td></tr>
+            <tr><td>Grid Walls</td><td>Solid boundary</td><td>Touching any outer border or your own body triggers Game Over</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="manual-card">
+        <h3 class="text-lg font-bold text-white mb-2">Speed Scaling, Strategy &amp; Web Audio</h3>
+        <p class="text-sm text-slate-300 leading-relaxed mb-3">
+          Pixel Snake starts at a <strong>120ms</strong> step interval and shaves <strong>2ms</strong> off the tick rate for every dot eaten until hitting a fast <strong>50ms</strong> cap (20 grid moves per second). Avoid trapping yourself in closed loops by tracing clean back-and-forth rows along one edge before cutting inward for food.
+        </p>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          The deep A-to-D triangle-wave bassline, 880Hz sine pickup chimes, and three-step descending sawtooth crash sequence are all synthesized at runtime via the Web Audio API with zero external sound files.
+        </p>
+      </div>
+
+      <div class="manual-card">
+        <h3 class="text-lg font-bold text-yellow-400 mb-2">Pro Strategy &amp; More RetroGrid Games</h3>
+        <p class="text-sm text-slate-300 leading-relaxed mb-3">
+          Once your snake exceeds 25 segments, chasing food directly through the middle of the board can wall off half the grid. Instead, fold your body in clean parallel zigzags along one side so your tail continuously vacates the lane behind you, leaving open wall paths even at maximum 50ms speed.
+        </p>
+        <p class="text-sm text-slate-400">
+          Try next: <a href="/retro-gaming/muncher" class="text-yellow-400 hover:underline">Dot Muncher</a> · <a href="/retro-gaming/jumper" class="text-yellow-400 hover:underline">Neon Jumper</a> · <a href="/retro-gaming/breaker" class="text-yellow-400 hover:underline">Neon Breaker</a>
+        </p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-links">
+        <a href="/retro-gaming">RetroGrid Arcade</a>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="/disclaimer">Disclaimer</a>
+        <a href="/contact">Contact</a>
+      </div>
+      <p>© 2026 K Tools HQ · Kunwar Aryan Tomar. All rights reserved.</p>
+    </footer>
 
     <!-- The Browser-Based Game Engine -->
     <script>
@@ -158,7 +237,10 @@
 
         // Keyboard Controls (Buffering input to prevent 180-degree turns before tick)
         window.addEventListener('keydown', (e) => {
-            if (isGameOver) return;
+            if (snake.length === 0 || isGameOver) return;
+            if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
+                e.preventDefault();
+            }
             if ((e.code === 'ArrowUp' || e.code === 'KeyW') && dy === 0) { nextDx = 0; nextDy = -1; }
             if ((e.code === 'ArrowDown' || e.code === 'KeyS') && dy === 0) { nextDx = 0; nextDy = 1; }
             if ((e.code === 'ArrowLeft' || e.code === 'KeyA') && dx === 0) { nextDx = -1; nextDy = 0; }

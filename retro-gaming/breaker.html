@@ -11,12 +11,27 @@
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Press+Start+2P&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Press+Start+2P&display=swap"></noscript>
     
     <style>
-        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #e2e8f0; overflow: hidden; touch-action: none; margin: 0; }
+        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #e2e8f0; margin: 0; overflow-x: hidden; }
         .pixel-font { font-family: 'Press Start 2P', cursive; }
-        #game-container { position: relative; width: 100%; max-width: 500px; margin: 0 auto; height: 100vh; background: #020617; border-left: 2px solid #ec4899; border-right: 2px solid #ec4899; box-shadow: 0 0 30px rgba(236, 72, 153, 0.15); }
-        canvas { display: block; width: 100%; height: 100%; }
+        .top-nav { height: 48px; background: #0f172a; border-bottom: 1px solid #1e293b; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; position: sticky; top: 0; z-index: 30; }
+        .nav-hint { font-size: 12px; font-weight: 600; color: #94a3b8; text-decoration: none; white-space: nowrap; }
+        .nav-hint:hover { color: #f472b6; }
+        #stage-wrap { width: 100%; background: #0b1120; border-bottom: 1px solid #1e293b; }
+        #game-container { position: relative; width: 100%; max-width: 500px; margin: 0 auto; height: calc(100vh - 48px); height: calc(100svh - 48px); min-height: 440px; touch-action: none; background: #020617; border-left: 2px solid #ec4899; border-right: 2px solid #ec4899; box-shadow: 0 0 30px rgba(236, 72, 153, 0.15); }
+        canvas { display: block; width: 100%; height: 100%; touch-action: none; }
         .overlay { position: absolute; inset: 0; background: rgba(2, 6, 23, 0.85); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 10; text-align: center; padding: 20px; }
+        .scroll-cue { margin-top: 24px; font-size: 11px; font-weight: 600; color: #cbd5e1; background: rgba(15, 23, 42, 0.9); border: 1px solid #334155; padding: 6px 14px; border-radius: 9999px; text-decoration: none; }
+        .scroll-cue:hover { border-color: #ec4899; color: #ffffff; }
         .hidden { display: none !important; }
+        .manual-wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px; }
+        .manual-card { background: rgba(30, 41, 59, 0.65); border: 1px solid #334155; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+        .controls-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 10px; }
+        .controls-table th, .controls-table td { border-bottom: 1px solid #334155; padding: 10px 8px; text-align: left; }
+        .controls-table th { color: #f472b6; font-weight: 600; }
+        .site-footer { background: #020617; border-top: 1px solid #1e293b; padding: 28px 20px; text-align: center; font-size: 13px; color: #94a3b8; }
+        .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-bottom: 12px; }
+        .footer-links a { color: #cbd5e1; text-decoration: none; }
+        .footer-links a:hover { color: #f472b6; }
     </style>
     
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,33 +48,98 @@
 <body>
 
     <!-- Top Navigation Bar -->
-    <nav class="bg-slate-900 border-b border-slate-800 py-3 px-4 z-20 absolute top-0 w-full flex justify-between items-center">
-        <a href="https://www.ktoolshq.com/retro-gaming" class="pixel-font text-xs text-pink-400 hover:text-pink-300 transition">&lt; BACK TO GRID</a>
+    <nav class="top-nav" aria-label="Game navigation">
+        <a href="/retro-gaming" class="pixel-font text-xs text-pink-400 hover:text-pink-300 transition">&lt; BACK TO GRID</a>
+        <a href="#game-manual" class="nav-hint">Scroll ↓ for Game Rules &amp; Strategy</a>
     </nav>
 
-    <!-- Game Container -->
-    <div id="game-container">
-        <canvas id="gameCanvas"></canvas>
-        
-        <!-- Start Screen Overlay -->
-        <div id="start-screen" class="overlay">
-            <h1 class="pixel-font text-2xl text-pink-500 mb-4 tracking-widest">NEON BREAKER</h1>
-            <p class="text-slate-300 mb-8 text-xs md:text-sm leading-relaxed max-w-xs">
-                Drag on screen or move mouse to control the paddle.<br><br>
-                Smash the neon bricks.<br>
-                Don't let the energy ball drop.<br>
-                You have <span class="text-pink-400 font-bold">3 Lives</span>.
-            </p>
-            <button id="start-btn" class="pixel-font bg-pink-600 hover:bg-pink-500 text-white py-3 px-6 rounded shadow-[0_0_15px_rgba(236,72,153,0.5)] transition-all transform hover:scale-105">SMASH</button>
-        </div>
+    <!-- Locked Play Stage -->
+    <div id="stage-wrap">
+      <div id="game-container">
+          <canvas id="gameCanvas"></canvas>
 
-        <!-- Game Over Overlay -->
-        <div id="game-over-screen" class="overlay hidden">
-            <h2 class="pixel-font text-3xl text-red-500 mb-2 tracking-widest">GAME OVER</h2>
-            <p class="pixel-font text-lg text-white mb-6">SCORE: <span id="final-score" class="text-pink-400">0</span></p>
-            <button id="restart-btn" class="pixel-font bg-pink-600 hover:bg-pink-500 text-white py-3 px-6 rounded shadow-[0_0_15px_rgba(236,72,153,0.5)] transition-all transform hover:scale-105">PLAY AGAIN</button>
-        </div>
+          <!-- Start Screen Overlay -->
+          <div id="start-screen" class="overlay">
+              <h1 class="pixel-font text-2xl text-pink-500 mb-4 tracking-widest">NEON BREAKER</h1>
+              <p class="text-slate-300 mb-8 text-xs md:text-sm leading-relaxed max-w-xs">
+                  Drag on screen or move mouse to control the paddle.<br><br>
+                  Smash the neon bricks.<br>
+                  Don't let the energy ball drop.<br>
+                  You have <span class="text-pink-400 font-bold">3 Lives</span>.
+              </p>
+              <button id="start-btn" class="pixel-font bg-pink-600 hover:bg-pink-500 text-white py-3 px-6 rounded shadow-[0_0_15px_rgba(236,72,153,0.5)] transition-all transform hover:scale-105">SMASH</button>
+              <a href="#game-manual" class="scroll-cue">Scroll ↓ for Game Rules &amp; Strategy</a>
+          </div>
+
+          <!-- Game Over Overlay -->
+          <div id="game-over-screen" class="overlay hidden">
+              <h2 class="pixel-font text-3xl text-red-500 mb-2 tracking-widest">GAME OVER</h2>
+              <p class="pixel-font text-lg text-white mb-6">SCORE: <span id="final-score" class="text-pink-400">0</span></p>
+              <button id="restart-btn" class="pixel-font bg-pink-600 hover:bg-pink-500 text-white py-3 px-6 rounded shadow-[0_0_15px_rgba(236,72,153,0.5)] transition-all transform hover:scale-105">PLAY AGAIN</button>
+              <a href="#game-manual" class="scroll-cue">Scroll ↓ for Game Rules &amp; Strategy</a>
+          </div>
+      </div>
     </div>
+
+    <!-- Scrollable Game Manual & Strategy -->
+    <main id="game-manual" class="manual-wrap">
+      <div class="manual-card">
+        <h2 class="text-xl font-bold text-white mb-3">How to Play Neon Breaker</h2>
+        <p class="text-sm text-slate-300 leading-relaxed mb-3">
+          Neon Breaker is a classic brick-breaking arcade game built on HTML5 Canvas. Each stage opens with a 5-column by 6-row grid of 30 glowing neon bricks above an 80-pixel cyan paddle. Your goal is to keep the energy ball in play, clear every brick on the screen, and survive across progressively faster levels with three starting lives.
+        </p>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          Unlike rigid 45-degree bounce clones, Neon Breaker calculates your rebound angle dynamically from where the ball strikes the paddle. Hitting near the center sends the ball almost straight upward, while clipping the outer edges deflects it up to 60 degrees—letting you aim precisely into side channels and bounce the ball behind the top row.
+        </p>
+      </div>
+
+      <div class="manual-card">
+        <h3 class="text-lg font-bold text-pink-400 mb-2">Controls Reference</h3>
+        <table class="controls-table">
+          <thead>
+            <tr><th>Input Device</th><th>Action</th><th>Behavior</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Mouse Cursor</td><td>Move horizontally over canvas</td><td>Paddle tracks cursor smoothly at 30% easing per tick</td></tr>
+            <tr><td>Touchscreen</td><td>Drag finger across play stage</td><td><code class="text-pink-300">touch-action: none</code> prevents accidental scrolling</td></tr>
+            <tr><td>Start / Replay</td><td>Click SMASH or PLAY AGAIN</td><td>Initializes Web Audio context and resets level 1</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="manual-card">
+        <h3 class="text-lg font-bold text-white mb-2">Scoring, Difficulty &amp; Audio Engine</h3>
+        <p class="text-sm text-slate-300 leading-relaxed mb-3">
+          Every brick shattered awards <strong>10 points</strong>, meaning a full 30-brick board yields 300 points before advancing to the next stage. Whenever all bricks are cleared, the level counter increments, a fresh rack spawns, and ball base speed increases by <code class="text-pink-300">0.5</code> pixels per physics frame. Physics run inside a fixed 60 FPS <code class="text-pink-300">requestAnimationFrame</code> accumulator so gameplay stays consistent on 60Hz, 120Hz, and 144Hz screens.
+        </p>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          Sound effects—from 220Hz sine wall rebounds and 440Hz square paddle hits to 880Hz brick breaks and sawtooth life-loss alerts—are synthesized live using the browser's Web Audio API with zero external audio downloads.
+        </p>
+      </div>
+
+      <div class="manual-card">
+        <h3 class="text-lg font-bold text-pink-400 mb-2">Pro Strategy &amp; More RetroGrid Games</h3>
+        <p class="text-sm text-slate-300 leading-relaxed mb-3">
+          Avoid chasing every bounce with jerky full-width sweeps; keeping your paddle slightly ahead of the ball's landing line lets you choose between shallow defensive rebounds and sharp 60-degree edge shots that carve a tunnel straight to the ceiling. Once the ball slips above the top brick row, let it ricochet cleanly while you reposition beneath the main opening.
+        </p>
+        <p class="text-sm text-slate-400">
+          Try next: <a href="/retro-gaming/defender" class="text-pink-400 hover:underline">Star Defender</a> · <a href="/retro-gaming/jumper" class="text-pink-400 hover:underline">Neon Jumper</a> · <a href="/retro-gaming/snake" class="text-pink-400 hover:underline">Pixel Snake</a>
+        </p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-links">
+        <a href="/retro-gaming">RetroGrid Arcade</a>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="/disclaimer">Disclaimer</a>
+        <a href="/contact">Contact</a>
+      </div>
+      <p>© 2026 K Tools HQ · Kunwar Aryan Tomar. All rights reserved.</p>
+    </footer>
 
     <!-- The Browser-Based Game Engine -->
     <script>
@@ -149,6 +229,12 @@
         canvas.addEventListener('mousemove', (e) => {
             if(isGameOver) return;
             targetX = e.clientX - canvas.getBoundingClientRect().left;
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (paddle && !isGameOver && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
+                e.preventDefault();
+            }
         });
 
         function buildBricks() {

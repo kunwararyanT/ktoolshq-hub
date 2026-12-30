@@ -1,17 +1,14 @@
 <!DOCTYPE html>
-
 <html class="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<!-- Lean SEO Meta Tags -->
 <title>Monitor Refresh Rate (Hz) &amp; Mouse Polling Rate Test | K Tools HQ</title>
 <meta content="Free browser-based monitor refresh rate and mouse polling rate test. Measure observed display timing and mouse pointer-event rates, including high-refresh displays and up to 8000Hz polling on supported setups." name="description"/>
 <meta content="index, follow" name="robots"/>
 <meta content="K Tools HQ" name="author"/>
 <meta content="#09090b" name="theme-color"/>
 <link href="https://www.ktoolshq.com/hz-and-polling" rel="canonical"/>
-<!-- Open Graph / Social Metadata -->
 <meta content="website" property="og:type"/>
 <meta content="https://www.ktoolshq.com/hz-and-polling" property="og:url"/>
 <meta content="Monitor Refresh Rate (Hz) &amp; Mouse Polling Rate Test" property="og:title"/>
@@ -20,31 +17,44 @@
 <meta content="summary" name="twitter:card"/>
 <meta content="Monitor Refresh Rate (Hz) &amp; Mouse Polling Rate Test" name="twitter:title"/>
 <meta content="Free browser-based refresh-rate and mouse polling-rate tester for gaming PCs and high-refresh displays." name="twitter:description"/>
-<!-- Google Search Console Verification Tag -->
-<meta content="_AOP3FzDG-MczhFdtDD-kOjIGzcSB6B3dPU3tdQWILE" name="google-site-verification">
-<!-- Google AdSense Tag -->
-<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2943193093838118"></script>
-<!-- Google tag (gtag.js) -->
-<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-B8VMVB3VEP"></script>
+<meta content="_AOP3FzDG-MczhFdtDD-kOjIGzcSB6B3dPU3tdQWILE" name="google-site-verification"/>
+<link rel="preconnect" href="https://www.googletagmanager.com"/>
+<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin/>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+<link rel="icon" href="/favicon.ico" sizes="48x48"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<meta property="og:image" content="https://www.ktoolshq.com/assets/og-card.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta name="twitter:image" content="https://www.ktoolshq.com/assets/og-card.png"/>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2943193093838118"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-B8VMVB3VEP"></script>
 <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-B8VMVB3VEP');
   </script>
-<!-- Tailwind CSS CDN -->
-<link rel="stylesheet" href="/assets/tailwind.min.css?v=1">
+<link rel="stylesheet" href="/assets/tailwind.min.css?v=1"/>
 <style>
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: #09090b; }
     ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 4px; }
     .pulse-ring { animation: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
-    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95rem; }
-    th { background: #18181b; color: #fff; text-align: left; padding: 1rem; border-bottom: 2px solid #27272a; }
-    td { padding: 1rem; border-bottom: 1px solid #27272a; color: #a1a1aa; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+    th { background: #18181b; color: #fff; text-align: left; padding: 0.85rem 1rem; border-bottom: 2px solid #27272a; }
+    td { padding: 0.85rem 1rem; border-bottom: 1px solid #27272a; color: #a1a1aa; vertical-align: top; line-height: 1.55; }
+    .doc-panel { background: rgba(24, 24, 27, 0.65); border: 1px solid #27272a; border-radius: 1.25rem; padding: 1.5rem; }
+    .doc-panel h2 { color: #ffffff; font-size: 1.25rem; font-weight: 800; margin-bottom: 0.75rem; }
+    .doc-panel h3 { color: #e4e4e7; font-size: 1rem; font-weight: 700; margin: 1rem 0 0.45rem; }
+    .doc-panel p, .doc-panel li { color: #a1a1aa; font-size: 0.9rem; line-height: 1.7; }
+    .doc-panel ul { padding-left: 1.25rem; list-style: disc; display: flex; flex-direction: column; gap: 0.45rem; }
+    .doc-panel code { background: #18181b; border: 1px solid #27272a; padding: 0.1rem 0.35rem; border-radius: 0.35rem; color: #e4e4e7; font-size: 0.82rem; }
+    .doc-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.75rem; }
+    .doc-link { display: inline-block; padding: 0.45rem 0.85rem; border-radius: 0.6rem; background: #18181b; border: 1px solid #27272a; color: #93c5fd; font-size: 0.82rem; font-weight: 700; text-decoration: none; }
+    .doc-link:hover { border-color: #3b82f6; color: #ffffff; }
   </style>
-<!-- SoftwareApplication + FAQ structured data -->
 <script type="application/ld+json">
   [
     {
@@ -58,15 +68,20 @@
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "INR"
+        "priceCurrency": "USD"
       },
       "featureList": [
-        "Monitor refresh rate measurement",
-        "Mouse polling rate measurement",
-        "High-refresh display testing",
-        "High-polling mouse testing",
+        "Monitor refresh rate measurement via requestAnimationFrame",
+        "Mouse polling rate measurement via pointermove and getCoalescedEvents",
+        "High-refresh display testing (144Hz, 240Hz, 360Hz+)",
+        "High-polling mouse testing (up to 4000Hz and 8000Hz on supported browsers)",
         "Browser-based measurement"
-      ]
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "K Tools HQ",
+        "url": "https://www.ktoolshq.com/"
+      }
     },
     {
       "@context": "https://schema.org",
@@ -77,7 +92,7 @@
           "name": "Why does my 144Hz monitor show around 60Hz?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The page measures the frame cadence observed by your browser. If it stays near 60Hz on a high-refresh display, check the operating system or GPU display setting, confirm the browser window is on the intended monitor, and check whether power-saving or browser settings are affecting rendering."
+            "text": "The page measures the frame cadence observed by your browser. If it stays near 60Hz on a high-refresh display, check the operating system or GPU display setting, confirm the browser window is on the intended monitor, and check whether macOS Safari, power-saving mode, or browser throttling is capping requestAnimationFrame."
           }
         },
         {
@@ -85,7 +100,7 @@
           "name": "How should I test my mouse polling rate?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Start the test, then move the mouse continuously inside the mouse test area for several seconds. A fast, consistent movement gives the page more pointer data to measure. Results can vary with the browser, operating system, connection, device firmware and browser support for coalesced pointer events."
+            "text": "Start the test, then move the mouse in brisk continuous circles inside the mouse test area for several seconds. Using 1600 DPI or higher helps saturate 4000Hz and 8000Hz polling slots, and Chromium-based browsers expose sub-frame reports via getCoalescedEvents()."
           }
         },
         {
@@ -93,30 +108,21 @@
           "name": "Does this tool measure actual input latency?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. It measures browser-observed frame timing and pointer-event frequency. It does not provide an end-to-end input-latency measurement from the mouse sensor to pixels on the display."
+            "text": "No. It measures browser-observed frame timing and pointer-event frequency. It does not provide an end-to-end click-to-photon input-latency measurement."
           }
         },
         {
           "@type": "Question",
-          "name": "Can browser settings affect the results?",
+          "name": "Why do 4000Hz or 8000Hz mice read lower on Safari or slow hand movements?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Rendering behavior, background-tab throttling, device load and browser support can affect the readings. Keep the test page visible and avoid heavy workloads while testing."
+            "text": "Safari and browsers without coalesced pointer event access deliver pointer events at display frame rate rather than raw USB polling rate. Even in supported browsers, a mouse only sends a USB packet when the sensor detects movement counts during that 0.125ms or 0.25ms interval."
           }
         }
       ]
     }
   ]
   </script>
-</meta>  <link rel="preconnect" href="https://www.googletagmanager.com">
-  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="icon" href="/favicon.ico" sizes="48x48">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta property="og:image" content="https://www.ktoolshq.com/assets/og-card.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:image" content="https://www.ktoolshq.com/assets/og-card.png">
 </head>
 <body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col font-sans selection:bg-blue-500 selection:text-white">
 <!-- Header -->
@@ -188,121 +194,97 @@
 </div>
 </div>
 </main>
-<!-- Supporting content for search intent, usability and publisher value -->
-<section class="max-w-4xl mx-auto px-4 py-12 space-y-10">
-<div class="space-y-4">
-<h2 class="text-2xl font-black text-white">What This Refresh Rate &amp; Polling Test Measures</h2>
-<p class="text-sm leading-7 text-zinc-400">
-        This page is a browser-based diagnostic rather than a specification lookup. The monitor test uses
-        <code class="text-zinc-200">requestAnimationFrame()</code> to count rendered frames over time, while the mouse test
-        counts pointer-event data received by the page. The values shown are therefore <strong class="text-zinc-200">browser-observed measurements</strong>,
-        not a laboratory measurement of your entire display or input pipeline.
+<section class="max-w-4xl mx-auto px-4 py-12 space-y-8">
+<div class="doc-panel space-y-3">
+<h2>Observed Browser Cadence vs. Hardware Polling: How Measurement Works</h2>
+<p>
+        A browser webpage cannot talk directly to your monitor's DisplayPort timing controller or raw USB HID endpoints without specialized WebHID permissions. Instead, HardwareTest relies on two standard W3C browser APIs—each with distinct timing boundaries that explain why browser numbers can differ from vendor driver software:
       </p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-<div class="bg-zinc-900/60 p-5 rounded-2xl border border-zinc-800">
-<h3 class="font-bold text-white mb-2">Monitor refresh rate (Hz)</h3>
-<p class="text-sm leading-6 text-zinc-400">
-            Refresh rate describes how often a display can refresh each second. A 144Hz panel, for example,
-            has a nominal frame interval of about 6.94 milliseconds. This test checks the rendering cadence
-            the browser observes while the page is visible.
-          </p>
+<ul>
+<li><strong>Display Refresh Rate via <code>requestAnimationFrame()</code>:</strong> The browser invokes <code>requestAnimationFrame</code> once per compositor VSync cycle. By counting callbacks over a 1,000 ms window using <code>performance.now()</code> high-resolution timestamps, the monitor panel displays the exact frame cadence the browser compositor is delivering to the GPU (for example, ~6.94 ms per frame at 144 Hz, or ~4.17 ms at 240 Hz).</li>
+<li><strong>Mouse Polling via <code>pointermove</code> &amp; <code>getCoalescedEvents()</code>:</strong> Normally, browsers batch all mouse movement reports that arrive between two display frames into a single <code>pointermove</code> event—meaning a 1000 Hz mouse on a 60 Hz monitor would otherwise look like 60 Hz. On supported Chromium and Firefox builds, calling <code>e.getCoalescedEvents()</code> unpacks the buffered sub-frame pointer samples collected over each 250 ms sampling interval, revealing true 500 Hz, 1000 Hz, 4000 Hz, or 8000 Hz report bursts.</li>
+</ul>
+<p>
+        If your browser does not expose <code>getCoalescedEvents()</code>—or blocks sub-frame coalescing for fingerprinting protection—the fallback array <code>[e]</code> records one event per rendered frame, capping the reading at your display's refresh rate.
+      </p>
 </div>
-<div class="bg-zinc-900/60 p-5 rounded-2xl border border-zinc-800">
-<h3 class="font-bold text-white mb-2">Mouse polling rate (Hz)</h3>
-<p class="text-sm leading-6 text-zinc-400">
-            Polling rate is the frequency at which a mouse reports movement or position updates. Higher
-            polling rates can produce shorter report intervals, but this page does not measure total
-            end-to-end input latency.
-          </p>
+
+<div class="doc-panel space-y-3">
+<h2>Why macOS, Safari, Multi-Monitor Setups &amp; Power-Saver Modes Throttle Readings</h2>
+<p>
+        Seeing <code>60 Hz</code> on a 120 Hz, 144 Hz, or 240 Hz screen rarely means your panel is broken. Several OS and browser scheduling layers deliberately cap or clamp <code>requestAnimationFrame</code> and pointer intervals:
+      </p>
+<ul>
+<li><strong>macOS &amp; Safari 60fps Cap:</strong> By default, WebKit/Safari throttles <code>requestAnimationFrame</code> to 60 Hz even on 120 Hz ProMotion MacBook Pro and iPad Pro displays unless the <em>Prefer Page Rendering Updates near 60fps</em> developer/feature flag is unchecked. Testing in Chrome or Edge on macOS usually reveals the full 120 Hz ProMotion cadence.</li>
+<li><strong>Windows Battery Saver &amp; Laptop iGPU Switching:</strong> On laptops, unplugging the charger or enabling Windows Energy Saver frequently drops panel refresh rate to 60 Hz (or activates Dynamic Refresh Rate) and tells Chromium to reduce compositor wakeups.</li>
+<li><strong>Dual-Monitor Mixed Refresh Rates:</strong> When a 144 Hz gaming display sits beside a 60 Hz secondary monitor, dragging a partial browser window across displays or leaving hardware acceleration disabled can lock the compositor to the primary 60 Hz VSync clock. Maximize the browser window strictly inside the high-refresh monitor before clicking Start.</li>
+<li><strong>Background Tabs &amp; Heavy GPU Load:</strong> Minimized or occluded tabs are throttled by browsers to save power, and heavy background shader/video encoding workloads can cause dropped compositor frames that pull the 1-second average down.</li>
+</ul>
 </div>
-</div>
-</div>
-<div>
-<h2 class="text-2xl font-black text-white mb-4">How to Run the Test</h2>
-<ol class="space-y-3 text-zinc-400 text-sm list-decimal list-inside bg-zinc-900/50 border border-zinc-800 p-6 rounded-2xl">
-<li><strong class="text-zinc-200">Start the test:</strong> Click the main button to begin both measurements.</li>
-<li><strong class="text-zinc-200">Check the monitor:</strong> Keep the page visible and watch the Display Refresh Rate reading for a stable value.</li>
-<li><strong class="text-zinc-200">Test the mouse:</strong> Move the mouse continuously inside the mouse panel for several seconds, then compare the reported value with your mouse's configured polling rate.</li>
-<li><strong class="text-zinc-200">Repeat when needed:</strong> For multi-monitor systems, move the browser window to the display you want to inspect and test again.</li>
-</ol>
-</div>
-<div>
-<h2 class="text-xl font-bold text-white mb-4">Mouse Polling Rate &amp; Report Interval</h2>
+
+<div class="doc-panel space-y-3">
+<h2>Polling Rate Math: 125 Hz vs. 500 Hz vs. 1000 Hz vs. 4K / 8K USB Latency</h2>
+<p>
+        USB mouse polling rate defines how frequently the host USB controller requests an updated coordinate packet from the mouse MCU or wireless dongle. The theoretical interval between reports is <code>1000 ÷ Hz</code> milliseconds:
+      </p>
 <div class="overflow-x-auto rounded-xl border border-zinc-800">
 <table>
 <thead>
 <tr>
 <th>Polling Rate</th>
-<th>Nominal Report Interval</th>
-<th>Common Use</th>
+<th>Report Interval</th>
+<th>Average Wait Penalty (½ Interval)</th>
+<th>Bandwidth &amp; Practical Notes</th>
 </tr>
 </thead>
 <tbody>
-<tr><td><strong class="text-white">125 Hz</strong></td><td>8 ms</td><td>Typical basic mouse setting</td></tr>
-<tr><td><strong class="text-white">500 Hz</strong></td><td>2 ms</td><td>Common gaming setting</td></tr>
-<tr><td><strong class="text-white">1000 Hz</strong></td><td>1 ms</td><td>Common high-performance setting</td></tr>
-<tr><td><strong class="text-white">2000 Hz</strong></td><td>0.5 ms</td><td>High-polling gaming mice</td></tr>
-<tr><td><strong class="text-white">4000 Hz</strong></td><td>0.25 ms</td><td>High-polling gaming mice</td></tr>
-<tr><td><strong class="text-white">8000 Hz</strong></td><td>0.125 ms</td><td>Supported hyper-polling devices</td></tr>
+<tr><td><strong class="text-white">125 Hz</strong></td><td>8.000 ms</td><td>4.000 ms</td><td>Standard office mice &amp; Bluetooth LE; visible cursor stepping on 144 Hz+ displays.</td></tr>
+<tr><td><strong class="text-white">500 Hz</strong></td><td>2.000 ms</td><td>1.000 ms</td><td>Lower USB/CPU interrupt overhead; still common for battery conservation on wireless mice.</td></tr>
+<tr><td><strong class="text-white">1000 Hz</strong></td><td>1.000 ms</td><td>0.500 ms</td><td>Competitive baseline over USB 2.0 Full Speed; aligns smoothly with 144 Hz–240 Hz monitors.</td></tr>
+<tr><td><strong class="text-white">2000 Hz</strong></td><td>0.500 ms</td><td>0.250 ms</td><td>Requires USB High-Speed wireless receiver or direct motherboard port; noticeable mainly at 240 Hz+.</td></tr>
+<tr><td><strong class="text-white">4000 Hz</strong></td><td>0.250 ms</td><td>0.125 ms</td><td>4× packet density over 1000 Hz; sensitive to unshielded USB hubs and low-DPI slow movement.</td></tr>
+<tr><td><strong class="text-white">8000 Hz</strong></td><td>0.125 ms</td><td>0.0625 ms</td><td>Hyper-polling USB High-Speed; raises CPU interrupt rate and requires brisk movement at 1600+ DPI to fill slots.</td></tr>
 </tbody>
 </table>
 </div>
-<p class="text-xs text-zinc-500 mt-3">
-        The intervals above are mathematical report intervals (1000 ÷ Hz), not guaranteed end-to-end system latency.
+<h3>Why 4K and 8K Mice Read Lower During Slow Hand Movement</h3>
+<p>
+        A mouse does not transmit empty movement packets just to hit 8000 Hz on paper. To register a delta in a <code>0.125 ms</code> slot, the optical sensor must accumulate at least 1 count of physical travel inside that 125-microsecond window. At 400 DPI, moving slowly across a mousepad generates fewer than 1,000 counts per second, so your observed rate stays around 800–1,200 Hz even on an 8K dongle. Switch to <strong>1600 or 3200 DPI</strong> and trace brisk, continuous circles inside the test box to verify peak hardware polling stability.
       </p>
 </div>
+
+<div class="doc-panel space-y-4">
+<h2>Frequently Asked Questions &amp; Related Utilities</h2>
 <div>
-<h2 class="text-xl font-bold text-white mb-4">Why Your Reading May Differ</h2>
-<div class="bg-zinc-900/60 p-6 rounded-2xl border border-zinc-800 space-y-3 text-sm text-zinc-400 leading-6">
-<p>Browser measurements can vary with operating-system display settings, GPU load, browser behavior, power-saving modes and other work running on the computer.</p>
-<p>Mouse polling results can also vary with the mouse firmware, connection type, operating system, browser implementation and whether coalesced pointer events are available.</p>
-<p>Use this tool as a quick browser-side check. For a hardware or driver issue, compare the result with your operating-system display settings and the specifications or configuration software supplied by the device manufacturer.</p>
-</div>
+<h3>Does this test measure total click-to-photon input lag?</h3>
+<p>No. Browser timing can only inspect compositor frame delivery and pointer-event arrivals. True end-to-end latency also includes switch debounce, wireless radio delay, USB controller scheduling, game engine render queues, and LCD pixel response time—which require an external high-speed camera or hardware latency analyzer (such as NVIDIA LDAT).</p>
 </div>
 <div>
-<h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
-<div class="grid grid-cols-1 gap-4">
-<div class="bg-zinc-900/60 p-4 rounded-xl border border-zinc-800/80">
-<h3 class="font-bold text-white mb-1 text-sm">Why does my 144Hz monitor show around 60Hz?</h3>
-<p class="text-xs leading-5 text-zinc-400">Check that the operating system or GPU is configured for the monitor's intended refresh rate, and make sure the browser window is on the display you want to test. Power-saving or browser rendering behavior can also affect the observed result.</p>
+<h3>Why should I match polling rate with a consistent eDPI across games?</h3>
+<p>Hardware polling smoothness only feels consistent if your physical turn distance (<code>cm/360</code>) stays identical between titles. Use our <a href="/sens-matcher" style="color:#93c5fd;text-decoration:underline;">FPS Sensitivity &amp; eDPI Matcher</a> or read the worked formulas in the guide below.</p>
 </div>
-<div class="bg-zinc-900/60 p-4 rounded-xl border border-zinc-800/80">
-<h3 class="font-bold text-white mb-1 text-sm">How do I get a better mouse polling reading?</h3>
-<p class="text-xs leading-5 text-zinc-400">Start the test and move the mouse continuously inside the test area for several seconds. A stable wired or wireless receiver connection and a supported browser can make the measurement more consistent.</p>
+<div class="doc-links">
+<a class="doc-link" href="/guides/mouse-polling-rate-and-edpi-guide">Guide: Mouse Polling Rate, eDPI &amp; cm/360 Math →</a>
+<a class="doc-link" href="/sens-matcher">FPS Sensitivity Matcher →</a>
+<a class="doc-link" href="/guides">All Technical Guides →</a>
 </div>
-<div class="bg-zinc-900/60 p-4 rounded-xl border border-zinc-800/80">
-<h3 class="font-bold text-white mb-1 text-sm">Does this test measure input lag?</h3>
-<p class="text-xs leading-5 text-zinc-400">No. It measures browser-observed refresh cadence and pointer-event frequency. It does not measure total mouse-to-photon or end-to-end input latency.</p>
-</div>
-<div class="bg-zinc-900/60 p-4 rounded-xl border border-zinc-800/80">
-<h3 class="font-bold text-white mb-1 text-sm">Does hardware acceleration affect the monitor reading?</h3>
-<p class="text-xs leading-5 text-zinc-400">Rendering behavior can affect browser measurements. Keep the page visible, avoid heavy background workloads and use a current browser when comparing results.</p>
-</div>
-</div>
-</div>
-<div class="bg-blue-500/5 border border-blue-500/20 rounded-2xl p-5">
-<h2 class="text-base font-bold text-white mb-2">Measurement note</h2>
-<p class="text-xs leading-5 text-zinc-400">
-        The display result is based on the browser's animation-frame callbacks, and the mouse result is based on pointer events received by the page.
-        Coalesced pointer events are only available in some browsers, so readings should be treated as practical browser-side estimates rather than certified hardware specifications.
-      </p>
 </div>
 </section>
-<!-- Dynamic More Tools Widget -->
 <div id="related-tools"></div>
-<!-- Footer -->
 <footer class="border-t border-zinc-800 py-8 bg-zinc-950 mt-auto">
 <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
 <p>© 2026 K Tools HQ. All rights reserved.</p>
-<div class="flex space-x-4">
-<a class="hover:text-zinc-300 transition" href="https://www.ktoolshq.com/about">About</a>
-<a class="hover:text-zinc-300 transition" href="https://www.ktoolshq.com/privacy">Privacy Policy</a>
-<a class="hover:text-zinc-300 transition" href="https://www.ktoolshq.com/terms">Terms of Service</a>
+<div class="flex flex-wrap justify-center gap-4">
+<a class="hover:text-zinc-300 transition" href="/">All Utilities</a>
+<a class="hover:text-zinc-300 transition" href="/guides">Guides</a>
+<a class="hover:text-zinc-300 transition" href="/about">About</a>
+<a class="hover:text-zinc-300 transition" href="/privacy">Privacy Policy</a>
+<a class="hover:text-zinc-300 transition" href="/terms">Terms of Service</a>
 <a class="hover:text-zinc-300 transition" href="/disclaimer">Disclaimer</a>
+<a class="hover:text-zinc-300 transition" href="/contact">Contact</a>
 </div>
 </div>
 </footer>
-<!-- Engagement Tracking -->
 <script>
     let activeSeconds = 0;
     setInterval(() => {
@@ -436,8 +418,7 @@
       }, 400);
     });
   </script>
-<!-- Dynamic More Tools Widget Script -->
-<script defer="" src="/tools-widget.js"></script>
+<script defer src="/tools-widget.js"></script>
 <script defer src="/assets/k-assistant.js"></script>
 </body>
 </html>

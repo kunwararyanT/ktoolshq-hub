@@ -3,26 +3,34 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://www.googletagmanager.com" />
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
 
-  <!-- Primary SEO Meta Tags -->
-  <title>Free AI Subtitle Generator &amp; Caption Editor (WebGPU + MP4) | KTools HQ</title>
+  <title>Free AI Subtitle Generator &amp; Caption Editor (WebGPU + MP4) | K Tools HQ</title>
   <meta name="description" content="Generate accurate word-level subtitles from video or audio directly in your browser using local WebGPU AI (Whisper Large v3 Turbo, Small &amp; Base). Supports Hinglish romanization, karaoke styling, SRT/VTT/ASS export, and H.264 MP4 rendering with zero server uploads." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <meta name="author" content="KTools HQ" />
+  <meta name="author" content="K Tools HQ" />
   <meta name="theme-color" content="#09090b" />
   <link rel="canonical" href="https://www.ktoolshq.com/ai-auto-captions" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-  <!-- Search / Social Sharing -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.ktoolshq.com/ai-auto-captions" />
-  <meta property="og:title" content="Free AI Subtitle Generator &amp; Caption Editor | KTools HQ" />
+  <meta property="og:title" content="Free AI Subtitle Generator &amp; Caption Editor | K Tools HQ" />
   <meta property="og:description" content="Generate word-level subtitles, romanize Hindi to Hinglish, style karaoke captions, and export MP4, WebM, SRT, VTT, or ASS — 100% locally in your browser." />
-  <meta property="og:site_name" content="KTools HQ" />
+  <meta property="og:site_name" content="K Tools HQ" />
+  <meta property="og:image" content="https://www.ktoolshq.com/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Free AI Subtitle Generator &amp; Caption Editor | KTools HQ" />
+  <meta name="twitter:title" content="Free AI Subtitle Generator &amp; Caption Editor | K Tools HQ" />
   <meta name="twitter:description" content="Local browser AI subtitle generator with Whisper Large v3 Turbo, word-by-word karaoke styling, Hinglish mode, and MP4/SRT export." />
+  <meta name="twitter:image" content="https://www.ktoolshq.com/assets/og-card.png" />
 
-  <!-- Google Search Console Verification Tag -->
   <meta name="google-site-verification" content="_AOP3FzDG-MczhFdtDD-kOjIGzcSB6B3dPU3tdQWILE" />
 
   <!-- Google tag (gtag.js) -->
@@ -34,13 +42,9 @@
     gtag('config', 'G-B8VMVB3VEP');
   </script>
 
-  <!-- Google AdSense Tag -->
   <script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2943193093838118"></script>
 
-  <!-- Tailwind CSS & Google Fonts (Includes Noto Sans Devanagari for crisp Hindi rendering) -->
-  <link rel="stylesheet" href="/assets/tailwind.min.css?v=1">
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="/assets/tailwind.min.css?v=1" />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bangers&family=Bebas+Neue&family=Inter:wght@600;700;900&family=Montserrat:wght@800;900&family=Noto+Sans+Devanagari:wght@700;900&family=Playfair+Display:wght@800;900&family=Poppins:wght@800;900&family=Rubik:wght@700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Bebas+Neue&family=Inter:wght@600;700;900&family=Montserrat:wght@800;900&family=Noto+Sans+Devanagari:wght@700;900&family=Playfair+Display:wght@800;900&family=Poppins:wght@800;900&family=Rubik:wght@700;900&display=swap"></noscript>
 
   <style>
@@ -181,6 +185,14 @@
     },
     {
       "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.ktoolshq.com/" },
+        { "@type": "ListItem", "position": 2, "name": "AI Auto Captions", "item": "https://www.ktoolshq.com/ai-auto-captions" }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
       "@type": "FAQPage",
       "mainEntity": [
         {
@@ -227,15 +239,6 @@
     }
   ]
   </script>
-  <link rel="preconnect" href="https://www.googletagmanager.com">
-  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="icon" href="/favicon.ico" sizes="48x48">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta property="og:image" content="https://www.ktoolshq.com/assets/og-card.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:image" content="https://www.ktoolshq.com/assets/og-card.png">
 </head>
 <body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col font-sans selection:bg-indigo-500 selection:text-white relative">
 
@@ -772,12 +775,11 @@
     </div>
   </main>
 
-  <!-- Tool Information, SEO Content, and FAQs -->
   <section class="max-w-4xl mx-auto px-4 py-12 space-y-10">
     <div class="space-y-4">
       <h2 class="text-2xl font-black text-white">Local WebGPU AI Subtitle Generator &amp; Karaoke Caption Studio</h2>
       <p class="text-sm leading-7 text-zinc-400">CaptionCraft Studio is a free, browser-based subtitle generator and caption editor built for creators who want accurate, editable captions without uploading private footage to external servers or paying monthly subscription fees. Upload a video or audio clip, pick an open-source Whisper model, and get word-synced captions right inside your browser.</p>
-      <p class="text-sm leading-7 text-zinc-400">Built for YouTube Shorts, Instagram Reels, TikTok, and long-form editors using DaVinci Resolve or Premiere Pro, it lets you convert Hindi Devanagari speech into clean <strong class="text-zinc-200">Romanized Hinglish</strong>, style active-word karaoke animations inside mobile safe zones, and export <strong class="text-zinc-200">H.264 MP4, WebM, SRT, WebVTT, styled ASS, or TXT</strong>.</p>
+      <p class="text-sm leading-7 text-zinc-400">Built for YouTube Shorts, Instagram Reels, TikTok, and long-form editors using DaVinci Resolve or Premiere Pro, it lets you convert Hindi Devanagari speech into clean <strong class="text-zinc-200">Romanized Hinglish</strong> via a deterministic rule-based transliterator, style active-word karaoke animations inside mobile safe zones, and export <strong class="text-zinc-200">H.264 MP4, WebM, SRT, WebVTT, styled ASS, or TXT</strong>. For a full walkthrough, read our <a href="/guides/how-to-add-free-ai-captions-without-cloud-server-uploads" class="text-indigo-400 underline hover:text-zinc-200">Browser AI Captions Guide</a>.</p>
     </div>
 
     <div class="space-y-4">
@@ -826,22 +828,25 @@
 
     <div class="border-t border-zinc-800/60 pt-6 text-[11px] text-zinc-500 space-y-2">
       <p class="font-bold text-zinc-400 uppercase tracking-wider">Technology &amp; processing details</p>
-      <p>Powered by open-source OpenAI Whisper ONNX models via Hugging Face Transformers.js v3 (WebGPU / ONNX Runtime WebAssembly) and client-side WebCodecs / mp4-muxer. Your media files are never uploaded to KTools HQ servers.</p>
+      <p>Powered by open-source OpenAI Whisper ONNX weights downloaded from public CDNs (Hugging Face / jsDelivr) via Transformers.js v3 and cached locally in browser storage. Inference runs on your GPU via WebGPU or falls back to single/multi-threaded ONNX Runtime WebAssembly (WASM), while MP4 video export runs locally through WebCodecs + mp4-muxer (with a real-time WebM/MP4 fallback). Your media files are never uploaded to K Tools HQ servers; standard analytics and CDN requests still occur when loading the page and model weights.</p>
+      <p class="pt-1">Related guides &amp; tools: <a href="/guides/how-to-add-free-ai-captions-without-cloud-server-uploads" class="text-indigo-400 underline hover:text-zinc-200">AI Captions Without Uploads Guide</a> · <a href="/safe-zone" class="text-indigo-400 underline hover:text-zinc-200">Safe Zone Visualizer</a> · <a href="/reels-aspect-ratio" class="text-indigo-400 underline hover:text-zinc-200">Aspect Ratio Calculator</a></p>
     </div>
   </section>
 
   <!-- Dynamic More Tools Widget -->
   <div id="related-tools"></div>
 
-  <!-- Footer -->
   <footer class="border-t border-zinc-800 py-8 bg-zinc-950 mt-auto">
     <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
       <p>© 2026 K Tools HQ • Free local browser utilities — no account, no subscription.</p>
-      <div class="flex space-x-4">
+      <div class="flex flex-wrap gap-4">
+        <a class="hover:text-zinc-300 transition" href="/">All Tools</a>
+        <a class="hover:text-zinc-300 transition" href="/guides">Guides</a>
         <a class="hover:text-zinc-300 transition" href="/about">About</a>
         <a class="hover:text-zinc-300 transition" href="/privacy">Privacy Policy</a>
         <a class="hover:text-zinc-300 transition" href="/terms">Terms of Service</a>
-<a class="hover:text-zinc-300 transition" href="/disclaimer">Disclaimer</a>
+        <a class="hover:text-zinc-300 transition" href="/disclaimer">Disclaimer</a>
+        <a class="hover:text-zinc-300 transition" href="/contact">Contact</a>
       </div>
     </div>
   </footer>

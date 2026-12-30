@@ -1,120 +1,285 @@
 <!DOCTYPE html>
-
 <html class="dark" lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<!-- Informational SEO Meta Tags -->
-<title>How to Inspect and Remove Common Photo Metadata | K Tools HQ</title>
-<meta content="Learn what EXIF metadata can contain, how to create a fresh image copy with SecureScrub, and how to verify the exported file before sharing it." name="description"/>
-<link href="https://www.ktoolshq.com/guides/how-to-remove-exif-metadata-from-photos" rel="canonical"/>
-<!-- Google Search Console Verification Tag -->
-<meta content="_AOP3FzDG-MczhFdtDD-kOjIGzcSB6B3dPU3tdQWILE" name="google-site-verification">
-<!-- Google tag (gtag.js) -->
-<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-B8VMVB3VEP"></script>
-<script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-B8VMVB3VEP');
-    </script>
-<!-- Google AdSense Tag -->
-<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2943193093838118"></script>
-<link rel="stylesheet" href="/assets/tailwind.min.css?v=1">
-<style>
-        :root { --bg-color: #09090b; --text-main: #f4f4f5; --accent: #6366f1; }
-        body { background-color: var(--bg-color); color: var(--text-main); font-family: system-ui, sans-serif; line-height: 1.7; }
-        h1, h2, h3 { color: #fff; font-weight: bold; }
-        h1 { font-size: 2.5rem; line-height: 1.2; margin-bottom: 1.5rem; }
-        h2 { font-size: 1.75rem; margin-top: 2.5rem; margin-bottom: 1rem; color: #818cf8; }
-        p { color: #a1a1aa; margin-bottom: 1.5rem; font-size: 1.05rem; }
-        .cta-box { background: #18181b; border-left: 4px solid var(--accent); padding: 2rem; border-radius: 0 12px 12px 0; margin: 2.5rem 0; }
-        .cta-btn { background: var(--accent); color: white; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: bold; display: inline-block; text-decoration: none; margin-top: 1rem; }
-    </style>
-<!-- Informational Article JSON-LD Schema -->
-</meta>  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Inspect and Remove EXIF, IPTC, and XMP Photo Metadata | K Tools HQ</title>
+  <meta name="description" content="Learn what EXIF, IPTC, XMP, and ICC metadata store, why decimal GPS coordinates carry privacy risk, how browser Canvas re-encoding strips headers, and how to verify exported photos.">
+  <meta name="author" content="Kunwar Aryan Tomar">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.ktoolshq.com/guides/how-to-remove-exif-metadata-from-photos">
+  <meta name="google-site-verification" content="_AOP3FzDG-MczhFdtDD-kOjIGzcSB6B3dPU3tdQWILE">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B8VMVB3VEP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-B8VMVB3VEP');
+  </script>
+  <script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2943193093838118"></script>
+  <link rel="stylesheet" href="/assets/tailwind.min.css?v=1">
+  <style>
+    :root { --bg-color: #09090b; --text-main: #f4f4f5; --accent: #6366f1; }
+    body { background-color: var(--bg-color); color: var(--text-main); font-family: system-ui, -apple-system, sans-serif; line-height: 1.75; }
+    h1, h2, h3 { color: #fff; font-weight: 800; letter-spacing: -0.02em; }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.5rem); line-height: 1.18; margin-bottom: 1rem; }
+    h2 { font-size: 1.55rem; margin-top: 2.5rem; margin-bottom: 1rem; color: #818cf8; border-bottom: 1px solid #27272a; padding-bottom: 0.45rem; }
+    h3 { font-size: 1.2rem; margin-top: 1.75rem; margin-bottom: 0.75rem; color: #e4e4e7; }
+    p { color: #d4d4d8; margin-bottom: 1.35rem; font-size: 1.03rem; }
+    ul, ol { color: #d4d4d8; font-size: 1.03rem; margin-bottom: 1.5rem; padding-left: 1.5rem; }
+    ul { list-style-type: disc; }
+    ol { list-style-type: decimal; }
+    li { margin-bottom: 0.6rem; }
+    strong { color: #fff; }
+    article a { color: #a5b4fc; text-decoration: underline; text-underline-offset: 3px; }
+    article a:hover { color: #c7d2fe; }
+    code { background: #18181b; border: 1px solid #27272a; color: #c7d2fe; padding: 0.12rem 0.4rem; border-radius: 6px; font-size: 0.9em; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .byline { display: flex; flex-wrap: wrap; gap: 0.4rem 0.75rem; font-size: 0.85rem; color: #a1a1aa; padding-bottom: 1.5rem; margin-bottom: 2rem; border-bottom: 1px solid #27272a; }
+    .byline a { color: #c7d2fe; text-decoration: none; font-weight: 600; }
+    .byline a:hover { text-decoration: underline; }
+    .table-wrap { overflow-x: auto; margin: 1.5rem 0 2rem; border: 1px solid #27272a; border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 0.92rem; }
+    th { background: #18181b; color: #fff; text-align: left; padding: 0.85rem 1rem; border-bottom: 1px solid #3f3f46; font-weight: 700; }
+    td { padding: 0.85rem 1rem; border-bottom: 1px solid #27272a; color: #d4d4d8; vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    .callout { background: #18181b; border: 1px solid #27272a; border-left: 4px solid var(--accent); padding: 1.15rem 1.35rem; border-radius: 0 12px 12px 0; margin: 1.75rem 0; }
+    .callout-warn { border-left-color: #d97706; }
+    .callout p:last-child { margin-bottom: 0; }
+    .cta-box { background: #18181b; border: 1px solid #3f3f46; border-left: 4px solid var(--accent); padding: 1.65rem; border-radius: 12px; margin: 2.25rem 0; }
+    .cta-btn { background: var(--accent); color: #fff !important; padding: 0.7rem 1.35rem; border-radius: 8px; font-weight: 700; display: inline-block; text-decoration: none !important; margin-top: 0.75rem; font-size: 0.95rem; }
+    .cta-btn:hover { background: #4f46e5; }
+    .faq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1.5rem 0 2rem; }
+    .faq-card { background: #141417; border: 1px solid #27272a; border-radius: 12px; padding: 1.15rem; }
+    .faq-card h3 { margin-top: 0; font-size: 1rem; color: #fff; }
+    .faq-card p { font-size: 0.92rem; margin-bottom: 0; color: #a1a1aa; }
+  </style>
+  <link rel="preconnect" href="https://www.googletagmanager.com">
   <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.ktoolshq.com/guides/how-to-remove-exif-metadata-from-photos">
+  <meta property="og:title" content="How to Inspect and Remove EXIF, IPTC, and XMP Photo Metadata | K Tools HQ">
+  <meta property="og:description" content="Understand photo metadata formats, GPS coordinate precision, Canvas re-encoding trade-offs, and how to independently verify stripped image copies.">
   <meta property="og:image" content="https://www.ktoolshq.com/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:image" content="https://www.ktoolshq.com/assets/og-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Article",
-      "headline": "How to Inspect and Remove Common Photo Metadata | K Tools HQ",
-      "description": "Learn what EXIF metadata can contain, how to create a fresh image copy with SecureScrub, and how to verify the exported file before sharing it.",
-      "mainEntityOfPage": "https://www.ktoolshq.com/guides/how-to-remove-exif-metadata-from-photos",
-      "image": "https://www.ktoolshq.com/assets/og-card.png",
-      "author": {
-        "@type": "Organization",
-        "name": "K Tools HQ",
-        "url": "https://www.ktoolshq.com/"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "K Tools HQ",
-        "url": "https://www.ktoolshq.com/"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://www.ktoolshq.com/"
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How to Inspect and Remove EXIF, IPTC, and XMP Photo Metadata",
+        "description": "Learn what EXIF, IPTC, XMP, and ICC metadata store, why decimal GPS coordinates carry privacy risk, how browser Canvas re-encoding strips headers, and how to verify exported photos.",
+        "mainEntityOfPage": "https://www.ktoolshq.com/guides/how-to-remove-exif-metadata-from-photos",
+        "image": "https://www.ktoolshq.com/assets/og-card.png",
+        "datePublished": "2026-08-31",
+        "dateModified": "2026-12-30",
+        "author": {
+          "@type": "Person",
+          "name": "Kunwar Aryan Tomar",
+          "url": "https://www.ktoolshq.com/about"
         },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Guides",
-          "item": "https://www.ktoolshq.com/guides"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "How to Inspect and Remove Common Photo Metadata | K Tools HQ",
-          "item": "https://www.ktoolshq.com/guides/how-to-remove-exif-metadata-from-photos"
+        "publisher": {
+          "@type": "Organization",
+          "name": "K Tools HQ",
+          "url": "https://www.ktoolshq.com/"
         }
-      ]
-    }
-  ]
-}
-</script>
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.ktoolshq.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.ktoolshq.com/guides" },
+          { "@type": "ListItem", "position": 3, "name": "Remove EXIF Photo Metadata", "item": "https://www.ktoolshq.com/guides/how-to-remove-exif-metadata-from-photos" }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
-<body>
-<header class="border-b border-zinc-800 bg-zinc-900/80 backdrop-blur sticky top-0 z-50">
-<div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
-<a class="flex items-center gap-3" href="/"><span class="font-black text-xl text-white">K TOOLS<span class="text-indigo-500">HQ</span></span></a>
-<nav class="hidden md:flex gap-6 text-sm font-medium text-zinc-400">
-<a class="hover:text-white" href="/guides">← Back to Guides</a>
-</nav>
-</div>
-</header>
-<main class="max-w-3xl mx-auto px-4 py-16">
-<article><h1>How to Inspect and Remove Common Photo Metadata</h1><p>Many image files contain technical metadata in addition to the visible pixels. Depending on the camera, phone and editing app, this may include camera make/model, capture date, orientation and sometimes GPS coordinates. The fields vary by file, and a photo does not necessarily contain all of them.</p>
-<h2>Inspect before sharing</h2><p>SecureScrub scans selected images for a limited set of common EXIF fields and creates a fresh image from decoded pixels using browser image and Canvas APIs. Its on-page report is not a complete forensic inventory of every metadata format. Use a trusted metadata viewer if you need to verify a file for a sensitive or formal purpose.</p>
-<h2>Step-by-step</h2><ol><li>Keep an original copy of the image in case you need it later.</li><li>Open <a href="/remove-metadata">Remove Image Metadata</a> and select one supported image.</li><li>Review the fields detected by the scanner, such as camera details, capture time or GPS coordinates when present.</li><li>Run the cleaning/export process and download the new image.</li><li>Open the downloaded file and check that its orientation, colours, transparency and visible content look right.</li><li>When the metadata matters for privacy, inspect the downloaded copy with a separate metadata viewer. Do not treat an empty on-page report as proof that every metadata field is absent.</li></ol>
-<h2>What the tool changes</h2><p>The export is produced from the rendered image pixels rather than by copying the original file's metadata records. Because the image is re-encoded, it may not be bit-for-bit identical to the source. Compression, format-specific properties and some colour/profile information can differ. The current interface processes one image at a time and lists JPG/JPEG, PNG and WebP workflows.</p>
-<h2>What this does not guarantee</h2><p>Metadata removal does not hide information visible in the picture itself. Street signs, addresses, badges, screens or recognizable locations may still reveal information. It also does not establish that every non-EXIF metadata field has been removed. For confidential images, review both the pixels and the downloaded file metadata before sharing.</p>
-<h2>Network and processing note</h2><p>The current tool code reads and processes the selected image in the browser; it does not send that selected file to a K Tools image-processing endpoint. The page can still load third-party scripts or site services. Browser-side processing should not be confused with the entire page being offline.</p>
-<p>If you need a verifiable privacy result, keep the original, clean a copy, inspect the copy independently, and only then share it.</p></article>
-</main>
-<!-- Dynamic More Tools Widget -->
-<div id="related-tools"></div>
-<footer class="border-t border-zinc-800 bg-zinc-950 py-8 text-center text-zinc-500 text-sm">
-        © 2026 K Tools HQ. An independent project maintained by K Tools HQ.
-    </footer>
-<!-- Dynamic More Tools Widget Script -->
-<script defer="" src="/tools-widget.js"></script>
-<script defer src="/assets/k-assistant.js"></script>
+<body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col">
+  <header class="border-b border-zinc-800 bg-zinc-900/80 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a class="flex items-center gap-2.5" href="/">
+        <span class="font-black text-xl text-white tracking-tight">K TOOLS<span class="text-indigo-500">HQ</span></span>
+      </a>
+      <nav class="flex items-center gap-5 text-sm font-medium text-zinc-400" aria-label="Primary navigation">
+        <a class="hover:text-white transition-colors" href="/#tools">All Utilities</a>
+        <a class="hover:text-white transition-colors" href="/guides">← Back to Guides</a>
+        <a class="hidden sm:inline hover:text-white transition-colors" href="/about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-12 flex-1 w-full">
+    <nav class="text-xs text-zinc-500 mb-4 flex items-center gap-2" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-zinc-300">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/guides" class="hover:text-zinc-300">Guides</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-zinc-300">Photo EXIF Metadata</span>
+    </nav>
+
+    <article>
+      <h1>How to Inspect and Remove EXIF, IPTC, and XMP Photo Metadata</h1>
+
+      <div class="byline">
+        <span>By <a href="/about">Kunwar Aryan Tomar</a> · K Tools HQ</span>
+        <span aria-hidden="true">·</span>
+        <span>Updated <time datetime="2026-12-30">Dec 30, 2026</time></span>
+        <span aria-hidden="true">·</span>
+        <span>~6 min read</span>
+      </div>
+
+      <p>Every modern smartphone and mirrorless camera writes more than pixels into an image file. Alongside the visible bitmap, JPEG, PNG, and WebP containers can carry structured header segments describing which lens took the shot, the exact millisecond the shutter fired, editing software history, and—when location services are enabled—latitude and longitude coordinates.</p>
+
+      <p>Most messaging platforms strip some of this metadata when they compress photos for fast chat delivery, yet users routinely bypass that protection without realizing it. Sending a photo as a "Document" or "Original Quality" attachment in WhatsApp or Telegram, emailing a raw camera export, or uploading files to a forum or shared drive can leave embedded metadata intact. Before sharing sensitive photos, you should know what standards live inside an image file, what browser-based scrubbing removes, and what trade-offs re-encoding introduces.</p>
+
+      <h2>EXIF vs IPTC vs XMP vs ICC: What Lives Inside an Image File</h2>
+      <p>People often refer to all hidden photo details as "EXIF data," but cameras, stock agencies, and editors write up to four distinct metadata blocks inside the same image container. A metadata inspector or cleaner handles each block differently:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Standard</th>
+              <th>Common Fields Stored</th>
+              <th>Typical Origin</th>
+              <th>Privacy &amp; Rendering Impact</th>
+              <th>Canvas Re-encoding Behavior</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>EXIF</strong><br>(Exchangeable Image File)</td>
+              <td>Camera make/model, lens ID, shutter speed, ISO, <code>DateTimeOriginal</code>, <code>Orientation</code>, GPS coordinates</td>
+              <td>Phones, DSLRs, mirrorless cameras</td>
+              <td>High privacy risk if GPS or unique device/lens serial tags are present</td>
+              <td>Dropped on fresh Canvas pixel export; orientation is baked into the upright bitmap</td>
+            </tr>
+            <tr>
+              <td><strong>IPTC</strong><br>(IIM / Core)</td>
+              <td>Creator name, copyright notice, caption, city/country tags, keywords</td>
+              <td>Photojournalism tools, Lightroom, stock workflows</td>
+              <td>Identifies author, organization, or licensing terms</td>
+              <td>Dropped on fresh Canvas pixel export</td>
+            </tr>
+            <tr>
+              <td><strong>XMP</strong><br>(Extensible Metadata Platform)</td>
+              <td>Edit history, crop coordinates, Lightroom sliders, software version, custom XML tags</td>
+              <td>Adobe Photoshop, Premiere, modern Android/iOS editors</td>
+              <td>Reveals editing software, workflow steps, and occasionally embedded preview thumbnails</td>
+              <td>Dropped on fresh Canvas pixel export</td>
+            </tr>
+            <tr>
+              <td><strong>ICC Profile</strong><br>(Color Profile)</td>
+              <td>Color space mapping such as sRGB, Display P3, or Adobe RGB</td>
+              <td>Cameras, monitors, image editors</td>
+              <td>No personal identity risk; controls how saturated reds and greens appear</td>
+              <td>Browser Canvas usually normalizes output to standard sRGB on export</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Why Decimal GPS Coordinates Carry Real Privacy Risk</h2>
+      <p>When a phone saves location tags into EXIF, it stores coordinates as degrees, minutes, and seconds (DMS) alongside directional references (<code>N/S</code>, <code>E/W</code>) and optional fields such as <code>GPSAltitude</code>, <code>GPSImgDirection</code> (compass heading), and <code>GPSTimeStamp</code>. Metadata viewers commonly convert DMS into decimal degrees.</p>
+
+      <p>Consider how precision scales with decimal places:</p>
+      <ul>
+        <li><strong>2 decimal places</strong> (e.g., <code>28.61, 77.20</code>): identifies a neighborhood or city district within roughly 1.1 km.</li>
+        <li><strong>4 decimal places</strong> (e.g., <code>28.6139, 77.2090</code>): narrows location down to about 11 meters—enough to identify a specific street corner or small building.</li>
+        <li><strong>6 decimal places</strong> (e.g., <code>28.613939, 77.209023</code>): pinpoints a spot within roughly 0.11 meters (11 cm), which is accurate enough to reveal an exact house entrance, desk position near a window, or parked car.</li>
+      </ul>
+
+      <p>Combined with <code>DateTimeOriginal</code> across three or four photos posted over a week, an observer does not need advanced tools to map when someone is at home, at school, or commuting. Turning off camera location permissions prevents new photos from recording GPS going forward, while cleaning existing files handles photos already sitting in your gallery.</p>
+
+      <h2>Step-by-Step: Inspect and Export a Clean Copy with SecureScrub</h2>
+      <p>K Tools HQ's <a href="/remove-metadata">Remove Image Metadata (SecureScrub)</a> utility inspects a photo for common EXIF fields and produces a fresh file by drawing the decoded pixels onto an HTML5 Canvas element.</p>
+
+      <ol>
+        <li><strong>Back up the original file first.</strong> Keep your camera original in a private folder if you may later need RAW/high-bit-depth quality, date sorting, or color profiles.</li>
+        <li><strong>Open SecureScrub and load one supported image.</strong> The tool works with single JPG/JPEG, PNG, or WebP files in the browser.</li>
+        <li><strong>Read the detected fields carefully.</strong> Look for camera model, capture timestamps, and GPS tags. Remember that the on-page parser checks a focused subset of common EXIF tags—it is a quick triage scan, not an exhaustive forensic audit of every XMP or proprietary maker-note tag.</li>
+        <li><strong>Export the cleaned copy.</strong> When the browser renders the image onto Canvas and encodes a new blob, the original container headers (EXIF, IPTC, XMP, and embedded EXIF thumbnails) are left behind rather than copied over.</li>
+        <li><strong>Check orientation and visual clarity.</strong> Confirm the exported photo is upright (not rotated 90 degrees), retains expected sharpness, and preserves transparency if you started with a transparent PNG.</li>
+      </ol>
+
+      <div class="cta-box">
+        <h3 style="margin-top:0">Clean a photo before you attach or upload it</h3>
+        <p style="margin-bottom:0">Inspect common EXIF fields and generate a fresh pixel-only export directly inside your browser.</p>
+        <a class="cta-btn" href="/remove-metadata">Open Remove Image Metadata →</a>
+      </div>
+
+      <h2>Canvas Re-encoding Trade-offs You Should Expect</h2>
+      <p>Using the browser Canvas API is convenient because it never requires uploading your photo to a remote server to rewrite container bytes. However, pixel re-encoding is fundamentally different from lossless header stripping (such as running <code>exiftool -all=</code> on a desktop):</p>
+
+      <ul>
+        <li><strong>Lossy JPEG generation loss:</strong> Decoding a JPEG to raw RGBA pixels and encoding it back to JPEG runs the discrete cosine transform and quantization a second time. For clean web photos this is rarely noticeable at high quality, but repeated re-encoding of text screenshots or fine textures can add slight ringing or blockiness.</li>
+        <li><strong>Color gamut shifts:</strong> Modern iPhones and Android flagships often shoot in Display P3 wide color. Browser Canvas exports typically output sRGB, which can make neon reds, greens, or sunsets look subtly less vivid than the original HEIC/JPEG on a wide-gamut display.</li>
+        <li><strong>File size changes:</strong> Because the browser chooses its own encoder tables, a cleaned JPEG can end up slightly larger or smaller than the source file. If you also need to meet a strict KB upload cap, pair the workflow with the <a href="/image-size-reducer">Image Size Reducer</a> after cleaning.</li>
+        <li><strong>Animation and multi-layer loss:</strong> Drawing to a static Canvas flattens animated WebP frames into a single still frame.</li>
+      </ul>
+
+      <h2>Independent Verification Checklist Before Sharing Sensitive Photos</h2>
+      <p>Do not treat any single web tool's "0 tags found" badge as formal proof if the image carries serious personal, journalistic, or legal sensitivity. Verify the downloaded copy independently:</p>
+
+      <ol>
+        <li><strong>Desktop CLI verification (most thorough):</strong> Run <code>exiftool cleaned-photo.jpg</code> in a local terminal. Confirm that camera model, timestamps, GPS blocks, and XMP packets are absent. Only basic file-format dimensions and encoding headers should remain.</li>
+        <li><strong>Operating system check:</strong> On Windows, right-click the downloaded file, open <em>Properties → Details</em>, and verify that Camera, GPS, and Date Taken are blank. On macOS, open the file in Preview and press <code>Cmd + I</code> to inspect the EXIF and GPS tabs.</li>
+        <li><strong>Visual pixel audit:</strong> Metadata cleaning removes hidden text headers, not what is visible inside the scene. Zoom in and check for house numbers, license plates, reflections in sunglasses or windows, ID badges, sticky notes on a monitor, or barcodes/QR codes.</li>
+        <li><strong>Check filename clues:</strong> Camera filenames like <code>IMG_20261230_184211.jpg</code> or <code>PXL_20261230_131205123.jpg</code> encode the exact capture date, local time, and even phone brand in the filename itself. Rename the exported file to something neutral before uploading.</li>
+      </ol>
+
+      <div class="callout callout-warn">
+        <p><strong>Browser processing vs. offline guarantee:</strong> SecureScrub decodes and re-encodes your selected image locally in your browser without sending the photo file to a K Tools image-processing server. Like other pages on the site, the page still loads analytics and advertising scripts from external hosts, so browser-side file handling is not the same as running an air-gapped desktop binary.</p>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-grid">
+        <div class="faq-card">
+          <h3>Does converting a JPEG to PNG remove EXIF data?</h3>
+          <p>Only if the converter re-renders pixels without copying metadata chunks. Modern PNG files officially support an <code>eXIf</code> chunk and <code>tEXt</code>/<code>iTXt</code> chunks for XMP, so converting formats does not automatically guarantee metadata is gone unless you inspect the result.</p>
+        </div>
+        <div class="faq-card">
+          <h3>What about iPhone HEIC photos?</h3>
+          <p>Many browsers cannot decode HEIC files directly in <code>&lt;img&gt;</code> or Canvas elements. Convert HEIC to JPEG/PNG on your device first, or export as "Most Compatible" before running it through a browser cleaner.</p>
+        </div>
+        <div class="faq-card">
+          <h3>Will stripping EXIF make my photo rotate sideways?</h3>
+          <p>Usually no with Canvas export, because modern browsers read the EXIF Orientation flag when drawing the image upright, then write the upright pixel grid without the flag. Still, always open the downloaded file to confirm.</p>
+        </div>
+        <div class="faq-card">
+          <h3>Can someone recover deleted EXIF metadata from a cleaned copy?</h3>
+          <p>If the exported file was newly encoded from decoded pixels and verified with a metadata viewer, the old EXIF/XMP bytes are not present in that new file. Only the original file or an uncleaned backup still holds them.</p>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <div id="related-tools"></div>
+
+  <footer class="border-t border-zinc-800 bg-zinc-950 mt-auto py-10">
+    <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
+      <p class="text-zinc-500">© 2026 K Tools HQ. Maintained by Kunwar Aryan Tomar.</p>
+      <nav class="flex flex-wrap justify-center gap-5" aria-label="Footer navigation">
+        <a href="/" class="hover:text-white transition-colors">Home</a>
+        <a href="/guides" class="hover:text-white transition-colors">Guides</a>
+        <a href="/about" class="hover:text-white transition-colors">About</a>
+        <a href="/privacy" class="hover:text-white transition-colors">Privacy</a>
+        <a href="/terms" class="hover:text-white transition-colors">Terms</a>
+        <a href="/disclaimer" class="hover:text-white transition-colors">Disclaimer</a>
+        <a href="/contact" class="hover:text-white transition-colors">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script defer src="/tools-widget.js"></script>
+  <script defer src="/assets/k-assistant.js"></script>
 </body>
 </html>

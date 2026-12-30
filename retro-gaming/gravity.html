@@ -11,12 +11,27 @@
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Press+Start+2P&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Press+Start+2P&display=swap"></noscript>
     
     <style>
-        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #e2e8f0; overflow: hidden; touch-action: none; margin: 0; user-select: none; }
+        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #e2e8f0; margin: 0; overflow-x: hidden; user-select: none; }
         .pixel-font { font-family: 'Press Start 2P', cursive; }
-        #game-container { position: relative; width: 100%; max-width: 500px; margin: 0 auto; height: 100vh; background: #020617; border-left: 2px solid #22c55e; border-right: 2px solid #22c55e; box-shadow: 0 0 30px rgba(34, 197, 94, 0.15); }
-        canvas { display: block; width: 100%; height: 100%; }
+        .top-nav { height: 48px; background: #0f172a; border-bottom: 1px solid #1e293b; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; position: sticky; top: 0; z-index: 30; }
+        .nav-hint { font-size: 12px; font-weight: 600; color: #94a3b8; text-decoration: none; white-space: nowrap; }
+        .nav-hint:hover { color: #4ade80; }
+        #stage-wrap { width: 100%; background: #0b1120; border-bottom: 1px solid #1e293b; }
+        #game-container { position: relative; width: 100%; max-width: 500px; margin: 0 auto; height: calc(100vh - 48px); height: calc(100svh - 48px); min-height: 440px; touch-action: none; background: #020617; border-left: 2px solid #22c55e; border-right: 2px solid #22c55e; box-shadow: 0 0 30px rgba(34, 197, 94, 0.15); }
+        canvas { display: block; width: 100%; height: 100%; touch-action: none; }
         .overlay { position: absolute; inset: 0; background: rgba(2, 6, 23, 0.85); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 10; text-align: center; padding: 20px; }
+        .scroll-cue { margin-top: 24px; font-size: 11px; font-weight: 600; color: #cbd5e1; background: rgba(15, 23, 42, 0.9); border: 1px solid #334155; padding: 6px 14px; border-radius: 9999px; text-decoration: none; }
+        .scroll-cue:hover { border-color: #22c55e; color: #ffffff; }
         .hidden { display: none !important; }
+        .manual-wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px; user-select: text; }
+        .manual-card { background: rgba(30, 41, 59, 0.65); border: 1px solid #334155; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+        .controls-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 10px; }
+        .controls-table th, .controls-table td { border-bottom: 1px solid #334155; padding: 10px 8px; text-align: left; }
+        .controls-table th { color: #4ade80; font-weight: 600; }
+        .site-footer { background: #020617; border-top: 1px solid #1e293b; padding: 28px 20px; text-align: center; font-size: 13px; color: #94a3b8; user-select: text; }
+        .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-bottom: 12px; }
+        .footer-links a { color: #cbd5e1; text-decoration: none; }
+        .footer-links a:hover { color: #4ade80; }
     </style>
     
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,34 +48,99 @@
 <body>
 
     <!-- Top Navigation Bar -->
-    <nav class="bg-slate-900 border-b border-slate-800 py-3 px-4 z-20 absolute top-0 w-full flex justify-between items-center">
-        <a href="https://www.ktoolshq.com/retro-gaming" class="pixel-font text-xs text-green-400 hover:text-green-300 transition">&lt; BACK TO GRID</a>
+    <nav class="top-nav" aria-label="Game navigation">
+        <a href="/retro-gaming" class="pixel-font text-xs text-green-400 hover:text-green-300 transition">&lt; BACK TO GRID</a>
+        <a href="#game-manual" class="nav-hint">Scroll ↓ for Game Rules &amp; Strategy</a>
     </nav>
 
-    <!-- Game Container -->
-    <div id="game-container">
-        <canvas id="gameCanvas"></canvas>
-        
-        <!-- Start Screen Overlay -->
-        <div id="start-screen" class="overlay">
-            <h1 class="pixel-font text-2xl text-green-500 mb-4 tracking-widest">GRAVITY CUBE</h1>
-            <p class="text-slate-300 mb-8 text-xs md:text-sm leading-relaxed max-w-xs">
-                Tap the screen or press Spacebar to jump.<br><br>
-                Navigate through the green pipes.<br>
-                Hitting a pipe costs a life.<br>
-                Hitting the floor/ceiling is fatal.<br>
-                You have <span class="text-green-400 font-bold">3 Lives</span>.
-            </p>
-            <button id="start-btn" class="pixel-font bg-green-600 hover:bg-green-500 text-white py-3 px-6 rounded shadow-[0_0_15px_rgba(34,197,94,0.5)] transition-all transform hover:scale-105">LIFT OFF</button>
-        </div>
+    <!-- Locked Play Stage -->
+    <div id="stage-wrap">
+      <div id="game-container">
+          <canvas id="gameCanvas"></canvas>
 
-        <!-- Game Over Overlay -->
-        <div id="game-over-screen" class="overlay hidden">
-            <h2 class="pixel-font text-3xl text-red-500 mb-2 tracking-widest">CRASHED</h2>
-            <p class="pixel-font text-lg text-white mb-6">SCORE: <span id="final-score" class="text-green-400">0</span></p>
-            <button id="restart-btn" class="pixel-font bg-green-600 hover:bg-green-500 text-white py-3 px-6 rounded shadow-[0_0_15px_rgba(34,197,94,0.5)] transition-all transform hover:scale-105">TRY AGAIN</button>
-        </div>
+          <!-- Start Screen Overlay -->
+          <div id="start-screen" class="overlay">
+              <h1 class="pixel-font text-2xl text-green-500 mb-4 tracking-widest">GRAVITY CUBE</h1>
+              <p class="text-slate-300 mb-8 text-xs md:text-sm leading-relaxed max-w-xs">
+                  Tap the screen or press Spacebar to jump.<br><br>
+                  Navigate through the green pipes.<br>
+                  Hitting a pipe costs a life.<br>
+                  Hitting the floor/ceiling is fatal.<br>
+                  You have <span class="text-green-400 font-bold">3 Lives</span>.
+              </p>
+              <button id="start-btn" class="pixel-font bg-green-600 hover:bg-green-500 text-white py-3 px-6 rounded shadow-[0_0_15px_rgba(34,197,94,0.5)] transition-all transform hover:scale-105">LIFT OFF</button>
+              <a href="#game-manual" class="scroll-cue">Scroll ↓ for Game Rules &amp; Strategy</a>
+          </div>
+
+          <!-- Game Over Overlay -->
+          <div id="game-over-screen" class="overlay hidden">
+              <h2 class="pixel-font text-3xl text-red-500 mb-2 tracking-widest">CRASHED</h2>
+              <p class="pixel-font text-lg text-white mb-6">SCORE: <span id="final-score" class="text-green-400">0</span></p>
+              <button id="restart-btn" class="pixel-font bg-green-600 hover:bg-green-500 text-white py-3 px-6 rounded shadow-[0_0_15px_rgba(34,197,94,0.5)] transition-all transform hover:scale-105">TRY AGAIN</button>
+              <a href="#game-manual" class="scroll-cue">Scroll ↓ for Game Rules &amp; Strategy</a>
+          </div>
+      </div>
     </div>
+
+    <!-- Scrollable Game Manual & Strategy -->
+    <main id="game-manual" class="manual-wrap">
+      <div class="manual-card">
+        <h2 class="text-xl font-bold text-white mb-3">How to Play Gravity Cube</h2>
+        <p class="text-sm text-slate-300 leading-relaxed mb-3">
+          Gravity Cube is a timing-based flight arcade game where an orange cube battles constant downward acceleration (<code class="text-green-300">0.45</code> per frame) through oncoming neon green pipe gates. Each tap or Spacebar press applies a fixed <code class="text-green-300">-7.5</code> vertical impulse, tilting the cube upward before gravity pulls it back into a dive.
+        </p>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          You have three lives against pipe collisions—clipping a pipe deducts one life and activates 90 ticks (1.5 seconds) of flashing invincibility so you can fly cleanly through the obstacle. However, touching the floor or the top boundary ends your run immediately, so stay well inside the central flight lane.
+        </p>
+      </div>
+
+      <div class="manual-card">
+        <h3 class="text-lg font-bold text-green-400 mb-2">Controls Reference</h3>
+        <table class="controls-table">
+          <thead>
+            <tr><th>Input Device</th><th>Action</th><th>Behavior</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Keyboard</td><td>Press Spacebar</td><td>Applies instant upward thrust; page scroll blocked during play</td></tr>
+            <tr><td>Mouse</td><td>Click anywhere on canvas</td><td>Triggers upward jump impulse</td></tr>
+            <tr><td>Touchscreen</td><td>Tap anywhere inside play stage</td><td>Zero-delay jump with <code class="text-green-300">touch-action: none</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="manual-card">
+        <h3 class="text-lg font-bold text-white mb-2">Scoring, Pipe Tightening &amp; Web Audio</h3>
+        <p class="text-sm text-slate-300 leading-relaxed mb-3">
+          Clearing each pair of pipes scores <strong>1 point</strong>. Pipes scroll steadily at 3.5 pixels per frame, spawning every 100 physics ticks, while the vertical clearance narrows from an opening 180px gap down to a tight 100px floor as your score rises. Rhythmically tapping slightly below the center of each gap gives you margin above your head for unexpected height shifts.
+        </p>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          Jump pitch sweeps, triangle-wave background beats (G2 to B2), 880Hz scoring chimes, and collision sounds are all synthesized live via the browser's Web Audio API inside a 60 FPS <code class="text-green-300">requestAnimationFrame</code> delta loop.
+        </p>
+      </div>
+
+      <div class="manual-card">
+        <h3 class="text-lg font-bold text-green-400 mb-2">Pro Strategy &amp; More RetroGrid Games</h3>
+        <p class="text-sm text-slate-300 leading-relaxed mb-3">
+          Over-tapping is the fastest way to clip a top pipe or hit the ceiling boundary. Watch the horizontal lip of the next bottom pipe rather than your cube's nose, and tap in a calm cadence right as the cube begins dipping below the lower third of the opening. As gaps tighten toward 100px, shorter micro-taps keep your arc flat and predictable.
+        </p>
+        <p class="text-sm text-slate-400">
+          Try next: <a href="/retro-gaming/jumper" class="text-green-400 hover:underline">Neon Jumper</a> · <a href="/retro-gaming/defender" class="text-green-400 hover:underline">Star Defender</a> · <a href="/retro-gaming/breaker" class="text-green-400 hover:underline">Neon Breaker</a>
+        </p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-links">
+        <a href="/retro-gaming">RetroGrid Arcade</a>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="/disclaimer">Disclaimer</a>
+        <a href="/contact">Contact</a>
+      </div>
+      <p>© 2026 K Tools HQ · Kunwar Aryan Tomar. All rights reserved.</p>
+    </footer>
 
     <!-- The Browser-Based Game Engine -->
     <script>
@@ -150,7 +230,7 @@
         // Controls (Tap or Spacebar)
         function triggerJump(e) {
             if (e) e.preventDefault();
-            if (isGameOver) return;
+            if (!cube || isGameOver) return;
             
             // Apply upward force
             cube.vy = cube.jumpPower;
@@ -160,7 +240,9 @@
         canvas.addEventListener('touchstart', triggerJump, { passive: false });
         canvas.addEventListener('mousedown', triggerJump);
         window.addEventListener('keydown', (e) => {
+            if (!cube || isGameOver) return;
             if (e.code === 'Space') triggerJump(e);
+            else if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
         });
 
         // Setup Game

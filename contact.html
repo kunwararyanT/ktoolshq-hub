@@ -38,15 +38,18 @@
     nav a{color:var(--muted)}
     nav a[aria-current="page"],nav a:hover{color:#fff;text-decoration:none}
     main{padding:44px 0 64px;flex:1;width:100%}
-    .card{max-width:680px;margin:auto;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:32px}
+    .card{max-width:740px;margin:auto;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:32px}
     h1{font-size:clamp(1.75rem,4vw,2.4rem);line-height:1.15;letter-spacing:-.03em;margin:0 0 12px}
+    h2{font-size:1.12rem;line-height:1.35;margin:26px 0 8px;color:#fff}
     p,li{color:var(--muted);font-size:.95rem}
     .email-box{margin:22px 0;padding:18px 20px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
     .label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#71717a;margin-bottom:6px}
     .email{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1rem;font-weight:700;word-break:break-all}
-    ul{padding-left:20px;margin:10px 0 0}
-    li{margin-bottom:6px}
-    .meta{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:.85rem;color:#71717a}
+    .template-box{margin:10px 0 16px;padding:14px 16px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;line-height:1.6;color:#d4d4d8;white-space:pre-line}
+    ul{padding-left:20px;margin:8px 0 0}
+    li{margin-bottom:8px}
+    strong{color:#e4e4e7}
+    .meta{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:.85rem;color:#71717a}
     footer{border-top:1px solid var(--line);color:#71717a;font-size:.85rem}
     @media(max-width:600px){main{padding:28px 0 48px}.card{padding:24px}}
   </style>
@@ -70,29 +73,45 @@
 <main class="wrap">
   <div class="card">
     <h1>Contact &amp; Support</h1>
-    <p>Have a feature request, bug report, privacy question, or copyright notice? Email us directly—no account or form tracking required.</p>
+    <p>K Tools HQ is maintained independently by <strong>Kunwar Aryan Tomar</strong>. Whether you are reporting a bug, requesting a new browser utility, flagging an error in our <a href="/guides">Guides</a>, submitting a privacy inquiry, or sending a copyright notice, email directly—no account or tracking form required.</p>
 
     <div class="email-box">
-      <span class="label">Direct Email</span>
+      <span class="label">Direct Email (Maintainer &amp; Grievance Contact)</span>
       <a class="email" href="mailto:iammrkunwar@gmail.com">iammrkunwar@gmail.com</a>
     </div>
 
-    <p style="color:#e4e4e7;font-weight:600;margin-bottom:6px">Helpful details to include:</p>
+    <h2>Bug Report Template</h2>
+    <p>To help reproduce an issue quickly across Canvas, Web Audio, or WebAssembly tools, include the details below in your email. <strong>Do not attach sensitive personal documents, passwords, or private photos.</strong></p>
+    <div class="template-box">Subject: Bug Report — [Tool Name]
+Tool URL: https://www.ktoolshq.com/...
+Device &amp; Browser: e.g., Windows 11 / Chrome 131 or Android / Safari
+Input Details: File type and approximate size (no sensitive files)
+Expected vs. Actual Behavior: What happened instead
+Console Error (optional): Any red message in DevTools Console</div>
+
+    <h2>Privacy &amp; Data Rights Requests (GDPR, CCPA &amp; India DPDP Act)</h2>
+    <p>K Tools HQ does not operate user accounts or store uploaded files on a processing server. If you are contacting us regarding email correspondence deletion, analytics/ad consent questions, or rights under GDPR/UK GDPR, CCPA/CPRA, or India's Digital Personal Data Protection Act (2023), use the subject line <strong>"Privacy Request"</strong> and specify your region and request details. Note that browser-local storage and Cache API weights can also be cleared directly in your browser settings, and Google Analytics or AdSense preferences are managed through the opt-out links in our <a href="/privacy">Privacy Policy</a>.</p>
+
+    <h2>DMCA, Copyright &amp; Trademark Notices</h2>
+    <p>If you believe any text, asset, or reference on K Tools HQ infringes your intellectual property, email <a href="mailto:iammrkunwar@gmail.com">iammrkunwar@gmail.com</a> with the subject <strong>"Copyright / Takedown Notice"</strong> and include:</p>
     <ul>
-      <li><strong>Bug reports:</strong> Tool URL, browser/device version, and steps to reproduce. (Please do not send sensitive personal files.)</li>
-      <li><strong>Privacy / Grievance (GDPR, CCPA, DPDP):</strong> Subject line "Privacy Request" and details of your inquiry.</li>
-      <li><strong>Copyright / Trademark / DMCA notices:</strong> Affected URL, description of the protected work, and ownership contact info.</li>
+      <li>The exact URL(s) on <code>www.ktoolshq.com</code> where the material appears.</li>
+      <li>A clear description of the copyrighted work or trademark claimed to be infringed.</li>
+      <li>Your name, organization (if applicable), and direct contact details, along with a good-faith statement of ownership or authorization.</li>
     </ul>
 
+    <h2>Tool Suggestions &amp; Editorial Feedback</h2>
+    <p>Want to suggest a new browser utility or point out an outdated game yaw mapping, platform safe-zone change, or guide correction? Send the workflow or reference link you are targeting so we can evaluate whether it fits cleanly as a client-side tool.</p>
+
     <div class="meta">
-      <p style="margin:0;color:#71717a">Typical response time: 24–48 business hours. Also review our <a href="/privacy">Privacy Policy</a>, <a href="/terms">Terms of Service</a>, and <a href="/disclaimer">Disclaimer</a>.</p>
+      <p style="margin:0;color:#71717a">Typical response time: 24–48 business hours. Before writing, you can also review our <a href="/about">About page</a>, <a href="/privacy">Privacy Policy</a>, <a href="/terms">Terms of Service</a>, and <a href="/disclaimer">Disclaimer</a>.</p>
     </div>
   </div>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© 2026 K Tools HQ. Independent project maintained by K Tools HQ.</span>
+    <span>© 2026 K Tools HQ. Independent project maintained by Kunwar Aryan Tomar.</span>
     <nav aria-label="Footer navigation">
       <a href="/guides">Guides</a>
       <a href="/about">About</a>

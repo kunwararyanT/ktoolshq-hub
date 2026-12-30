@@ -474,12 +474,26 @@
     .share-copy p { margin: 0; font-size: 0.78rem; color: var(--muted); }
     .share-btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
-    /* SEO Content & FAQ */
     .info-section { margin-top: 34px; display: grid; grid-template-columns: 1fr; gap: 16px; }
-    @media (min-width: 768px) { .info-section { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    .info-card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
-    .info-card h2 { margin: 0 0 8px; font-size: 1rem; }
-    .info-card p { margin: 0; font-size: 0.86rem; color: var(--muted); line-height: 1.55; }
+    @media (min-width: 768px) { .info-section { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .info-card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+    .info-card h2, .info-card h3 { margin: 0 0 10px; font-size: 1.05rem; color: #fff; }
+    .info-card p { margin: 0 0 10px; font-size: 0.86rem; color: var(--muted); line-height: 1.6; }
+    .info-card p:last-child { margin-bottom: 0; }
+    .guide-band { margin-top: 20px; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+    .guide-band h2, .guide-band h3 { margin: 0 0 10px; font-size: 1.1rem; color: #fff; }
+    .guide-band p { margin: 0 0 12px; font-size: 0.86rem; color: var(--muted); line-height: 1.6; }
+    .guide-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+    .guide-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; text-align: left; }
+    .guide-table th { padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--muted); text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.05em; }
+    .guide-table td { padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.05); color: var(--text); }
+    .guide-table tr:last-child td { border-bottom: 0; }
+    .guide-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .guide-link {
+      display: inline-flex; align-items: center; padding: 7px 12px; border-radius: 9px;
+      background: var(--surface); border: 1px solid var(--border-hi); font-size: 0.78rem; font-weight: 700; color: var(--accent-hi);
+    }
+    .guide-link:hover { border-color: var(--accent); color: #fff; }
 
     .toast {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px);
@@ -722,18 +736,82 @@
       </section>
     </div>
 
-    <section class="info-section" aria-label="Tips and privacy">
+    <section class="info-section" aria-label="Thumbnail readability and packaging analysis">
       <div class="info-card">
-        <h2>Why Feed Context Matters</h2>
-        <p>A thumbnail that looks sharp at 1280×720 often loses contrast or text legibility at 168px inside the Sidebar feed. Test both dark and light YouTube backgrounds and dial up the Squint Blur slider to check your focal hierarchy.</p>
+        <h2>Mobile Feed Legibility (~168px Sidebar &amp; 120px Thumb Width)</h2>
+        <p>Most creators design thumbnails full-screen at 1280×720 on a desktop monitor, where 40 pt typography looks effortless to read. In practice, viewers first encounter your image at roughly <strong>168 × 94 px</strong> inside the Watch Next sidebar, and as small as <strong>120–168 px</strong> wide on mobile notification trays and compact feeds.</p>
+        <p>At a 168 px display width (more than a 7.6× downscale from 1280 px), thin 2–3 px serif strokes or crowded 7-word subheads collapse into unreadable gray smears. Use the Small-Screen Readability Strip above to verify that your main subject silhouette and 2–4 word focal phrase remain legible before you export.</p>
       </div>
       <div class="info-card">
-        <h2>Beat the Timestamp Dead Zone</h2>
-        <p>Toggle the <strong>Safe Zone Overlay</strong> to check YouTube's bottom-right duration badge and hover action buttons. Keeping key words and eyes out of the bottom 18% right corner stops accidental clipping.</p>
+        <h2>Luminance vs. Saturation Contrast ("The Squint Test")</h2>
+        <p>High color saturation does not guarantee visual separation. Bright red text over saturated royal blue can appear bold in RGB yet share nearly identical relative luminance (<code>Y</code>), causing the lettering to vanish on small screens, dim mobile brightness, or peripheral feed scanning.</p>
+        <p>Dialing up the <strong>Squint Blur</strong> slider and toggling <strong>Grayscale</strong> isolates true value contrast (light foreground vs. dark backdrop or vice versa). If your focal subject and headline stay cleanly separated in grayscale blur, the thumbnail will hold up across both dark and light YouTube themes.</p>
+      </div>
+    </section>
+
+    <section class="guide-band" aria-label="Title truncation cutoffs and A/B workflow">
+      <h2>Title Truncation Cutoffs Across YouTube Surfaces</h2>
+      <p>Packaging works as a single unit: the thumbnail catches attention while the title closes the curiosity gap. YouTube clamps long titles with an ellipsis after two lines (or shorter on mobile and sidebar cards), so front-loading the core subject and stake inside the first <strong>42–50 characters</strong> protects your payoff from truncation.</p>
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Feed Surface</th>
+              <th>Thumbnail Render Width</th>
+              <th>Typical Safe Title Window</th>
+              <th>Primary Hazard</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Desktop Home Grid</strong></td>
+              <td>~310–360 px</td>
+              <td>~55–65 chars (2 lines)</td>
+              <td>Trailing parentheticals get clipped</td>
+            </tr>
+            <tr>
+              <td><strong>Mobile Home App</strong></td>
+              <td>~360–390 px</td>
+              <td>~48–60 chars (2 lines)</td>
+              <td>Full-bleed width hides weak framing</td>
+            </tr>
+            <tr>
+              <td><strong>Watch Next Sidebar</strong></td>
+              <td>~168 px</td>
+              <td>~42–52 chars (2 lines)</td>
+              <td>Small text &amp; bottom-right timestamp overlap</td>
+            </tr>
+            <tr>
+              <td><strong>Search Results Row</strong></td>
+              <td>~240–360 px</td>
+              <td>~60–70 chars</td>
+              <td>Competing directly against 10+ niche matches</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="guide-band" aria-label="Visual hierarchy and compression resilience">
+      <h2>Three-Element Visual Hierarchy &amp; Thumbnail Compression Resilience</h2>
+      <p>Thumbnails that outperform in crowded feeds rarely try to explain the entire video. Instead, they rely on <strong>three distinct visual anchors</strong>: one clear foreground subject (expressive face, product silhouette, or primary object), one short high-contrast text cue (typically 2–4 words that complement rather than repeat the title), and one contextual background cue.</p>
+      <p>Just as important is how YouTube serves thumbnails across devices. While you upload a 1280×720 PNG or JPG (under 2 MB), viewers frequently receive compressed WebP or JPEG renditions downscaled to <strong>320×180 (mqdefault)</strong> or <strong>168×94</strong> in sidebars. Hairline 1–2 px font strokes, soft drop shadows, and busy gradients smear quickly under chroma subsampling—so testing at small widths and toggling <strong>Dark / Light Mode (D)</strong> ensures your rounded card edges, faces, and headline stay crisp on every background.</p>
+    </section>
+
+    <section class="info-section" aria-label="Timestamp safe zones and honest A/B iteration">
+      <div class="info-card">
+        <h3>Timestamp Dead Zone &amp; Hover Controls</h3>
+        <p>Toggle the <strong>Safe Zone Overlay</strong> to inspect YouTube's bottom-right duration badge (roughly the bottom 18% × right 20% corner) along with top-right Watch Later / Queue hover buttons. Keeping faces, eyes, arrows, and key words out of the bottom-right corner avoids accidental clipping.</p>
+        <p>If your channel also publishes vertical clips or Shorts, check your 9:16 layout with our <a href="/safe-zone" style="color:var(--accent-hi);text-decoration:underline;">Safe Zone Visualizer</a> and <a href="/hook-scorer" style="color:var(--accent-hi);text-decoration:underline;">Hook Scorer</a>.</p>
       </div>
       <div class="info-card">
-        <h2>Private, Free &amp; Unaffiliated</h2>
-        <p>All uploads, pixel analysis, blind votes, and PNG poll card exports happen inside your browser—nothing is uploaded to a server. K Tools HQ is independent and not affiliated with or endorsed by YouTube or Google.</p>
+        <h3>Honest A/B Iteration Workflow &amp; Privacy</h3>
+        <p>The local <em>Feed Pop Score</em> measures objective pixel properties—resolution, 16:9 ratio, file size under 2 MB, luminance spread, corner busyness, and title length. It is a pre-flight design checklist, not a prediction of YouTube CTR or views. Once you narrow down to 2–3 clean variants, use <strong>Blind Vote</strong> or export a PNG poll card to gather unbiased clicks from target viewers, then confirm real performance inside YouTube Studio's Test &amp; Compare.</p>
+        <div class="guide-links">
+          <a class="guide-link" href="/guides/how-to-write-high-retention-video-hooks">Video Hook Guide →</a>
+          <a class="guide-link" href="/guides/remove-image-background-without-photoshop">Cutout Guide</a>
+          <a class="guide-link" href="/ai-background-remover">AI Background Remover</a>
+        </div>
       </div>
     </section>
 

@@ -1,171 +1,296 @@
 <!DOCTYPE html>
-
 <html class="dark" lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<!-- Advanced SEO Meta Tags -->
-<title>How to Reduce an Image to a Target KB Size | K Tools HQ</title>
-<meta content="Learn how to use a target-size image compressor, compare output quality and dimensions, and check the upload requirements of the website or form you are using." name="description"/>
-<meta content="how to compress image to 50kb, reduce photo size to 20kb, resize image in kb without losing quality, passport photo size reducer, signature compress to 10kb, ds-160 photo size, upsc signature resize" name="keywords"/>
-<meta content="index, follow" name="robots"/>
-<link href="https://www.ktoolshq.com/guides/how-to-compress-image-to-exact-kb-online" rel="canonical"/>
-<!-- Google tag (gtag.js) -->
-<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-B8VMVB3VEP"></script>
-<script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Compress Images to Exact 20KB, 50KB, or 100KB Targets | K Tools HQ</title>
+  <meta name="description" content="Balance pixel dimensions and JPEG/WebP/PNG quality to hit 20KB, 50KB, 100KB, or 200KB upload portal limits without turning signatures or faces blurry.">
+  <meta name="author" content="Kunwar Aryan Tomar">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.ktoolshq.com/guides/how-to-compress-image-to-exact-kb-online">
+  <meta name="google-site-verification" content="_AOP3FzDG-MczhFdtDD-kOjIGzcSB6B3dPU3tdQWILE">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B8VMVB3VEP"></script>
+  <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-B8VMVB3VEP');
   </script>
-<!-- Google AdSense Tag -->
-<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2943193093838118"></script>
-<!-- Tailwind CSS & Lucide Icons -->
-<link rel="stylesheet" href="/assets/tailwind.min.css?v=1">
-<!-- Comprehensive SEO Schema (Article + FAQ) -->
-<style>
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: #09090b; }
-    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 4px; }
-    
-    /* Article Typography Enhancements */
-    article h2 { font-size: 1.75rem; margin-top: 2.5rem; margin-bottom: 1rem; color: #fff; font-weight: 900; tracking: tight; }
-    article h3 { font-size: 1.35rem; margin-top: 2rem; margin-bottom: 1rem; color: #c7d2fe; font-weight: 700; }
-    article p { color: #d4d4d8; margin-bottom: 1.5rem; font-size: 1.05rem; line-height: 1.75; }
-    article ul, article ol { color: #d4d4d8; font-size: 1.05rem; margin-bottom: 1.5rem; padding-left: 1.5rem; line-height: 1.75; }
-    article ul { list-style-type: disc; }
-    article ol { list-style-type: decimal; }
-    article li { margin-bottom: 0.75rem; }
-    article strong { color: #ffffff; }
+  <script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2943193093838118"></script>
+  <link rel="stylesheet" href="/assets/tailwind.min.css?v=1">
+  <style>
+    :root { --bg-color: #09090b; --text-main: #f4f4f5; --accent: #6366f1; }
+    body { background-color: var(--bg-color); color: var(--text-main); font-family: system-ui, -apple-system, sans-serif; line-height: 1.75; }
+    h1, h2, h3 { color: #fff; font-weight: 800; letter-spacing: -0.02em; }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.5rem); line-height: 1.18; margin-bottom: 1rem; }
+    h2 { font-size: 1.55rem; margin-top: 2.5rem; margin-bottom: 1rem; color: #818cf8; border-bottom: 1px solid #27272a; padding-bottom: 0.45rem; }
+    h3 { font-size: 1.2rem; margin-top: 1.75rem; margin-bottom: 0.75rem; color: #e4e4e7; }
+    p { color: #d4d4d8; margin-bottom: 1.35rem; font-size: 1.03rem; }
+    ul, ol { color: #d4d4d8; font-size: 1.03rem; margin-bottom: 1.5rem; padding-left: 1.5rem; }
+    ul { list-style-type: disc; }
+    ol { list-style-type: decimal; }
+    li { margin-bottom: 0.6rem; }
+    strong { color: #fff; }
+    article a { color: #a5b4fc; text-decoration: underline; text-underline-offset: 3px; }
+    article a:hover { color: #c7d2fe; }
+    code { background: #18181b; border: 1px solid #27272a; color: #c7d2fe; padding: 0.12rem 0.4rem; border-radius: 6px; font-size: 0.9em; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .byline { display: flex; flex-wrap: wrap; gap: 0.4rem 0.75rem; font-size: 0.85rem; color: #a1a1aa; padding-bottom: 1.5rem; margin-bottom: 2rem; border-bottom: 1px solid #27272a; }
+    .byline a { color: #c7d2fe; text-decoration: none; font-weight: 600; }
+    .byline a:hover { text-decoration: underline; }
+    .table-wrap { overflow-x: auto; margin: 1.5rem 0 2rem; border: 1px solid #27272a; border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 0.92rem; }
+    th { background: #18181b; color: #fff; text-align: left; padding: 0.85rem 1rem; border-bottom: 1px solid #3f3f46; font-weight: 700; }
+    td { padding: 0.85rem 1rem; border-bottom: 1px solid #27272a; color: #d4d4d8; vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    .callout { background: #18181b; border: 1px solid #27272a; border-left: 4px solid var(--accent); padding: 1.15rem 1.35rem; border-radius: 0 12px 12px 0; margin: 1.75rem 0; }
+    .callout-warn { border-left-color: #d97706; }
+    .callout p:last-child { margin-bottom: 0; }
+    .cta-box { background: #18181b; border: 1px solid #3f3f46; border-left: 4px solid var(--accent); padding: 1.65rem; border-radius: 12px; margin: 2.25rem 0; }
+    .cta-btn { background: var(--accent); color: #fff !important; padding: 0.7rem 1.35rem; border-radius: 8px; font-weight: 700; display: inline-block; text-decoration: none !important; margin-top: 0.75rem; font-size: 0.95rem; }
+    .cta-btn:hover { background: #4f46e5; }
+    .faq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1.5rem 0 2rem; }
+    .faq-card { background: #141417; border: 1px solid #27272a; border-radius: 12px; padding: 1.15rem; }
+    .faq-card h3 { margin-top: 0; font-size: 1rem; color: #fff; }
+    .faq-card p { font-size: 0.92rem; margin-bottom: 0; color: #a1a1aa; }
   </style>
   <link rel="preconnect" href="https://www.googletagmanager.com">
   <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.ktoolshq.com/guides/how-to-compress-image-to-exact-kb-online">
+  <meta property="og:title" content="How to Compress Images to Exact 20KB, 50KB, or 100KB Targets | K Tools HQ">
+  <meta property="og:description" content="Understand resolution vs quality curves, JPEG vs WebP vs PNG size behavior, portal presets, and keeping scanned text and signatures sharp.">
   <meta property="og:image" content="https://www.ktoolshq.com/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:image" content="https://www.ktoolshq.com/assets/og-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Article",
-      "headline": "How to Reduce an Image to a Target KB Size | K Tools HQ",
-      "description": "Learn how to use a target-size image compressor, compare output quality and dimensions, and check the upload requirements of the website or form you are using.",
-      "mainEntityOfPage": "https://www.ktoolshq.com/guides/how-to-compress-image-to-exact-kb-online",
-      "image": "https://www.ktoolshq.com/assets/og-card.png",
-      "author": {
-        "@type": "Organization",
-        "name": "K Tools HQ",
-        "url": "https://www.ktoolshq.com/"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "K Tools HQ",
-        "url": "https://www.ktoolshq.com/"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://www.ktoolshq.com/"
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How to Compress Images to Exact 20KB, 50KB, or 100KB Targets",
+        "description": "Balance pixel dimensions and JPEG/WebP/PNG quality to hit 20KB, 50KB, 100KB, or 200KB upload portal limits without turning signatures or faces blurry.",
+        "mainEntityOfPage": "https://www.ktoolshq.com/guides/how-to-compress-image-to-exact-kb-online",
+        "image": "https://www.ktoolshq.com/assets/og-card.png",
+        "datePublished": "2026-08-31",
+        "dateModified": "2026-12-30",
+        "author": {
+          "@type": "Person",
+          "name": "Kunwar Aryan Tomar",
+          "url": "https://www.ktoolshq.com/about"
         },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Guides",
-          "item": "https://www.ktoolshq.com/guides"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "How to Reduce an Image to a Target KB Size | K Tools HQ",
-          "item": "https://www.ktoolshq.com/guides/how-to-compress-image-to-exact-kb-online"
+        "publisher": {
+          "@type": "Organization",
+          "name": "K Tools HQ",
+          "url": "https://www.ktoolshq.com/"
         }
-      ]
-    }
-  ]
-}
-</script>
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.ktoolshq.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.ktoolshq.com/guides" },
+          { "@type": "ListItem", "position": 3, "name": "Compress Image to Target KB", "item": "https://www.ktoolshq.com/guides/how-to-compress-image-to-exact-kb-online" }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
-<body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col font-sans selection:bg-indigo-500 selection:text-white">
-<!-- Header -->
-<header class="border-b border-zinc-800 bg-zinc-900/80 backdrop-blur sticky top-0 z-50">
-<div class="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
-<a class="flex items-center gap-3 group" href="/">
-<div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center font-black text-white text-sm">
-          K
-        </div>
-<span class="font-black text-lg tracking-tight text-white group-hover:text-indigo-400 transition-colors">
-          K TOOLS<span class="text-indigo-500">HQ</span>
-</span>
-</a>
-<a class="text-xs font-semibold text-zinc-400 hover:text-white transition flex items-center gap-1" href="/guides">
-<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> All Guides
+<body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col">
+  <header class="border-b border-zinc-800 bg-zinc-900/80 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a class="flex items-center gap-2.5" href="/">
+        <span class="font-black text-xl text-white tracking-tight">K TOOLS<span class="text-indigo-500">HQ</span></span>
       </a>
-</div>
-</header>
-<!-- Main Article Body -->
-<main class="flex-1 max-w-3xl mx-auto w-full px-4 py-10 space-y-8">
-<!-- Article Header -->
-<header class="space-y-4 border-b border-zinc-800 pb-8">
-<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 text-xs font-bold border border-indigo-500/20">
-<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg> Image Optimization Guide
+      <nav class="flex items-center gap-5 text-sm font-medium text-zinc-400" aria-label="Primary navigation">
+        <a class="hover:text-white transition-colors" href="/#tools">All Utilities</a>
+        <a class="hover:text-white transition-colors" href="/guides">← Back to Guides</a>
+        <a class="hidden sm:inline hover:text-white transition-colors" href="/about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-12 flex-1 w-full">
+    <nav class="text-xs text-zinc-500 mb-4 flex items-center gap-2" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-zinc-300">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/guides" class="hover:text-zinc-300">Guides</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-zinc-300">Target-KB Image Compression</span>
+    </nav>
+
+    <article>
+      <h1>How to Compress Images to Exact 20KB, 50KB, or 100KB Targets</h1>
+
+      <div class="byline">
+        <span>By <a href="/about">Kunwar Aryan Tomar</a> · K Tools HQ</span>
+        <span aria-hidden="true">·</span>
+        <span>Updated <time datetime="2026-12-30">Dec 30, 2026</time></span>
+        <span aria-hidden="true">·</span>
+        <span>~7 min read</span>
       </div>
-<h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">
-        How to Compress Images to Exact 20KB, 50KB, or 100KB Online
-      </h1>
-<div class="flex items-center gap-4 text-xs text-zinc-500">
-<span>Updated: August 31, 2026</span>
-<span>•</span>
-<span>6 min read</span>
-<span>•</span>
-<span>Zero Software Required</span>
-</div>
-</header>
-<!-- Article Content -->
-<article><h1>How to Reduce an Image to a Target KB Size</h1><p>When an upload form sets a maximum file size, reducing an image requires balancing bytes, dimensions and visual quality. K Tools HQ CompressCraft can attempt to produce an image at or below a chosen KB target, but no encoder can promise that every image will hit an exact byte count while retaining the original pixels and appearance.</p>
-<h2>Check the destination's requirements first</h2><p>Read the current instructions on the website or application where you will upload the file. Confirm the allowed file types, maximum file size, minimum and maximum pixel dimensions, aspect ratio and any file naming rules. A file that meets the KB limit can still be rejected if its format or dimensions are wrong.</p>
-<h2>Use the target-size mode</h2><ol><li>Open the <a href="/image-size-reducer">Image Size Reducer</a> and choose the image from your device.</li><li>Choose the desired target in KB. Treat it as a size ceiling rather than an exact-byte promise.</li><li>Run the compression and inspect the generated file size, dimensions and preview.</li><li>If the image remains too large, try a smaller target or reduce the pixel dimensions. If it is too blurry, raise the target or retain a larger output size.</li><li>Select a file format accepted by the destination. Download the output, reopen it, and verify that text, signatures and faces are still readable.</li></ol>
-<h2>How format and dimensions affect the result</h2><p>JPEG is commonly useful for photographs but uses lossy compression. WebP can provide a smaller file for some images, but only use it when the destination accepts it. PNG is useful for sharp graphics and transparency, though photographic PNG files can remain large. Resizing reduces the number of pixels; it is a separate trade-off from encoding quality.</p><p>Very small targets may require both stronger compression and fewer pixels. Text, fine lines and signatures can lose detail first. Do not rely on a compressed preview alone for official submissions: compare the downloaded file at normal viewing size and confirm it satisfies the form's published specification.</p>
-<h2>Why the resulting size may differ from the target</h2><p>The compressor tries different quality and/or dimension settings within its search process. Encoders return discrete file sizes, so the nearest acceptable result can be smaller than the target. Browser encoders also vary. If the target is not reached, try a more realistic size or reduce dimensions within the destination's allowed range instead of assuming the file is valid.</p>
-<h2>Quick troubleshooting</h2><ul><li><strong>File is still over the limit:</strong> lower the target, reduce dimensions, or try another supported output format.</li><li><strong>Image looks soft:</strong> use a higher target size and compare at 100% zoom.</li><li><strong>Upload form rejects it:</strong> confirm dimensions, format, orientation and any rules about the original photo—not just the final KB.</li><li><strong>Transparency is missing:</strong> use a format that supports it and confirm the destination accepts that format.</li></ul>
-<p>CompressCraft reads and re-encodes the selected image in the browser rather than sending it to a K Tools image-upload endpoint. The page can still load third-party libraries, analytics or advertising resources. Keep your original file until the destination accepts the compressed copy.</p></article>
-<!-- Bottom Action Card -->
-<div class="border-t border-zinc-800 pt-8 mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 bg-zinc-900/40 p-6 rounded-3xl border border-zinc-800">
-<div>
-<h4 class="font-bold text-white text-base">Ready to optimize your photos?</h4>
-<p class="text-sm text-zinc-400">Zero uploads. Works entirely offline in your browser.</p>
-</div>
-<a class="bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-black py-3 px-6 rounded-xl transition whitespace-nowrap" href="/image-size-reducer">
-        Open Image Compressor
-      </a>
-</div>
-</main>
-<!-- Dynamic More Tools Widget -->
-<div id="related-tools"></div>
-<!-- Footer -->
-<footer class="border-t border-zinc-800 py-8 bg-zinc-950 mt-auto">
-<div class="max-w-4xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
-<p>© 2026 KTools HQ. All rights reserved.</p>
-<div class="flex space-x-4">
-<a class="hover:text-zinc-300 transition" href="/about">About</a>
-<a class="hover:text-zinc-300 transition" href="/privacy">Privacy Policy</a>
-<a class="hover:text-zinc-300 transition" href="/terms">Terms of Service</a>
-<a class="hover:text-zinc-300 transition" href="/disclaimer">Disclaimer</a>
-</div>
-</div>
-</footer>
-<!-- Dynamic More Tools Widget Script -->
-<script defer="" src="/tools-widget.js"></script>
-<script defer src="/assets/k-assistant.js"></script>
+
+      <p>Exam portals, passport and visa applications, job boards, and government upload forms routinely reject modern smartphone photos because a 12-megapixel camera JPEG sits around 3–5 MB while the form enforces a hard <strong>20 KB, 50 KB, 100 KB, or 200 KB</strong> ceiling. Simply dragging a "quality" slider all the way down to 10% on a 4000-pixel photo rarely works—it leaves a smudged, blocky mess that still weighs too much.</p>
+
+      <p>Hitting strict file-size ceilings cleanly comes down to balancing two separate knobs: <strong>pixel dimensions</strong> and <strong>encoder quantization quality</strong>. K Tools HQ's <a href="/image-size-reducer">Image Size Reducer (CompressCraft)</a> runs binary-search passes in your browser to land beneath a target ceiling, and understanding how formats behave helps you keep faces, stamps, and signatures readable.</p>
+
+      <h2>The Resolution vs. Quality Curve</h2>
+      <p>An image's compressed size scales roughly with total pixel count (<code>width × height</code>) multiplied by the bits spent per pixel. Notice how fast pixels drop when you resize:</p>
+      <ul>
+        <li>A <code>4000 × 3000</code> phone photo holds <strong>12,000,000 pixels</strong>. Trying to squeeze 12 million pixels under 50 KB forces extreme quantization (~0.03 bits per pixel), creating severe 8×8 macro-blocking.</li>
+        <li>Resizing that same photo to <code>600 × 800</code> drops pixel count to <strong>480,000 pixels</strong>—a <strong>96% reduction</strong> in raw pixels before compression even starts. At 480,000 pixels, JPEG quality <code>0.78–0.85</code> routinely fits inside <strong>35–50 KB</strong> with sharp eyes, glasses, and skin texture.</li>
+      </ul>
+      <p>That is why lowering pixel dimensions to match the destination's actual display requirement beats crushing JPEG quality on an oversized canvas every single time.</p>
+
+      <h2>JPEG vs. WebP vs. PNG Size Behavior</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Format</th>
+              <th>Compression Model</th>
+              <th>Typical 600×800 Photo Size</th>
+              <th>Portal &amp; Transparency Fit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>JPEG (<code>.jpg</code>)</strong></td>
+              <td>Lossy DCT + chroma subsampling</td>
+              <td>25 – 75 KB (at Q70–Q85)</td>
+              <td>Accepted by virtually all exam, visa, and banking portals; no transparency</td>
+            </tr>
+            <tr>
+              <td><strong>WebP (<code>.webp</code>)</strong></td>
+              <td>Modern lossy/lossless + alpha</td>
+              <td>18 – 55 KB (typically ~20–30% smaller than JPEG)</td>
+              <td>Great for web publishing and blogs; frequently rejected by legacy exam/gov upload forms</td>
+            </tr>
+            <tr>
+              <td><strong>PNG (<code>.png</code>)</strong></td>
+              <td>Lossless Deflate + full 8-bit alpha</td>
+              <td>350 – 800 KB (very large for photos)</td>
+              <td>Ideal for crisp logos, UI screenshots, and transparent graphics—poor choice for 50 KB photo limits</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Common Exam and Application Portal Presets</h2>
+      <p>Always verify the latest brochure or upload tooltip on the official website you are submitting to, because rules vary by organization and year. As a practical planning reference, typical portal buckets behave like this:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Target Ceiling</th>
+              <th>Typical Document Type</th>
+              <th>Practical Pixel Range</th>
+              <th>Quality Priority</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>20 KB</strong> (often 10–20 KB)</td>
+              <td>Signature scan, left thumbprint</td>
+              <td><code>300 × 120 px</code> to <code>400 × 150 px</code></td>
+              <td>Crop tight margins around ink on bright white paper so tiny files stay sharp</td>
+            </tr>
+            <tr>
+              <td><strong>50 KB</strong> (often 20–50 KB)</td>
+              <td>Passport / application headshot</td>
+              <td><code>350 × 450 px</code> to <code>600 × 800 px</code></td>
+              <td>Plain light background compresses efficiently; busy outdoor trees eat KB budget</td>
+            </tr>
+            <tr>
+              <td><strong>100 KB</strong></td>
+              <td>ID card, PAN/DL crop, admit card photo</td>
+              <td><code>800 × 600 px</code> to <code>1000 × 700 px</code></td>
+              <td>Check that small serial numbers and DOB digits stay crisp at 100% zoom</td>
+            </tr>
+            <tr>
+              <td><strong>200 KB</strong></td>
+              <td>Marksheet, certificate, address proof page</td>
+              <td><code>1100 × 1550 px</code> to <code>1400 × 2000 px</code></td>
+              <td>Keep enough vertical pixels for fine printed tables; convert to clean grayscale if allowed</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Step-by-Step: Using Target-Size Mode Cleanly</h2>
+      <ol>
+        <li><strong>Read the portal's pixel, DPI, and format rules first.</strong> A file under 50 KB will still fail validation if the portal expects <code>JPG</code> and you uploaded <code>WebP</code>, or if width/height fall outside allowed bounds.</li>
+        <li><strong>Open the <a href="/image-size-reducer">Image Size Reducer</a>.</strong> Select your original photo or cropped signature scan.</li>
+        <li><strong>Set a realistic ceiling slightly below the portal max.</strong> For example, if a form says "Maximum 50 KB," target <strong>45 KB</strong> to leave room for differences between decimal kilobytes (1,000 bytes) and binary kibibytes (1,024 bytes).</li>
+        <li><strong>Run compression and inspect at 100% zoom.</strong> Verify that facial features, signature strokes, and printed numbers are clear—not smeared or unreadable.</li>
+        <li><strong>Verify file properties on your device.</strong> Confirm exact byte size and pixel dimensions before uploading.</li>
+      </ol>
+
+      <div class="cta-box">
+        <h3 style="margin-top:0">Hit your target KB ceiling in seconds</h3>
+        <p style="margin-bottom:0">Test target-size compression in your browser and preview visual sharpness before submitting any form.</p>
+        <a class="cta-btn" href="/image-size-reducer">Open Image Size Reducer →</a>
+      </div>
+
+      <h2>How to Avoid Blurry Text and Fuzzy Signature Artifacts</h2>
+      <p>Signatures and text documents fail compression differently from portraits. JPEG uses <strong>4:2:0 chroma subsampling</strong> and 8×8 cosine blocks that create mosquito-noise halos around sharp black ink on gray paper:</p>
+      <ul>
+        <li><strong>Crop out empty desk and notebook margins first:</strong> If your signature fills only 20% of a smartphone photo, you are wasting 80% of your 20 KB budget encoding blank paper texture.</li>
+        <li><strong>Shoot in even daylight and increase contrast slightly:</strong> Shadowy gray paper forces the encoder to store uneven noise across the entire sheet. Clean, evenly lit white paper compresses to almost zero bytes, leaving nearly the entire KB budget for your ink strokes.</li>
+        <li><strong>Respect minimum legible pixel width:</strong> If a portal accepts <code>300 × 120 px</code>, resizing down to that box allows higher JPEG quality (<code>0.85+</code>) inside 15–20 KB instead of blurry <code>0.20</code> quality on a 1600-pixel scan.</li>
+      </ul>
+
+      <div class="callout callout-warn">
+        <p><strong>Browser processing note:</strong> CompressCraft reads and re-encodes your chosen image locally in your browser rather than uploading it to a K Tools image server. The page still loads external site scripts (analytics/ads), and JPEG encoders differ slightly across Chrome, Firefox, and Safari—so always keep your original file until the destination portal confirms acceptance.</p>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-grid">
+        <div class="faq-card">
+          <h3>Why did the compressed image land at 44 KB when I typed 50 KB?</h3>
+          <p>Encoders produce discrete file sizes at each quality step rather than hitting any arbitrary byte count on the dot. The compressor targets the highest quality setting that stays safely at or under your chosen ceiling.</p>
+        </div>
+        <div class="faq-card">
+          <h3>Why does my Windows PC show "48 KB" while an upload portal rejects it?</h3>
+          <p>Some portals count kilobytes in base-10 (1 KB = 1,000 bytes) while Windows Explorer displays KiB (1 KB = 1,024 bytes), or vice versa. Targeting 5–10% below the stated maximum avoids boundary rejections.</p>
+        </div>
+        <div class="faq-card">
+          <h3>Can compressing a photo remove EXIF metadata too?</h3>
+          <p>Canvas-based re-encoding typically drops EXIF headers, though if privacy metadata is a strict requirement you should run and verify the copy with <a href="/remove-metadata">Remove Image Metadata</a>.</p>
+        </div>
+        <div class="faq-card">
+          <h3>Does an exam portal check DPI metadata inside the JPEG?</h3>
+          <p>Most web uploaders check pixel width × height and file KB rather than the JPEG JFIF DPI tag, though a few desktop-style portals read it. Always check the portal's official FAQ if a DPI warning appears.</p>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <div id="related-tools"></div>
+
+  <footer class="border-t border-zinc-800 bg-zinc-950 mt-auto py-10">
+    <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
+      <p class="text-zinc-500">© 2026 K Tools HQ. Maintained by Kunwar Aryan Tomar.</p>
+      <nav class="flex flex-wrap justify-center gap-5" aria-label="Footer navigation">
+        <a href="/" class="hover:text-white transition-colors">Home</a>
+        <a href="/guides" class="hover:text-white transition-colors">Guides</a>
+        <a href="/about" class="hover:text-white transition-colors">About</a>
+        <a href="/privacy" class="hover:text-white transition-colors">Privacy</a>
+        <a href="/terms" class="hover:text-white transition-colors">Terms</a>
+        <a href="/disclaimer" class="hover:text-white transition-colors">Disclaimer</a>
+        <a href="/contact" class="hover:text-white transition-colors">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script defer src="/tools-widget.js"></script>
+  <script defer src="/assets/k-assistant.js"></script>
 </body>
 </html>

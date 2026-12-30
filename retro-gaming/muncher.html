@@ -11,12 +11,27 @@
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Press+Start+2P&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Press+Start+2P&display=swap"></noscript>
     
     <style>
-        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #e2e8f0; overflow: hidden; touch-action: none; margin: 0; }
+        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #e2e8f0; margin: 0; overflow-x: hidden; }
         .pixel-font { font-family: 'Press Start 2P', cursive; }
-        #game-container { position: relative; width: 100%; max-width: 500px; margin: 0 auto; height: 100vh; background: #020617; border-left: 2px solid #eab308; border-right: 2px solid #eab308; box-shadow: 0 0 30px rgba(234, 179, 8, 0.15); }
-        canvas { display: block; width: 100%; height: 100%; }
+        .top-nav { height: 48px; background: #0f172a; border-bottom: 1px solid #1e293b; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; position: sticky; top: 0; z-index: 30; }
+        .nav-hint { font-size: 12px; font-weight: 600; color: #94a3b8; text-decoration: none; white-space: nowrap; }
+        .nav-hint:hover { color: #facc15; }
+        #stage-wrap { width: 100%; background: #0b1120; border-bottom: 1px solid #1e293b; }
+        #game-container { position: relative; width: 100%; max-width: 500px; margin: 0 auto; height: calc(100vh - 48px); height: calc(100svh - 48px); min-height: 440px; touch-action: none; background: #020617; border-left: 2px solid #eab308; border-right: 2px solid #eab308; box-shadow: 0 0 30px rgba(234, 179, 8, 0.15); }
+        canvas { display: block; width: 100%; height: 100%; touch-action: none; }
         .overlay { position: absolute; inset: 0; background: rgba(2, 6, 23, 0.85); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 10; text-align: center; padding: 20px; }
+        .scroll-cue { margin-top: 24px; font-size: 11px; font-weight: 600; color: #cbd5e1; background: rgba(15, 23, 42, 0.9); border: 1px solid #334155; padding: 6px 14px; border-radius: 9999px; text-decoration: none; }
+        .scroll-cue:hover { border-color: #eab308; color: #ffffff; }
         .hidden { display: none !important; }
+        .manual-wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px; }
+        .manual-card { background: rgba(30, 41, 59, 0.65); border: 1px solid #334155; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+        .controls-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 10px; }
+        .controls-table th, .controls-table td { border-bottom: 1px solid #334155; padding: 10px 8px; text-align: left; }
+        .controls-table th { color: #facc15; font-weight: 600; }
+        .site-footer { background: #020617; border-top: 1px solid #1e293b; padding: 28px 20px; text-align: center; font-size: 13px; color: #94a3b8; }
+        .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-bottom: 12px; }
+        .footer-links a { color: #cbd5e1; text-decoration: none; }
+        .footer-links a:hover { color: #facc15; }
     </style>
     
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,33 +48,98 @@
 <body>
 
     <!-- Top Navigation Bar -->
-    <nav class="bg-slate-900 border-b border-slate-800 py-3 px-4 z-20 absolute top-0 w-full flex justify-between items-center">
-        <a href="https://www.ktoolshq.com/retro-gaming" class="pixel-font text-xs text-yellow-400 hover:text-yellow-300 transition">&lt; BACK TO GRID</a>
+    <nav class="top-nav" aria-label="Game navigation">
+        <a href="/retro-gaming" class="pixel-font text-xs text-yellow-400 hover:text-yellow-300 transition">&lt; BACK TO GRID</a>
+        <a href="#game-manual" class="nav-hint">Scroll ↓ for Game Rules &amp; Strategy</a>
     </nav>
 
-    <!-- Game Container -->
-    <div id="game-container">
-        <canvas id="gameCanvas"></canvas>
-        
-        <!-- Start Screen Overlay -->
-        <div id="start-screen" class="overlay">
-            <h1 class="pixel-font text-2xl text-yellow-400 mb-4 tracking-widest">DOT MUNCHER</h1>
-            <p class="text-slate-300 mb-8 text-xs md:text-sm leading-relaxed max-w-xs">
-                Drag anywhere to guide the Muncher.<br><br>
-                Eat all the glowing dots.<br>
-                Avoid the bouncing red phantoms.<br>
-                You have <span class="text-yellow-400 font-bold">3 Lives</span>.
-            </p>
-            <button id="start-btn" class="pixel-font bg-yellow-600 hover:bg-yellow-500 text-slate-900 py-3 px-6 rounded shadow-[0_0_15px_rgba(234,179,8,0.5)] transition-all transform hover:scale-105">START EATING</button>
-        </div>
+    <!-- Locked Play Stage -->
+    <div id="stage-wrap">
+      <div id="game-container">
+          <canvas id="gameCanvas"></canvas>
 
-        <!-- Game Over Overlay -->
-        <div id="game-over-screen" class="overlay hidden">
-            <h2 class="pixel-font text-3xl text-red-500 mb-2 tracking-widest">CONSUMED</h2>
-            <p class="pixel-font text-lg text-white mb-6">SCORE: <span id="final-score" class="text-yellow-400">0</span></p>
-            <button id="restart-btn" class="pixel-font bg-yellow-600 hover:bg-yellow-500 text-slate-900 py-3 px-6 rounded shadow-[0_0_15px_rgba(234,179,8,0.5)] transition-all transform hover:scale-105">PLAY AGAIN</button>
-        </div>
+          <!-- Start Screen Overlay -->
+          <div id="start-screen" class="overlay">
+              <h1 class="pixel-font text-2xl text-yellow-400 mb-4 tracking-widest">DOT MUNCHER</h1>
+              <p class="text-slate-300 mb-8 text-xs md:text-sm leading-relaxed max-w-xs">
+                  Drag anywhere to guide the Muncher.<br><br>
+                  Eat all the glowing dots.<br>
+                  Avoid the bouncing red phantoms.<br>
+                  You have <span class="text-yellow-400 font-bold">3 Lives</span>.
+              </p>
+              <button id="start-btn" class="pixel-font bg-yellow-600 hover:bg-yellow-500 text-slate-900 py-3 px-6 rounded shadow-[0_0_15px_rgba(234,179,8,0.5)] transition-all transform hover:scale-105">START EATING</button>
+              <a href="#game-manual" class="scroll-cue">Scroll ↓ for Game Rules &amp; Strategy</a>
+          </div>
+
+          <!-- Game Over Overlay -->
+          <div id="game-over-screen" class="overlay hidden">
+              <h2 class="pixel-font text-3xl text-red-500 mb-2 tracking-widest">CONSUMED</h2>
+              <p class="pixel-font text-lg text-white mb-6">SCORE: <span id="final-score" class="text-yellow-400">0</span></p>
+              <button id="restart-btn" class="pixel-font bg-yellow-600 hover:bg-yellow-500 text-slate-900 py-3 px-6 rounded shadow-[0_0_15px_rgba(234,179,8,0.5)] transition-all transform hover:scale-105">PLAY AGAIN</button>
+              <a href="#game-manual" class="scroll-cue">Scroll ↓ for Game Rules &amp; Strategy</a>
+          </div>
+      </div>
     </div>
+
+    <!-- Scrollable Game Manual & Strategy -->
+    <main id="game-manual" class="manual-wrap">
+      <div class="manual-card">
+        <h2 class="text-xl font-bold text-white mb-3">How to Play Dot Muncher</h2>
+        <p class="text-sm text-slate-300 leading-relaxed mb-3">
+          Dot Muncher reimagines classic arcade dot-chasing in an open 2D arena with continuous pointer pursuit. Your yellow chomper smoothly follows your cursor or finger while rotating to face its direction of travel, sweeping up glowing yellow energy dots while dodging bouncing red phantom squares.
+        </p>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          You start with three lives. Grazing a phantom costs one life and grants 90 frames (1.5 seconds) of invincibility—indicated by white flashing—giving you time to break away from corners without taking instant back-to-back hits.
+        </p>
+      </div>
+
+      <div class="manual-card">
+        <h3 class="text-lg font-bold text-yellow-400 mb-2">Controls Reference</h3>
+        <table class="controls-table">
+          <thead>
+            <tr><th>Input Device</th><th>Action</th><th>Behavior</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Mouse Cursor</td><td>Move cursor across arena</td><td>Chomper eases toward pointer at 15% velocity per frame</td></tr>
+            <tr><td>Touchscreen</td><td>Drag finger smoothly inside play stage</td><td><code class="text-yellow-300">touch-action: none</code> prevents vertical page drag</td></tr>
+            <tr><td>Arena Bounds</td><td>Automatic edge clamp</td><td>Keeps chomper cleanly below the HUD header</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="manual-card">
+        <h3 class="text-lg font-bold text-white mb-2">Waves, Scoring &amp; Web Audio Synthesis</h3>
+        <p class="text-sm text-slate-300 leading-relaxed mb-3">
+          Each dot eaten awards <strong>10 points</strong>. Wave 1 spawns 12 dots and 1 phantom; clearing every dot triggers a brief gold flash, awards a <strong>+50 point wave bonus</strong>, spawns 2 additional dots (<code class="text-yellow-300">10 + level × 2</code>), and adds another bouncing phantom whose speed scales up to a capped maximum of 6px per frame. Looping around the perimeter lures phantoms into predictable diagonal rebounds.
+        </p>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          The C3-to-E3 triangle-wave bassline, 1200Hz dot munch blips, and wave-clear fanfare are synthesized dynamically via the browser's Web Audio API inside a 60 FPS <code class="text-yellow-300">requestAnimationFrame</code> loop.
+        </p>
+      </div>
+
+      <div class="manual-card">
+        <h3 class="text-lg font-bold text-yellow-400 mb-2">Pro Strategy &amp; More RetroGrid Games</h3>
+        <p class="text-sm text-slate-300 leading-relaxed mb-3">
+          Because phantoms spawn near the opposite quadrant whenever a new wave starts, pause briefly near the center or keep moving smoothly in wide loops as the final dot disappears. Clearing outer edge dots first leaves easy center escapes for later waves when three or more fast phantoms patrol the board simultaneously.
+        </p>
+        <p class="text-sm text-slate-400">
+          Try next: <a href="/retro-gaming/snake" class="text-yellow-400 hover:underline">Pixel Snake</a> · <a href="/retro-gaming/defender" class="text-yellow-400 hover:underline">Star Defender</a> · <a href="/retro-gaming/jumper" class="text-yellow-400 hover:underline">Neon Jumper</a>
+        </p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-links">
+        <a href="/retro-gaming">RetroGrid Arcade</a>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="/disclaimer">Disclaimer</a>
+        <a href="/contact">Contact</a>
+      </div>
+      <p>© 2026 K Tools HQ · Kunwar Aryan Tomar. All rights reserved.</p>
+    </footer>
 
     <!-- The Browser-Based Game Engine -->
     <script>
@@ -160,6 +240,12 @@
             if(isGameOver) return;
             targetX = e.clientX - canvas.getBoundingClientRect().left;
             targetY = e.clientY - canvas.getBoundingClientRect().top;
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (player && !isGameOver && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
+                e.preventDefault();
+            }
         });
 
         // Generate Board

@@ -71,35 +71,47 @@
 <main class="wrap">
   <h1>About K Tools HQ</h1>
   <div class="bar"></div>
-  <p style="font-size:1.1rem;color:#e4e4e7">Welcome to <strong>K Tools HQ</strong>, an independent hub of lightweight, browser-based utilities built to simplify everyday workflows for creators, gamers, and power users.</p>
-  <p>Maintained by <strong>Kunwar Aryan Tomar</strong>, K Tools HQ brings practical tools—including a layered PSD photo editor, AI captions, background removal, image compression, PDF password unlocking, EXIF stripping, FPS sensitivity conversion, mouse polling checks, and PC game deals—into one fast, account-free hub.</p>
+  <p style="font-size:1.1rem;color:#e4e4e7"><strong>K Tools HQ</strong> is an independent web engineering hub built and maintained by <strong>Kunwar Aryan Tomar</strong>. Its goal is straightforward: give creators, gamers, and everyday power users fast, focused browser utilities without forced logins, subscription paywalls, or export watermarks.</p>
+
+  <h2>Why K Tools HQ Exists</h2>
+  <p>Most single-purpose web tools follow the same frustrating pattern: you upload a photo, video, or PDF to an unknown server, wait in a queue, and hit a sign-up gate right when you try to download the result. K Tools HQ started as a personal set of clean, zero-account utilities to replace that friction—combining creator tools like <a href="/photo-studio">K Photo Studio &amp; PSD Editor</a> and <a href="/thumbnail-preview">YouTube Thumbnail A/B Preview</a> with practical privacy utilities, gaming calculators, and lightweight browser games in one searchable directory.</p>
 
   <h2>
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-    Our Principles
+    Client-Side Architecture &amp; External Dependencies
   </h2>
+  <p>Wherever modern web APIs allow it, tools on K Tools HQ process your inputs directly inside your browser tab rather than uploading files to a K Tools processing server:</p>
   <div class="grid">
     <div class="card">
-      <h3>Browser-First Processing</h3>
-      <p>Many utilities run directly in your browser using Canvas, Web APIs, or on-device models so selected files stay on your machine rather than a K Tools upload server.</p>
+      <h3>Canvas, Typed Arrays &amp; Local Parsers</h3>
+      <p>Utilities such as <a href="/photo-studio">K Photo Studio</a>, <a href="/image-size-reducer">Image Size Reducer</a>, <a href="/remove-metadata">EXIF Metadata Remover</a>, and <a href="/pdf-unlocker">PDF Password Unlocker</a> operate on local HTML5 Canvas buffers, binary parsers, and browser memory so selected files remain on your device.</p>
     </div>
     <div class="card">
-      <h3>Zero Account Friction</h3>
-      <p>Open a tool, run your task, and export—no mandatory sign-ups, subscriptions, or hidden export watermarks.</p>
+      <h3>Web Audio &amp; Real-Time Graphics</h3>
+      <p>Interactive experiences like <a href="/gali-cricket">Gali Cricket: Night Turf</a> and the <a href="/retro-gaming">Retro Arcade</a> synthesize sound effects procedurally through the Web Audio API and render 2D/3D frames via Canvas and Three.js without bloated media bundles.</p>
     </div>
     <div class="card">
-      <h3>Honest Limitations</h3>
-      <p>We document tool assumptions, third-party APIs, and accuracy limits openly in each utility page, our <a href="/privacy">Privacy Policy</a>, and our <a href="/disclaimer">Disclaimer</a>.</p>
+      <h3>On-Demand AI Weights &amp; Public APIs</h3>
+      <p>When a task requires neural weights—such as <a href="/ai-auto-captions">AI Auto Captions</a>, <a href="/ai-background-remover">AI Background Remover</a>, or optional WebLLM in K-CORE—open-source models download from public CDNs and cache locally in your browser. <a href="/gaming-deals">Gaming Deals</a> fetches live storefront data from CheapShark and GamerPower.</p>
     </div>
   </div>
 
-  <p>Have feedback, a bug report, or a utility request? Reach out via our <a href="/contact">Contact page</a>.</p>
+  <h2>Editorial &amp; Testing Standards</h2>
+  <p>Every utility and guide on K Tools HQ is written, tested, and documented with explicit boundaries rather than exaggerated claims. Calculators such as <a href="/sens-matcher">FPS Sensitivity Matcher</a> publish the yaw constants behind <code>cm/360</code> conversions; browser measurement tools like <a href="/hz-and-polling">Monitor Hz &amp; Mouse Polling Test</a> explain pointer-event coalescing and OS throttling limits; and <a href="/shadowban-checker">Caption Risk Checker &amp; Sanitizer</a> states clearly that it checks pasted text against local word lists rather than querying social platform APIs.</p>
+  <p>Our <a href="/guides">Guides section</a> follows the same standard: each article pairs step-by-step instructions with concrete numbers, edge-case trade-offs (such as vector flattening on rasterized PDFs or JPEG vs. WebP compression curves), and verification checklists tested against the live utilities.</p>
+
+  <h2>Transparent Monetization</h2>
+  <p>K Tools HQ does not charge subscription fees, sell user accounts, or gate downloads behind paid tiers. To cover domain, hosting, and ongoing development costs, pages may display automated advertisements served through <strong>Google AdSense</strong>, and external deal pages may contain clearly disclosed store or referral links. Advertising never alters tool outputs, scores, or recommendations, and displayed ads do not represent endorsements by K Tools HQ.</p>
+
+  <h2>Documentation &amp; Contact</h2>
+  <p>Before relying on any exported file or measurement, review our <a href="/privacy">Privacy Policy</a> (covering local storage, Cache API weights, Google Analytics, AdSense cookies, and GDPR/CCPA/DPDP rights), <a href="/terms">Terms of Service</a>, and <a href="/disclaimer">Disclaimer</a> (detailing tool-by-tool constraints and third-party trademarks).</p>
+  <p>If you spot a browser-specific layout bug, want to suggest a focused utility, or need to send a privacy or copyright notice, reach out directly at <a href="mailto:iammrkunwar@gmail.com">iammrkunwar@gmail.com</a> or visit our <a href="/contact">Contact page</a>.</p>
   <a class="back" href="/">← Back to All Utilities</a>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© 2026 K Tools HQ. Independent project maintained by K Tools HQ.</span>
+    <span>© 2026 K Tools HQ. Independent project maintained by Kunwar Aryan Tomar.</span>
     <nav aria-label="Footer navigation">
       <a href="/guides">Guides</a>
       <a href="/about" aria-current="page">About</a>

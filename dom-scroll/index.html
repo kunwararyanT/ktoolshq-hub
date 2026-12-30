@@ -26,13 +26,15 @@
   <meta property="og:title" content="Domscrool — Free Shopping Simulator">
   <meta property="og:description" content="A satirical browser shopping simulator with an infinite feed, simulated products, a discount wheel, and a fake checkout.">
   <meta property="og:site_name" content="K Tools HQ">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1200&q=80">
+  <meta property="og:image" content="https://www.ktoolshq.com/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Domscrool — Free Shopping Simulator">
   <meta name="twitter:description" content="Scroll simulated products, build a fake cart, and run a simulated checkout with no real purchase.">
-  <meta name="twitter:image" content="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1200&q=80">
+  <meta name="twitter:image" content="https://www.ktoolshq.com/assets/og-card.png">
 
   <!-- Connection hints -->
   <link rel="preconnect" href="https://images.unsplash.com">
@@ -87,6 +89,63 @@
       to { transform: translateY(0); opacity: 1; }
     }
     .animate-slide-up { animation: slideUp 0.3s ease-out forwards; }
+    #simStage {
+      height: 100vh;
+      height: 100dvh;
+      min-height: 540px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-bottom: 1px solid #27272a;
+    }
+    .guide-section {
+      background: #09090b;
+      color: #d4d4d8;
+      padding: 56px 20px;
+    }
+    .guide-container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin: 24px 0 32px;
+    }
+    .guide-card {
+      background: #141417;
+      border: 1px solid #27272a;
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .guide-card h3 {
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0 0 8px;
+    }
+    .guide-card p {
+      color: #a1a1aa;
+      font-size: 13px;
+      line-height: 1.65;
+      margin: 0;
+    }
+    .checklist-box {
+      background: #141417;
+      border: 1px solid #3f3f46;
+      border-radius: 14px;
+      padding: 22px;
+      margin-top: 24px;
+    }
+    .checklist-box ul {
+      margin: 12px 0 0;
+      padding-left: 20px;
+      color: #d4d4d8;
+      font-size: 14px;
+      line-height: 1.75;
+    }
+    .checklist-box li { margin-bottom: 8px; }
   </style>
   <link rel="preconnect" href="https://www.googletagmanager.com">
   <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
@@ -94,7 +153,7 @@
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
-<body class="bg-black text-white font-sans antialiased h-screen overflow-hidden flex flex-col">
+<body class="bg-black text-white font-sans antialiased min-h-screen flex flex-col">
 
   <noscript>
     <div class="bg-red-600 p-4 text-center font-bold">
@@ -102,35 +161,45 @@
     </div>
   </noscript>
 
-  <!-- TOP HEADER (Sticky with Clickable Logo pointing to Hub) -->
-  <header class="w-full p-3 bg-zinc-900/90 backdrop-blur border-b border-zinc-800 flex items-center justify-between sticky top-0 z-50">
-    <div class="flex items-center gap-2">
-      <a href="https://www.ktoolshq.com" class="flex items-center gap-2 no-underline hover:opacity-80 transition-opacity" title="Back to K Tools HQ">
-        <span class="text-xl font-black tracking-wider text-red-500">DOMSCROOL</span>
-      </a>
-      <span class="text-[10px] bg-red-950 text-red-400 border border-red-800 px-2 py-0.5 rounded-full font-bold">SIMULATION</span>
+  <div id="simStage" class="h-[100dvh] flex flex-col overflow-hidden">
+    <!-- TOP HEADER (Sticky with Clickable Logo pointing to Hub) -->
+    <header class="w-full p-3 bg-zinc-900/90 backdrop-blur border-b border-zinc-800 flex items-center justify-between sticky top-0 z-50">
+      <div class="flex items-center gap-2">
+        <a href="/" class="flex items-center gap-2 no-underline hover:opacity-80 transition-opacity" title="Back to K Tools HQ">
+          <span class="text-xl font-black tracking-wider text-red-500">DOMSCROOL</span>
+        </a>
+        <span class="text-[10px] bg-red-950 text-red-400 border border-red-800 px-2 py-0.5 rounded-full font-bold">SIMULATION</span>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="relative w-1/3 max-w-xs">
+        <i data-lucide="search" class="w-4 h-4 absolute left-3 top-2.5 text-zinc-400"></i>
+        <input id="searchInput" type="text" placeholder="Search impulse buys..."
+               aria-label="Search products"
+               oninput="filterProducts()"
+               class="w-full bg-zinc-800 text-xs pl-9 pr-3 py-2 rounded-full focus:outline-none focus:ring-1 focus:ring-red-500 text-zinc-200">
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="#ux-guide" class="hidden sm:inline-block text-[11px] font-semibold text-zinc-300 hover:text-white px-2.5 py-1.5 rounded-full bg-zinc-800 border border-zinc-700 transition">UX Guide ↓</a>
+        <!-- Cart Toggle Button -->
+        <button onclick="toggleCart()" aria-label="Open Cart" class="relative p-2 bg-zinc-800 hover:bg-zinc-700 rounded-full">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-zinc-200"></i>
+          <span id="cartCount" class="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN INFINITE FEED -->
+    <main id="feedContainer" role="feed" aria-busy="false" class="flex-1 min-h-0 overflow-y-scroll snap-y snap-mandatory no-scrollbar w-full max-w-md mx-auto relative bg-zinc-950 border-x border-zinc-800">
+      <!-- Dynamic Product Cards Load Here -->
+    </main>
+
+    <!-- Stage Bottom Scroll Hint -->
+    <div class="bg-zinc-950 border-t border-zinc-800 py-2 px-4 text-center text-xs text-zinc-400">
+      Satirical Shopping Simulator (No Real Purchases) · <a href="#ux-guide" class="text-red-400 hover:underline font-semibold">Scroll ↓ for Educational UX Dark Patterns Guide</a>
     </div>
-
-    <!-- Search Bar -->
-    <div class="relative w-1/3 max-w-xs">
-      <i data-lucide="search" class="w-4 h-4 absolute left-3 top-2.5 text-zinc-400"></i>
-      <input id="searchInput" type="text" placeholder="Search impulse buys..." 
-             aria-label="Search products"
-             oninput="filterProducts()"
-             class="w-full bg-zinc-800 text-xs pl-9 pr-3 py-2 rounded-full focus:outline-none focus:ring-1 focus:ring-red-500 text-zinc-200">
-    </div>
-
-    <!-- Cart Toggle Button -->
-    <button onclick="toggleCart()" aria-label="Open Cart" class="relative p-2 bg-zinc-800 hover:bg-zinc-700 rounded-full">
-      <i data-lucide="shopping-bag" class="w-5 h-5 text-zinc-200"></i>
-      <span id="cartCount" class="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
-    </button>
-  </header>
-
-  <!-- MAIN INFINITE FEED -->
-  <main id="feedContainer" role="feed" aria-busy="false" class="flex-1 min-h-0 overflow-y-scroll snap-y snap-mandatory no-scrollbar w-full max-w-md mx-auto relative bg-zinc-950 border-x border-zinc-800">
-    <!-- Dynamic Product Cards Load Here -->
-  </main>
+  </div>
 
   <!-- LIVE SOCIAL PROOF TOAST -->
   <div id="liveToast" class="fixed bottom-16 left-1/2 -translate-x-1/2 bg-zinc-900/95 border border-zinc-700 text-white px-4 py-2 rounded-full shadow-2xl z-40 hidden flex items-center gap-2 text-xs backdrop-blur animate-slide-up" role="alert">
@@ -236,30 +305,109 @@
     </div>
   </div>
 
+  <!-- EDUCATIONAL UX DARK PATTERNS GUIDE -->
+  <section id="ux-guide" class="guide-section border-t border-zinc-800" aria-labelledby="ux-guide-heading">
+    <div class="guide-container">
+      <span class="text-xs font-bold uppercase tracking-wider text-red-400">Consumer UX Literacy</span>
+      <h2 id="ux-guide-heading" class="text-2xl md:text-3xl font-black text-white mt-2 mb-4">
+        Educational Guide: Understanding E-Commerce UX Dark Patterns
+      </h2>
+      <p class="text-sm md:text-base text-zinc-300 leading-relaxed mb-4">
+        Domscrool is an interactive satire of modern impulse-shopping feeds. Every mechanism inside the simulator above—from the welcome spin-wheel and flashing viewer badges to the endless vertical snap cards and simulated social proof alerts—is modeled after real-world persuasive design techniques known in user experience research as <strong>dark patterns</strong> (or deceptive patterns). Originally cataloged by UX specialist Harry Brignull, deceptive patterns use interface psychology to nudge visitors into buying faster, spending more, or overlooking details they would otherwise question.
+      </p>
+      <p class="text-sm md:text-base text-zinc-300 leading-relaxed mb-6">
+        Experiencing these triggers inside a harmless sandbox makes them easier to recognize when real money is on the line. No items are sold on this page, no payment forms exist, and all prices, stock cues, ratings, and shopper handles are generated randomly in your browser.
+      </p>
+
+      <div class="guide-grid">
+        <article class="guide-card">
+          <h3>1. False Urgency &amp; Scarcity Badges</h3>
+          <p>
+            Tags like <em>FLASH SALE</em>, <em>LIMITED</em>, or ticking countdown clocks manufacture artificial time pressure. In many real storefronts, countdown timers simply reset on page reload or run on client-side loops unrelated to actual inventory levels. The goal is to shorten your deliberation window before you compare alternatives.
+          </p>
+        </article>
+
+        <article class="guide-card">
+          <h3>2. Fabricated Social Proof Toasts</h3>
+          <p>
+            Every 12 seconds, Domscrool fires a popup toast claiming a fictional shopper just added a product to their cart, paired with a randomly generated <em>1.0k–3.0k</em> viewer count. On deceptive retail sites, similar corner notifications mimic live demand to trigger fear of missing out (FOMO) even when no verified live-order telemetry exists.
+          </p>
+        </article>
+
+        <article class="guide-card">
+          <h3>3. Price Anchoring &amp; Strikethroughs</h3>
+          <p>
+            Showing a high crossed-out original price beside a bright emerald sale price exploits cognitive anchoring: shoppers judge value by the size of the discount percentage (<em>57% OFF</em>) rather than checking whether the discounted price reflects fair market value. Inflated reference prices make routine pricing look like a rare bargain.
+          </p>
+        </article>
+
+        <article class="guide-card">
+          <h3>4. Spin-Wheel Gamification &amp; Reciprocity</h3>
+          <p>
+            Entry spin-wheels and confetti animations turn an ordinary storefront visit into a variable-reward game. Once you "win" an exclusive coupon like <code class="text-emerald-400">DOOM20</code>, psychological reciprocity and loss aversion make closing the tab feel like throwing away free money—pushing you straight into browsing.
+          </p>
+        </article>
+
+        <article class="guide-card">
+          <h3>5. Infinite Snap-Scroll &amp; Frictionless Carts</h3>
+          <p>
+            Full-height vertical snap cards eliminate natural stopping cues such as page numbers or category boundaries. Combined with high-contrast <em>Add to Cart</em> buttons and minimal product disclosures, infinite feeds encourage mindless scrolling until novelty fatigue lowers purchase resistance.
+          </p>
+        </article>
+
+        <article class="guide-card">
+          <h3>6. Simulated Ratings Without Verification</h3>
+          <p>
+            Notice how Domscrool's product detail modal explicitly labels its five-star badge as a <em>SIMULATED RATING</em>. On real marketplaces, unverified or cherry-picked review widgets create false consensus, obscuring return rates, build quality issues, or sponsored placement.
+          </p>
+        </article>
+      </div>
+
+      <h3 class="text-xl font-bold text-white mt-8 mb-3">How to Spot Dark Patterns on Real Shopping Sites</h3>
+      <p class="text-sm text-zinc-300 leading-relaxed mb-4">
+        Recognizing persuasive interface design does not require avoiding online shopping—it simply means separating genuine product value from interface theater. Before entering payment details on an unfamiliar deal or viral social-media store, run through a quick verification routine:
+      </p>
+
+      <div class="checklist-box">
+        <strong class="text-white text-sm uppercase tracking-wider">Practical Consumer Checklist</strong>
+        <ul>
+          <li><strong>Test countdowns and stock warnings:</strong> Open the same product URL in a private browser window. If a "2-minute flash offer" or "only 3 left" badge resets cleanly on a fresh session, the urgency cue is scripted rather than tied to real warehouse stock.</li>
+          <li><strong>Verify historical pricing independently:</strong> Ignore crossed-out anchor prices and percentage badges. Search the exact product model across independent retailers or price-history trackers to learn its typical street price.</li>
+          <li><strong>Inspect the total cost before discounts:</strong> Some storefronts mark up base prices or add surprise handling and shipping fees at the final checkout step to offset a "20% off" spin-wheel coupon.</li>
+          <li><strong>Check real review distribution and return terms:</strong> Look beyond highlighted 5-star testimonials for recent critical reviews mentioning sizing, shipping delays, or refund friction, and confirm a physical business address and clear return window.</li>
+          <li><strong>Use a 24-hour cooling-off rule for impulse feeds:</strong> Add tempting finds to a bookmarks folder instead of a checkout flow. Most urgency-driven cravings fade once you step out of an infinite-scroll interface for a single day.</li>
+        </ul>
+      </div>
+
+      <h3 class="text-xl font-bold text-white mt-8 mb-3">Why Interactive Simulators Build Stronger Shopping Habits</h3>
+      <p class="text-sm text-zinc-300 leading-relaxed mb-4">
+        Reading a list of deceptive design tricks is helpful, yet behavioral research shows that hands-on exposure—often called cognitive inoculation—works even better. When you spin a rigged discount wheel, watch a fake social proof banner slide across the bottom of your screen, and click through a celebratory simulated checkout without spending real money, your brain connects those visual flourishes with artificial persuasion rather than genuine scarcity.
+      </p>
+      <p class="text-sm text-zinc-300 leading-relaxed">
+        Consumer protection frameworks worldwide, including guidelines from the Federal Trade Commission (FTC), the European Union's Digital Services Act, and India's Central Consumer Protection Authority (CCPA), increasingly classify drip pricing, fake urgency timers, and fabricated scarcity alerts as unfair trade practices. Understanding how those patterns operate under the hood empowers you to browse any storefront calmly on your own terms.
+      </p>
+    </div>
+  </section>
+
   <!-- LEGAL + SUPPORTING CONTENT -->
-  <footer class="bg-zinc-900 text-[10px] text-zinc-500 border-t border-zinc-800 z-20">
-    <div class="max-w-2xl mx-auto px-4 py-4 space-y-2">
+  <footer class="bg-zinc-900 text-xs text-zinc-400 border-t border-zinc-800 z-20">
+    <div class="max-w-4xl mx-auto px-4 py-8 space-y-3 text-center">
       <div>
-        <h2 class="text-xs font-bold text-zinc-300">Domscrool Shopping Simulator</h2>
-        <p class="mt-1 leading-relaxed">
-          Domscrool is a browser-based satirical shopping simulator built around doom-scrolling and impulse-buying behavior.
-          The feed, products, prices, ratings, discount codes, cart activity, and checkout are simulated for entertainment.
-          No product is actually sold through this page and no real payment is processed.
+        <h2 class="text-sm font-bold text-zinc-200">Domscrool Shopping Simulator</h2>
+        <p class="mt-1 leading-relaxed text-zinc-400">
+          Domscrool is an interactive educational satire built around doom-scrolling and e-commerce dark patterns. All products, prices, ratings, discount codes, live alerts, and checkout flows are simulated locally in your browser. No real items are sold and no payments are processed.
         </p>
       </div>
-      <p class="leading-relaxed">
-        Use the search box to find simulated products, scroll through the feed, open product details, add items to the fake cart,
-        try the discount wheel, or run the checkout simulation. The experience is an interactive web tool, not a real online store.
-      </p>
-      <p>⚠️ <strong>Simulation notice:</strong> Domscrool does not process purchases, collect checkout payments, or represent real customer orders or reviews.</p>
-      <p>© 2026 K Tools HQ • Domscrool is a free interactive experience.</p>
-      <div class="flex flex-wrap justify-center gap-4 pt-1">
-        <a href="https://www.ktoolshq.com" class="hover:text-zinc-300 transition">K Tools HQ</a>
-        <a href="/about" class="hover:text-zinc-300 transition">About</a>
-        <a href="/privacy" class="hover:text-zinc-300 transition">Privacy Policy</a>
-        <a href="/terms" class="hover:text-zinc-300 transition">Terms of Service</a>
-<a class="hover:text-zinc-300 transition" href="/disclaimer">Disclaimer</a>
+      <div class="flex flex-wrap justify-center gap-5 pt-2 text-zinc-300">
+        <a href="/" class="hover:text-white transition">Home</a>
+        <a href="/guides" class="hover:text-white transition">Guides</a>
+        <a href="/about" class="hover:text-white transition">About</a>
+        <a href="/privacy" class="hover:text-white transition">Privacy Policy</a>
+        <a href="/terms" class="hover:text-white transition">Terms of Service</a>
+        <a href="/disclaimer" class="hover:text-white transition">Disclaimer</a>
+        <a href="/contact" class="hover:text-white transition">Contact</a>
       </div>
+      <p class="text-[11px] text-zinc-500 pt-1">© 2026 K Tools HQ · Kunwar Aryan Tomar. All rights reserved.</p>
     </div>
   </footer>
 

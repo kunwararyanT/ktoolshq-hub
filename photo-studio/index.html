@@ -4,8 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- Primary SEO (Matches https://www.ktoolshq.com/ canonical format) -->
-  <title>K Photo Studio — Free Browser PSD & Photo Editor (No Login) | K Tools HQ</title>
+  <title>K Photo Studio — Free Browser PSD &amp; Photo Editor (No Login) | K Tools HQ</title>
   <meta
     name="description"
     content="Free, zero-upload browser photo and PSD editor. Edit layered PSD files, crop images, apply filters, mask shapes, design YouTube thumbnails, and export PNG, JPG, WebP, SVG, or PSD locally."
@@ -14,38 +13,32 @@
   <meta name="theme-color" content="#09090b" />
   <link rel="canonical" href="https://www.ktoolshq.com/photo-studio" />
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.ktoolshq.com/photo-studio" />
-  <meta property="og:title" content="K Photo Studio — Free Browser PSD & Photo Editor | K Tools HQ" />
+  <meta property="og:title" content="K Photo Studio — Free Browser PSD &amp; Photo Editor | K Tools HQ" />
   <meta
     property="og:description"
     content="Edit multi-layer PSDs, images, and YouTube thumbnails 100% locally in your browser. Zero uploads, zero login, zero watermarks."
   />
   <meta property="og:site_name" content="K Tools HQ" />
 
-  <!-- Twitter -->
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="K Photo Studio — Free Browser PSD & Photo Editor | K Tools HQ" />
+  <meta name="twitter:title" content="K Photo Studio — Free Browser PSD &amp; Photo Editor | K Tools HQ" />
   <meta
     name="twitter:description"
     content="Free browser photo and layered PSD editor for creators and gamers. Runs directly in your browser with no account required."
   />
 
-  <!-- Google Search Console Verification Tag -->
-<meta content="_AOP3FzDG-MczhFdtDD-kOjIGzcSB6B3dPU3tdQWILE" name="google-site-verification">
-<!-- Google AdSense Tag -->
-<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2943193093838118"></script>
-<!-- Google tag (gtag.js) -->
-<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-B8VMVB3VEP"></script>
-<script>
+  <meta content="_AOP3FzDG-MczhFdtDD-kOjIGzcSB6B3dPU3tdQWILE" name="google-site-verification" />
+  <script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2943193093838118"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B8VMVB3VEP"></script>
+  <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-B8VMVB3VEP');
   </script>
 
-  <!-- Structured Data (Lean Tool SEO Framework) -->
   <script type="application/ld+json">
   [
     {
@@ -733,7 +726,6 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* Below-the-Fold Lean SEO & Workflow Section */
     .info-section {
       max-width: 1120px;
       margin: 0 auto;
@@ -750,8 +742,9 @@
     }
     .info-header p {
       color: var(--text-muted);
-      max-width: 780px;
+      max-width: 820px;
       font-size: 0.94rem;
+      line-height: 1.65;
     }
     .info-grid {
       display: grid;
@@ -764,9 +757,85 @@
       border-radius: 12px;
       padding: 18px;
     }
-    .info-card h2 { font-size: 0.96rem; margin-bottom: 8px; }
-    .info-card p, .info-card li { font-size: 0.84rem; color: var(--text-muted); }
-    .info-card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+    .info-card h2, .info-card h3 { font-size: 0.98rem; margin-bottom: 8px; color: var(--text); }
+    .info-card p, .info-card li { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+    .info-card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+    .doc-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .doc-block h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.015em;
+    }
+    .doc-block h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #e4e4f0;
+      margin-top: 6px;
+    }
+    .doc-block p, .doc-block li {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+    .doc-block ul { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+    .doc-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+    }
+    .doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      text-align: left;
+    }
+    .doc-table th {
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .doc-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    .doc-table tr:last-child td { border-bottom: none; }
+    .doc-note {
+      background: rgba(99, 102, 241, 0.08);
+      border: 1px solid rgba(99, 102, 241, 0.28);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.84rem;
+      color: #d4d4e8;
+      line-height: 1.65;
+    }
+    .doc-faq {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .doc-faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .doc-faq-item h3 { font-size: 0.92rem; color: var(--text); margin-bottom: 6px; }
+    .doc-faq-item p { font-size: 0.84rem; color: var(--text-muted); line-height: 1.6; }
     .pipeline-bar { display: flex; flex-wrap: wrap; gap: 10px; }
     .pipeline-link {
       padding: 8px 14px;
@@ -1290,48 +1359,168 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Below-the-Fold Lean SEO & Workflow Context -->
-  <section class="info-section">
+  <section class="info-section" aria-label="Technical reference and documentation">
     <div class="info-header">
-      <h1>Free Client-Side PSD &amp; Thumbnail Photo Studio</h1>
+      <h1>Browser PSD &amp; Thumbnail Photo Studio — Technical Reference</h1>
       <p>
-        Built for video editors, gamers, and creators who want fast layered photo editing without subscriptions, accounts, or server uploads. Open multi-layer <strong>.PSD</strong>, PNG, JPG, or WebP files, crop to social presets, fine-tune color and sharpness, mask subjects, and export locally.
+        K Photo Studio runs directly in browser memory using <strong>Fabric.js</strong> (HTML5 Canvas scene graph) and <strong>ag-psd</strong> (binary PSD parser and writer). Because no files are sent to a K Tools HQ image-processing server, editing latency depends on your GPU/CPU and device RAM rather than upload bandwidth.
       </p>
     </div>
 
-    <div class="info-grid">
-      <div class="info-card">
-        <h2>Real Layered PSD Support</h2>
-        <p>Powered by open-source Fabric.js and ag-psd (MIT licensed). Open Photoshop <code>.psd</code> documents directly in browser memory, move or toggle individual layers, and export editable multi-layer PSDs back to your device.</p>
+    <div class="doc-block">
+      <h2>1. Binary .PSD Layer Compatibility (Import &amp; Export Behavior)</h2>
+      <p>
+        Adobe Photoshop <code>.psd</code> files store a mixture of raster pixel channels, vector masks, live type records, Smart Object embedded streams, and adjustment descriptors. When you drop a <code>.psd</code> into K Photo Studio, <code>readPsd()</code> walks the document layer tree in browser memory and imports every leaf layer that carries a rasterized pixel buffer (<code>layer.canvas</code>), preserving its canvas coordinates (<code>left</code>, <code>top</code>), opacity, visibility flag, and layer name.
+      </p>
+      <div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Photoshop Feature</th>
+              <th>Import Behavior in K Photo Studio</th>
+              <th>What Happens on PSD Re-Export</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Standard Raster Layers &amp; Cutouts</strong></td>
+              <td>Imported as independent editable image layers with original <code>left</code>/<code>top</code> offsets, opacity, and visibility.</td>
+              <td>Written back as separate named layers inside the exported <code>.psd</code> container via <code>writePsd()</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Layer Groups / Folders</strong></td>
+              <td>Nested groups are recursively traversed so individual raster child layers remain movable and toggleable on the flat stack.</td>
+              <td>Exported as a clean flat layer stack matching the Layers tab order from back to front.</td>
+            </tr>
+            <tr>
+              <td><strong>Text Layers &amp; Vector Shapes</strong></td>
+              <td>Imported as rasterized bitmaps if Photoshop saved pixel caches; live Photoshop font/kerning descriptors are not converted into Fabric text objects.</td>
+              <td>New text and shapes created inside K Photo Studio render crisply on canvas and serialize as raster layers when exported to <code>.psd</code>, or stay vector markup in <code>.svg</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Smart Objects &amp; Adjustment Layers</strong></td>
+              <td>Smart Objects appear via their cached composite pixel layer when available; non-pixel adjustment layers (Curves, Levels, Hue/Sat) have no standalone bitmap and are omitted.</td>
+              <td>Use K Photo Studio's built-in per-layer Adjustments tab (Brightness, Contrast, Saturation, Vibrance, Hue, Sharpen, Blur) before exporting.</td>
+            </tr>
+            <tr>
+              <td><strong>Blend Modes</strong></td>
+              <td>Imported layers default to Normal compositing; inside the studio you can assign 8 canvas blend modes: Normal, Multiply, Screen, Overlay, Darken, Lighten, Color Dodge, and Difference.</td>
+              <td>Applied visually to the composite PSD preview and rasterized PNG/JPG/WebP exports.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-      <div class="info-card">
-        <h2>Built for Fast Thumbnails</h2>
-        <ul>
-          <li>One-click 1280×720 YouTube and 1080×1920 Reels presets</li>
-          <li>Bold outlined text with configurable drop shadows</li>
-          <li>Interactive Crop tool with 16:9, 9:16, 1:1, and 4:5 locks</li>
-          <li>Smart center snap guides and rule-of-thirds overlay</li>
-        </ul>
+      <div class="doc-note">
+        <strong>Tip for complex Photoshop files:</strong> If a <code>.psd</code> fails to parse or opens blank, re-save it in Photoshop with <em>Maximize PSD and PSB File Compatibility</em> enabled and flatten unsupported CMYK/16-bit channels to 8-bit RGB before importing.
       </div>
-      <div class="info-card">
-        <h2>Zero-Upload Privacy</h2>
-        <p>Your raw photos, reaction cutouts, and client PSD files stay strictly in local device RAM. No images are uploaded or stored on K Tools HQ servers.</p>
+    </div>
+
+    <div class="doc-block">
+      <h2>2. sRGB vs. Wide-Gamut Color Export</h2>
+      <p>
+        Standard HTML5 2D canvases operate in an 8-bit-per-channel <strong>sRGB</strong> working space. When you import a photo tagged with Display P3 (common on modern iPhone cameras) or Adobe RGB, the browser decodes and maps those pixel values into the display canvas during rasterization. While that prevents raw wide-gamut values from staying outside the web standard, it also means saturated neon reds or cyans from an Adobe RGB print workflow are clamped to sRGB boundaries at export time.
+      </p>
+      <p>
+        For YouTube thumbnails, Discord banners, Twitch panels, and web graphics, exporting in sRGB is actually desirable: browsers without full ICC color management and mobile video apps interpret untagged JPEG/PNG assets as sRGB. Keeping your canvas in sRGB ensures the saturation and skin tones you inspect in the viewport match what viewers see in the live feed—pair this with the <a href="/thumbnail-preview" style="color:#a5b4fc;text-decoration:underline;">YouTube Thumbnail A/B Preview</a> to check mobile feed legibility.
+      </p>
+    </div>
+
+    <div class="doc-block">
+      <h2>3. Transparent PNG vs. WebP vs. JPG vs. SVG &amp; PSD Trade-Offs</h2>
+      <p>
+        Choosing the wrong export format either balloons file weight past platform upload caps or introduces halo artifacts around bold thumbnail typography.
+      </p>
+      <div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Format</th>
+              <th>Alpha Transparency</th>
+              <th>Compression Model</th>
+              <th>Best Practical Use Case</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>PNG</strong></td>
+              <td>Full 8-bit alpha channel</td>
+              <td>Lossless DEFLATE</td>
+              <td>Subject cutouts, UI overlays, logos, and crisp text graphics where zero compression artifacts are allowed.</td>
+            </tr>
+            <tr>
+              <td><strong>WebP</strong></td>
+              <td>Full alpha channel supported</td>
+              <td>Lossy VP8 or lossless</td>
+              <td>Web publishing, blog hero graphics, and transparent stickers at roughly 25–35% smaller size than comparable PNG/JPG.</td>
+            </tr>
+            <tr>
+              <td><strong>JPG (JPEG)</strong></td>
+              <td>None (opaque canvas)</td>
+              <td>Lossy 8×8 DCT + chroma subsampling</td>
+              <td>1280×720 YouTube thumbnails (must stay under 2 MB) and photographic scenes. Keep quality at 88–95% to prevent ringing around yellow/red strokes.</td>
+            </tr>
+            <tr>
+              <td><strong>SVG</strong></td>
+              <td>Vector transparency</td>
+              <td>XML markup</td>
+              <td>Simple text and shape layouts created in the studio when you need resolution-independent scaling in a vector editor.</td>
+            </tr>
+            <tr>
+              <td><strong>PSD</strong></td>
+              <td>Per-layer transparency</td>
+              <td>Uncompressed / RLE layer channels</td>
+              <td>Archiving multi-layer work locally so you can reopen individual layers later or hand them off to Photoshop.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="doc-block">
+      <h2>4. Keyboard Shortcut Reference</h2>
+      <p>
+        All shortcuts below map directly to the editor's active keyboard listener (disabled automatically while typing inside a text layer or inspector input field):
+      </p>
+      <div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Key / Combo</th>
+              <th>Action</th>
+              <th>Context / Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><kbd>V</kbd></td><td>Select &amp; Move Tool</td><td>Select, drag, scale, or rotate individual layers.</td></tr>
+            <tr><td><kbd>H</kbd> or hold <kbd>Space</kbd></td><td>Hand Pan Viewport</td><td>Drag around zoomed canvases without moving layers.</td></tr>
+            <tr><td><kbd>C</kbd></td><td>Crop Canvas</td><td>Press <kbd>Enter</kbd> to apply crop or <kbd>Esc</kbd> to cancel.</td></tr>
+            <tr><td><kbd>B</kbd></td><td>Brush Tool</td><td>Draws freehand strokes using Pencil, Glow, or Spray brush.</td></tr>
+            <tr><td><kbd>I</kbd></td><td>Eyedropper Color Picker</td><td>Samples exact RGB/Hex color from the rendered viewport.</td></tr>
+            <tr><td><kbd>T</kbd></td><td>Insert Text Layer</td><td>Double-click any text layer on canvas to edit inline.</td></tr>
+            <tr><td><kbd>G</kbd></td><td>Toggle Rule-of-Thirds Grid</td><td>Toggles 3×3 composition overlay for focal alignment.</td></tr>
+            <tr><td><kbd>Ctrl/Cmd + Z</kbd> / <kbd>Y</kbd></td><td>Undo / Redo</td><td><kbd>Ctrl/Cmd + Shift + Z</kbd> also triggers Redo (up to 30 states).</td></tr>
+            <tr><td><kbd>Ctrl/Cmd + D</kbd></td><td>Duplicate Active Layer</td><td>Clones layer properties, shadows, and blend mode.</td></tr>
+            <tr><td><kbd>Ctrl/Cmd + V</kbd></td><td>Paste Image from Clipboard</td><td>Directly inserts screenshots or copied PNGs as new layers.</td></tr>
+            <tr><td><kbd>Ctrl/Cmd + Scroll</kbd></td><td>Zoom Viewport</td><td>Zooms canvas view smoothly between 10% and 400%.</td></tr>
+            <tr><td><kbd>Delete</kbd> / <kbd>Backspace</kbd></td><td>Remove Selected Layer</td><td>Deletes active canvas object and records an Undo snapshot.</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
 
     <div>
-      <div class="section-title" style="margin-bottom:10px;">Continue Your K Tools HQ Pipeline</div>
+      <h2 style="font-size:1.1rem;font-weight:800;margin-bottom:12px;">Related Tools &amp; Technical Guides</h2>
       <div class="pipeline-bar">
-        <a class="pipeline-link" href="/ai-background-remover">1. AI Background Remover →</a>
-        <a class="pipeline-link" href="/safe-zone">2. Reels &amp; Shorts Safe Zone →</a>
-        <a class="pipeline-link" href="/image-size-reducer">3. Image KB Reducer →</a>
-        <a class="pipeline-link" href="/ai-auto-captions">4. AI Auto-Captions →</a>
-        <a class="pipeline-link" href="/guides">Read Guides →</a>
+        <a class="pipeline-link" href="/ai-background-remover">AI Background Remover →</a>
+        <a class="pipeline-link" href="/safe-zone">Reels &amp; Shorts Safe Zone →</a>
+        <a class="pipeline-link" href="/image-size-reducer">Image KB Reducer →</a>
+        <a class="pipeline-link" href="/guides/remove-image-background-without-photoshop">Guide: Background Removal Tips →</a>
+        <a class="pipeline-link" href="/guides/how-to-compress-image-to-exact-kb-online">Guide: Exact-KB Image Compression →</a>
+        <a class="pipeline-link" href="/guides">All Guides →</a>
       </div>
     </div>
   </section>
 
-  <!-- Extensionless Footer Routes Matching Homepage -->
   <footer class="site-footer">
     <span>© 2026 K Tools HQ — Powered by open-source Fabric.js &amp; ag-psd (MIT License)</span>
     <a href="/">All Utilities</a>
@@ -1339,11 +1528,10 @@
     <a href="/about">About Us</a>
     <a href="/privacy">Privacy Policy</a>
     <a href="/terms">Terms of Service</a>
-<a href="/disclaimer">Disclaimer</a>
+    <a href="/disclaimer">Disclaimer</a>
     <a href="/contact">Contact</a>
   </footer>
 
-  <!-- Open-Source Browser Engine (ESM via jsDelivr — Zero Vercel Bandwidth Cost) -->
   <script type="module">
     import * as fabric from 'https://cdn.jsdelivr.net/npm/fabric@6.7.1/+esm';
     import { readPsd, writePsd } from 'https://cdn.jsdelivr.net/npm/ag-psd@34.2.3/+esm';
@@ -2762,7 +2950,6 @@
     statusEl.textContent = 'Ready — 100% client-side (Fabric.js + ag-psd). Drop an image/PSD or use Quick Start.';
   </script>
 
-  <!-- K-CORE Read-Only Client-Side Assistant (Deferred + Idle Mounted) -->
   <script defer src="/assets/k-assistant.js"></script>
 </body>
 </html>

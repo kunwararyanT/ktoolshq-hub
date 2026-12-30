@@ -1,227 +1,308 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<!-- Google Search Console Verification -->
-<meta content="_AOP3FzDG-MczhFdtDD-kOjIGzcSB6B3dPU3tdQWILE" name="google-site-verification">
-<!-- Google tag (gtag.js) -->
-<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-B8VMVB3VEP"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-B8VMVB3VEP');
-</script>
-<!-- Exact-Match SEO Meta Tags -->
-<title>RetroGrid | Free Nostalgic 2D Web Games (Unblocked)</title>
-<meta content="Play free, nostalgic 2D endless games directly in your browser. No downloads, no sign-ups. Experience classic arcade fun with our HTML5 retro games collection." name="description"/>
-<link href="https://www.ktoolshq.com/retro-gaming" rel="canonical"/>
-<meta content="free retro games online, play 2d arcade games, nostalgic web games, endless jumper game free, unblocked browser games" name="keywords"/>
-<!-- Tailwind CSS -->
-<link rel="stylesheet" href="/assets/tailwind.min.css?v=1">
-<!-- Google Fonts: 'Press Start 2P' for Arcade feel, 'Inter' for readability -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Press+Start+2P&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Press+Start+2P&amp;display=swap"></noscript>
-<style>
-        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #e2e8f0; }
-        .pixel-font { font-family: 'Press Start 2P', cursive; }
-        .arcade-card { transition: transform 0.2s, box-shadow 0.2s; }
-        .arcade-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.5); border-color: #3b82f6; }
-        .scanline {
-            width: 100%; height: 100px; z-index: 10; position: absolute; pointer-events: none;
-            background: linear-gradient(0deg, rgba(0,0,0,0) 0%, rgba(255,255,255,0.1) 50%, rgba(0,0,0,0) 100%);
-            opacity: 0.1; animation: scanline 8s linear infinite;
-        }
-        @keyframes scanline { 0% { top: -100px; } 100% { top: 100%; } }
-        
-        /* AdSense Container Styles */
-        .ad-container { width: 100%; text-align: center; background: rgba(15, 23, 42, 0.5); border: 1px dashed #334155; padding: 10px 0; min-height: 100px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
-        .ad-label { font-size: 10px; color: #64748b; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 5px; display: block; }
-    </style>
-<!-- JSON-LD SEO Schema -->
-<script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "RetroGrid Games",
-      "url": "https://www.ktoolshq.com/retro-gaming",
-      "description": "A collection of free, high-performance nostalgic 2D games playable directly in the browser.",
-      "genre": "Arcade Games",
-      "isAccessibleForFree": "True"
-    }
-    </script>
-</meta>  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="_AOP3FzDG-MczhFdtDD-kOjIGzcSB6B3dPU3tdQWILE">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://www.googletagmanager.com">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B8VMVB3VEP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-B8VMVB3VEP');
+  </script>
+
+  <title>RetroGrid | Free 2D HTML5 Browser Arcade Games — K Tools HQ</title>
+  <meta name="description" content="Play six free 2D HTML5 Canvas browser games on RetroGrid: Neon Jumper, Pixel Snake, Star Defender, Neon Breaker, Dot Muncher, and Gravity Cube. No downloads or accounts required.">
+  <link rel="canonical" href="https://www.ktoolshq.com/retro-gaming">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.ktoolshq.com/retro-gaming">
+  <meta property="og:title" content="RetroGrid | Free 2D HTML5 Browser Arcade Games">
+  <meta property="og:description" content="Play six playable 2D Canvas and Web Audio arcade games directly in your browser on desktop or mobile.">
+  <meta property="og:site_name" content="K Tools HQ">
   <meta property="og:image" content="https://www.ktoolshq.com/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta name="twitter:image" content="https://www.ktoolshq.com/assets/og-card.png">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RetroGrid | Free 2D HTML5 Browser Arcade Games">
+  <meta name="twitter:description" content="Play six 60 FPS HTML5 Canvas games with synthesized Web Audio sound effects right in your browser.">
+  <meta name="twitter:image" content="https://www.ktoolshq.com/assets/og-card.png">
+
+  <link rel="stylesheet" href="/assets/tailwind.min.css?v=1">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Press+Start+2P&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Press+Start+2P&amp;display=swap"></noscript>
+
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #e2e8f0; }
+    .pixel-font { font-family: 'Press Start 2P', cursive; }
+    .arcade-card { transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
+    .arcade-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.45); border-color: #3b82f6; }
+    .scanline {
+      width: 100%; height: 100px; z-index: 10; position: absolute; pointer-events: none;
+      background: linear-gradient(0deg, rgba(0,0,0,0) 0%, rgba(255,255,255,0.1) 50%, rgba(0,0,0,0) 100%);
+      opacity: 0.08; animation: scanline 8s linear infinite;
+    }
+    @keyframes scanline { 0% { top: -100px; } 100% { top: 100%; } }
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+    .guide-card { background: rgba(30, 41, 59, 0.72); border: 1px solid #334155; border-radius: 0.75rem; padding: 1.25rem; }
+    .status-pill { display: inline-flex; align-items: center; gap: 0.4rem; background: #0f172a; border: 1px solid #334155; padding: 0.35rem 0.7rem; border-radius: 0.375rem; font-size: 11px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #93c5fd; }
+    .status-dot { width: 7px; height: 7px; border-radius: 9999px; background: #22c55e; display: inline-block; }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "RetroGrid Games",
+    "url": "https://www.ktoolshq.com/retro-gaming",
+    "description": "A collection of six free, client-side 2D HTML5 Canvas and Web Audio arcade games playable directly in the browser.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "K Tools HQ",
+      "url": "https://www.ktoolshq.com/"
+    }
+  }
+  </script>
 </head>
 <body class="flex flex-col min-h-screen relative overflow-x-hidden">
-<!-- Optional CRT Scanline Effect for nostalgia -->
-<div class="scanline"></div>
-<!-- Header (Sticky with Clickable Logo pointing to Hub) -->
-<header class="w-full border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-50">
-<div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-<!-- Clickable Logo / Home Button -->
-<a class="flex items-center gap-3 no-underline hover:opacity-80 transition-opacity" href="https://www.ktoolshq.com" title="Back to K Tools HQ">
-<svg class="w-8 h-8 text-blue-500" fill="currentColor" viewbox="0 0 24 24"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm3-3c-.83 0-1.5-.67-1.5-1.5S17.67 7 18.5 7s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"></path></svg>
-<span class="pixel-font text-sm text-blue-400 mt-1">RetroGrid</span>
-</a>
-<div class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 hidden md:block">
-                No Downloads. 100% Free.
-            </div>
-</div>
-</header>
-<!-- Main Workspace -->
-<main class="flex-grow max-w-6xl mx-auto w-full px-4 py-12 z-20">
-<!-- AdSense Slot 1: Top Leaderboard -->
+  <div class="scanline" aria-hidden="true"></div>
 
-<!-- Hero Section -->
-<div class="text-center mb-16">
-<h1 class="pixel-font text-2xl md:text-4xl text-white mb-6 leading-relaxed">
-                CLASSIC GAMING <br/> <span class="text-blue-500">REIMAGINED</span>
-</h1>
-<p class="text-base md:text-lg text-slate-400 max-w-2xl mx-auto">
-                Step back in time. Play our collection of highly addictive, endless 2D browser games inspired by the golden era of button phones and arcade cabinets.
+  <!-- Top Navigation -->
+  <header class="w-full border-b border-slate-800 bg-slate-900/90 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <a class="flex items-center gap-3 no-underline hover:opacity-85 transition-opacity" href="/retro-gaming" title="RetroGrid Arcade Home">
+          <svg class="w-8 h-8 text-blue-500" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm3-3c-.83 0-1.5-.67-1.5-1.5S17.67 7 18.5 7s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"></path></svg>
+          <span class="pixel-font text-sm text-blue-400">RetroGrid</span>
+        </a>
+        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 hidden md:inline-block">
+          6 Playable HTML5 Games
+        </span>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-5 text-xs md:text-sm font-semibold text-slate-300" aria-label="Main navigation">
+        <a class="hover:text-blue-400 transition" href="/">Home</a>
+        <a class="hover:text-blue-400 transition" href="#arcade-guide">Architecture &amp; Strategy</a>
+        <a class="hover:text-blue-400 transition" href="/guides">Guides</a>
+        <a class="hover:text-blue-400 transition" href="/about">About</a>
+        <a class="hover:text-blue-400 transition" href="/contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-grow max-w-6xl mx-auto w-full px-4 py-12 z-20">
+    <!-- Hero Section -->
+    <div class="text-center mb-14">
+      <h1 class="pixel-font text-2xl md:text-4xl text-white mb-5 leading-relaxed">
+        CLASSIC GAMING <br> <span class="text-blue-500">REIMAGINED</span>
+      </h1>
+      <p class="text-base md:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
+        Play six lightweight 2D browser arcade games built on pure HTML5 Canvas rendering and real-time Web Audio synthesis. Zero plugins, zero account walls, and instant startup on desktop or mobile.
+      </p>
+    </div>
+
+    <!-- The Game Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+      <!-- Game Card 1: Neon Jumper -->
+      <a class="arcade-card bg-slate-800 border border-slate-700 rounded-xl overflow-hidden block" href="/retro-gaming/jumper">
+        <div class="h-48 bg-slate-700 flex items-center justify-center border-b border-slate-600 relative overflow-hidden">
+          <div class="w-12 h-12 bg-green-400 rounded-sm mb-12 animate-bounce"></div>
+          <div class="absolute bottom-10 w-32 h-4 bg-blue-500 rounded-md"></div>
+        </div>
+        <div class="p-6">
+          <h2 class="pixel-font text-sm text-green-400 mb-2">Neon Jumper</h2>
+          <p class="text-slate-400 text-sm leading-relaxed">Bounce upward through an endless vertical skyline of static, moving, and breakable platforms with horizontal screen wrap.</p>
+          <div class="mt-4 status-pill"><span class="status-dot" aria-hidden="true"></span> PLAYABLE NOW · CLIMBER</div>
+        </div>
+      </a>
+
+      <!-- Game Card 2: Pixel Snake -->
+      <a class="arcade-card bg-slate-800 border border-slate-700 rounded-xl overflow-hidden block" href="/retro-gaming/snake">
+        <div class="h-48 bg-slate-700 flex items-center justify-center border-b border-slate-600">
+          <div class="flex gap-1">
+            <div class="w-4 h-4 bg-yellow-400"></div>
+            <div class="w-4 h-4 bg-green-500"></div>
+            <div class="w-4 h-4 bg-green-500"></div>
+            <div class="w-4 h-4 bg-green-500"></div>
+          </div>
+        </div>
+        <div class="p-6">
+          <h2 class="pixel-font text-sm text-yellow-400 mb-2">Pixel Snake</h2>
+          <p class="text-slate-400 text-sm leading-relaxed">Navigate a 20px arcade grid, collect glowing food pixels, and manage accelerating tick speeds without hitting walls or your tail.</p>
+          <div class="mt-4 status-pill"><span class="status-dot" aria-hidden="true"></span> PLAYABLE NOW · GRID ARCADE</div>
+        </div>
+      </a>
+
+      <!-- Game Card 3: Star Defender -->
+      <a class="arcade-card bg-slate-800 border border-slate-700 rounded-xl overflow-hidden block" href="/retro-gaming/defender">
+        <div class="h-48 bg-slate-700 flex flex-col items-center justify-center border-b border-slate-600 relative">
+          <div class="w-2 h-6 bg-red-500 mb-4 rounded-full"></div>
+          <div class="w-0 h-0 border-l-[15px] border-r-[15px] border-b-[25px] border-l-transparent border-r-transparent border-b-cyan-400"></div>
+        </div>
+        <div class="p-6">
+          <h2 class="pixel-font text-sm text-cyan-400 mb-2">Star Defender</h2>
+          <p class="text-slate-400 text-sm leading-relaxed">Pilot an auto-firing interceptor across three shield lives against accelerating waves of falling crimson geometry.</p>
+          <div class="mt-4 status-pill"><span class="status-dot" aria-hidden="true"></span> PLAYABLE NOW · SHOOTER</div>
+        </div>
+      </a>
+
+      <!-- Game Card 4: Neon Breaker -->
+      <a class="arcade-card bg-slate-800 border border-slate-700 rounded-xl overflow-hidden block" href="/retro-gaming/breaker">
+        <div class="h-48 bg-slate-700 flex flex-col items-center justify-between py-6 border-b border-slate-600 relative">
+          <div class="flex gap-2">
+            <div class="w-10 h-4 bg-pink-500 rounded-sm"></div>
+            <div class="w-10 h-4 bg-pink-500 rounded-sm"></div>
+            <div class="w-10 h-4 bg-pink-500 rounded-sm"></div>
+          </div>
+          <div class="w-4 h-4 bg-white rounded-full mt-4"></div>
+          <div class="w-20 h-4 bg-blue-400 rounded-sm mt-auto"></div>
+        </div>
+        <div class="p-6">
+          <h2 class="pixel-font text-sm text-pink-400 mb-2">Neon Breaker</h2>
+          <p class="text-slate-400 text-sm leading-relaxed">Angle shots off your cyan paddle to shatter 30-brick neon formations across progressively faster arcade levels.</p>
+          <div class="mt-4 status-pill"><span class="status-dot" aria-hidden="true"></span> PLAYABLE NOW · BREAKER</div>
+        </div>
+      </a>
+
+      <!-- Game Card 5: Dot Muncher -->
+      <a class="arcade-card bg-slate-800 border border-slate-700 rounded-xl overflow-hidden block" href="/retro-gaming/muncher">
+        <div class="h-48 bg-slate-700 flex items-center justify-center border-b border-slate-600 gap-4">
+          <div class="w-10 h-10 bg-yellow-400 rounded-full" style="clip-path: polygon(100% 74%, 44% 48%, 100% 21%, 100% 0, 74% 0, 0 0, 0 100%, 100% 100%);"></div>
+          <div class="w-2 h-2 bg-white rounded-full"></div>
+          <div class="w-2 h-2 bg-white rounded-full"></div>
+          <div class="w-2 h-2 bg-white rounded-full"></div>
+        </div>
+        <div class="p-6">
+          <h2 class="pixel-font text-sm text-yellow-400 mb-2">Dot Muncher</h2>
+          <p class="text-slate-400 text-sm leading-relaxed">Sweep through glowing energy dots while dodging ricocheting red phantoms that multiply with every cleared wave.</p>
+          <div class="mt-4 status-pill"><span class="status-dot" aria-hidden="true"></span> PLAYABLE NOW · CHASER</div>
+        </div>
+      </a>
+
+      <!-- Game Card 6: Gravity Cube -->
+      <a class="arcade-card bg-slate-800 border border-slate-700 rounded-xl overflow-hidden block" href="/retro-gaming/gravity">
+        <div class="h-48 bg-slate-700 flex items-center justify-center border-b border-slate-600 relative overflow-hidden">
+          <div class="absolute top-0 w-10 h-16 bg-green-500 border-4 border-green-700 right-12"></div>
+          <div class="absolute bottom-0 w-10 h-20 bg-green-500 border-4 border-green-700 right-12"></div>
+          <div class="w-8 h-8 bg-orange-400 rounded-sm absolute left-12 top-20"></div>
+        </div>
+        <div class="p-6">
+          <h2 class="pixel-font text-sm text-orange-400 mb-2">Gravity Cube</h2>
+          <p class="text-slate-400 text-sm leading-relaxed">Time crisp upward thrusts to thread tightening green pipe corridors without touching the floor or ceiling boundaries.</p>
+          <div class="mt-4 status-pill"><span class="status-dot" aria-hidden="true"></span> PLAYABLE NOW · RUNNER</div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Browser Arcade Architecture & Strategy Guide -->
+    <section id="arcade-guide" class="border-t border-slate-800 pt-14 pb-8">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-2xl md:text-3xl font-bold text-white mb-4">Browser Arcade Architecture &amp; Strategy Guide</h2>
+        <p class="text-slate-300 leading-relaxed mb-6">
+          Every title in the RetroGrid collection is engineered as a self-contained client-side HTML5 application. Rather than downloading megabytes of sprite sheets, compressed MP3 loops, or external runtime frameworks, each game renders vector and pixel geometry directly onto a 2D <code class="text-blue-300">&lt;canvas&gt;</code> surface and synthesizes its soundscape mathematically inside your browser. That architecture keeps load times instantaneous, protects privacy, and lets gameplay run smoothly across laptops, tablets, and mobile phones.
+        </p>
+
+        <div class="guide-grid mb-10">
+          <article class="guide-card">
+            <h3 class="text-base font-bold text-blue-400 mb-2">60 FPS Fixed-Timestep Loops</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              High-refresh 120Hz or 144Hz monitors can break naive frame-based games by doubling movement speed. Five RetroGrid engines (<em>Neon Jumper</em>, <em>Star Defender</em>, <em>Neon Breaker</em>, <em>Dot Muncher</em>, and <em>Gravity Cube</em>) pair <code class="text-blue-300">requestAnimationFrame</code> with a delta-time accumulator locked to a 16.67ms (60 FPS) physics step and a 250ms tab-switch cap. <em>Pixel Snake</em> intentionally uses an accelerating grid tick rate that tightens from 120ms down to 50ms per step as your snake grows.
             </p>
-</div>
-<!-- The Game Grid -->
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-<!-- Game Card 1: The Jumper -->
-<a class="arcade-card bg-slate-800 border border-slate-700 rounded-xl overflow-hidden block" href="https://www.ktoolshq.com/retro-gaming/jumper">
-<div class="h-48 bg-slate-700 flex items-center justify-center border-b border-slate-600 relative overflow-hidden">
-<div class="w-12 h-12 bg-green-400 rounded-sm mb-12 animate-bounce"></div>
-<div class="absolute bottom-10 w-32 h-4 bg-blue-500 rounded-md"></div>
-</div>
-<div class="p-6">
-<h3 class="pixel-font text-sm text-green-400 mb-2">Neon Jumper</h3>
-<p class="text-slate-400 text-sm">Bounce your way to the top in this endless vertical platformer. Watch out for broken platforms!</p>
-<div class="mt-4 inline-block bg-slate-900 px-3 py-1 rounded text-xs text-slate-300 font-mono">HIGH SCORE: ---</div>
-</div>
-</a>
-<!-- Game Card 2: Snake -->
-<a class="arcade-card bg-slate-800 border border-slate-700 rounded-xl overflow-hidden block" href="https://www.ktoolshq.com/retro-gaming/snake">
-<div class="h-48 bg-slate-700 flex items-center justify-center border-b border-slate-600">
-<div class="flex gap-1">
-<div class="w-4 h-4 bg-yellow-400"></div>
-<div class="w-4 h-4 bg-green-500"></div>
-<div class="w-4 h-4 bg-green-500"></div>
-<div class="w-4 h-4 bg-green-500"></div>
-</div>
-</div>
-<div class="p-6">
-<h3 class="pixel-font text-sm text-yellow-400 mb-2">Pixel Snake</h3>
-<p class="text-slate-400 text-sm">The absolute classic. Eat the pixels, grow longer, and don't hit the walls (or yourself).</p>
-<div class="mt-4 inline-block bg-slate-900 px-3 py-1 rounded text-xs text-slate-300 font-mono">STATUS: COMING SOON</div>
-</div>
-</a>
-<!-- Game Card 3: Defender -->
-<a class="arcade-card bg-slate-800 border border-slate-700 rounded-xl overflow-hidden block" href="https://www.ktoolshq.com/retro-gaming/defender">
-<div class="h-48 bg-slate-700 flex flex-col items-center justify-center border-b border-slate-600 relative">
-<div class="w-2 h-6 bg-red-500 mb-4 rounded-full"></div>
-<div class="w-0 h-0 border-l-[15px] border-r-[15px] border-b-[25px] border-l-transparent border-r-transparent border-b-cyan-400"></div>
-</div>
-<div class="p-6">
-<h3 class="pixel-font text-sm text-cyan-400 mb-2">Star Defender</h3>
-<p class="text-slate-400 text-sm">Defend your sector from endless waves of falling asteroids and geometry. Pew pew.</p>
-<div class="mt-4 inline-block bg-slate-900 px-3 py-1 rounded text-xs text-slate-300 font-mono">STATUS: COMING SOON</div>
-</div>
-</a>
-<!-- Game Card 4: Breakout Clone -->
-<a class="arcade-card bg-slate-800 border border-slate-700 rounded-xl overflow-hidden block" href="https://www.ktoolshq.com/retro-gaming/breaker">
-<div class="h-48 bg-slate-700 flex flex-col items-center justify-between py-6 border-b border-slate-600 relative">
-<div class="flex gap-2">
-<div class="w-10 h-4 bg-pink-500 rounded-sm"></div>
-<div class="w-10 h-4 bg-pink-500 rounded-sm"></div>
-<div class="w-10 h-4 bg-pink-500 rounded-sm"></div>
-</div>
-<div class="w-4 h-4 bg-white rounded-full mt-4"></div>
-<div class="w-20 h-4 bg-blue-400 rounded-sm mt-auto"></div>
-</div>
-<div class="p-6">
-<h3 class="pixel-font text-sm text-pink-400 mb-2">Neon Breaker</h3>
-<p class="text-slate-400 text-sm">Smash through the neon bricks using your paddle. Don't let the energy ball drop!</p>
-<div class="mt-4 inline-block bg-slate-900 px-3 py-1 rounded text-xs text-slate-300 font-mono">STATUS: COMING SOON</div>
-</div>
-</a>
-<!-- Game Card 5: Pac-Man Clone -->
-<a class="arcade-card bg-slate-800 border border-slate-700 rounded-xl overflow-hidden block" href="https://www.ktoolshq.com/retro-gaming/muncher">
-<div class="h-48 bg-slate-700 flex items-center justify-center border-b border-slate-600 gap-4">
-<div class="w-10 h-10 bg-yellow-400 rounded-full" style="clip-path: polygon(100% 74%, 44% 48%, 100% 21%, 100% 0, 74% 0, 0 0, 0 100%, 100% 100%);"></div>
-<div class="w-2 h-2 bg-white rounded-full"></div>
-<div class="w-2 h-2 bg-white rounded-full"></div>
-<div class="w-2 h-2 bg-white rounded-full"></div>
-</div>
-<div class="p-6">
-<h3 class="pixel-font text-sm text-yellow-400 mb-2">Dot Muncher</h3>
-<p class="text-slate-400 text-sm">Navigate the endless maze, eat the glowing dots, and evade the phantom ghosts.</p>
-<div class="mt-4 inline-block bg-slate-900 px-3 py-1 rounded text-xs text-slate-300 font-mono">STATUS: COMING SOON</div>
-</div>
-</a>
-<!-- Game Card 6: Flappy Clone -->
-<a class="arcade-card bg-slate-800 border border-slate-700 rounded-xl overflow-hidden block" href="https://www.ktoolshq.com/retro-gaming/gravity">
-<div class="h-48 bg-slate-700 flex items-center justify-center border-b border-slate-600 relative overflow-hidden">
-<div class="absolute top-0 w-10 h-16 bg-green-500 border-4 border-green-700 right-12"></div>
-<div class="absolute bottom-0 w-10 h-20 bg-green-500 border-4 border-green-700 right-12"></div>
-<div class="w-8 h-8 bg-orange-400 rounded-sm absolute left-12 top-20"></div>
-</div>
-<div class="p-6">
-<h3 class="pixel-font text-sm text-orange-400 mb-2">Gravity Cube</h3>
-<p class="text-slate-400 text-sm">Tap to defy gravity. Navigate your cube through a relentless gauntlet of obstacles.</p>
-<div class="mt-4 inline-block bg-slate-900 px-3 py-1 rounded text-xs text-slate-300 font-mono">STATUS: COMING SOON</div>
-</div>
-</a>
-</div>
-<!-- AdSense Slot 2: Content Bottom -->
+          </article>
 
-</main>
-<!-- SEO-Optimized FAQ Section -->
-<section class="max-w-4xl mx-auto px-4 py-16 border-t border-slate-800 z-20">
-<div class="text-center mb-10">
-<h2 class="text-2xl font-bold text-white mb-3">Frequently Asked Questions</h2>
-<p class="text-slate-400">Everything you need to know about our browser arcade.</p>
-</div>
-<div class="space-y-6">
-<div class="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-sm">
-<h3 class="text-lg font-bold text-white mb-2">Are these games completely free to play?</h3>
-<p class="text-slate-400 leading-relaxed">
-                    Yes. All games on RetroGrid are 100% free. There are no paywalls, no microtransactions, and absolutely no downloads required. You can play directly in your web browser on desktop, Android, or iOS.
-                </p>
-</div>
-<div class="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-sm">
-<h3 class="text-lg font-bold text-white mb-2">Do I need a high-end PC to play?</h3>
-<p class="text-slate-400 leading-relaxed">
-                    Not at all! Our nostalgic 2D games are built using lightweight HTML5 Canvas rendering. They are specifically optimized to run smoothly on almost any device, from older smartphones to standard office laptops.
-                </p>
-</div>
-<div class="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-sm">
-<h3 class="text-lg font-bold text-white mb-2">Can I play these games offline?</h3>
-<p class="text-slate-400 leading-relaxed">
-                    Once the game page fully loads in your browser, the actual gameplay physics and logic execute entirely on your device (client-side). While you need an internet connection to initially open the page, the gameplay itself uses zero data.
-                </p>
-</div>
-</div>
-</section>
-<!-- Footer -->
-<footer class="bg-slate-950 text-slate-500 py-8 text-sm mt-auto z-20 border-t border-slate-900">
-<div class="max-w-6xl mx-auto px-6 text-center">
-<div class="flex justify-center gap-6 mb-4">
-<a class="hover:text-blue-400 transition" href="/privacy">Privacy Policy</a>
-<a class="hover:text-blue-400 transition" href="/terms">Terms of Service</a>
-<a class="hover:text-blue-400 transition" href="/disclaimer">Disclaimer</a>
-<a class="hover:text-blue-400 transition" href="/about">About Us</a>
-</div>
-<p>© 2026 kunwar aryan. All rights reserved.</p>
-</div>
-</footer>
-<script defer src="/assets/k-assistant.js"></script>
+          <article class="guide-card">
+            <h3 class="text-base font-bold text-emerald-400 mb-2">Web Audio API Synthesis</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              All chiptune basslines, laser pings, brick shatters, and collision sweeps are generated on the fly through the browser's <code class="text-blue-300">AudioContext</code>. By routing <code class="text-blue-300">sine</code>, <code class="text-blue-300">square</code>, <code class="text-blue-300">triangle</code>, and <code class="text-blue-300">sawtooth</code> oscillators through short attack-decay gain envelopes, each sound avoids speaker clicking and starts cleanly as soon as you press the start button.
+            </p>
+          </article>
+
+          <article class="guide-card">
+            <h3 class="text-base font-bold text-amber-400 mb-2">Responsive Keyboard &amp; Touch Stage</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Each game page locks its canvas into a dedicated viewport play stage with <code class="text-blue-300">touch-action: none</code> and active-play key guards, preventing accidental swipe scrolling or spacebar jumps while your run is live. Below every game canvas, you can scroll freely to read that game's dedicated controls table, scoring rules, and strategy manual.
+            </p>
+          </article>
+        </div>
+
+        <h3 class="text-xl font-bold text-white mb-4">Quick Strategy Tips Across All 6 Games</h3>
+        <div class="space-y-4 text-sm text-slate-300 leading-relaxed">
+          <p>
+            <strong class="text-green-400">Neon Jumper:</strong> Use horizontal screen wrapping intentionally—stepping off the right edge drops you cleanly onto the left side to reach distant platforms. Above 1,000 and 2,000 points, purple moving platforms and red single-use breakable ledges appear far more often, so avoid committing to a red platform unless a solid blue or purple step sits directly above it.
+          </p>
+          <p>
+            <strong class="text-yellow-400">Pixel Snake:</strong> The input buffer records your next turn cleanly without allowing instant 180-degree self-collisions, which makes tight U-turns reliable even at fast tick speeds. Hug the outer perimeter early and weave back and forth in clean lanes so you always preserve an escape corridor when food spawns near the center.
+          </p>
+          <p>
+            <strong class="text-cyan-400">Star Defender:</strong> Your ship auto-fires every 12 physics ticks while enemy spawn intervals tighten down to a cap of roughly three targets per second. Stay slightly off the bottom edge so you can sweep left or right under fast red circles, and use the 1.5-second post-hit invincibility flicker to reposition into open space instead of trading two shields in a row.
+          </p>
+          <p>
+            <strong class="text-pink-400">Neon Breaker:</strong> Ball reflection angles depend on where the ball contacts your paddle—up to 60 degrees off vertical near the outer edges. Aim sharp edge hits early to punch a vertical tunnel up one side and trap the ball above the top brick rows for rapid multi-brick clears, especially as ball base speed increases each level.
+          </p>
+          <p>
+            <strong class="text-yellow-300">Dot Muncher:</strong> Every cleared wave awards a +50 point bonus and adds another bouncing red phantom, with phantom speed climbing per wave up to a hard cap. Sweep dots in circular loops around the perimeter rather than cutting through the center, and keep your eyes on phantom bounce trajectories along the top navigation boundary.
+          </p>
+          <p>
+            <strong class="text-orange-400">Gravity Cube:</strong> Pipe gaps begin wide at 180px and narrow by 3px per point down to a 100px minimum. Because touching the floor or ceiling ends the run immediately while pipe hits only cost one of three lives (with 1.5 seconds of invulnerability), favor slightly lower, rhythmic taps that keep you centered rather than panic-tapping toward the ceiling.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="max-w-4xl mx-auto pt-10 pb-6 border-t border-slate-800 z-20">
+      <div class="text-center mb-10">
+        <h2 class="text-2xl font-bold text-white mb-3">Frequently Asked Questions</h2>
+        <p class="text-slate-400">Everything you need to know about our browser arcade.</p>
+      </div>
+      <div class="space-y-6">
+        <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-sm">
+          <h3 class="text-lg font-bold text-white mb-2">Are these games completely free to play?</h3>
+          <p class="text-slate-400 leading-relaxed">
+            Yes. All six games on RetroGrid are free to play with no paywalls, no microtransactions, and no downloads required. You can launch any title directly in a modern desktop or mobile browser.
+          </p>
+        </div>
+        <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-sm">
+          <h3 class="text-lg font-bold text-white mb-2">Do I need a high-end PC to play?</h3>
+          <p class="text-slate-400 leading-relaxed">
+            No. Each RetroGrid game runs on lightweight 2D HTML5 Canvas rendering and minimal memory, making it responsive on older smartphones, Chromebooks, and standard office laptops alike.
+          </p>
+        </div>
+        <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-sm">
+          <h3 class="text-lg font-bold text-white mb-2">Do these games send my gameplay data to a server?</h3>
+          <p class="text-slate-400 leading-relaxed">
+            Once the page loads, physics, collision checks, scoring, and Web Audio synthesis execute locally inside your browser tab without streaming gameplay telemetry back to a game server.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-slate-400 py-8 text-sm mt-auto z-20 border-t border-slate-900">
+    <div class="max-w-6xl mx-auto px-6 text-center space-y-4">
+      <div class="flex flex-wrap justify-center gap-6">
+        <a class="hover:text-blue-400 transition" href="/">Home</a>
+        <a class="hover:text-blue-400 transition" href="/guides">Guides</a>
+        <a class="hover:text-blue-400 transition" href="/about">About</a>
+        <a class="hover:text-blue-400 transition" href="/privacy">Privacy Policy</a>
+        <a class="hover:text-blue-400 transition" href="/terms">Terms of Service</a>
+        <a class="hover:text-blue-400 transition" href="/disclaimer">Disclaimer</a>
+        <a class="hover:text-blue-400 transition" href="/contact">Contact</a>
+      </div>
+      <p class="text-xs text-slate-500">© 2026 K Tools HQ · Kunwar Aryan Tomar. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script defer src="/assets/k-assistant.js"></script>
 </body>
 </html>

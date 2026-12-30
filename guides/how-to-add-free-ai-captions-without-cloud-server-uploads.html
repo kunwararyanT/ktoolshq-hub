@@ -1,138 +1,274 @@
 <!DOCTYPE html>
-
 <html class="dark" lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<!-- Informational SEO Meta Tags -->
-<title>How to Generate and Edit Video Captions in Your Browser | K Tools HQ</title>
-<meta content="A practical walkthrough for generating, reviewing and exporting captions with K Tools HQ CaptionCraft, including model downloads, language choices and accuracy checks." name="description"/>
-<meta content="free ai caption generator, add subtitles to video free, alex hormozi captions, auto captions local, whisper ai browser, video editor offline free, tiktok subtitles" name="keywords"/>
-<meta content="index, follow" name="robots"/>
-<link href="https://www.ktoolshq.com/guides/how-to-add-free-ai-captions-without-cloud-server-uploads" rel="canonical"/>
-<!-- Google Search Console Verification Tag -->
-<meta content="_AOP3FzDG-MczhFdtDD-kOjIGzcSB6B3dPU3tdQWILE" name="google-site-verification">
-<!-- Google tag (gtag.js) -->
-<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-B8VMVB3VEP"></script>
-<script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-B8VMVB3VEP');
-    </script>
-<!-- Google AdSense Tag -->
-<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2943193093838118"></script>
-<link rel="stylesheet" href="/assets/tailwind.min.css?v=1">
-<!-- Comprehensive SEO Schema (Article + FAQ) -->
-<style>
-        :root { --bg-color: #09090b; --text-main: #f4f4f5; --accent: #6366f1; }
-        body { background-color: var(--bg-color); color: var(--text-main); font-family: system-ui, sans-serif; line-height: 1.7; }
-        h1, h2, h3 { color: #fff; font-weight: bold; letter-spacing: -0.025em; }
-        h1 { font-size: 2.5rem; line-height: 1.2; margin-bottom: 1.5rem; }
-        h2 { font-size: 1.75rem; margin-top: 3rem; margin-bottom: 1.25rem; color: #818cf8; border-bottom: 1px solid #27272a; padding-bottom: 0.5rem; }
-        h3 { font-size: 1.35rem; margin-top: 2rem; margin-bottom: 1rem; color: #c7d2fe; }
-        p { color: #a1a1aa; margin-bottom: 1.5rem; font-size: 1.05rem; }
-        ul, ol { color: #a1a1aa; font-size: 1.05rem; margin-bottom: 1.5rem; padding-left: 1.5rem; }
-        ul { list-style-type: disc; }
-        ol { list-style-type: decimal; }
-        li { margin-bottom: 0.75rem; }
-        strong { color: #e4e4e7; }
-        .cta-box { background: #18181b; border-left: 4px solid var(--accent); padding: 2rem; border-radius: 0 12px 12px 0; margin: 3rem 0; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-        .cta-btn { background: var(--accent); color: white; padding: 0.85rem 1.75rem; border-radius: 8px; font-weight: bold; display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; margin-top: 1rem; transition: background 0.2s; }
-        .cta-btn:hover { background: #4f46e5; }
-        table { width: 100%; border-collapse: collapse; margin: 2rem 0; font-size: 0.95rem; }
-        th { background: #18181b; color: #fff; text-align: left; padding: 1rem; border-bottom: 2px solid #27272a; }
-        td { padding: 1rem; border-bottom: 1px solid #27272a; color: #a1a1aa; }
-    </style>
-</meta>  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Generate Browser AI Video Captions Without Server Uploads | K Tools HQ</title>
+  <meta name="description" content="How browser Whisper model sizes cache locally, audio SNR prep for Hindi, English, and Hinglish speech recognition, SRT/VTT timing fixes, and caption safe-zone placement.">
+  <meta name="author" content="Kunwar Aryan Tomar">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.ktoolshq.com/guides/how-to-add-free-ai-captions-without-cloud-server-uploads">
+  <meta name="google-site-verification" content="_AOP3FzDG-MczhFdtDD-kOjIGzcSB6B3dPU3tdQWILE">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B8VMVB3VEP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-B8VMVB3VEP');
+  </script>
+  <script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2943193093838118"></script>
+  <link rel="stylesheet" href="/assets/tailwind.min.css?v=1">
+  <style>
+    :root { --bg-color: #09090b; --text-main: #f4f4f5; --accent: #6366f1; }
+    body { background-color: var(--bg-color); color: var(--text-main); font-family: system-ui, -apple-system, sans-serif; line-height: 1.75; }
+    h1, h2, h3 { color: #fff; font-weight: 800; letter-spacing: -0.02em; }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.5rem); line-height: 1.18; margin-bottom: 1rem; }
+    h2 { font-size: 1.55rem; margin-top: 2.5rem; margin-bottom: 1rem; color: #818cf8; border-bottom: 1px solid #27272a; padding-bottom: 0.45rem; }
+    h3 { font-size: 1.2rem; margin-top: 1.75rem; margin-bottom: 0.75rem; color: #e4e4e7; }
+    p { color: #d4d4d8; margin-bottom: 1.35rem; font-size: 1.03rem; }
+    ul, ol { color: #d4d4d8; font-size: 1.03rem; margin-bottom: 1.5rem; padding-left: 1.5rem; }
+    ul { list-style-type: disc; }
+    ol { list-style-type: decimal; }
+    li { margin-bottom: 0.6rem; }
+    strong { color: #fff; }
+    article a { color: #a5b4fc; text-decoration: underline; text-underline-offset: 3px; }
+    article a:hover { color: #c7d2fe; }
+    code { background: #18181b; border: 1px solid #27272a; color: #c7d2fe; padding: 0.12rem 0.4rem; border-radius: 6px; font-size: 0.9em; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .formula-box { display: block; background: #111114; border: 1px solid #303036; border-radius: 10px; padding: 0.95rem 1.15rem; margin: 1.25rem 0; color: #c7d2fe; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9rem; overflow-x: auto; white-space: pre; }
+    .byline { display: flex; flex-wrap: wrap; gap: 0.4rem 0.75rem; font-size: 0.85rem; color: #a1a1aa; padding-bottom: 1.5rem; margin-bottom: 2rem; border-bottom: 1px solid #27272a; }
+    .byline a { color: #c7d2fe; text-decoration: none; font-weight: 600; }
+    .byline a:hover { text-decoration: underline; }
+    .table-wrap { overflow-x: auto; margin: 1.5rem 0 2rem; border: 1px solid #27272a; border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 0.92rem; }
+    th { background: #18181b; color: #fff; text-align: left; padding: 0.85rem 1rem; border-bottom: 1px solid #3f3f46; font-weight: 700; }
+    td { padding: 0.85rem 1rem; border-bottom: 1px solid #27272a; color: #d4d4d8; vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    .callout { background: #18181b; border: 1px solid #27272a; border-left: 4px solid var(--accent); padding: 1.15rem 1.35rem; border-radius: 0 12px 12px 0; margin: 1.75rem 0; }
+    .callout-warn { border-left-color: #d97706; }
+    .callout p:last-child { margin-bottom: 0; }
+    .cta-box { background: #18181b; border: 1px solid #3f3f46; border-left: 4px solid var(--accent); padding: 1.65rem; border-radius: 12px; margin: 2.25rem 0; }
+    .cta-btn { background: var(--accent); color: #fff !important; padding: 0.7rem 1.35rem; border-radius: 8px; font-weight: 700; display: inline-block; text-decoration: none !important; margin-top: 0.75rem; font-size: 0.95rem; }
+    .cta-btn:hover { background: #4f46e5; }
+    .faq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1.5rem 0 2rem; }
+    .faq-card { background: #141417; border: 1px solid #27272a; border-radius: 12px; padding: 1.15rem; }
+    .faq-card h3 { margin-top: 0; font-size: 1rem; color: #fff; }
+    .faq-card p { font-size: 0.92rem; margin-bottom: 0; color: #a1a1aa; }
+  </style>
+  <link rel="preconnect" href="https://www.googletagmanager.com">
   <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.ktoolshq.com/guides/how-to-add-free-ai-captions-without-cloud-server-uploads">
+  <meta property="og:title" content="How to Generate Browser AI Video Captions Without Server Uploads | K Tools HQ">
+  <meta property="og:description" content="Whisper browser model sizes, cold-start caching, audio SNR prep for Hindi/English/Hinglish speech, SRT/VTT timing fixes, and caption safe zones.">
   <meta property="og:image" content="https://www.ktoolshq.com/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:image" content="https://www.ktoolshq.com/assets/og-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Article",
-      "headline": "How to Generate and Edit Video Captions in Your Browser | K Tools HQ",
-      "description": "A practical walkthrough for generating, reviewing and exporting captions with K Tools HQ CaptionCraft, including model downloads, language choices and accuracy checks.",
-      "mainEntityOfPage": "https://www.ktoolshq.com/guides/how-to-add-free-ai-captions-without-cloud-server-uploads",
-      "image": "https://www.ktoolshq.com/assets/og-card.png",
-      "author": {
-        "@type": "Organization",
-        "name": "K Tools HQ",
-        "url": "https://www.ktoolshq.com/"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "K Tools HQ",
-        "url": "https://www.ktoolshq.com/"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://www.ktoolshq.com/"
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How to Generate Browser AI Video Captions Without Server Uploads",
+        "description": "How browser Whisper model sizes cache locally, audio SNR prep for Hindi, English, and Hinglish speech recognition, SRT/VTT timing fixes, and caption safe-zone placement.",
+        "mainEntityOfPage": "https://www.ktoolshq.com/guides/how-to-add-free-ai-captions-without-cloud-server-uploads",
+        "image": "https://www.ktoolshq.com/assets/og-card.png",
+        "datePublished": "2026-08-31",
+        "dateModified": "2026-12-30",
+        "author": {
+          "@type": "Person",
+          "name": "Kunwar Aryan Tomar",
+          "url": "https://www.ktoolshq.com/about"
         },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Guides",
-          "item": "https://www.ktoolshq.com/guides"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "How to Generate and Edit Video Captions in Your Browser | K Tools HQ",
-          "item": "https://www.ktoolshq.com/guides/how-to-add-free-ai-captions-without-cloud-server-uploads"
+        "publisher": {
+          "@type": "Organization",
+          "name": "K Tools HQ",
+          "url": "https://www.ktoolshq.com/"
         }
-      ]
-    }
-  ]
-}
-</script>
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.ktoolshq.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.ktoolshq.com/guides" },
+          { "@type": "ListItem", "position": 3, "name": "Browser AI Video Captions", "item": "https://www.ktoolshq.com/guides/how-to-add-free-ai-captions-without-cloud-server-uploads" }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
-<body>
-<header class="border-b border-zinc-800 bg-zinc-900/80 backdrop-blur sticky top-0 z-50">
-<div class="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
-<a class="flex items-center gap-3" href="/"><span class="font-black text-xl text-white">K TOOLS<span class="text-indigo-500">HQ</span></span></a>
-<nav class="hidden md:flex gap-6 text-sm font-medium text-zinc-400">
-<a class="hover:text-white transition" href="/guides">← Back to Guides</a>
-</nav>
-</div>
-</header>
-<main class="max-w-3xl mx-auto px-4 py-12 sm:py-16">
-<article><h1>How to Generate and Edit Video Captions in Your Browser</h1><p>CaptionCraft Studio is a browser-based caption workflow for creators who want an editable transcript before exporting. It uses a Whisper-based speech-recognition model in the browser. The page can download model and runtime files from third-party CDNs, so browser-side transcription does not mean the page works without network access on first use.</p>
-<h2>Before you start</h2><ul><li>Use a supported video file: the current interface lists MP4, WebM, QuickTime and M4V formats.</li><li>Use a recent browser and close unnecessary tabs if your computer has limited memory.</li><li>Keep a copy of the original video. Treat the generated transcript as a draft until you have checked it.</li></ul>
-<h2>Step-by-step workflow</h2><ol><li><strong>Open the caption tool.</strong> Go to <a href="/ai-auto-captions">AI Auto Captions &amp; Video Editor</a>.</li><li><strong>Select a model and language.</strong> The interface offers a faster base model and a larger small model. Choose the option appropriate for your language and device; larger models may take longer to download and run.</li><li><strong>Load the video.</strong> Choose a supported file and wait for the preview to load. The first run may download model resources. A failed or blocked download can prevent transcription from starting.</li><li><strong>Generate, then inspect the transcript.</strong> Listen to names, numbers, acronyms, mixed Hindi-English speech and words spoken over music or noise. Automatic speech recognition can mishear these details.</li><li><strong>Edit timing and style.</strong> Break up long captions so they fit on screen. Check punctuation, line breaks and whether the text covers faces or other important content.</li><li><strong>Export and review.</strong> Export an SRT file when you need subtitle timing, or render a captioned video when you need the text burned into the picture. Reopen the exported file and watch several sections before publishing.</li></ol>
-<h2>How to improve transcription results</h2><p>Clear speech is easier to transcribe than distant voices, overlapping speakers or dialogue under music. If a phrase is wrong, correct it manually rather than rerunning the model repeatedly without changing the source audio. Short names and brand terms often need special attention. If the video is long or high resolution, try a shorter test clip first to determine whether your device can process it reliably.</p>
-<h2>Privacy and network notes</h2><p>The current tool code decodes the selected video and runs transcription in the browser rather than sending the selected file to a K Tools upload endpoint. The page still contacts external services to download its runtime/model resources and may load analytics or advertising code. If the model download is blocked by an extension, firewall or network filter, the tool may not run.</p>
-<h2>Common problems</h2><ul><li><strong>It appears stuck on the first run:</strong> check network access for the model CDN, then reload and try again.</li><li><strong>The browser tab closes or becomes unresponsive:</strong> test a shorter clip, close other tabs, and try a device with more available memory.</li><li><strong>The transcript language is wrong:</strong> choose a language explicitly if automatic detection is unreliable, and inspect the result line by line.</li><li><strong>The exported video differs from the preview:</strong> play the downloaded file in a media player; do not assume a preview guarantees a successful render.</li></ul>
-<p>Speech-recognition output is a starting point, not a verified transcript. Review it before publishing subtitles, accessibility captions, or text that includes important names or factual claims.</p></article>
-</main>
-<!-- Dynamic More Tools Widget -->
-<div id="related-tools"></div>
-<footer class="border-t border-zinc-800 bg-zinc-950 py-10 mt-12 text-center text-zinc-500 text-sm">
-<p>© 2026 K Tools HQ. An independent project maintained by K Tools HQ.</p>
-<div class="flex justify-center gap-4 mt-4 text-zinc-400">
-<a class="hover:text-white transition" href="/privacy">Privacy</a>
-<a class="hover:text-white transition" href="/terms">Terms</a>
-<a class="hover:text-white transition" href="/disclaimer">Disclaimer</a>
-</div>
-</footer>
-<!-- Initialize Icons -->
-<!-- Dynamic More Tools Widget Script -->
-<script defer="" src="/tools-widget.js"></script>
-<script defer src="/assets/k-assistant.js"></script>
+<body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col">
+  <header class="border-b border-zinc-800 bg-zinc-900/80 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a class="flex items-center gap-2.5" href="/">
+        <span class="font-black text-xl text-white tracking-tight">K TOOLS<span class="text-indigo-500">HQ</span></span>
+      </a>
+      <nav class="flex items-center gap-5 text-sm font-medium text-zinc-400" aria-label="Primary navigation">
+        <a class="hover:text-white transition-colors" href="/#tools">All Utilities</a>
+        <a class="hover:text-white transition-colors" href="/guides">← Back to Guides</a>
+        <a class="hidden sm:inline hover:text-white transition-colors" href="/about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-12 flex-1 w-full">
+    <nav class="text-xs text-zinc-500 mb-4 flex items-center gap-2" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-zinc-300">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/guides" class="hover:text-zinc-300">Guides</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-zinc-300">Browser AI Captions</span>
+    </nav>
+
+    <article>
+      <h1>How to Generate Browser AI Video Captions Without Server Uploads</h1>
+
+      <div class="byline">
+        <span>By <a href="/about">Kunwar Aryan Tomar</a> · K Tools HQ</span>
+        <span aria-hidden="true">·</span>
+        <span>Updated <time datetime="2026-12-30">Dec 30, 2026</time></span>
+        <span aria-hidden="true">·</span>
+        <span>~7 min read</span>
+      </div>
+
+      <p>Cloud caption platforms usually impose minute caps, watermarks, or require uploading raw multi-hundred-megabyte video files to remote servers before you can even edit a typo. Browser-based transcription flips that architecture: tools such as <a href="/ai-auto-captions">CaptionCraft (AI Auto Captions &amp; Video Editor)</a> decode the audio track locally on your computer using Web Audio APIs and run quantized Whisper speech-recognition weights inside your browser tab.</p>
+
+      <p>Even with local inference, knowing how model caching works, how to prepare noisy audio tracks (especially for Hindi, English, and Hinglish speech), and how to clean up SRT/VTT timing makes the difference between a messy raw transcript and publication-ready subtitles.</p>
+
+      <h2>Browser Whisper Model Sizes and Cold-Start Caching</h2>
+      <p>When you run Whisper in a browser, the page does <strong>not</strong> send your video file to a K Tools server—instead, it downloads the neural network weights once from an external model CDN and stores them in your browser's local Cache Storage / IndexedDB so future sessions start quickly:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Whisper Variant</th>
+              <th>Approx. Parameter / Quantized Size</th>
+              <th>Cold-Start Behavior</th>
+              <th>Best Use Case</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Tiny</strong></td>
+              <td>~39M params (~40–75 MB download)</td>
+              <td>Fast download and low RAM use</td>
+              <td>Quick English drafts on older laptops or mobile browsers</td>
+            </tr>
+            <tr>
+              <td><strong>Base</strong></td>
+              <td>~74M params (~75–145 MB download)</td>
+              <td>Balanced 1st-run wait; fast on subsequent visits once cached</td>
+              <td>Clean studio English voiceovers and short Reels/Shorts</td>
+            </tr>
+            <tr>
+              <td><strong>Small</strong></td>
+              <td>~244M params (~250–500 MB download)</td>
+              <td>Noticeable cold-start download and higher RAM/CPU load</td>
+              <td>Regional accents, faster speakers, Hindi, and mixed Hinglish terminology</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-warn">
+        <p><strong>First-run network requirement:</strong> "No server upload of your video" is not the same as "works without internet on first visit." If an extension, firewall, or private-browsing quota blocks the CDN download, model initialization will stall until the weights finish caching locally.</p>
+      </div>
+
+      <h2>Audio Signal-to-Noise Ratio (SNR) Prep for English, Hindi &amp; Hinglish</h2>
+      <p>Automatic speech recognition fails predictably when background music or room echo masks consonant sounds (<code>p</code>, <code>t</code>, <code>k</code>, <code>s</code>). Improving your audio's Signal-to-Noise Ratio before running captions saves far more time than re-running a bigger model on muddy audio:</p>
+
+      <ul>
+        <li><strong>Export or transcribe before adding loud music:</strong> If your music bed sits at <code>-16 LUFS</code> underneath <code>-14 LUFS</code> dialogue, the SNR is only 2 dB. Duck background music down by 15–22 dB during speech, or transcribe your raw mic stem first and mix music afterward.</li>
+        <li><strong>Choose the language explicitly when needed:</strong> Automatic language detection works well on pure English or pure Hindi, yet mixed <strong>Hinglish</strong> code-switching (for example, <em>"Aaj hum camera settings check karenge"</em>) can cause smaller models to flip randomly between Devanagari and Latin script or substitute phonetically similar English words. Setting the primary language explicitly and reviewing technical nouns afterward keeps output consistent.</li>
+        <li><strong>Watch proper nouns, numbers, and acronyms:</strong> Brand names, game titles, Indian names, and pricing figures (<code>50 KB</code> vs <code>15 KB</code>) are the most common errors in every ASR engine. Always listen back once while reading the transcript.</li>
+      </ul>
+
+      <h2>Step-by-Step Workflow in CaptionCraft</h2>
+      <ol>
+        <li><strong>Check supported input formats.</strong> Open <a href="/ai-auto-captions">AI Auto Captions &amp; Video Editor</a> and load a supported MP4, WebM, QuickTime, or M4V video. For very long 4K clips, test a 30-second segment first so you know how fast your laptop handles decoding.</li>
+        <li><strong>Pick the model and language.</strong> Start with the faster Base option for clean English speech, or switch to Small when accuracy on accents or mixed terminology matters and your device has plenty of free RAM.</li>
+        <li><strong>Wait for local audio decoding and transcription.</strong> Close unused heavy browser tabs so WebAssembly memory stays healthy.</li>
+        <li><strong>Edit wording, punctuation, and line breaks.</strong> Fix misspelled names, split overly long sentences into bite-sized 3–5 word chunks, and remove accidental filler artifacts.</li>
+        <li><strong>Export SRT or render burned-in video.</strong> Download an <code>.srt</code> sidecar file if you are uploading to YouTube (for searchability and toggleable closed captions), or render burned-in captions for Reels/TikTok—then watch the exported file in a desktop media player to verify sync.</li>
+      </ol>
+
+      <div class="cta-box">
+        <h3 style="margin-top:0">Generate and edit captions inside your browser</h3>
+        <p style="margin-bottom:0">Decode video audio locally, fix transcript lines, and export SRT subtitles or captioned clips.</p>
+        <a class="cta-btn" href="/ai-auto-captions">Open AI Auto Captions →</a>
+      </div>
+
+      <h2>SRT vs. VTT Formatting and Timing Fixes</h2>
+      <p>If you export subtitles for YouTube, course platforms, or HTML5 video players, knowing the small syntax differences between SubRip (<code>.srt</code>) and WebVTT (<code>.vtt</code>) avoids broken uploads:</p>
+
+      <code class="formula-box">SubRip (.srt) uses a comma before milliseconds:
+1
+00:00:00,200 --&gt; 00:00:02,450
+Keep captions inside the safe zone
+
+WebVTT (.vtt) requires a header and uses a dot before milliseconds:
+WEBVTT
+
+00:00:00.200 --&gt; 00:00:02.450
+Keep captions inside the safe zone</code>
+
+      <p>When reviewing cue timings manually, fix three classic glitches:</p>
+      <ul>
+        <li><strong>Flash cues under 0.4 seconds:</strong> Single-word cues shorter than ~400 ms flicker faster than the eye can focus. Merge them into the adjacent phrase unless you are styling intentional word-by-word emphasis.</li>
+        <li><strong>Overlapping timestamps:</strong> If Cue 4 ends at <code>00:00:08,500</code> and Cue 5 starts at <code>00:00:08,200</code>, some players stack both lines awkwardly at the top of the screen. Keep end times ≤ the next cue's start time.</li>
+        <li><strong>Overwide line wrapping:</strong> For 16:9 YouTube CC files, stay around 38–42 characters per line (max 2 lines). For vertical 9:16 burned-in captions, keep lines to 16–22 characters so large bold text does not collide with screen edges.</li>
+      </ul>
+
+      <h2>Caption Safe-Zone Placement on Vertical Video</h2>
+      <p>Do not park burned-in subtitles near the very bottom of a 9:16 video. On a <code>1080 × 1920</code> frame, platform username text, captions, and the scrubber occupy the bottom <code>380–420 px</code>, while the like/comment rail occupies the right <code>120–140 px</code>. Position your subtitle block around the lower-middle third (<code>y ≈ 1280–1420 px</code>) and preview a frame inside our <a href="/safe-zone">Safe Zone Visualizer</a> before final render.</p>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-grid">
+        <div class="faq-card">
+          <h3>Why did my browser tab freeze during transcription?</h3>
+          <p>Decoding a long 4K video and running neural inference inside a single tab can exceed browser RAM limits. Trim to shorter clips, close background tabs, or use the smaller model variant.</p>
+        </div>
+        <div class="faq-card">
+          <h3>Should I burn captions into the video or upload an SRT file?</h3>
+          <p>On Reels and TikTok, burned-in captions inside the safe zone guarantee consistent styling. On standard 16:9 YouTube videos, uploading a clean <code>.srt</code> lets viewers toggle captions, translate languages, and helps YouTube index spoken topics.</p>
+        </div>
+        <div class="faq-card">
+          <h3>Why does Whisper hallucinate words during silent music intros?</h3>
+          <p>When speech is absent for 10+ seconds over rhythmic music, ASR models sometimes emit repeated phrases or stock "Thanks for watching" strings. Simply delete empty-intro cues during review.</p>
+        </div>
+        <div class="faq-card">
+          <h3>Does CaptionCraft store my videos?</h3>
+          <p>No—selected video files stay in your browser session and are not uploaded to a K Tools video server. Only external model/script assets and standard site tags are requested over the network.</p>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <div id="related-tools"></div>
+
+  <footer class="border-t border-zinc-800 bg-zinc-950 mt-auto py-10">
+    <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
+      <p class="text-zinc-500">© 2026 K Tools HQ. Maintained by Kunwar Aryan Tomar.</p>
+      <nav class="flex flex-wrap justify-center gap-5" aria-label="Footer navigation">
+        <a href="/" class="hover:text-white transition-colors">Home</a>
+        <a href="/guides" class="hover:text-white transition-colors">Guides</a>
+        <a href="/about" class="hover:text-white transition-colors">About</a>
+        <a href="/privacy" class="hover:text-white transition-colors">Privacy</a>
+        <a href="/terms" class="hover:text-white transition-colors">Terms</a>
+        <a href="/disclaimer" class="hover:text-white transition-colors">Disclaimer</a>
+        <a href="/contact" class="hover:text-white transition-colors">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script defer src="/tools-widget.js"></script>
+  <script defer src="/assets/k-assistant.js"></script>
 </body>
 </html>

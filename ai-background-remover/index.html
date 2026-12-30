@@ -3,12 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://huggingface.co" />
+  <link rel="preconnect" href="https://esm.sh" />
+  <link rel="preconnect" href="https://staticimgly.com" />
+  <link rel="preconnect" href="https://www.googletagmanager.com" />
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
 
-  <!-- SEO & Social Metadata -->
   <title>Free AI Background Remover | Transparent PNG &amp; Cutout Studio | EraseCraft</title>
   <meta name="description" content="Remove image backgrounds locally in your browser with open-source WebGPU AI (RMBG-1.4 &amp; MODNet). Touch up edges, add YouTube sticker outlines, shadows, or custom backgrounds, batch process, and download PNG, WebP, or JPG with zero server uploads." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="canonical" href="https://www.ktoolshq.com/ai-background-remover" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="author" content="K Tools HQ" />
   <meta name="theme-color" content="#09090b" />
 
@@ -17,15 +25,14 @@
   <meta property="og:title" content="Free AI Background Remover &amp; Cutout Studio | EraseCraft" />
   <meta property="og:description" content="Remove image backgrounds locally with WebGPU AI, refine edges with a touch-up brush, add thumbnail outlines or custom backgrounds, and download HD PNG/WebP/JPG." />
   <meta property="og:site_name" content="K Tools HQ" />
+  <meta property="og:image" content="https://www.ktoolshq.com/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
 
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Free AI Background Remover &amp; Cutout Studio | EraseCraft" />
   <meta name="twitter:description" content="100% browser-based AI background remover with RMBG-1.4, MODNet, touch-up brush, sticker outlines, and batch cutouts." />
-
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
-  <link rel="preconnect" href="https://huggingface.co" />
-  <link rel="preconnect" href="https://esm.sh" />
-  <link rel="preconnect" href="https://staticimgly.com" />
+  <meta name="twitter:image" content="https://www.ktoolshq.com/assets/og-card.png" />
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-B8VMVB3VEP"></script>
@@ -36,11 +43,9 @@
     gtag('config', 'G-B8VMVB3VEP');
   </script>
 
-  <!-- Google AdSense Tag -->
   <script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2943193093838118"></script>
 
-  <!-- Tailwind CSS -->
-  <link rel="stylesheet" href="/assets/tailwind.min.css?v=1">
+  <link rel="stylesheet" href="/assets/tailwind.min.css?v=1" />
 
   <style>
     ::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -120,6 +125,14 @@
     },
     {
       "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.ktoolshq.com/" },
+        { "@type": "ListItem", "position": 2, "name": "AI Background Remover", "item": "https://www.ktoolshq.com/ai-background-remover" }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
       "@type": "FAQPage",
       "mainEntity": [
         {
@@ -162,15 +175,6 @@
     }
   ]
   </script>
-  <link rel="preconnect" href="https://www.googletagmanager.com">
-  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="icon" href="/favicon.ico" sizes="48x48">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta property="og:image" content="https://www.ktoolshq.com/assets/og-card.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:image" content="https://www.ktoolshq.com/assets/og-card.png">
 </head>
 <body class="min-h-screen flex flex-col font-sans selection:bg-brand-primary selection:text-white">
 
@@ -467,19 +471,21 @@
       </div>
     </div>
 
-    <!-- Supporting SEO & Help Content -->
     <section aria-label="Background remover information" class="max-w-5xl mx-auto pt-8 space-y-10">
       <div class="bg-zinc-900/40 border border-zinc-800 rounded-3xl p-6 md:p-8">
-        <h2 class="text-2xl font-black text-white mb-4">Free Local AI Background Remover &amp; Cutout Studio</h2>
+        <h2 class="text-2xl font-black text-white mb-4">Client-Side ONNX Segmentation &amp; Alpha-Matting Architecture</h2>
         <div class="space-y-4 text-sm leading-relaxed text-zinc-400">
           <p>
-            EraseCraft is a browser-based AI background remover built for creators, online sellers, and designers who want sharp transparent PNG cutouts without paying per credit or uploading private photos to third-party servers. Drop a single image, paste a screenshot with <strong class="text-zinc-200">Ctrl+V</strong>, or queue multiple product photos in batch mode.
+            EraseCraft runs background segmentation completely inside your web browser instead of uploading private photos to a cloud GPU endpoint. When you select an engine, open-source ONNX weights—<strong class="text-zinc-200">BRIA RMBG-1.4</strong> (1024×1024 resolution via Hugging Face Transformers.js), <strong class="text-zinc-200">MODNet Portrait</strong> (~25 MB lightweight model), or <strong class="text-zinc-200">ISNet</strong> (@imgly/background-removal)—are fetched once from public CDNs and stored in your browser cache so future cutouts start quickly without re-downloading.
           </p>
           <p>
-            Powered by open-source <strong class="text-zinc-200">BRIA RMBG-1.4</strong>, <strong class="text-zinc-200">MODNet Portrait</strong>, and <strong class="text-zinc-200">ISNet</strong> running locally through WebGPU or WebAssembly, EraseCraft goes beyond basic cutouts: fine-tune edges with a manual Erase/Restore brush, defringe color halos, add YouTube thumbnail sticker outlines or studio shadows, blur the original background for a DSLR look, or drop in a clean white catalog background before exporting as PNG, WebP, or JPG.
+            During inference, the active model outputs an 8-bit grayscale alpha probability mask rather than a hard binary cutout, which preserves soft hair strands, motion blur, and semi-transparent edges. Adjustments in the <strong class="text-zinc-200">Refine</strong> tab—such as <strong class="text-zinc-200">Edge Tightness</strong> (shifting the alpha threshold to trim background color-spill halos) and <strong class="text-zinc-200">Feather</strong>—composite directly over an offscreen <code class="text-zinc-200">editMask</code> canvas alongside your manual Erase and Restore brush strokes without re-running the neural network.
           </p>
           <p>
-            All image decoding, AI segmentation, brush edits, and exports happen inside your browser's memory. Your photos are never sent to a KTools HQ server—only the open-source model weights download once from public CDNs and stay cached locally for instant repeat use.
+            When exporting, choose <strong class="text-zinc-200">PNG</strong> for lossless alpha transparency, <strong class="text-zinc-200">WebP</strong> for lightweight transparent web assets, or <strong class="text-zinc-200">JPG</strong> after applying a solid white or studio gradient backdrop. For more edge-cleanup tips and design workflows, read our <a href="/guides/remove-image-background-without-photoshop" class="text-brand-primary underline hover:text-zinc-200">Background Removal Without Photoshop Guide</a>, test cutouts inside <a href="/thumbnail-preview" class="text-brand-primary underline hover:text-zinc-200">YouTube Thumbnail A/B Preview</a>, or compress finished files with <a href="/image-size-reducer" class="text-brand-primary underline hover:text-zinc-200">Image Size Reducer</a>.
+          </p>
+          <p>
+            <strong class="text-zinc-200">Choosing the right local model:</strong> Use <strong class="text-zinc-200">RMBG-1.4 Pro</strong> (1024px input tensor) for complex product edges, hair wisps, and high-resolution desktop WebGPU cutouts; choose <strong class="text-zinc-200">MODNet Portrait</strong> (~25 MB) on mobile browsers or slower CPUs when isolating headshots and torso portraits; or switch to <strong class="text-zinc-200">ISNet Classic</strong> if a particular photo needs a second segmentation pass. For translucent glass or white-on-white items, use the manual <strong class="text-zinc-200">Restore</strong> brush after inference to recover subtle highlights.
           </p>
         </div>
       </div>
@@ -557,11 +563,14 @@
   <footer class="border-t border-zinc-800 py-8 bg-zinc-950 mt-auto">
     <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
       <p>© 2026 EraseCraft by K Tools HQ. All rights reserved.</p>
-      <div class="flex space-x-4">
-        <a class="hover:text-zinc-300 transition" href="https://www.ktoolshq.com/about">About</a>
-        <a class="hover:text-zinc-300 transition" href="https://www.ktoolshq.com/privacy">Privacy Policy</a>
-        <a class="hover:text-zinc-300 transition" href="https://www.ktoolshq.com/terms">Terms of Service</a>
-<a class="hover:text-zinc-300 transition" href="/disclaimer">Disclaimer</a>
+      <div class="flex flex-wrap gap-4">
+        <a class="hover:text-zinc-300 transition" href="/">All Tools</a>
+        <a class="hover:text-zinc-300 transition" href="/guides">Guides</a>
+        <a class="hover:text-zinc-300 transition" href="/about">About</a>
+        <a class="hover:text-zinc-300 transition" href="/privacy">Privacy Policy</a>
+        <a class="hover:text-zinc-300 transition" href="/terms">Terms of Service</a>
+        <a class="hover:text-zinc-300 transition" href="/disclaimer">Disclaimer</a>
+        <a class="hover:text-zinc-300 transition" href="/contact">Contact</a>
       </div>
     </div>
   </footer>
